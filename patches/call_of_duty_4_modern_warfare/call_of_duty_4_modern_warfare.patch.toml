@@ -85,6 +85,12 @@ data_83793550_2 = { pattern = "4C 99 00 20  3D 60 ?? ??  39 6B ?? ??  39 0B ?? ?
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
+    # The 40 MB part draws the frame and the world 720 rows high and 720 x the ratio wide, into textures
+    # made once with room for 1728 x 736 (hooks at cave_82345800+0x1490 and +0x15a0). Wider than 2.4 the
+    # picture is more than 1728 wide and the resolves write past those textures into the game's other
+    # memory (a 2.41 Mac window: code fetch faults at pixel values, 2026-12-17). A wider screen gets the
+    # 2.4 picture with thin bars.
+    aspect_max = 2.4
     edram = "extended"
     metalfx = true
     size_request = "cave_82345800+0x9b7c"
