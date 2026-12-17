@@ -24,6 +24,7 @@ code_8217da10 = { pattern = "3D 20 ?? ??  81 5D ?? ??  39 09 ?? ??  7D 47 00 34 
 code_8217e450 = { pattern = "15 2A 52 F5  11 40 59 C7  15 1D 48 75  11 00 59 C7  4E 80 00 20  7D 88 02 A6", at = 20 }  # 8217E450
 code_8217e994 = { pattern = "C0 0B ?? ??  ED 8D 00 32  C0 0A ?? ??  EF E1 00 32  FC 20 60 90", at = 12 }  # 8217E994
 code_82187e14 = { pattern = "7D 3A 4B 78  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  7F 49 D3 78  7F 68 DB 78  7F 87 E3 78", at = 16 }  # 82187E14
+code_821bf2a8 = { pattern = "ED 09 00 32  D1 03 00 5C  FC E1 40 6E  D0 E3 00 64  EC CD 02 32", at = 8 }  # 821BF2A8
 code_821bf318 = { pattern = "D1 63 ?? ??  3D 60 ?? ??  C1 83 ?? ??  C1 6B ?? ??  FF 0C 58 00  41 9A ?? ??  FF 00 60 00", at = 4 }  # 821BF318
 code_822afab8 = { pattern = "7C 7F 1B 78  ?? ?? ?? ??  38 80 ?? ??  38 61 00 50  ?? ?? ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 00 00 01  B1 01 01 20  C0 0A ?? ??  C1 A9 ?? ??  D0 01 01 10  D0 01 01 14", at = -4 }  # 822AFAB8
 code_822b79a0 = { pattern = "89 7F ?? ??  3D 40 ?? ??  80 7F ?? ??  7D 69 00 34  38 8A ?? ??  55 25 DF FE  ?? ?? ?? ??  80 7F ?? ??  3D 60 ?? ??  38 C0 00 01  38 A0 00 00  81 43 ?? ??  C0 2B ?? ??  81 2A", at = 48 }  # 822B79A0
@@ -1781,7 +1782,7 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
 
 [[patch]]
     name = "Uncapped frame rate"
-    desc = "Lifts the frame limit. The game keeps its normal speed: its clock, start-up screens, race timer and chase camera follow the real time of each frame. Method from LARecomp (mzzvxm)."
+    desc = "Lifts the frame limit. The game keeps its normal speed: its clock, start-up screens, race timer and chase camera follow the real time of each frame, smoothed so a frame cap (60, 45) gives even steps instead of a shaking camera. Method from LARecomp (mzzvxm)."
     author = "xenios-jp"
     is_enabled = true
     refresh_cap = false
@@ -1799,6 +1800,67 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
         expect = "lfs f11, 0x20(r3)"
         code = '''
                 lfs     f11, 0x58(r3)
+        '''
+
+    # Even steps: the game measures each frame's time when its frame starts, and that start comes early or late
+    # around the wait for the screen (13 ms, then 20 ms, at an even 60 frames a second). The world then moves by
+    # uneven steps in frames shown evenly, and the car and the chase camera judder. The time given to the game is
+    # the measured one smoothed (a fifth of each change), plus a quarter of the real time not given yet, so over
+    # any second it is the real time; a frame over 0.1 s (loading, pause) starts again from its own time.
+    [[patch.asm]]
+        at = "cave_827c3600+0x800"
+        expect = "zeros"
+        code = '''
+                .float  0.0                         # the smoothed frame time
+                .float  0.0                         # real time not given to the game yet
+                .long   0                           # room for f9 to f11 while the step runs
+                .long   0
+                .long   0
+                .long   0
+                .long   0
+                .long   0
+                .float  0.2                         # share of each change the smoothed time follows
+                .float  0.25                        # share of the time not given yet that is given now
+                .float  0.1                         # a longer frame is a hitch: no smoothing
+        '''
+
+    [[patch.asm]]
+        at = "cave_827c3600+0x830"
+        expect = "zeros"
+        code = '''
+                lis     r10, ha(cave_827c3600+0x800)
+                stfd    f9, lo(cave_827c3600+0x808)(r10)
+                stfd    f10, lo(cave_827c3600+0x810)(r10)
+                stfd    f11, lo(cave_827c3600+0x818)(r10)
+                lfs     f9, lo(cave_827c3600+0x800)(r10)
+                lfs     f10, lo(cave_827c3600+0x804)(r10)
+                lfs     f0, lo(cave_827c3600+0x820)(r10)
+                fsubs   f11, f8, f9                 # measured time (f8) minus the smoothed one
+                fmadds  f9, f11, f0, f9             # the smoothed time follows a fifth of the change
+                lfs     f0, lo(cave_827c3600+0x824)(r10)
+                fmadds  f7, f10, f0, f9             # given now: smoothed time plus a quarter of the time owed
+                fadds   f10, f10, f8
+                fsubs   f10, f10, f7                # time owed: measured minus given
+                lfs     f0, lo(cave_827c3600+0x828)(r10)
+                fsubs   f11, f8, f0                 # not negative: a hitch, start again from the measured time
+                fsubs   f0, f0, f0
+                fsel    f9, f11, f8, f9
+                fsel    f7, f11, f8, f7
+                fsel    f10, f11, f0, f10
+                stfs    f9, lo(cave_827c3600+0x800)(r10)
+                stfs    f10, lo(cave_827c3600+0x804)(r10)
+                fsel    f7, f1, f1, f7              # a time the caller gives wins, as in the game (was fsel f7, f1, f1, f8)
+                lfd     f9, lo(cave_827c3600+0x808)(r10)
+                lfd     f10, lo(cave_827c3600+0x810)(r10)
+                lfd     f11, lo(cave_827c3600+0x818)(r10)
+                b       code_821bf2a8+0x4
+        '''
+
+    [[patch.asm]]
+        at = "code_821bf2a8"
+        expect = "fsel f7, f1, f1, f8"
+        code = '''
+                b       cave_827c3600+0x830         # the frame time through the smoothing step (was fsel f7, f1, f1, f8)
         '''
 
     [[patch.asm]]
