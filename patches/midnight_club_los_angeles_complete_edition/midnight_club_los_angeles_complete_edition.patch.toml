@@ -15,7 +15,10 @@ stock = { hash = "B9BE89200A856E37" }
     cut_distance = 10
 
 [symbols]
-s1 = { complete_edition = 0x8230C87C, stock = 0x823CCFFC }
+s1 = { complete_edition = 0x8230C87C }
+code_826cd258 = { pattern = "80 69 00 14  4B ?? ?? ??  90 7F 0D 48", at = 4 }  # 826CD258
+code_823a6758 = { pattern = "39 4B 09 98  81 6A 00 04  2B 0B 00 00", at = 4 }  # 823A6758
+code_823ccffc = { pattern = "7C 99 23 78  81 7F 00 C4  2B 0B 00 00  41 9A ?? ??  89 7F 00 DA", at = 12 }  # 823CCFFC
 code_82131294 = { pattern = "81 7F ?? ??  90 7C ?? ??  55 6A 07 7A  3D 20 ?? ??  3E C0 ?? ??  61 3E B1 00", at = 20 }  # 82131294
 code_8217a178 = { pattern = "81 63 ?? ??  3B C0 00 00  81 43 ?? ??  55 6B A3 3E  55 5F A3 3E  2B 0B 00 00  41 9A ?? ??  55 7D 60 26  7F A3 EB 78", at = 36 }  # 8217A178
 code_8217cbf4 = { pattern = "91 7E ?? ??  7F 06 38 40  41 99 ?? ??  2F 09 00 01  40 9A ?? ??  7D 69 5B 78", at = 20 }  # 8217CBF4
@@ -145,6 +148,7 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
     desc = "Trees and other foliage won't cast shadows, resulting in a moderate performance boost."
     author = "boma"
     is_enabled = false
+    builds = ["complete_edition"]
 
     [[patch.be16]]
         address = "s1"
@@ -2037,18 +2041,38 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
         '''
 
 [[patch]]
+    name = "No tree shadows"
+    desc = "Trees and other plants cast no shadows: less GPU work, the rest of the shadows stay."
+    author = "boma, xenios-jp"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.asm]]
+        at = "code_823ccffc"
+        expect = "beq cr6, code_823ccffc+0x1c0"
+        code = '''
+                b       code_823ccffc+0x1c0  # skips the plants' shadow pass (was beq cr6, code_823ccffc+0x1c0)
+        '''
+
+[[patch]]
     name = "No motion blur"
     author = "illusion, boma"
     is_enabled = false
     builds = ["stock"]
 
-    [[patch.be32]]
-        address = 0x826CD258
-        value = 0x38600000
+    [[patch.asm]]
+        at = "code_826cd258"
+        expect = "bl code_826cd258-0x540fe0"
+        code = '''
+                li      r3, 0  # no blur target (was bl code_826cd258-0x540fe0)
+        '''
 
-    [[patch.be32]]
-        address = 0x826CD274
-        value = 0x38600000
+    [[patch.asm]]
+        at = "code_826cd258+0x1c"
+        expect = "bl code_826cd258-0x540fe0"
+        code = '''
+                li      r3, 0  # (was bl code_826cd258-0x540fe0)
+        '''
 
 [[patch]]
     name = "No MSAA"
@@ -2056,7 +2080,9 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
     is_enabled = false
     builds = ["stock"]
 
-    [[patch.be32]]
-        address = 0x823A6758
-        value = 0x39600001
-
+    [[patch.asm]]
+        at = "code_823a6758"
+        expect = "lwz r11, 4(r10)"
+        code = '''
+                li      r11, 1  # the MSAA setting read as off (was lwz r11, 4(r10))
+        '''
