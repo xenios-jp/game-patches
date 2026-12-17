@@ -1,0 +1,45 @@
+title_name = "Dragon Ball Z: Burst Limit"
+title_ids = ["424107DC"]
+
+[builds]
+eu = { hash = "C1C7D3D68031690D" }
+us = { hash = "F15410E9BD16F02A" }
+
+#media_id = "6652B73F" # https://redump.info/disc/15956/
+
+[symbols]
+s1 = { eu = 0x821DCEB0, us = 0x821DCE98 }
+s2 = { eu = 0x821DBE28, us = 0x821DBE10 }
+s3 = { eu = 0x8221D2F4, us = 0x8221CFEC }
+s4 = { eu = 0x82232E24, us = 0x82232AEC }
+s5 = { eu = 0x822385D8, us = 0x822382A0 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "Port of the similar patch originally made for RPCS3. Uncaps the framerate to 60. Some cutscenes and animations may force FPS to 30 again while they are playing."
+    author = "illusion, ZEROx, Rei-san, Dunker961"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x826DE600
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38600001
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38600001
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x38600001

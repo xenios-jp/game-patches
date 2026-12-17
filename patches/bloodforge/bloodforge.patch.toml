@@ -1,0 +1,46 @@
+title_name = "Bloodforge"
+title_ids = ["58410B7A"]
+
+[builds]
+tu1 = { hash = "8BBA1C14F78D0CB5" }
+stock = { hash = "2CBBB16999DB0D4F" }
+
+#media_id = "0DDFABF9" # XBLA: 03D4580DD6E5ED73643CDEED0C29D6B632703D9E58
+
+[symbols]
+s1 = { tu1 = 0x82A4A5D3, stock = 0x82A4A893 }
+s2 = { tu1 = 0x82558FE0, stock = 0x825580F8 }
+s3 = { tu1 = 0x823D8D10, stock = 0x823D8588 }
+s4 = { tu1 = 0x82996DA4, stock = 0x82996784 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README. FPS higher than 60 can cause movement issues."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010

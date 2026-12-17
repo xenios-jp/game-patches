@@ -1,0 +1,67 @@
+title_name = "Army of Two: The 40th Day"
+title_ids = ["454108D8"]
+
+[builds]
+tu3 = { hash = "4B6EDCD2321B637A" }
+stock = { hash = "7C5F016EA6A81E95" }
+
+#media_id = "44388CF4" # Disc (USA, Australia): https://redump.info/disc/13279
+
+[symbols]
+s1 = { tu3 = 0x82EC1017, stock = 0x82EB05D7 }
+s2 = { tu3 = 0x8276EC92, stock = 0x8275F382 }
+s3 = { tu3 = 0x8293B138, stock = 0x8292B858 }
+s4 = { tu3 = 0x82D07B38, stock = 0x82CF7A40 }
+s5 = { tu3 = 0x82CAE2C8, stock = 0x82C9E2A8 }
+s6 = { tu3 = 0x837237FB, stock = 0x8371360B }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README. Game speed tied to FPS, kicks in above ~90FPS."
+    author = "boma, Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be16]]
+        address = "s2"
+        value = 0x4800
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x48000020
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma, Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x480001C4
+
+[[patch]]
+    name = "Disable FSAA (Full-Screen Anti-Aliasing)"
+    desc = "May help with edge-detection issues when upscaling."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s6"
+        value = 0x0

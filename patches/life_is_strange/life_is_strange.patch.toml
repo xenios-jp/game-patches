@@ -1,0 +1,46 @@
+title_name = "Life Is Strange"
+title_ids = ["5841147C"]
+
+[builds]
+tu9 = { hash = "C7F1BC64D4EBC6D6" }
+stock = { hash = "FC21D90E7290F63C" }
+
+#media_id = "25EC0976" # XBLA: 7D712A01A804848890EE92F38CAD2229786E33B258
+
+[symbols]
+s1 = { tu9 = 0x82C1A01F, stock = 0x82C02807 }
+s2 = { tu9 = 0x825BE570, stock = 0x825BB7A0 }
+s3 = { tu9 = 0x828F2F50, stock = 0x828EEC70 }
+s4 = { tu9 = 0x82A33BD4, stock = 0x82A2A18C }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010

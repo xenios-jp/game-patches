@@ -1,0 +1,1284 @@
+title_name = "Saints Row"
+title_ids = ["545107D1", "545107F8"]
+
+[builds]
+stock = { hash = "437A5F51A72C9C6A" }
+tu1 = { hashes = ["2537D5F11410BE0A", "2C1C83BE7103BB3D"] }
+japan = { hash = "2EA8096D55CF4F50" }
+
+#media_id = "24367742" # Disc (USA, Europe): https://redump.info/disc/11811
+
+[symbols]
+s1 = { stock = 0x827AC480, tu1 = 0x827CC500, japan = 0x827BC5CC }
+s2 = { stock = 0x8216A2C8, tu1 = 0x8217A468, japan = 0x8217A6C0 }
+s3 = { stock = 0x8216A94C, tu1 = 0x8217AAF4, japan = 0x8217AD4C }
+s4 = { stock = 0x821678C8, tu1 = 0x821779D0, japan = 0x82177C40 }
+s5 = { stock = 0x827AD06F, tu1 = 0x827CD14F, japan = 0x827BD219 }
+s6 = { stock = 0x82405520, tu1 = 0x8241B328, japan = 0x82418068 }
+s7 = { stock = 0x82077944, tu1 = 0x82079CBC, japan = 0x82079A64 }
+s8 = { stock = 0x8228271C, tu1 = 0x82293344 }
+s9 = { stock = 0x821FF1C4, tu1 = 0x8220F88C }
+
+[[patch]]
+    name = "Tree LODs"
+    desc = "Makes the game always display the high-detail models of the trees."
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.f32]]
+        address = "s1"
+        value = -1.0
+
+[[patch]]
+    name = "Enable MP actions in SP"
+    desc = "Lets you perform the D-pad actions from MP in SP (tauting and healing)"
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Item Glow"
+    desc = "Gets rid of the glow that is normally applied on dropped items such as cash and weapons"
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x0
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x4E800020
+
+[[patch]]
+    name = "Disable Aim Assist"
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s7"
+        value = 0x60000000
+
+[[patch]]
+    name = "Enable r_ugly_mode"
+    desc = "Higher FPS but worse graphics. Might crash when starting a game."
+    author = "Hasster, boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = 0x8370D725
+        value = 0x1
+
+    [[patch.be32]]
+        address = 0x827D7838
+        value = 0x0
+
+[[patch]]
+    name = "Enable r_ugly_mode"
+    desc = "Higher FPS but worse graphics. Might crash when starting a game."
+    author = "Hasster"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be8]]
+        address = 0x835F2164
+        value = 0x1
+
+    [[patch.be32]]
+        address = 0x827F7A5C
+        value = 0x0
+
+[[patch]]
+    name = "Unlock FPS"
+    author = "illusion, Tervel"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x82201830
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x82201834
+        value = 0x906BFFFC
+
+    [[patch.be32]]
+        address = 0x82370D40
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x82370D44
+        value = 0x906BFFFC
+
+[[patch]]
+    name = "Unlock FPS"
+    author = "illusion"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be32]]
+        address = 0x82211EF0
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x82211EF4
+        value = 0x906BFFFC
+
+    [[patch.be32]]
+        address = 0x82385700
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x82385704
+        value = 0x906BFFFC
+
+[[patch]]
+    name = "Unlock FPS"
+    author = "illusion, Clippy95"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be32]]
+        address = 0x82211FC8
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x82211FCC
+        value = 0x906BFFFC
+
+    [[patch.be32]]
+        address = 0x82382378
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x8238237C
+        value = 0x906BFFFC
+
+[[patch]]
+    name = "Skip Logos"
+    desc = "Skips the intro videos & legal disclaimers. Updated to not break loading screens."
+    author = "illusion, Tervel"
+    is_enabled = false
+    builds = ["stock", "tu1"]
+
+    [[patch.be32]]
+        address = "s8"
+        value = 0x3BA00003
+
+    [[patch.be32]]
+        address = "s9"
+        value = 0x60000000
+
+[[patch]]
+    name = "Enable Debug Console"
+    desc = "Requires keyboard_mode to be changed from 0 to 2 in the Xenia Canary config"
+    author = "emoose, Tervel"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = 0x83710223
+        value = 0x1
+
+    [[patch.be32]]
+        address = 0x82649234
+        value = 0x4800094C
+
+    [[patch.be32]]
+        address = 0x82649B7C
+        value = 0x480B8D01
+
+    [[patch.be32]]
+        address = 0x82649CB0
+        value = 0x480B8C1C
+
+[[patch]]
+    name = "Enable Debug Console"
+    desc = "Requires keyboard_mode to be changed from 0 to 2 in the Xenia Canary config, press ~ to open and close the console."
+    author = "emoose, expanded by Clippy95"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be32]]
+        address = 0x8265F694
+        value = 0x48000AA4
+
+    [[patch.be32]]
+        address = 0x82660134
+        value = 0x480B8EF9
+
+    [[patch.be32]]
+        address = 0x82660268
+        value = 0x480B8E14
+
+    [[patch.be32]]
+        address = 0x8263E334
+        value = 0x4BB693B0
+
+    [[patch.be32]]
+        address = 0x821A76E4
+        value = 0x8B1E000B
+
+    [[patch.be32]]
+        address = 0x821A76E8
+        value = 0x6B180001
+
+    [[patch.be32]]
+        address = 0x821A76EC
+        value = 0x9B1E000B
+
+    [[patch.be32]]
+        address = 0x821A76F0
+        value = 0x48496C48
+
+    [[patch.be32]]
+        address = 0x82198B58
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x82198B60
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x8263D150
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x8263D228
+        value = 0x8263E330
+
+    [[patch.be32]]
+        address = 0x8263D188
+        value = 0x8263E224
+
+[[patch]]
+    name = "Enable Debug Console"
+    desc = "Requires keyboard_passthru to be changed from false to true in the Xenia Canary config; Requires Xenia Canary version 271befc from January 25th or older."
+    author = "emoose, Tervel, Clippy"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be32]]
+        address = 0x8265C0A4
+        value = 0x48000AA4
+
+    [[patch.be32]]
+        address = 0x8265CB44
+        value = 0x480B9159
+
+    [[patch.be32]]
+        address = 0x8265CC78
+        value = 0x480B9074
+
+    [[patch.be32]]
+        address = 0x8263AC24
+        value = 0x4BB6CC40
+
+    [[patch.be32]]
+        address = 0x821A7864
+        value = 0x8B1B0001
+
+    [[patch.be32]]
+        address = 0x821A7868
+        value = 0x6B180001
+
+    [[patch.be32]]
+        address = 0x821A786C
+        value = 0x9B1B0001
+
+    [[patch.be32]]
+        address = 0x821A7870
+        value = 0x484933B8
+
+    [[patch.be32]]
+        address = 0x82198D18
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x82198D20
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x82639B48
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x82639C20
+        value = 0x8263AC20
+
+    [[patch.be32]]
+        address = 0x82639B80
+        value = 0x8263AB24
+
+[[patch]]
+    name = "Havok physics FPS fix"
+    desc = "Fixes Cutscene Objects desyncing and doors teleporting on high fps, at the cost of framerates."
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be32]]
+        address = 0x82646344
+        value = 0x4BB61348
+
+    [[patch.be32]]
+        address = 0x821A7660
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x821A768C
+        value = 0xD01AA69C
+
+    [[patch.be32]]
+        address = 0x821A7690
+        value = 0x3C608209
+
+    [[patch.be32]]
+        address = 0x821A7694
+        value = 0xC023B6DC
+
+    [[patch.be32]]
+        address = 0x821A7698
+        value = 0xC043B6BC
+
+    [[patch.be32]]
+        address = 0x821A769C
+        value = 0xC083B938
+
+    [[patch.be32]]
+        address = 0x821A76A0
+        value = 0x3C608200
+
+    [[patch.be32]]
+        address = 0x821A76A4
+        value = 0xC0630ADC
+
+    [[patch.be32]]
+        address = 0x821A76A8
+        value = 0xFC000840
+
+    [[patch.be32]]
+        address = 0x821A76AC
+        value = 0x4080001C
+
+    [[patch.be32]]
+        address = 0x821A76B0
+        value = 0xFC001040
+
+    [[patch.be32]]
+        address = 0x821A76B4
+        value = 0x40810014
+
+    [[patch.be32]]
+        address = 0x821A76B8
+        value = 0xECA01824
+
+    [[patch.be32]]
+        address = 0x821A76BC
+        value = 0x3C60835F
+
+    [[patch.be32]]
+        address = 0x821A76C0
+        value = 0xD0A32684
+
+    [[patch.be32]]
+        address = 0x821A76C4
+        value = 0x4849EC84
+
+    [[patch.be32]]
+        address = 0x821A76C8
+        value = 0x3C60835F
+
+    [[patch.be32]]
+        address = 0x821A76CC
+        value = 0xD0832684
+
+    [[patch.be32]]
+        address = 0x821A76D0
+        value = 0x4849EC78
+
+    [[patch.be32]]
+        address = 0x821A76D4
+        value = 0x4849EC74
+
+    [[patch.be32]]
+        address = 0x82195324
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x8225BD8C
+        value = 0x60000000
+
+[[patch]]
+    name = "Havok physics FPS fix"
+    desc = "Fixes Cutscene Objects desyncing and doors teleporting on high fps, at the cost of framerates."
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be32]]
+        address = 0x82642C4C
+        value = 0x4BB64BC4
+
+    [[patch.be32]]
+        address = 0x821A7810
+        value = 0x3C608209
+
+    [[patch.be32]]
+        address = 0x821A7814
+        value = 0xC023B7B0
+
+    [[patch.be32]]
+        address = 0x821A7818
+        value = 0x3C608200
+
+    [[patch.be32]]
+        address = 0x821A781C
+        value = 0xC0430ADC
+
+    [[patch.be32]]
+        address = 0x821A7820
+        value = 0xFC801024
+
+    [[patch.be32]]
+        address = 0x821A7824
+        value = 0xFC040800
+
+    [[patch.be32]]
+        address = 0x821A7828
+        value = 0x41800008
+
+    [[patch.be32]]
+        address = 0x821A782C
+        value = 0xFC800890
+
+    [[patch.be32]]
+        address = 0x821A7830
+        value = 0x3C60835E
+
+    [[patch.be32]]
+        address = 0x821A7834
+        value = 0xD083221C
+
+    [[patch.be32]]
+        address = 0x821A7838
+        value = 0x4849B418
+
+[[patch]]
+    name = "Loose VPP Content loading"
+    desc = "Allows loading of loose files e.g xtbls, pegs, lua & more, just by dragging the files into the game directory without the need to pack them into VPPs, use Alternative Loose VPP Content loading only if this causes issues!"
+    author = "Clippy95, Scanti"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be8]]
+        address = 0x821954EF
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x821954F3
+        value = 0x0
+
+    [[patch.be8]]
+        address = 0x8264EC43
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x8264EC3B
+        value = 0x1
+
+[[patch]]
+    name = "Loose VPP Content loading"
+    desc = "Allows loading of loose files e.g xtbls, pegs, lua & more, just by dragging the files into the game directory without the need to pack them into VPPs"
+    author = "Clippy95, Scanti"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be8]]
+        address = 0x82195737
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x8219573B
+        value = 0x0
+
+    [[patch.be8]]
+        address = 0x8264B53B
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x8264B533
+        value = 0x1
+
+[[patch]]
+    name = "Alternative Loose VPP Content loading"
+    desc = "Use this if 'Loose VPP Content loading' causes issues, DO NOT USE both patches in conjunction!"
+    author = "Clippy95, Scanti, Tervel"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be8]]
+        address = 0x821954EF
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x821954F3
+        value = 0x0
+
+    [[patch.be32]]
+        address = 0x821954B0
+        value = 0x480121B4
+
+    [[patch.be32]]
+        address = 0x821A7660
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x821A7664
+        value = 0x38A00001
+
+    [[patch.be32]]
+        address = 0x821A7668
+        value = 0x38800000
+
+    [[patch.be32]]
+        address = 0x821A766C
+        value = 0x38800001
+
+    [[patch.be32]]
+        address = 0x821A7670
+        value = 0x484A7759
+
+    [[patch.be32]]
+        address = 0x821A7674
+        value = 0x38A00000
+
+    [[patch.be32]]
+        address = 0x821A7678
+        value = 0x38800000
+
+    [[patch.be32]]
+        address = 0x821A7680
+        value = 0x484A7749
+
+    [[patch.be32]]
+        address = 0x821A7688
+        value = 0x4BFEDE2C
+
+[[patch]]
+    name = "Unlock All Cheats"
+    desc = "Replaces Chicken Ned phone number with 1337, and unlocks all cheats when calling him."
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be32]]
+        address = 0x822E6AB0
+        value = 0x3C608204
+
+    [[patch.be32]]
+        address = 0x822E6AB4
+        value = 0x6063E528
+
+    [[patch.be32]]
+        address = 0x822E6AB8
+        value = 0x48356058
+
+    [[patch.array]]
+        address = 0x82063D70
+        value = "0x31333337000000"
+
+[[patch]]
+    name = "1920x1080 Resolution"
+    desc = "Requires extended edram_tile_count. Don't combine with any of the aspect ratio patches."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be16]]
+        address = 0x825E3316
+        value = 0x1000
+
+    [[patch.be32]]
+        address = 0x821935F4
+        value = 0x2F1F0780
+
+    [[patch.be32]]
+        address = 0x821935FC
+        value = 0x2F0B0438
+
+    [[patch.be32]]
+        address = 0x8220BBE0
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x8220BBF8
+        value = 0xFF045000
+
+    [[patch.be32]]
+        address = 0x82194BB8
+        value = 0x3D400302
+
+    [[patch.be64]]
+        address = 0x821952F4
+        value = 0x3900078039200438
+
+    [[patch.be64]]
+        address = 0x8219532C
+        value = 0x3900078039200438
+
+    [[patch.array]]
+        address = 0x827F6F74
+        value = "00000000000000000000078000000438"
+
+    [[patch.array]]
+        address = 0x827F7010
+        value = "0000000000000000000004b000000438000004b0000000000000078000000438"
+
+    [[patch.array]]
+        address = 0x827F70AC
+        value = "0000000000000000000001e000000438000001e000000000000003c000000438000003c000000000000005a000000438000005a0000000000000078000000438"
+
+    [[patch.array]]
+        address = 0x827F7148
+        value = "0000000000000000000007800000024000000000000002400000078000000438"
+
+    [[patch.array]]
+        address = 0x827F71E4
+        value = "000000000000000000000780000001800000000000000180000007800000030000000000000003000000078000000438"
+
+    [[patch.array]]
+        address = 0x827F7280
+        value = "0000000000000000000003c000000438000003c0000000000000078000000438"
+
+    [[patch.array]]
+        address = 0x827F731C
+        value = "0000000000000000000001e000000438000001e000000000000003c000000438000003c000000000000005a000000438000005a0000000000000078000000438"
+
+    [[patch.array]]
+        address = 0x827F73B8
+        value = "0000000000000000000007800000024000000000000002400000078000000438"
+
+    [[patch.array]]
+        address = 0x827F7454
+        value = "000000000000000000000780000001800000000000000180000007800000030000000000000003000000078000000438"
+
+[[patch]]
+    name = "Aspect Ratio"
+    desc = "To get proper Aspect Ratio FOV = Default * (Width/Height) / (16/9)"
+    author = "Tervel"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be8]]
+        address = 0x827FDD2C
+        value = 0x1
+
+    [[patch.be32]]
+        address = 0x8228EE8C
+        value = 0x60000000
+
+    [[patch.f32]]
+        address = 0x8208C4B0
+        value = 2.38888888889
+
+    [[patch.f32]]
+        address = 0x8208B94C
+        value = 1.77774119
+
+    [[patch.f32]]
+        address = 0x8208C818
+        value = 75.200706
+
+    [[patch.f32]]
+        address = 0x82EDE18C
+        value = 0.761905
+
+[[patch]]
+    name = "Set Aspect Ratio to true 21:9"
+    desc = "Scales HUD correctly, Lowers resolution to 1280x540"
+    author = "Tervel"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be16]]
+        address = 0x827F70BA
+        value = 0x224
+
+    [[patch.be16]]
+        address = 0x827F70CA
+        value = 0x224
+
+    [[patch.be16]]
+        address = 0x827F70DA
+        value = 0x224
+
+    [[patch.be16]]
+        address = 0x827F70EA
+        value = 0x224
+
+    [[patch.be16]]
+        address = 0x827ADB76
+        value = 0x224
+
+    [[patch.be16]]
+        address = 0x827F6F82
+        value = 0x224
+
+    [[patch.be16]]
+        address = 0x827F701E
+        value = 0x224
+
+    [[patch.be16]]
+        address = 0x827F702E
+        value = 0x224
+
+    [[patch.be32]]
+        address = 0x821952F4
+        value = 0x39000500
+
+    [[patch.be32]]
+        address = 0x821952F8
+        value = 0x39200224
+
+    [[patch.be32]]
+        address = 0x8219360C
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x8228EE8C
+        value = 0x60000000
+
+    [[patch.f32]]
+        address = 0x8208B94C
+        value = 1.77774119
+
+    [[patch.f32]]
+        address = 0x8208C818
+        value = 75.200706
+
+    [[patch.f32]]
+        address = 0x82EDE18C
+        value = 0.761905
+
+[[patch]]
+    name = "Better Drive Cam"
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be32]]
+        address = 0x8211D604
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x8211D608
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x8211D60C
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x8211D610
+        value = 0x60000000
+
+[[patch]]
+    name = "Raise vehicle camera rotation limit"
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be32]]
+        address = 0x82772D90
+        value = 0xC108C88C
+
+    [[patch.be32]]
+        address = 0x8211FC8C
+        value = 0xC00BC88C
+
+    [[patch.be32]]
+        address = 0x82772DB0
+        value = 0xC0C8B850
+
+    [[patch.f32]]
+        address = 0x8208C88C
+        value = -0.5
+
+[[patch]]
+    name = "LUA debug_print to log"
+    desc = "Prints mostly unused debug_print to Xenia's log, mostly useful in mod making."
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be32]]
+        address = 0x824F1164
+        value = 0x482AE6F9
+
+[[patch]]
+    name = "1201x675"
+    desc = "Lowest 16:9 resolution that can be upscaled without flickering. (1200 breaks so it's technically off by 1 pixel on X.)"
+    author = "Tervel"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be16]]
+        address = 0x827E712A
+        value = 0x4B1
+
+    [[patch.be16]]
+        address = 0x827E71E6
+        value = 0x4B1
+
+    [[patch.be16]]
+        address = 0x827E707E
+        value = 0x4B1
+
+    [[patch.be16]]
+        address = 0x827E7262
+        value = 0x4B1
+
+    [[patch.be16]]
+        address = 0x827E730E
+        value = 0x4B1
+
+    [[patch.be16]]
+        address = 0x827E739A
+        value = 0x4B1
+
+    [[patch.be16]]
+        address = 0x827E7456
+        value = 0x4B1
+
+    [[patch.be16]]
+        address = 0x827E74D2
+        value = 0x4B1
+
+    [[patch.be16]]
+        address = 0x827E757E
+        value = 0x4B1
+
+    [[patch.be16]]
+        address = 0x827E711E
+        value = 0x2A3
+
+    [[patch.be16]]
+        address = 0x827E712E
+        value = 0x2A3
+
+    [[patch.be16]]
+        address = 0x827E7082
+        value = 0x2A3
+
+    [[patch.be16]]
+        address = 0x827E71EA
+        value = 0x2A3
+
+    [[patch.be16]]
+        address = 0x827E7266
+        value = 0x2A3
+
+    [[patch.be16]]
+        address = 0x827E7312
+        value = 0x2A3
+
+    [[patch.be16]]
+        address = 0x827E739E
+        value = 0x2A3
+
+    [[patch.be16]]
+        address = 0x827E745A
+        value = 0x2A3
+
+    [[patch.be16]]
+        address = 0x827E74D6
+        value = 0x2A3
+
+    [[patch.be32]]
+        address = 0x8219553C
+        value = 0x390004B1
+
+    [[patch.be32]]
+        address = 0x82195540
+        value = 0x392002A3
+
+[[patch]]
+    name = "1280x610"
+    desc = "Lowest ~21:9 resolution that can be upscaled without flickering. Use the AR real patch to correct the 3D aspect ratio. This is, mostly, to make the UI less stretched in 21:9."
+    author = "Tervel"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be16]]
+        address = 0x827E712A
+        value = 0x500
+
+    [[patch.be16]]
+        address = 0x827E71E6
+        value = 0x500
+
+    [[patch.be16]]
+        address = 0x827E707E
+        value = 0x500
+
+    [[patch.be16]]
+        address = 0x827E7262
+        value = 0x500
+
+    [[patch.be16]]
+        address = 0x827E730E
+        value = 0x500
+
+    [[patch.be16]]
+        address = 0x827E739A
+        value = 0x500
+
+    [[patch.be16]]
+        address = 0x827E7456
+        value = 0x500
+
+    [[patch.be16]]
+        address = 0x827E74D2
+        value = 0x500
+
+    [[patch.be16]]
+        address = 0x827E757E
+        value = 0x500
+
+    [[patch.be16]]
+        address = 0x827E711E
+        value = 0x262
+
+    [[patch.be16]]
+        address = 0x827E712E
+        value = 0x262
+
+    [[patch.be16]]
+        address = 0x827E7082
+        value = 0x262
+
+    [[patch.be16]]
+        address = 0x827E71EA
+        value = 0x262
+
+    [[patch.be16]]
+        address = 0x827E7266
+        value = 0x262
+
+    [[patch.be16]]
+        address = 0x827E7312
+        value = 0x262
+
+    [[patch.be16]]
+        address = 0x827E739E
+        value = 0x262
+
+    [[patch.be16]]
+        address = 0x827E745A
+        value = 0x262
+
+    [[patch.be16]]
+        address = 0x827E74D6
+        value = 0x262
+
+    [[patch.be16]]
+        address = 0x827E74D6
+        value = 0x262
+
+    [[patch.be32]]
+        address = 0x8219553C
+        value = 0x39000500
+
+    [[patch.be32]]
+        address = 0x82195540
+        value = 0x39200262
+
+    [[patch.be32]]
+        address = 0x8228F0C4
+        value = 0x60000000
+
+    [[patch.f32]]
+        address = 0x82ECE28C
+        value = 0.847222222
+
+[[patch]]
+    name = "Aspect Ratio real"
+    desc = "To get proper Aspect Ratio FOV = Default * (Width/Height) / (16/9)"
+    author = "Tervel, Clippy95"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be8]]
+        address = 0x827EDE2C
+        value = 0x1
+
+    [[patch.be32]]
+        address = 0x8211AA80
+        value = 0x48141A4C
+
+    [[patch.be32]]
+        address = 0x8225C4CC
+        value = 0x3D60835E
+
+    [[patch.be32]]
+        address = 0x8225C4D0
+        value = 0x896B1F68
+
+    [[patch.be32]]
+        address = 0x8225C4D4
+        value = 0x2B0B0000
+
+    [[patch.be32]]
+        address = 0x8225C4D8
+        value = 0x3D608204
+
+    [[patch.be32]]
+        address = 0x8225C4DC
+        value = 0x409A000C
+
+    [[patch.be32]]
+        address = 0x8225C4E0
+        value = 0xC00B1B70
+
+    [[patch.be32]]
+        address = 0x8225C4E4
+        value = 0x4BEBE5A4
+
+    [[patch.be32]]
+        address = 0x8225C4E8
+        value = 0xC00B1B74
+
+    [[patch.be32]]
+        address = 0x8225C4EC
+        value = 0x4BEBE59C
+
+    [[patch.f32]]
+        address = 0x8208C330
+        value = 2.38888888889
+
+    [[patch.f32]]
+        address = 0x82041B70
+        value = 1.77774119
+
+    [[patch.f32]]
+        address = 0x82041B74
+        value = 1.34375
+
+    [[patch.f32]]
+        address = 0x8211AA40
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Japanese Cutscene Letterboxing"
+    author = "Tervel"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be32]]
+        address = 0x822F4DEC
+        value = 0x60000000
+
+[[patch]]
+    name = "Force US"
+    desc = "Restores the world-wide release's font scale, forces the game to load the US strings and fixes the string tag comparison. Does not change the font used by the game, to fix that use the font patch with this one."
+    author = "Tervel"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be8]]
+        address = 0x8264F037
+        value = 0x22
+
+    [[patch.be8]]
+        address = 0x82531D53
+        value = 0x7
+
+    [[patch.be8]]
+        address = 0x82531D6B
+        value = 0x7
+
+    [[patch.be8]]
+        address = 0x82531D8F
+        value = 0x7
+
+    [[patch.f32]]
+        address = 0x827BA5BC
+        value = 1.0
+
+    [[patch.array]]
+        address = 0x82081DFC
+        value = "00420049004E00540045005800540000"
+
+    [[patch.string]]
+        address = 0x82081C78
+        value = "US"
+
+[[patch]]
+    name = "Restore US Fonts functionality"
+    desc = "Attempts to restore original fonts and their scale/behaviour from the original world-wide release."
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be8]]
+        address = 0x8264F037
+        value = 0x22
+
+    [[patch.be16]]
+        address = 0x8219458A
+        value = 0x8207
+
+    [[patch.be16]]
+        address = 0x82194592
+        value = 0x7A10
+
+    [[patch.be32]]
+        address = 0x82661F90
+        value = 0x4BBFA4C8
+
+    [[patch.be32]]
+        address = 0x8225C458
+        value = 0x56EA103A
+
+    [[patch.be32]]
+        address = 0x8225C45C
+        value = 0x7F6A582E
+
+    [[patch.be32]]
+        address = 0x8225C460
+        value = 0x48405B34
+
+    [[patch.be32]]
+        address = 0x82662128
+        value = 0x4BBFA33C
+
+    [[patch.be32]]
+        address = 0x8225C464
+        value = 0x57EA103A
+
+    [[patch.be32]]
+        address = 0x8225C468
+        value = 0x7F4A582E
+
+    [[patch.be32]]
+        address = 0x8225C46C
+        value = 0x48405CC0
+
+    [[patch.be32]]
+        address = 0x8264F0FC
+        value = 0x4BC0D374
+
+    [[patch.be32]]
+        address = 0x8225C470
+        value = 0x546A103A
+
+    [[patch.be32]]
+        address = 0x8225C474
+        value = 0x7D2A582E
+
+    [[patch.be32]]
+        address = 0x8225C478
+        value = 0x483F2C88
+
+    [[patch.be32]]
+        address = 0x8264F610
+        value = 0x4BC0CE6C
+
+    [[patch.be32]]
+        address = 0x8225C47C
+        value = 0x56EA103A
+
+    [[patch.be32]]
+        address = 0x8225C480
+        value = 0x7F4A582E
+
+    [[patch.be32]]
+        address = 0x8225C484
+        value = 0x483F3190
+
+    [[patch.be32]]
+        address = 0x8264FC00
+        value = 0x4BC0C888
+
+    [[patch.be32]]
+        address = 0x8225C488
+        value = 0x54EA103A
+
+    [[patch.be32]]
+        address = 0x8225C48C
+        value = 0x7F4A582E
+
+    [[patch.be32]]
+        address = 0x8225C490
+        value = 0x483F3774
+
+    [[patch.f32]]
+        address = 0x827BA5BC
+        value = 1.0
+
+    [[patch.array]]
+        address = 0x827BA518
+        value = "3f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f800000"
+
+    [[patch.array]]
+        address = 0x82077A10
+        value = "0000000000000000000000000000"
+
+    [[patch.string]]
+        address = 0x82077A10
+        value = "px_giantvar"
+
+[[patch]]
+    name = "Allow Toggle Crouch While Moving"
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be32]]
+        address = 0x8217B198
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Censorship"
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be8]]
+        address = 0x835E4655
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x835E4656
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x82530F9F
+        value = 0x1
+
+[[patch]]
+    name = "Skip Intros"
+    author = "Tervel"
+    is_enabled = false
+    builds = ["japan"]
+
+    [[patch.be32]]
+        address = 0x8229357C
+        value = 0x3BA00003
+
+    [[patch.be32]]
+        address = 0x8220F9E0
+        value = 0x60000000

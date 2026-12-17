@@ -1,0 +1,81 @@
+title_name = "Project Gotham Racing 3"
+title_ids = ["4D5307D1"]
+
+[builds]
+v10_0_or_higher = { hash = "1DBBA44F305E61A9" }
+v9_0_or_lower = { hash = "CCDD4477E074DBBC" }
+
+#media_id = [
+#    "21906FBC", # Disc (USA):    https://redump.info/disc/72289
+#    "1E371802", # Disc (Europe): https://redump.info/disc/7718
+#]
+
+[symbols]
+s1 = { v10_0_or_higher = 0x821B5CEC, v9_0_or_lower = 0x82172284 }
+s2 = { v10_0_or_higher = 0x8200F0A8, v9_0_or_lower = 0x8200E2C0 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "Some video playback may run at double speed."
+    author = "illusion, Margen67"
+    is_enabled = false
+    builds = ["v10_0_or_higher"]
+
+    [[patch.be32]]
+        address = 0x823CACF4
+        value = 0x39400001
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Some video playback may run at double speed."
+    author = "illusion"
+    is_enabled = false
+    builds = ["v9_0_or_lower"]
+
+    [[patch.be32]]
+        address = 0x82371FA4
+        value = 0x39400001
+
+[[patch]]
+    name = "1280x720 Resolution"
+    desc = "Original resolution is 1024x600."
+    author = "Margen67"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "illusion, Margen67"
+    is_enabled = false
+    builds = ["v10_0_or_higher"]
+
+    [[patch.be8]]
+        address = 0x824CC558
+        value = 0x0
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "illusion"
+    is_enabled = false
+    builds = ["v9_0_or_lower"]
+
+    [[patch.be8]]
+        address = 0x824725DB
+        value = 0x0
+
+[[patch]]
+    name = "21:9 Aspect Ratio"
+    desc = "See note about aspect ratio patches in the README; Aspect ratio value can't be calculated like most patches, and shouldn't be changed."
+    author = "Esppiral"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s2"
+        value = 0x4000
+
+    [[patch.be32]]
+        address = 0x820010B0
+        value = 0x40182D83

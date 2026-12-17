@@ -1,0 +1,623 @@
+title_name = "Call of Duty: World at War"
+title_ids = ["4156081C"]
+
+# Call of Duty: World at War (Xbox 360), default.xex (campaign and Nazi Zombies)
+# Works on the game with no update (TU0) and with title update 7 (TU7); other updates are not checked.
+# Fill Screen keeps the 16:9 view on any screen shape (wide, narrow, upright, folding).
+# FOV 90 is a separate option.
+# Author: Zomocide. Status: Not yet run in the game.
+
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+
+# Call of Duty: World at War (Xbox 360), default_mp.xex (multiplayer)
+# Works on the game with no update (TU0) and with title update 7 (TU7); other updates are not checked.
+# Fill Screen keeps the 16:9 view on any screen shape (wide, narrow, upright, folding).
+# FOV 90 is a separate option.
+# Author: Zomocide. Status: Not yet run in the game.
+
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+
+[builds]
+sep_27_2008_prototype_mp = { hash = "996333F652838DCF" }
+sep_27_2008_prototype_sp = { hash = "CA4035D9F3A3B290" }
+
+#media_id = "00000000"
+
+
+[builds.campaign]
+hashes = [
+    "A9B2C3C903AF90EE", # default.xex, TU7
+    "0BDCF02C29127A3D", # default.xex, TU0 (no update)
+]
+
+[builds.multiplayer]
+hashes = [
+    "56E69D05A9F15D2B", # default_mp.xex, TU7
+    "D6558E4102CC32D6", # default_mp.xex, TU0 (no update)
+]
+
+[symbols]
+code_82107ea8 = { pattern = "C1 A9 ?? ??  FF 00 68 00  40 98 ?? ??  FF 00 D8 00  40 99 ?? ??  FD 80 F8 90  ED BF 00 24" }  # 82107EA8
+code_822de078 = { pattern = "7D 69 51 2E  ?? ?? ?? ??  00 00 00 00  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  91 63 ?? ??  81 6A ?? ??  91 64 ?? ??  C0 0A", at = 36 }  # 822DE078
+code_82306cc0 = { pattern = "3D 60 ?? ??  3D 40 ?? ??  90 66 ?? ??  3D 20 ?? ??  C2 ?? ?? ??  39 0A ?? ??  C3 A4 ?? ??  38 69 ?? ??  38 E0 00 00  C0 2B" }  # 82306CC0
+code_824150dc = { pattern = "81 7E ?? ??  91 7F ?? ??  89 7E ?? ??  91 7F ?? ??  89 7E ?? ??  91 7F ?? ??  89 7E ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  C0 0B", at = 36 }  # 824150DC
+cave_824a08d0 = { pattern = "9B AA ?? ??  9B CA ?? ??  98 6A ?? ??  98 AA ?? ??  98 EA ?? ??  99 6A ?? ??  38 21 01 10", at = 44 }  # 824A08D0
+cave_84f71860 = { pattern = "80 04 ?? ??  2C 00 00 00  7C 09 03 A6  4C 82 04 20  7C 08 02 A6", ea = true }  # 84F71858
+data_82001a54 = { pattern = "C3 E4 ?? ??  38 69 ?? ??  C3 CB ?? ??  38 E0 00 80  FC 60 E8 90  FC 40 F8 90  FC 20 F0 90  ?? ?? ?? ??  90 7E ?? ??  3C E0 ?? ??  FC 60 E8 90", at = 8, ea = true }  # 82001A54
+data_82001b24 = { pattern = "38 61 01 10  C0 07 ?? ??  EC 85 00 32  EC 64 F8 24  D0 7F", at = 4, ea = true }  # 82001B24
+data_820a7a64 = { pattern = "C0 0B ?? ??  39 60 00 01  D0 1F ?? ??  ?? ?? ?? ??  3D 60 ?? ??  C0 0B ?? ??  39 60 00 00  D0 1F ?? ??  3D 40 ?? ??  55 64 06 3E  80 6A", ea = true }  # 820A7A64
+code_82107ec8 = { pattern = "3D 60 ?? ??  C1 AB ?? ??  ED BF 03 72  ED 80 03 72  3D 60 ?? ??  3D 40 ?? ??  3D 20" }  # 82107EC8
+code_82107ed8 = { pattern = "3D 60 ?? ??  C1 AB ?? ??  ED BF 03 72  ED 80 03 72  3D 60 ?? ??  3D 40 ?? ??  3D 20", at = 16 }  # 82107ED8
+data_84b5628c = { pattern = "39 2B ?? ??  C0 0A ?? ??  C1 A9 ?? ??  EC 00 68 24  EC 20 60 2A  D0 3F", ea = true }  # 84B5628C
+
+code_8214cf48 = { pattern = "C1 A9 ?? ??  FF 00 68 00  40 98 ?? ??  FF 00 D8 00  40 99 ?? ??  FD 80 F8 90  ED BF 00 24" }  # 8214CF48
+code_8216c598 = { pattern = "3C A0 ?? ??  FC 60 ?? 90  38 E0 00 00  38 64 ?? ??  C3 A6 ?? ??  C0 25 ?? ??  FC 40 E8 90" }  # 8216C598
+code_821a3f00 = { pattern = "3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  91 63 ?? ??  81 6A ?? ??  91 64 ?? ??  C0 0A ?? ??  D0 05", at = 24 }  # 821A3F00
+code_823f1524 = { pattern = "81 7E ?? ??  91 7F ?? ??  89 7E ?? ??  91 7F ?? ??  89 7E ?? ??  91 7F ?? ??  89 7E ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  C0 0B", at = 36 }  # 823F1524
+cave_82474ad0 = { pattern = "9B AA ?? ??  9B CA ?? ??  98 6A ?? ??  98 AA ?? ??  98 EA ?? ??  99 6A ?? ??  38 21 01 10", at = 44 }  # 82474AD0
+cave_85f5ce90 = { pattern = "38 60 00 0B  38 21 01 A0  ?? ?? ?? ??  3D 60 ?? ??  80 7D ?? ??  3B EB ?? ??  81 7F", at = 20, ea = true }  # 85F5CDC0
+data_82096254 = { pattern = "C0 0B ?? ??  39 60 00 01  D0 1F ?? ??  ?? ?? ?? ??  3D 60 ?? ??  C0 0B ?? ??  39 60 00 00  D0 1F ?? ??  3D 40 ?? ??  55 64 06 3E  80 6A", ea = true }  # 82096254
+data_820b2fd4 = { pattern = "C1 8A ?? ??  ED 80 03 32  39 40 00 0C  C0 0B ?? ??  D0 04 ?? ??  EC 0A 02 F2", ea = true }  # 820B2FD4
+data_820b3288 = { pattern = "ED 00 6B 3A  C1 A9 ?? ??  C9 84 ?? ??  FF 01 60 00  ED A8 68 3C", at = 4, ea = true }  # 820B3288
+code_8214cf68 = { pattern = "3D 60 ?? ??  C1 AB ?? ??  ED BF 03 72  ED 80 03 72  3D 60 ?? ??  3D 40 ?? ??  3D 20" }  # 8214CF68
+code_8214cf78 = { pattern = "3D 60 ?? ??  3D 40 ?? ??  3D 20 ?? ??  61 68 3D 20  61 47 3D 24  61 26 3D 28" }  # 8214CF78
+data_85b45d8c = { pattern = "39 2B ?? ??  C0 0A ?? ??  C1 A9 ?? ??  EC 00 68 24  EC 20 60 2A  D0 3F", ea = true }  # 85B45D8C
+
+s1 = { sep_27_2008_prototype_mp = 0x8246D39C, sep_27_2008_prototype_sp = 0x823CAAC0 }
+s2 = { sep_27_2008_prototype_mp = 0x828726A8, sep_27_2008_prototype_sp = 0x82556EF0 }
+
+
+[[patch]]
+    builds = ["campaign"]
+    name = "Fill Screen"
+    desc = "Fills the screen at any shape and follows turning and folding. Below 16:9 the 16:9 view is kept and more shows above and below."
+    author = "Zomocide"
+    is_enabled = false
+    aspect_auto = true
+    aspect_min = 0.45
+    aspect_native_min = 9.0
+
+    # Our one number (padding after .data)
+    [[patch.f32]]
+        address = "cave_84f71860+0x8"
+        aspect_side = "fit"
+        value = 1.7777778
+        expect = 0x00000000
+        aspect = "ratio"  # R: the screen's width / height
+
+    # Startup: the game starts with R
+    [[patch.be32]]
+        address = "code_824150dc"
+        value = 0x3d6084f7  # video setup: config aspect = R (was 16:9)
+        expect = 0x3D60820A
+        ha = "cave_84f71860+0x8"
+    [[patch.be32]]
+        address = "code_824150dc+0x4"
+        expect = "C0 0B ?? ??"
+        value = 0xc00b1860
+        lo = "cave_84f71860+0x8"
+
+    # Live: every aspect request refreshes R
+    [[patch.be32]]
+        address = "cave_824a08d0"
+        value = 0xc1aa0eb8  # aspect getter cave: copy R into both configs, rescale pixel aspects
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x4"
+        value = 0x3d6084f7
+        expect = 0x00000000
+        ha = "cave_84f71860+0x8"
+    [[patch.be32]]
+        address = "cave_824a08d0+0x8"
+        value = 0xc00b1860
+        expect = 0x00000000
+        lo = "cave_84f71860+0x8"
+    [[patch.be32]]
+        address = "cave_824a08d0+0xc"
+        value = 0xff0d0000
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x10"
+        value = 0x419a0068
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x14"
+        value = 0xed8d6828
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x18"
+        value = 0xff0d6000
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x1c"
+        value = 0x4099005c
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x20"
+        value = 0xed806824
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x24"
+        value = 0xc1aa0ebc
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x28"
+        value = 0xedad0332
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x2c"
+        value = 0xd1aa0ebc
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x30"
+        value = 0xc1aa0ec0
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x34"
+        value = 0xedad0332
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x38"
+        value = 0xd1aa0ec0
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x3c"
+        value = 0xd00a0eb8
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x40"
+        value = 0x3d6084b5
+        expect = 0x00000000
+        ha = "data_84b5628c"
+    [[patch.be32]]
+        address = "cave_824a08d0+0x44"
+        value = 0x396b628c
+        expect = 0x00000000
+        lo = "data_84b5628c"
+    [[patch.be32]]
+        address = "cave_824a08d0+0x48"
+        value = 0xc1ab0020
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x4c"
+        value = 0xed8d6828
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x50"
+        value = 0xff0d6000
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x54"
+        value = 0x40990024
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x58"
+        value = 0xed806824
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x5c"
+        value = 0xc1ab0024
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x60"
+        value = 0xedad0332
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x64"
+        value = 0xd1ab0024
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x68"
+        value = 0xc1ab0028
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x6c"
+        value = 0xedad0332
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x70"
+        value = 0xd1ab0028
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x74"
+        value = 0xd00b0020
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x78"
+        value = 0xc00a0eb8
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x7c"
+        value = 0xd0050000
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0x80"
+        value = 0x4e800020
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "code_822de078"
+        value = 0x481c2858  # b live cave (was lfs f0,0xeb8(r10))
+        expect = 0xC00A0EB8
+        b = "cave_824a08d0"
+
+    # Field of view: keep the 16:9 view on narrower screens
+    [[patch.be32]]
+        address = "cave_824a08d0+0xb0"
+        value = 0xff00d800  # FOV cave: tanY = 0.75 t x max(1, (16/9)/A), tanX = A x tanY
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0xb4"
+        value = 0x40990030
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0xb8"
+        value = 0x3d608200
+        expect = 0x00000000
+        ha = "data_82001b24"
+    [[patch.be32]]
+        address = "cave_824a08d0+0xbc"
+        value = 0xc1ab1b24
+        expect = 0x00000000
+        lo = "data_82001b24"
+    [[patch.be32]]
+        address = "cave_824a08d0+0xc0"
+        value = 0xedbf0372
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0xc4"
+        value = 0x3d60820a
+        expect = 0x00000000
+        ha = "data_820a7a64"
+    [[patch.be32]]
+        address = "cave_824a08d0+0xc8"
+        value = 0xc18b7a64
+        expect = 0x00000000
+        lo = "data_820a7a64"
+    [[patch.be32]]
+        address = "cave_824a08d0+0xcc"
+        value = 0xff006000
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0xd0"
+        value = 0x4098000c
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0xd4"
+        value = 0xed8c0024
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0xd8"
+        value = 0xedad0332
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0xdc"
+        value = 0xed800372
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_824a08d0+0xe0"
+        value = 0x4bc67528
+        expect = 0x00000000
+        b = "code_82107ed8"
+    [[patch.be32]]
+        address = "cave_824a08d0+0xe4"
+        value = 0x4bc67514
+        expect = 0x00000000
+        b = "code_82107ec8"
+    [[patch.be32]]
+        address = "code_82107ea8"
+        expect = "C1 A9 ?? ??"
+        value = 0x48398ad8  # b FOV cave (was lfs f13,1.0)
+        b = "cave_824a08d0+0xb0"
+
+[[patch]]
+    builds = ["campaign"]
+    name = "FOV 90"
+    desc = "Field of view 90 instead of 65 (the game's own cg_fov default; zoom still works)."
+    author = "Zomocide"
+    is_enabled = false
+
+    # cg_fov default 65 -> 90
+    [[patch.be32]]
+        address = "code_82306cc0"
+        value = 0x3d608200  # lis r11 for 90.0
+        expect = 0x3D608202
+        ha = "data_82001a54"
+    [[patch.be32]]
+        address = "code_82306cc0+0x24"
+        value = 0xc02b1a54  # lfs f1, 90.0 (was 65.0)
+        lo = "data_82001a54"
+
+[[patch]]
+    builds = ["multiplayer"]
+    name = "Fill Screen"
+    desc = "Fills the screen at any shape and follows turning and folding. Below 16:9 the 16:9 view is kept and more shows above and below."
+    author = "Zomocide"
+    is_enabled = false
+    aspect_auto = true
+    aspect_min = 0.45
+    aspect_native_min = 9.0
+
+    # Our one number (padding after .data)
+    [[patch.f32]]
+        address = "cave_85f5ce90+0xd0"
+        aspect_side = "fit"
+        value = 1.7777778
+        expect = 0x00000000
+        aspect = "ratio"  # R: the screen's width / height
+
+    # Startup: the game starts with R
+    [[patch.be32]]
+        address = "code_823f1524"
+        value = 0x3d6085f6  # video setup: config aspect = R (was 16:9)
+        expect = 0x3D608209
+        ha = "cave_85f5ce90+0xd0"
+    [[patch.be32]]
+        address = "code_823f1524+0x4"
+        value = 0xc00bce90
+        lo = "cave_85f5ce90+0xd0"
+
+    # Live: every aspect request refreshes R
+    [[patch.be32]]
+        address = "cave_82474ad0"
+        value = 0xc1aa0eb8  # aspect getter cave: copy R into both configs, rescale pixel aspects
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x4"
+        value = 0x3d6085f6
+        expect = 0x00000000
+        ha = "cave_85f5ce90+0xd0"
+    [[patch.be32]]
+        address = "cave_82474ad0+0x8"
+        value = 0xc00bce90
+        expect = 0x00000000
+        lo = "cave_85f5ce90+0xd0"
+    [[patch.be32]]
+        address = "cave_82474ad0+0xc"
+        value = 0xff0d0000
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x10"
+        value = 0x419a0068
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x14"
+        value = 0xed8d6828
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x18"
+        value = 0xff0d6000
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x1c"
+        value = 0x4099005c
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x20"
+        value = 0xed806824
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x24"
+        value = 0xc1aa0ebc
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x28"
+        value = 0xedad0332
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x2c"
+        value = 0xd1aa0ebc
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x30"
+        value = 0xc1aa0ec0
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x34"
+        value = 0xedad0332
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x38"
+        value = 0xd1aa0ec0
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x3c"
+        value = 0xd00a0eb8
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x40"
+        value = 0x3d6085b4
+        expect = 0x00000000
+        ha = "data_85b45d8c"
+    [[patch.be32]]
+        address = "cave_82474ad0+0x44"
+        value = 0x396b5d8c
+        expect = 0x00000000
+        lo = "data_85b45d8c"
+    [[patch.be32]]
+        address = "cave_82474ad0+0x48"
+        value = 0xc1ab0020
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x4c"
+        value = 0xed8d6828
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x50"
+        value = 0xff0d6000
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x54"
+        value = 0x40990024
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x58"
+        value = 0xed806824
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x5c"
+        value = 0xc1ab0024
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x60"
+        value = 0xedad0332
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x64"
+        value = 0xd1ab0024
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x68"
+        value = 0xc1ab0028
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x6c"
+        value = 0xedad0332
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x70"
+        value = 0xd1ab0028
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x74"
+        value = 0xd00b0020
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x78"
+        value = 0xc00a0eb8
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x7c"
+        value = 0xd0050000
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0x80"
+        value = 0x4e800020
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "code_821a3f00"
+        value = 0x482d0bd0  # b live cave (was lfs f0,0xeb8(r10))
+        expect = 0xC00A0EB8
+        b = "cave_82474ad0"
+
+    # Field of view: keep the 16:9 view on narrower screens
+    [[patch.be32]]
+        address = "cave_82474ad0+0xb0"
+        value = 0xff00d800  # FOV cave: tanY = 0.75 t x max(1, (16/9)/A), tanX = A x tanY
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0xb4"
+        value = 0x40990030
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0xb8"
+        value = 0x3d60820b
+        expect = 0x00000000
+        ha = "data_820b3288"
+    [[patch.be32]]
+        address = "cave_82474ad0+0xbc"
+        value = 0xc1ab3288
+        expect = 0x00000000
+        lo = "data_820b3288"
+    [[patch.be32]]
+        address = "cave_82474ad0+0xc0"
+        value = 0xedbf0372
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0xc4"
+        value = 0x3d608209
+        expect = 0x00000000
+        ha = "data_82096254"
+    [[patch.be32]]
+        address = "cave_82474ad0+0xc8"
+        value = 0xc18b6254
+        expect = 0x00000000
+        lo = "data_82096254"
+    [[patch.be32]]
+        address = "cave_82474ad0+0xcc"
+        value = 0xff006000
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0xd0"
+        value = 0x4098000c
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0xd4"
+        value = 0xed8c0024
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0xd8"
+        value = 0xedad0332
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0xdc"
+        value = 0xed800372
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82474ad0+0xe0"
+        value = 0x4bcd83c8
+        expect = 0x00000000
+        b = "code_8214cf78"
+    [[patch.be32]]
+        address = "cave_82474ad0+0xe4"
+        value = 0x4bcd83b4
+        expect = 0x00000000
+        b = "code_8214cf68"
+    [[patch.be32]]
+        address = "code_8214cf48"
+        value = 0x48327c38  # b FOV cave (was lfs f13,1.0)
+        b = "cave_82474ad0+0xb0"
+
+[[patch]]
+    builds = ["multiplayer"]
+    name = "FOV 90"
+    desc = "Field of view 90 instead of 65 (the game's own cg_fov default; zoom still works)."
+    author = "Zomocide"
+    is_enabled = false
+
+    # cg_fov default 65 -> 90
+    [[patch.be32]]
+        address = "code_8216c598"
+        value = 0x3ca0820b  # lis r5 for 90.0
+        expect = 0x3CA08201
+        ha = "data_820b2fd4"
+    [[patch.be32]]
+        address = "code_8216c598+0x14"
+        value = 0xc0252fd4  # lfs f1, 90.0 (was 65.0)
+        lo = "data_820b2fd4"
+
+[[patch]]
+    builds = ["sep_27_2008_prototype_mp", "sep_27_2008_prototype_sp"]
+    name = "Fixed on-startup crash"
+    desc = "Something related to memory."
+    author = "Adrian"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+[[patch]]
+    builds = ["sep_27_2008_prototype_mp", "sep_27_2008_prototype_sp"]
+    name = "Fixed black screen on start-up"
+    desc = "Skip connecting to blackbox server."
+    author = "Adrian"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Toggle r_drawEntities"
+    desc = "Toggle entity rendering. Disabling r_drawEntities prevents missions from crashing, however characters will no longer render."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["sep_27_2008_prototype_sp"]
+
+    [[patch.be8]]
+        address = 0x825E912B
+        value = 0x0

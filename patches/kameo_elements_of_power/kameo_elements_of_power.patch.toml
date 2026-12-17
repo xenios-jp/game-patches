@@ -1,0 +1,144 @@
+title_name = "Kameo: Elements of Power (TU2)"
+title_ids = ["4D5307D2", "4D5387E0", "4D5387E9"]
+
+[builds]
+tu2 = { hash = "B94D3AB68548DF97" }
+stock = { hash = "1A83A0AF5C0EDFE8" }
+kiosk_demo = { hash = "289C71F6DFBD17EA" }
+demo = { hash = "10ADA61D8C9E34A3" }
+
+#media_id = "45BB5521" # Disc (Europe): redump.org/disc/8561
+
+[symbols]
+s1 = { kiosk_demo = 0x820F09BF, demo = 0x820F2037 }
+s2 = { tu2 = 0x82493198, stock = 0x82440F18 }
+s3 = { tu2 = 0x824931A0, stock = 0x82440F20 }
+s4 = { tu2 = 0x824931B4, stock = 0x82440F34 }
+s5 = { tu2 = 0x82493208, stock = 0x82440F88 }
+s6 = { tu2 = 0x82493210, stock = 0x82440F90 }
+s7 = { tu2 = 0x82493214, stock = 0x82440F94 }
+s8 = { tu2 = 0x82493218, stock = 0x82440F98 }
+s9 = { tu2 = 0x82493220, stock = 0x82440FA0 }
+s10 = { tu2 = 0x82493224, stock = 0x82440FA4 }
+s11 = { tu2 = 0x82493228, stock = 0x82440FA8 }
+s12 = { tu2 = 0x8249322C, stock = 0x82440FAC }
+s13 = { tu2 = 0x82493230, stock = 0x82440FB0 }
+s14 = { tu2 = 0x82493234, stock = 0x82440FB4 }
+s15 = { tu2 = 0x82493238, stock = 0x82440FB8 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "Runs the game at 60 FPS with vsync = true and framerate_limit = 0. Higher framerates can be selected with framerate_limit. Use with the FPS Camera Fix."
+    author = "Margen67, ICUP321"
+    is_enabled = false
+    builds = ["tu2"]
+
+    [[patch.be8]]
+        address = 0x820D17C7
+        value = 0x1
+
+[[patch]]
+    name = "60 FPS"
+    desc = "Runs the game at 60 FPS with vsync = true and framerate_limit = 0. Higher framerates can be selected with framerate_limit. Use with the FPS Camera Fix."
+    author = "Margen67"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = 0x820CF93F
+        value = 0x1
+
+[[patch]]
+    name = "60 FPS"
+    author = "Margen67"
+    is_enabled = false
+    builds = ["kiosk_demo", "demo"]
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+[[patch]]
+    name = "FPS Camera Fix"
+    desc = "Fixes automatic camera following at higher and variable framerates. Enable when running above 30 FPS."
+    author = "ISpectre23"
+    is_enabled = false
+    builds = ["tu2", "stock"]
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0xC0BF0084
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0xC31B112C
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0xD0B90008
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0xEC40C024
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0xC1BF007C
+
+    [[patch.be32]]
+        address = "s7"
+        value = 0xC19F0080
+
+    [[patch.be32]]
+        address = "s8"
+        value = 0xED1A6828
+
+    [[patch.be32]]
+        address = "s9"
+        value = 0xECCA2828
+
+    [[patch.be32]]
+        address = "s10"
+        value = 0xEC6628BA
+
+    [[patch.be32]]
+        address = "s11"
+        value = 0xD0790008
+
+    [[patch.be32]]
+        address = "s12"
+        value = 0xECA868BA
+
+    [[patch.be32]]
+        address = "s13"
+        value = 0xD0B90000
+
+    [[patch.be32]]
+        address = "s14"
+        value = 0xEC87603A
+
+    [[patch.be32]]
+        address = "s15"
+        value = 0xD0990004
+
+[[patch]]
+    name = "Aspect Ratio"
+    desc = "See note about aspect ratio patches in the README."
+    author = "Margen67, ICUP321"
+    is_enabled = false
+    builds = ["tu2"]
+
+    [[patch.be32]]
+        address = 0x82089CEC
+        value = 0x4018E38E
+
+[[patch]]
+    name = "Aspect Ratio"
+    desc = "See note about aspect ratio patches in the README."
+    author = "Margen67"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x82087CAC
+        value = 0x4018E38E

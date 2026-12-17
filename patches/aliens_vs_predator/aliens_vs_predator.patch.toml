@@ -1,0 +1,43 @@
+title_name = "Aliens vs. Predator"
+title_ids = ["5345082A"]
+
+[builds]
+tu3 = { hash = "1B7DC32EDFEE5EFA" }
+stock = { hash = "45788AD1F3BC9511" }
+
+#media_id = [
+#    "496CECB4", # Disc (Russia):      https://redump.info/disc/109499
+#    "5C19C70F"  # Disc (USA, Europe): https://redump.info/disc/37076
+#]
+
+[symbols]
+s1 = { tu3 = 0x8257243C, stock = 0x82318B6C }
+s2 = { tu3 = 0x82142A74, stock = 0x8213222C }
+s3 = { tu3 = 0x82142A78, stock = 0x82132230 }
+s4 = { tu3 = 0x82142A80, stock = 0x82132238 }
+
+[[patch]]
+    name = "60 FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+[[patch]]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s2"
+        value = 0x0
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x0
+
+    [[patch.be8]]
+        address = "s4"
+        value = 0x0

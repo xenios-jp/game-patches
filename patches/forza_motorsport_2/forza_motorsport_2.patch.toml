@@ -1,0 +1,25 @@
+title_name = "Forza Motorsport 2"
+title_ids = ["4D5307EA"]
+
+[builds]
+tu4 = { hash = "A44CFC5E264B4EE6" }
+stock = { hash = "7C0DFA18B33B4FF7" }
+
+#media_id = [
+#    "3E3180AE", # Disc (Europe):      https://redump.info/disc/21642
+#    "5480CCFF", # Disc (Japan, Asia): https://redump.info/disc/65271
+#    "0DF2D3F6"  # Disc (USA):         https://redump.info/disc/12488
+#]
+
+[symbols]
+s1 = { tu4 = 0x82A90004, stock = 0x82A80004 }
+
+[[patch]]
+    name = "Disable hash checks"
+    desc = "Allows modifying protected files."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000

@@ -1,0 +1,16 @@
+title_name = "Doritos Dash of Destruction"
+title_ids = ["5841090B"] # XA-2315
+#media_id = "4ED33D78"
+
+[builds]
+stock = { hash = "92928DF65627C7DC" } # default.xex
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Margen67"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x820c483f
+        value = 0x00

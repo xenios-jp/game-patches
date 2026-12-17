@@ -1,0 +1,47 @@
+title_name = "Dark Void"
+title_ids = ["434307E0"]
+
+[builds]
+tu1 = { hash = "E86882B0119B686A" }
+stock = { hash = "229C8C1F0CE190B0" }
+
+#media_id = "2150EAC1" # Disc (USA, Europe): https://redump.info/disc/35201
+
+[symbols]
+s1 = { tu1 = 0x82C4282F, stock = 0x82B98A27 }
+s2 = { tu1 = 0x8267C134, stock = 0x825D5C84 }
+s3 = { tu1 = 0x83635E23, stock = 0x83585DAF }
+s4 = { tu1 = 0x82A0B424, stock = 0x8296598C }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Black Shading Fix"
+    desc = "Disables MSAA"
+    author = "HouseofTudor, Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x4
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010

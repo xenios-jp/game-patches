@@ -1,0 +1,31 @@
+title_name = "Prey"
+title_ids = ["545407E0"]
+
+[builds]
+tu1 = { hash = "28813E928E2D4C4A" }
+stock = { hash = "03EEB50D91A1396D" }
+
+#media_id = "1ABA0DD5" # Disc (USA, Europe): https://redump.info/disc/13758
+
+[symbols]
+s1 = { tu1 = 0x82165FAF, stock = 0x82165F77 }
+s2 = { tu1 = 0x828519A8, stock = 0x82850A38 }
+s3 = { tu1 = 0x82816504, stock = 0x828155F4 }
+
+[[patch]]
+    name = "Stutter fix"
+    desc = "Game speed tied to FPS, don't disable vsync. Could be improved to achieve 60FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x2
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x39400000
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39600001

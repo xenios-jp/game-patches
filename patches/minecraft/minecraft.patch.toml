@@ -1,0 +1,1970 @@
+title_name = "Minecraft"
+title_ids = ["584111F7"]
+
+[builds]
+tu0 = { hash = "5FA6BE391D4387F1" } # 2012-03-30
+tu1 = { hash = "4F7F02AE8F505AC8" } # 2012-04-29
+tu2 = { hash = "BD0F8856B98BBAA6" }
+tu3 = { hash = "2C4CBB384A927BE9" }
+tu4 = { hash = "13F611C5F716B89B" }
+apr2013 = { hash = "1E13D651D5AF1309" } # an update built 2013-04-10
+jun2016 = { hash = "D2BD32E45937350B" } # an update built 2016-06-06
+tu75 = { hash = "BDE547F889706D91" }
+
+[scene]
+    camera = 4
+    camera_columns = true
+    view = 0
+    view_columns = true
+    near = 0.05
+    cut_distance = 4.0
+
+# The game copies its picture once a frame, when it's finished, and the 2016 build copies colour three
+# times more as it draws what can be seen through. The HDR patch adds two copies when the world is drawn
+# and the HUD isn't yet: a corner of the depth, which no build copies itself, and then the picture.
+[[picture]]
+    name = "mark"
+    from = "depth"
+[[picture]]
+    name = "world"
+    from = "color0"
+[[picture]]
+    name = "final"
+    from = "color0"
+
+# HDR: the game's light ends at white, so nothing in it says how bright the sun or lava is.
+# This shows the brightest part of the world, from hdr_from on, brighter than white, up to
+# hdr_peak times, in its own colour. Blue alone doesn't count, or the whole sky would glare. The rest,
+# and the HUD and menus over it, stay as they are.
+[[effect]]
+    name = "hdr"
+    hdr = "hdr_gain"
+    source = '''
+static inline float3 mc_hdr_linear(float3 coded) {
+  return select(pow((coded + 0.055f) / 1.055f, 2.4f), coded / 12.92f, coded <= 0.04045f);
+}
+// The game's output ramp, as the app applies it: what a normal screen gets.
+static inline float3 mc_hdr_coded(texture2d<float> ramp, float3 front) {
+  uint3 i = uint3(saturate(front) * 1023.0f + 0.5f);
+  return float3(ramp.read(uint2(i.r, 0)).r, ramp.read(uint2(i.g, 0)).g, ramp.read(uint2(i.b, 0)).b);
+}
+
+kernel void mc_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finished [[texture(1)]],
+                   texture2d<float> ramp [[texture(2)]], texture2d<half, access::write> out [[texture(3)]],
+                   uint2 at [[thread_position_in_grid]]) {
+  if (any(at >= uint2(out.get_width(), out.get_height()))) return;
+  float3 f = finished.read(at).rgb, w = world.read(at).rgb;
+  float3 coded = mc_hdr_coded(ramp, f);
+  half guide = half(dot(coded, float3(0.2126f, 0.7152f, 0.0722f)));
+  // Nothing of the HUD, the hand or a menu is over the world here.
+  float3 off = abs(f - w);
+  float bare = 1.0f - smoothstep(0.01f, 0.03f, max(max(off.r, off.g), off.b));
+  float most = saturate((max(w.r, w.g) - hdr_from) / (1.0f - hdr_from));
+  float3 shown = mc_hdr_linear(coded);
+  float3 target = shown * (1.0f + (hdr_peak - 1.0f) * most * most * bare);
+  out.write(half4(half3(log2((target + hdr_offset) / (shown + hdr_offset))), guide), at);
+}
+'''
+    [effect.values]
+        hdr_from = 0.8        # of the game's white, as coded: from here on brighter than the game shows it
+        hdr_peak = 3.0        # times white, at most (the app fits it to the screen)
+        hdr_offset = 0.015625 # MetalHdrOutput::kOffset
+    [[effect.texture]]
+        name = "hdr_gain"
+        format = "rgba16f"
+    [[effect.step]]
+        at = "after final"
+        run = "mc_hdr"
+        read = ["world", "final", "ramp"]
+        write = ["hdr_gain"]
+
+[symbols]
+s1 = { tu1 = 0x8298F0A0, tu2 = 0x8299F124, tu3 = 0x829C07B4, tu4 = 0x829D07B4 }
+s2 = { tu1 = 0x8298F08C, tu2 = 0x8299F104, tu3 = 0x829C0794, tu4 = 0x829D0794 }
+s3 = { tu1 = 0x8210739F, tu2 = 0x821082EF, tu3 = 0x82109FEF, tu4 = 0x8210A4C7 }
+s4 = { tu1 = 0x821073A4, tu2 = 0x821082F4, tu3 = 0x82109FF4, tu4 = 0x8210A4CC }
+frame_interval = { pattern = "39 60 00 02  ?? ?? ?? ??  39 60 00 01  81 5F ?? ??  55 6B 40 2E  80 9F ?? ??  55 4A 4E 7E  81 3F ?? ??  7D 4B 5B 78" }  # 822E2998
+world_view = { tu0 = 0x821BA12C, tu1 = 0x821B9154, apr2013 = 0x8224B1E4, jun2016 = 0x82538438 }
+hand_view = { apr2013 = 0x8224B6F0, jun2016 = 0x8253890C }
+hud_view = { tu0 = 0x821BC8F0, tu1 = 0x821BB740, apr2013 = 0x8224E308, jun2016 = 0x8253BDD8 }
+menu_draw_a = { tu0 = 0x82283B38, tu1 = 0x82286FD0, apr2013 = 0x82372200, jun2016 = 0x824C58D0 }
+menu_draw_b = { tu0 = 0x82283C18, tu1 = 0x822870B0, apr2013 = 0x823722E0, jun2016 = 0x824C59B0 }
+world_end = { tu0 = 0x821BB254, tu1 = 0x821BA1D0, apr2013 = 0x8224CE0C, jun2016 = 0x8253AA48 }
+hand_draw = { tu0 = 0x821BB264, tu1 = 0x821BA1E0, apr2013 = 0x8224CE1C, jun2016 = 0x8253AA58 }
+gl_scale = { tu0 = 0x824D10E0, tu1 = 0x824D66A8, apr2013 = 0x8264DCB0, jun2016 = 0x8283BDE0 }
+gl_perspective = { tu0 = 0x824D10F0, tu1 = 0x824D66B8, apr2013 = 0x8264DCC0, jun2016 = 0x8283BDF0 }
+gl_ortho = { tu0 = 0x824D1100, tu1 = 0x824D66C8, apr2013 = 0x8264DCD0, jun2016 = 0x8283BE00 }
+gl_clear = { tu0 = 0x824D1190, tu1 = 0x824D6758, apr2013 = 0x8264DD60, jun2016 = 0x8283BE90 }
+gl = { tu0 = 0x829AAA98, tu1 = 0x829AACC0, apr2013 = 0x82BC9B80, jun2016 = 0x82BBFDC8 }
+d3d_clear = { tu0 = 0x822FA378, tu1 = 0x822FEFA0, apr2013 = 0x82436C30, jun2016 = 0x826B0808 }
+d3d_resolve = { tu0 = 0x822F8FE8, tu1 = 0x822FDC08, apr2013 = 0x82435920, jun2016 = 0x826AF540 }
+xui_set_position = { tu0 = 0x82404D60, tu1 = 0x82409B28, apr2013 = 0x8257C788, jun2016 = 0x82783E28 }
+xui_set_scale = { tu0 = 0x82404E50, tu1 = 0x82409C18, apr2013 = 0x8257C878, jun2016 = 0x82783EC8 }
+xui_send = { tu0 = 0x824169F0, tu1 = 0x8241B648, apr2013 = 0x8258E238, jun2016 = 0x827926C0 }
+hand = { tu0 = 0x821BA2F8, tu1 = 0x821B9320, apr2013 = 0x8224B518, jun2016 = 0x825386D0 }
+menus = { tu0 = 0x82A159B0, tu1 = 0x82A15CDC, apr2013 = 0x82C651D0, jun2016 = 0x82BEBC68 }
+cave = { tu0 = 0x82952120, tu1 = 0x82956B58, apr2013 = 0x82B64290, jun2016 = 0x82B0EA50 }
+edram_limit = { tu0 = 0x822DF07C, tu1 = 0x822CDCC4, apr2013 = 0x824250EC, jun2016 = 0x826A3C2C }
+window_size = { tu0 = 0x822845D8, tu1 = 0x82287A88, apr2013 = 0x82372D08, jun2016 = 0x826357A0 }
+picture_texture = { tu0 = 0x824D3FEC, tu1 = 0x824D9894, apr2013 = 0x826510CC, jun2016 = 0x8283F458 }
+picture_save = { tu0 = 0x824D399C, tu1 = 0x824D9244, apr2013 = 0x826508D4, jun2016 = 0x8283E81C }
+view_sizes = { tu0 = 0x824D6534, tu1 = 0x824DBCDC, apr2013 = 0x82653D18, jun2016 = 0x82841D40 }
+targets = { jun2016 = 0x8283F314 }
+player_place = { tu0 = 0x822A28D4, tu1 = 0x822A6BA4, apr2013 = 0x823AB800, jun2016 = 0x826661BC }
+splash_place = { tu1 = 0x8228B158, apr2013 = 0x8237A518, jun2016 = 0x8263CDD8 }
+book_place = { apr2013 = 0x82378264, jun2016 = 0x8263B4B8 }
+skin_place = { apr2013 = 0x82377A38, jun2016 = 0x8263AC88 }
+mount_place = { apr2013 = 0x823799E0, jun2016 = 0x8263C408 }
+gl_translate = { tu0 = 0x824D10C0, tu1 = 0x824D6688, apr2013 = 0x8264DC90, jun2016 = 0x8283BDC0 }
+text_view = { tu1 = 0x82257B5C, apr2013 = 0x8231CE9C, jun2016 = 0x82616E64 }
+icon_view_a = { tu0 = 0x822A2814, tu1 = 0x822A6AE4, apr2013 = 0x823AB740, jun2016 = 0x826660E8 }
+icon_view_b = { tu0 = 0x822A332C, tu1 = 0x822A759C, apr2013 = 0x823AC190, jun2016 = 0x82666C84 }
+icon_view_c = { tu1 = 0x8228B0B8, apr2013 = 0x823779A0, jun2016 = 0x8263ABDC }
+icon_view_d = { apr2013 = 0x823781E4, jun2016 = 0x8263B424 }
+icon_view_e = { apr2013 = 0x82379924, jun2016 = 0x8263C304 }
+icon_view_f = { apr2013 = 0x8237A478, jun2016 = 0x8263CD20 }
+
+[[patch]]
+    name = "Fill Screen"
+    replaces = ["Resolution"]
+    desc = "Fills screens of any shape, such as iPhones and iPads, upright too. The world shows more; the hotbar and menus keep their shape. Turns on by itself."
+    author = "xenios-jp"
+    is_enabled = false
+    aspect_auto = true
+    aspect_min = 0.45
+    edram = "extended"
+    builds = ["tu0", "tu1", "apr2013", "jun2016"]
+
+    # The world: the game's perspective call, scaled. Later builds make one for the hand too.
+    [[patch.asm]]
+        at = "cave"
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0x90(r1)
+                stw     r3, 0x50(r1)
+                stfs    f1, 0x54(r1)
+                stfs    f2, 0x58(r1)
+                stfs    f3, 0x5c(r1)
+                stfs    f4, 0x60(r1)
+                lis     r11, ha(cave+0x1e0)
+                lfs     f1, lo(cave+0x1e0)(r11)
+                lfs     f2, lo(cave+0x1e4)(r11)
+                lfs     f3, lo(cave+0x1f0)(r11)
+                bl      gl_scale
+                lwz     r3, 0x50(r1)
+                lfs     f1, 0x54(r1)
+                lfs     f2, 0x58(r1)
+                lfs     f3, 0x5c(r1)
+                lfs     f4, 0x60(r1)
+                addi    r1, r1, 0x90
+                lwz     r12, -8(r1)
+                mtlr    r12
+                b       gl_perspective
+        '''
+
+    [[patch.asm]]
+        at = "world_view"
+        builds = ["tu0"]
+        expect = "bl world_view+0x316fc4"
+        code = '''
+                bl      cave
+        '''
+
+    [[patch.asm]]
+        at = "world_view"
+        builds = ["tu1"]
+        expect = "bl world_view+0x31d564"
+        code = '''
+                bl      cave
+        '''
+
+    [[patch.asm]]
+        at = "world_view"
+        builds = ["apr2013"]
+        expect = "bl world_view+0x402adc"
+        code = '''
+                bl      cave
+        '''
+
+    [[patch.asm]]
+        at = "world_view"
+        builds = ["jun2016"]
+        expect = "bl world_view+0x3039b8"
+        code = '''
+                bl      cave
+        '''
+
+    [[patch.asm]]
+        at = "hand_view"
+        builds = ["apr2013"]
+        expect = "bl hand_view+0x4025d0"
+        code = '''
+                bl      cave
+        '''
+
+    [[patch.asm]]
+        at = "hand_view"
+        builds = ["jun2016"]
+        expect = "bl hand_view+0x3034e4"
+        code = '''
+                bl      cave
+        '''
+
+    # The hotbar, hearts and crosshair
+    [[patch.asm]]
+        at = "cave+0x58"
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0x90(r1)
+                stw     r3, 0x50(r1)
+                stfs    f1, 0x54(r1)
+                stfs    f2, 0x58(r1)
+                stfs    f3, 0x5c(r1)
+                stfs    f4, 0x60(r1)
+                stfs    f5, 0x64(r1)
+                stfs    f6, 0x68(r1)
+                lis     r11, ha(cave+0x1e8)
+                lfs     f1, lo(cave+0x1e8)(r11)
+                lfs     f2, lo(cave+0x1ec)(r11)
+                lfs     f3, lo(cave+0x1f0)(r11)
+                bl      gl_scale
+                lwz     r3, 0x50(r1)
+                lfs     f1, 0x54(r1)
+                lfs     f2, 0x58(r1)
+                lfs     f3, 0x5c(r1)
+                lfs     f4, 0x60(r1)
+                lfs     f5, 0x64(r1)
+                lfs     f6, 0x68(r1)
+                addi    r1, r1, 0x90
+                lwz     r12, -8(r1)
+                mtlr    r12
+                b       gl_ortho
+        '''
+
+    [[patch.asm]]
+        at = "hud_view"
+        builds = ["tu0"]
+        expect = "bl hud_view+0x314810"
+        code = '''
+                bl      cave+0x58
+        '''
+
+    [[patch.asm]]
+        at = "hud_view"
+        builds = ["tu1"]
+        expect = "bl hud_view+0x31af88"
+        code = '''
+                bl      cave+0x58
+        '''
+
+    [[patch.asm]]
+        at = "hud_view"
+        builds = ["apr2013"]
+        expect = "bl hud_view+0x3ff9c8"
+        code = '''
+                bl      cave+0x58
+        '''
+
+    [[patch.asm]]
+        at = "hud_view"
+        builds = ["jun2016"]
+        expect = "bl hud_view+0x300028"
+        code = '''
+                bl      cave+0x58
+        '''
+
+    # Menus, crafting and dialogs: their root is scaled and centred before it draws. One unit is a pixel.
+    [[patch.asm]]
+        at = "cave+0xc0"
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0x90(r1)
+                stw     r3, 0x50(r1)
+                stw     r4, 0x54(r1)
+                lis     r11, ha(cave+0x1e8)
+                lfs     f5, lo(cave+0x1e8)(r11)
+                lfs     f9, lo(cave+0x210)(r11)
+                fmuls   f5, f5, f9
+                lfs     f6, lo(cave+0x1ec)(r11)
+                lfs     f10, lo(cave+0x214)(r11)
+                fmuls   f6, f6, f10
+                lfs     f3, lo(cave+0x1f0)(r11)
+                stfs    f5, 0x60(r1)
+                stfs    f6, 0x64(r1)
+                stfs    f3, 0x68(r1)
+                lfs     f7, lo(cave+0x1f4)(r11)
+                fsubs   f8, f9, f5
+                fmuls   f8, f8, f7
+                stfs    f8, 0x70(r1)
+                lfs     f7, lo(cave+0x1f8)(r11)
+                fsubs   f8, f10, f6
+                fmuls   f8, f8, f7
+                stfs    f8, 0x74(r1)
+                lfs     f9, lo(cave+0x1fc)(r11)
+                stfs    f9, 0x78(r1)
+                addi    r4, r1, 0x60
+                bl      xui_set_scale
+                lwz     r3, 0x50(r1)
+                addi    r4, r1, 0x70
+                bl      xui_set_position
+                bl      cave+0x220
+                lwz     r3, 0x50(r1)
+                lwz     r4, 0x54(r1)
+                addi    r1, r1, 0x90
+                lwz     r12, -8(r1)
+                mtlr    r12
+                b       xui_send
+        '''
+
+    # The picture behind the menus and the pause menu's shade cover the screen
+    [[patch.asm]]
+        at = "cave+0x220"
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0x90(r1)
+                lis     r11, ha(cave+0x1e8)
+                lfs     f5, lo(cave+0x1e8)(r11)
+                lfs     f6, lo(cave+0x1ec)(r11)
+                lfs     f3, lo(cave+0x1f0)(r11)
+                fcmpu   cr0, f5, f6
+                blt     l1
+                fmr     f5, f6
+        l1:     fdivs   f5, f3, f5
+                stfs    f5, 0x60(r1)
+                stfs    f5, 0x64(r1)
+                stfs    f3, 0x68(r1)
+                fsubs   f8, f3, f5
+                lfs     f7, lo(cave+0x1f4)(r11)
+                fmuls   f7, f8, f7
+                stfs    f7, 0x70(r1)
+                lfs     f7, lo(cave+0x1f8)(r11)
+                fmuls   f7, f8, f7
+                stfs    f7, 0x74(r1)
+                lfs     f9, lo(cave+0x1fc)(r11)
+                stfs    f9, 0x78(r1)
+                lis     r11, ha(menus)
+                lwz     r11, lo(menus)(r11)
+                cmpwi   r11, 0
+                beq     cave+0x2e4
+        '''
+
+    [[patch.be32]]
+        address = "cave+0x28c"
+        value = { tu0 = 0x806B012C, tu1 = 0x806B024C, apr2013 = 0x806B0284, jun2016 = 0x806B02CC }
+        expect = 0x00000000
+
+    [[patch.asm]]
+        at = "cave+0x290"
+        expect = "zeros"
+        code = '''
+                cmpwi   r3, 0
+                beq     l1
+                stw     r3, 0x50(r1)
+                addi    r4, r1, 0x60
+                bl      xui_set_scale
+                lwz     r3, 0x50(r1)
+                addi    r4, r1, 0x70
+                bl      xui_set_position
+        l1:     lis     r11, ha(menus)
+                lwz     r11, lo(menus)(r11)
+                cmpwi   r11, 0
+                beq     cave+0x2e4
+        '''
+
+    [[patch.be32]]
+        address = "cave+0x2c0"
+        value = { tu0 = 0x806B013C, tu1 = 0x806B025C, apr2013 = 0x806B0294, jun2016 = 0x806B02DC }
+        expect = 0x00000000
+
+    [[patch.asm]]
+        at = "cave+0x2c4"
+        expect = "zeros"
+        code = '''
+                cmpwi   r3, 0
+                beq     l1
+                stw     r3, 0x50(r1)
+                addi    r4, r1, 0x60
+                bl      xui_set_scale
+                lwz     r3, 0x50(r1)
+                addi    r4, r1, 0x70
+                bl      xui_set_position
+        l1:     addi    r1, r1, 0x90
+                lwz     r12, -8(r1)
+                mtlr    r12
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "menu_draw_a"
+        builds = ["tu0"]
+        expect = "bl menu_draw_a+0x192eb8"
+        code = '''
+                bl      cave+0xc0
+        '''
+
+    [[patch.asm]]
+        at = "menu_draw_a"
+        builds = ["tu1"]
+        expect = "bl menu_draw_a+0x194678"
+        code = '''
+                bl      cave+0xc0
+        '''
+
+    [[patch.asm]]
+        at = "menu_draw_a"
+        builds = ["apr2013"]
+        expect = "bl menu_draw_a+0x21c038"
+        code = '''
+                bl      cave+0xc0
+        '''
+
+    [[patch.asm]]
+        at = "menu_draw_a"
+        builds = ["jun2016"]
+        expect = "bl menu_draw_a+0x2ccdf0"
+        code = '''
+                bl      cave+0xc0
+        '''
+
+    [[patch.asm]]
+        at = "menu_draw_b"
+        builds = ["tu0"]
+        expect = "bl menu_draw_b+0x192dd8"
+        code = '''
+                bl      cave+0xc0
+        '''
+
+    [[patch.asm]]
+        at = "menu_draw_b"
+        builds = ["tu1"]
+        expect = "bl menu_draw_b+0x194598"
+        code = '''
+                bl      cave+0xc0
+        '''
+
+    [[patch.asm]]
+        at = "menu_draw_b"
+        builds = ["apr2013"]
+        expect = "bl menu_draw_b+0x21bf58"
+        code = '''
+                bl      cave+0xc0
+        '''
+
+    [[patch.asm]]
+        at = "menu_draw_b"
+        builds = ["jun2016"]
+        expect = "bl menu_draw_b+0x2ccd10"
+        code = '''
+                bl      cave+0xc0
+        '''
+
+    # Text, item pictures and the player in a menu draw in a 1280x720 view of their own, placed by the menu's pixels: that view grows with the picture
+    [[patch.asm]]
+        at = "cave+0x4a0"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave+0x210)
+                lfs     f0, lo(cave+0x210)(r11)
+                fmuls   f2, f2, f0
+                lfs     f0, lo(cave+0x214)(r11)
+                fmuls   f3, f3, f0
+                b       gl_ortho
+        '''
+
+    [[patch.asm]]
+        at = "text_view"
+        builds = ["tu1"]
+        expect = "bl text_view+0x27eb6c"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "text_view"
+        builds = ["apr2013"]
+        expect = "bl text_view+0x330e34"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "text_view"
+        builds = ["jun2016"]
+        expect = "bl text_view+0x224f9c"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_a"
+        builds = ["tu0"]
+        expect = "bl icon_view_a+0x22e8ec"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_a"
+        builds = ["tu1"]
+        expect = "bl icon_view_a+0x22fbe4"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_a"
+        builds = ["apr2013"]
+        expect = "bl icon_view_a+0x2a2590"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_a"
+        builds = ["jun2016"]
+        expect = "bl icon_view_a+0x1d5d18"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_b"
+        builds = ["tu0"]
+        expect = "bl icon_view_b+0x22ddd4"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_b"
+        builds = ["tu1"]
+        expect = "bl icon_view_b+0x22f12c"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_b"
+        builds = ["apr2013"]
+        expect = "bl icon_view_b+0x2a1b40"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_b"
+        builds = ["jun2016"]
+        expect = "bl icon_view_b+0x1d517c"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_c"
+        builds = ["tu1"]
+        expect = "bl icon_view_c+0x24b610"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_c"
+        builds = ["apr2013"]
+        expect = "bl icon_view_c+0x2d6330"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_c"
+        builds = ["jun2016"]
+        expect = "bl icon_view_c+0x201224"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_d"
+        builds = ["apr2013"]
+        expect = "bl icon_view_d+0x2d5aec"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_d"
+        builds = ["jun2016"]
+        expect = "bl icon_view_d+0x2009dc"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_e"
+        builds = ["apr2013"]
+        expect = "bl icon_view_e+0x2d43ac"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_e"
+        builds = ["jun2016"]
+        expect = "bl icon_view_e+0x1ffafc"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_f"
+        builds = ["apr2013"]
+        expect = "bl icon_view_f+0x2d3858"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    [[patch.asm]]
+        at = "icon_view_f"
+        builds = ["jun2016"]
+        expect = "bl icon_view_f+0x1ff0e0"
+        code = '''
+                bl      cave+0x4a0
+        '''
+
+    # The player, the book and the splash text have a size of their own there: it follows the screen's shape and the picture too
+    [[patch.asm]]
+        at = "cave+0x4c0"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave+0x1fc)
+                lfs     f0, lo(cave+0x1fc)(r11)
+                li      r10, 1
+                bc      0x14, 0, l1
+                lis     r11, ha(cave+0x1fc)
+                lfs     f0, lo(cave+0x1fc)(r11)
+                li      r10, 0
+        l1:     mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0x90(r1)
+                stw     r3, 0x50(r1)
+                lis     r11, ha(cave+0x1e8)
+                lfs     f12, lo(cave+0x1e8)(r11)
+                lfs     f13, lo(cave+0x210)(r11)
+                fmuls   f12, f12, f13
+                lfs     f11, lo(cave+0x1ec)(r11)
+                lfs     f13, lo(cave+0x214)(r11)
+                fmuls   f11, f11, f13
+                fadds   f2, f2, f0
+                fmuls   f0, f0, f11
+                fsubs   f2, f2, f0
+                cmpwi   r10, 0
+                beq     l2
+                fdivs   f12, f12, f11
+                lfs     f11, lo(cave+0x1f0)(r11)
+        l2:     stfs    f12, 0x60(r1)
+                stfs    f11, 0x64(r1)
+                bl      gl_translate
+                lwz     r3, 0x50(r1)
+                lfs     f1, 0x60(r1)
+                lfs     f2, 0x64(r1)
+                fmr     f3, f2
+                bl      gl_scale
+                addi    r1, r1, 0x90
+                lwz     r12, -8(r1)
+                mtlr    r12
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "player_place"
+        builds = ["tu0"]
+        expect = "bl player_place+0x22e7ec"
+        code = '''
+                bl      cave+0x4d8
+        '''
+
+    [[patch.asm]]
+        at = "player_place"
+        builds = ["tu1"]
+        expect = "bl player_place+0x22fae4"
+        code = '''
+                bl      cave+0x4d8
+        '''
+
+    [[patch.asm]]
+        at = "player_place"
+        builds = ["apr2013"]
+        expect = "bl player_place+0x2a2490"
+        code = '''
+                bl      cave+0x4d8
+        '''
+
+    [[patch.asm]]
+        at = "player_place"
+        builds = ["jun2016"]
+        expect = "bl player_place+0x1d5c04"
+        code = '''
+                bl      cave+0x4d8
+        '''
+
+    [[patch.asm]]
+        at = "splash_place"
+        builds = ["tu1"]
+        expect = "bl splash_place+0x24b530"
+        code = '''
+                bl      cave+0x4d0
+        '''
+
+    [[patch.asm]]
+        at = "splash_place"
+        builds = ["apr2013"]
+        expect = "bl splash_place+0x2d3778"
+        code = '''
+                bl      cave+0x4d0
+        '''
+
+    [[patch.asm]]
+        at = "splash_place"
+        builds = ["jun2016"]
+        expect = "bl splash_place+0x1fefe8"
+        code = '''
+                bl      cave+0x4d0
+        '''
+
+    [[patch.asm]]
+        at = "book_place"
+        builds = ["apr2013"]
+        expect = "bl book_place+0x2d5a2c"
+        code = '''
+                bl      cave+0x4d0
+        '''
+
+    [[patch.asm]]
+        at = "book_place"
+        builds = ["jun2016"]
+        expect = "bl book_place+0x200908"
+        code = '''
+                bl      cave+0x4d0
+        '''
+
+    [[patch.asm]]
+        at = "skin_place"
+        builds = ["apr2013"]
+        expect = "bl skin_place+0x2d6258"
+        code = '''
+                bl      cave+0x4c0
+        '''
+
+    [[patch.asm]]
+        at = "skin_place"
+        builds = ["jun2016"]
+        expect = "bl skin_place+0x201138"
+        code = '''
+                bl      cave+0x4c0
+        '''
+
+    [[patch.asm]]
+        at = "mount_place"
+        builds = ["apr2013"]
+        expect = "bl mount_place+0x2d42b0"
+        code = '''
+                bl      cave+0x4c8
+        '''
+
+    [[patch.asm]]
+        at = "mount_place"
+        builds = ["jun2016"]
+        expect = "bl mount_place+0x1ff9b8"
+        code = '''
+                bl      cave+0x4c8
+        '''
+
+    # One pixel cleared, without depth, before the hand clears the depth: the app sees where the world ends
+    [[patch.asm]]
+        at = "cave+0x300"
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0x90(r1)
+                stw     r3, 0x50(r1)
+                stw     r4, 0x54(r1)
+                stw     r5, 0x58(r1)
+                li      r8, 0
+                stw     r8, 0x60(r1)
+                stw     r8, 0x64(r1)
+                li      r8, 1
+                stw     r8, 0x68(r1)
+                stw     r8, 0x6c(r1)
+                lis     r11, ha(cave+0x1f0)
+                lfs     f1, lo(cave+0x1f0)(r11)
+                lis     r11, ha(gl)
+                addi    r11, r11, lo(gl)
+                lwz     r3, 0(r11)
+        '''
+
+    [[patch.be32]]
+        address = "cave+0x344"
+        value = { tu0 = 0x80EB0054, tu1 = 0x80EB0054, apr2013 = 0x80EB0054, jun2016 = 0x80EB0064 }
+        expect = 0x00000000
+
+    [[patch.asm]]
+        at = "cave+0x348"
+        expect = "zeros"
+        code = '''
+                li      r4, 1
+                addi    r5, r1, 0x60
+                li      r6, 0xf
+                li      r9, 0
+                li      r10, 0
+                bl      d3d_clear
+                lwz     r3, 0x50(r1)
+                lwz     r4, 0x54(r1)
+                lwz     r5, 0x58(r1)
+                addi    r1, r1, 0x90
+                lwz     r12, -8(r1)
+                mtlr    r12
+                b       gl_clear
+        '''
+
+    [[patch.asm]]
+        at = "world_end"
+        builds = ["tu0"]
+        expect = "bl world_end+0x315f3c"
+        code = '''
+                bl      cave+0x300
+        '''
+
+    [[patch.asm]]
+        at = "world_end"
+        builds = ["tu1"]
+        expect = "bl world_end+0x31c588"
+        code = '''
+                bl      cave+0x300
+        '''
+
+    [[patch.asm]]
+        at = "world_end"
+        builds = ["apr2013"]
+        expect = "bl world_end+0x400f54"
+        code = '''
+                bl      cave+0x300
+        '''
+
+    [[patch.asm]]
+        at = "world_end"
+        builds = ["jun2016"]
+        expect = "bl world_end+0x301448"
+        code = '''
+                bl      cave+0x300
+        '''
+
+    # 40 MB EDRAM: the picture is 1920x1344, and 1920x1280 in the 2016 build, which keeps more in EDRAM
+    [[patch.asm]]
+        at = "edram_limit"
+        edram = "extended"
+        expect = "cmplwi cr6, r11, 0x800"
+        code = '''
+                cmplwi  cr6, r11, 0x1000
+        '''
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1", "apr2013"]
+        edram = "extended"
+        value_medium = 0x38C005A0
+        value_original = 0x38C00500
+        address = "window_size"
+        value = 0x38C00780
+        expect = 0x38C00500
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1", "apr2013"]
+        edram = "extended"
+        value_medium = 0x38A003F0
+        value_original = 0x38A002D0
+        address = "window_size+0x4"
+        value = 0x38A00540
+        expect = 0x38A002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x390005A0
+        value_original = 0x39000500
+        address = "window_size"
+        value = 0x39000780
+        expect = 0x39000500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38E003C0
+        value_original = 0x38E002D0
+        address = "window_size+0x8"
+        value = 0x38E00500
+        expect = 0x38E002D0
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1", "apr2013"]
+        edram = "extended"
+        value_medium = 0x388003F0
+        value_original = 0x388002D0
+        address = "picture_texture"
+        value = 0x38800540
+        expect = 0x388002D0
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1", "apr2013"]
+        edram = "extended"
+        value_medium = 0x386005A0
+        value_original = 0x38600500
+        address = "picture_texture+0x4"
+        value = 0x38600780
+        expect = 0x38600500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x388003C0
+        value_original = 0x388002D0
+        address = "picture_texture"
+        value = 0x38800500
+        expect = 0x388002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x386005A0
+        value_original = 0x38600500
+        address = "picture_texture+0x4"
+        value = 0x38600780
+        expect = 0x38600500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x388003C0
+        value_original = 0x388002D0
+        address = "picture_texture+0xc4"
+        value = 0x38800500
+        expect = 0x388002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x386005A0
+        value_original = 0x38600500
+        address = "picture_texture+0xc8"
+        value = 0x38600780
+        expect = 0x38600500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x388003C0
+        value_original = 0x388002D0
+        address = "picture_texture+0xf0"
+        value = 0x38800500
+        expect = 0x388002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x386005A0
+        value_original = 0x38600500
+        address = "picture_texture+0xf4"
+        value = 0x38600780
+        expect = 0x38600500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x388003C0
+        value_original = 0x388002D0
+        address = "picture_texture+0x11c"
+        value = 0x38800500
+        expect = 0x388002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x386005A0
+        value_original = 0x38600500
+        address = "picture_texture+0x120"
+        value = 0x38600780
+        expect = 0x38600500
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1", "apr2013"]
+        edram = "extended"
+        value_medium = 0x38E003F0
+        value_original = 0x38E002D0
+        address = "picture_save"
+        value = 0x38E00540
+        expect = 0x38E002D0
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1", "apr2013"]
+        edram = "extended"
+        value_medium = 0x38C005A0
+        value_original = 0x38C00500
+        address = "picture_save+0x4"
+        value = 0x38C00780
+        expect = 0x38C00500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38E003C0
+        value_original = 0x38E002D0
+        address = "picture_save"
+        value = 0x38E00500
+        expect = 0x38E002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38C005A0
+        value_original = 0x38C00500
+        address = "picture_save+0x4"
+        value = 0x38C00780
+        expect = 0x38C00500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x388003C0
+        value_original = 0x388002D0
+        address = "targets"
+        value = 0x38800500
+        expect = 0x388002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x386005A0
+        value_original = 0x38600500
+        address = "targets+0x4"
+        value = 0x38600780
+        expect = 0x38600500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x388003C0
+        value_original = 0x388002D0
+        address = "targets+0x28"
+        value = 0x38800500
+        expect = 0x388002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x386005A0
+        value_original = 0x38600500
+        address = "targets+0x2c"
+        value = 0x38600780
+        expect = 0x38600500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x388003C0
+        value_original = 0x388002D0
+        address = "targets+0x54"
+        value = 0x38800500
+        expect = 0x388002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x386005A0
+        value_original = 0x38600500
+        address = "targets+0x58"
+        value = 0x38600780
+        expect = 0x38600500
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x390005A0
+        value_original = 0x39000500
+        address = "view_sizes"
+        value = 0x39000780
+        expect = 0x39000500
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x38E003F0
+        value_original = 0x38E002D0
+        address = "view_sizes+0x4"
+        value = 0x38E00540
+        expect = 0x38E002D0
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x38E005A0
+        value_original = 0x38E00500
+        address = "view_sizes+0x60"
+        value = 0x38E00780
+        expect = 0x38E00500
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x394001F8
+        value_original = 0x39400168
+        address = "view_sizes+0x68"
+        value = 0x394002A0
+        expect = 0x39400168
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x38C005A0
+        value_original = 0x38C00500
+        address = "view_sizes+0xc4"
+        value = 0x38C00780
+        expect = 0x38C00500
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x396001F8
+        value_original = 0x39600168
+        address = "view_sizes+0xcc"
+        value = 0x396002A0
+        expect = 0x39600168
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x394003F0
+        value_original = 0x394002D0
+        address = "view_sizes+0xdc"
+        value = 0x39400540
+        expect = 0x394002D0
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x38C002D0
+        value_original = 0x38C00280
+        address = "view_sizes+0x120"
+        value = 0x38C003C0
+        expect = 0x38C00280
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x390002D0
+        value_original = 0x39000280
+        address = "view_sizes+0x164"
+        value = 0x390003C0
+        expect = 0x39000280
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x38E005A0
+        value_original = 0x38E00500
+        address = "view_sizes+0x168"
+        value = 0x38E00780
+        expect = 0x38E00500
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x38C003F0
+        value_original = 0x38C002D0
+        address = "view_sizes+0x174"
+        value = 0x38C00540
+        expect = 0x38C002D0
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x390002D0
+        value_original = 0x39000280
+        address = "view_sizes+0x1d4"
+        value = 0x390003C0
+        expect = 0x39000280
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x38E001F8
+        value_original = 0x38E00168
+        address = "view_sizes+0x1d8"
+        value = 0x38E002A0
+        expect = 0x38E00168
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x394002D0
+        value_original = 0x39400280
+        address = "view_sizes+0x228"
+        value = 0x394003C0
+        expect = 0x39400280
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x392005A0
+        value_original = 0x39200500
+        address = "view_sizes+0x22c"
+        value = 0x39200780
+        expect = 0x39200500
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x394001F8
+        value_original = 0x39400168
+        address = "view_sizes+0x238"
+        value = 0x394002A0
+        expect = 0x39400168
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x390002D0
+        value_original = 0x39000280
+        address = "view_sizes+0x29c"
+        value = 0x390003C0
+        expect = 0x39000280
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x396003F0
+        value_original = 0x396002D0
+        address = "view_sizes+0x2b0"
+        value = 0x39600540
+        expect = 0x396002D0
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x38E001F8
+        value_original = 0x38E00168
+        address = "view_sizes+0x2b8"
+        value = 0x38E002A0
+        expect = 0x38E00168
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x392002D0
+        value_original = 0x39200280
+        address = "view_sizes+0x308"
+        value = 0x392003C0
+        expect = 0x39200280
+
+    [[patch.be32]]
+        builds = ["tu0", "tu1"]
+        edram = "extended"
+        value_medium = 0x390005A0
+        value_original = 0x39000500
+        address = "view_sizes+0x30c"
+        value = 0x39000780
+        expect = 0x39000500
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x392005A0
+        value_original = 0x39200500
+        address = "view_sizes"
+        value = 0x39200780
+        expect = 0x39200500
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x390003F0
+        value_original = 0x390002D0
+        address = "view_sizes+0x4"
+        value = 0x39000540
+        expect = 0x390002D0
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x390005A0
+        value_original = 0x39000500
+        address = "view_sizes+0x6c"
+        value = 0x39000780
+        expect = 0x39000500
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x38E001F8
+        value_original = 0x38E00168
+        address = "view_sizes+0x74"
+        value = 0x38E002A0
+        expect = 0x38E00168
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x38A001F8
+        value_original = 0x38A00168
+        address = "view_sizes+0x124"
+        value = 0x38A002A0
+        expect = 0x38A00168
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x38E005A0
+        value_original = 0x38E00500
+        address = "view_sizes+0x15c"
+        value = 0x38E00780
+        expect = 0x38E00500
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x390003F0
+        value_original = 0x390002D0
+        address = "view_sizes+0x164"
+        value = 0x39000540
+        expect = 0x390002D0
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x390002D0
+        value_original = 0x39000280
+        address = "view_sizes+0x1cc"
+        value = 0x390003C0
+        expect = 0x39000280
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x38E003F0
+        value_original = 0x38E002D0
+        address = "view_sizes+0x1d4"
+        value = 0x38E00540
+        expect = 0x38E002D0
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x390002D0
+        value_original = 0x39000280
+        address = "view_sizes+0x230"
+        value = 0x390003C0
+        expect = 0x39000280
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x390002D0
+        value_original = 0x39000280
+        address = "view_sizes+0x2e8"
+        value = 0x390003C0
+        expect = 0x39000280
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x38E001F8
+        value_original = 0x38E00168
+        address = "view_sizes+0x2ec"
+        value = 0x38E002A0
+        expect = 0x38E00168
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x390001F8
+        value_original = 0x39000168
+        address = "view_sizes+0x360"
+        value = 0x390002A0
+        expect = 0x39000168
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x388002D0
+        value_original = 0x38800280
+        address = "view_sizes+0x3d8"
+        value = 0x388003C0
+        expect = 0x38800280
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x396001F8
+        value_original = 0x39600168
+        address = "view_sizes+0x3e4"
+        value = 0x396002A0
+        expect = 0x39600168
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x390003F0
+        value_original = 0x390002D0
+        address = "view_sizes+0x3e8"
+        value = 0x39000540
+        expect = 0x390002D0
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x396001F8
+        value_original = 0x39600168
+        address = "view_sizes+0x448"
+        value = 0x396002A0
+        expect = 0x39600168
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x390003F0
+        value_original = 0x390002D0
+        address = "view_sizes+0x450"
+        value = 0x39000540
+        expect = 0x390002D0
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x38E002D0
+        value_original = 0x38E00280
+        address = "view_sizes+0x464"
+        value = 0x38E003C0
+        expect = 0x38E00280
+
+    [[patch.be32]]
+        builds = ["apr2013"]
+        edram = "extended"
+        value_medium = 0x388005A0
+        value_original = 0x38800500
+        address = "view_sizes+0x470"
+        value = 0x38800780
+        expect = 0x38800500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x390005A0
+        value_original = 0x39000500
+        address = "view_sizes"
+        value = 0x39000780
+        expect = 0x39000500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38E003C0
+        value_original = 0x38E002D0
+        address = "view_sizes+0x4"
+        value = 0x38E00500
+        expect = 0x38E002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38E005A0
+        value_original = 0x38E00500
+        address = "view_sizes+0x54"
+        value = 0x38E00780
+        expect = 0x38E00500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38C001E0
+        value_original = 0x38C00168
+        address = "view_sizes+0x58"
+        value = 0x38C00280
+        expect = 0x38C00168
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38C005A0
+        value_original = 0x38C00500
+        address = "view_sizes+0xb4"
+        value = 0x38C00780
+        expect = 0x38C00500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x396001E0
+        value_original = 0x39600168
+        address = "view_sizes+0xbc"
+        value = 0x39600280
+        expect = 0x39600168
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x394003C0
+        value_original = 0x394002D0
+        address = "view_sizes+0xcc"
+        value = 0x39400500
+        expect = 0x394002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38C002D0
+        value_original = 0x38C00280
+        address = "view_sizes+0x120"
+        value = 0x38C003C0
+        expect = 0x38C00280
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x390002D0
+        value_original = 0x39000280
+        address = "view_sizes+0x15c"
+        value = 0x390003C0
+        expect = 0x39000280
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38E005A0
+        value_original = 0x38E00500
+        address = "view_sizes+0x160"
+        value = 0x38E00780
+        expect = 0x38E00500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x396003C0
+        value_original = 0x396002D0
+        address = "view_sizes+0x16c"
+        value = 0x39600500
+        expect = 0x396002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38E002D0
+        value_original = 0x38E00280
+        address = "view_sizes+0x1d4"
+        value = 0x38E003C0
+        expect = 0x38E00280
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38C001E0
+        value_original = 0x38C00168
+        address = "view_sizes+0x1dc"
+        value = 0x38C00280
+        expect = 0x38C00168
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x392002D0
+        value_original = 0x39200280
+        address = "view_sizes+0x230"
+        value = 0x392003C0
+        expect = 0x39200280
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x390005A0
+        value_original = 0x39000500
+        address = "view_sizes+0x240"
+        value = 0x39000780
+        expect = 0x39000500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x392001E0
+        value_original = 0x39200168
+        address = "view_sizes+0x248"
+        value = 0x39200280
+        expect = 0x39200168
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38E002D0
+        value_original = 0x38E00280
+        address = "view_sizes+0x298"
+        value = 0x38E003C0
+        expect = 0x38E00280
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x390002D0
+        value_original = 0x39000280
+        address = "view_sizes+0x2dc"
+        value = 0x390003C0
+        expect = 0x39000280
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x38E005A0
+        value_original = 0x38E00500
+        address = "view_sizes+0x2e0"
+        value = 0x38E00780
+        expect = 0x38E00500
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x396003C0
+        value_original = 0x396002D0
+        address = "view_sizes+0x2f8"
+        value = 0x39600500
+        expect = 0x396002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x392001E0
+        value_original = 0x39200168
+        address = "view_sizes+0x304"
+        value = 0x39200280
+        expect = 0x39200168
+
+    # The 2016 build places its depth after the colour, then four small targets after both: one place now, to fit
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x39600438
+        value_original = 0x396002D0
+        address = "targets+0xc"
+        value = 0x39600780
+        expect = 0x396002D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x396B0438
+        value_original = 0x396B02D0
+        address = "targets+0x8c"
+        value = 0x396B0780
+        expect = 0x396B02D0
+
+    [[patch.be32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 0x396B0000
+        value_original = 0x396B00F0
+        address = "targets+0xb0"
+        value = 0x396B0000
+        expect = 0x396B00F0
+
+    # How much the picture is scaled. The world: more at the sides when wide, more above and below when narrower than 1.25
+    [[patch.f32]]
+        aspect = "inverse"
+        aspect_lo = 1.25
+        aspect_side = "fit"
+        address = "cave+0x1e0"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "scale"
+        aspect_hi = 1.25
+        aspect_side = "fit"
+        address = "cave+0x1e4"
+        value = 1.4222222
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "inverse"
+        aspect_lo = 1.7777778
+        aspect_side = "fit"
+        address = "cave+0x1e8"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "scale"
+        aspect_hi = 1.7777778
+        aspect_side = "fit"
+        address = "cave+0x1ec"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave+0x1f0"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave+0x1f4"
+        value = 640.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave+0x1f8"
+        value = 360.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        edram = "standard"
+        address = "cave+0x210"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        edram = "extended"
+        value_medium = 1.125
+        value_original = 1.0
+        address = "cave+0x210"
+        value = 1.5
+        expect = 0x00000000
+
+    [[patch.f32]]
+        edram = "standard"
+        address = "cave+0x214"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        builds = ["tu0", "tu1", "apr2013"]
+        edram = "extended"
+        value_medium = 1.4
+        value_original = 1.0
+        address = "cave+0x214"
+        value = 1.8666667
+        expect = 0x00000000
+
+    [[patch.f32]]
+        builds = ["jun2016"]
+        edram = "extended"
+        value_medium = 1.3333333
+        value_original = 1.0
+        address = "cave+0x214"
+        value = 1.7777778
+        expect = 0x00000000
+
+[[patch]]
+    name = "Uncapped frame rate"
+    desc = "Shows every picture as soon as it is ready: no fixed limit."
+    author = "xenios-jp"
+    is_enabled = true
+    refresh_cap = false
+
+    [[patch.asm]]
+        at = "frame_interval"
+        expect = "li r11, 2"
+        code = '''
+                li      r11, 0
+        '''
+
+    [[patch.asm]]
+        at = "frame_interval+0x8"
+        expect = "li r11, 1"
+        code = '''
+                li      r11, 0
+        '''
+
+[[patch]]
+    name = "HDR"
+    desc = "On a screen that can show brighter than white: the sun, lava, torches and other bright parts of the world shine. The HUD, the menus and the rest of the picture stay as they are."
+    author = "xenios-jp"
+    is_enabled = false
+    builds = ["tu0", "tu1", "apr2013", "jun2016"]
+    effect = "hdr"
+
+    # Two copies to the game's own thumbnail picture: 8x8 pixels of the depth, a mark for the app, then all of the colour
+    [[patch.asm]]
+        at = "cave+0x580"
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0xa0(r1)
+                stw     r3, 0x80(r1)
+                stw     r4, 0x84(r1)
+                stw     r5, 0x88(r1)
+                stfs    f1, 0x8c(r1)
+                li      r8, 0
+                stw     r8, 0x70(r1)
+                stw     r8, 0x74(r1)
+                li      r9, 8
+                stw     r9, 0x78(r1)
+                stw     r9, 0x7c(r1)
+                li      r4, 4
+                addi    r5, r1, 0x70
+                li      r8, 0
+                stw     r8, 0x54(r1)
+                stw     r8, 0x5c(r1)
+                stw     r8, 0x64(r1)
+                stw     r5, 0x6c(r1)
+                lis     r11, ha(gl)
+                addi    r11, r11, lo(gl)
+                lwz     r3, 0(r11)
+        '''
+
+    [[patch.be32]]
+        address = "cave+0x5dc"
+        value = { tu0 = 0x3CCB0000, tu1 = 0x3CCB0000, apr2013 = 0x3CCB0001, jun2016 = 0x3CCB0000 }
+        expect = 0x00000000
+
+    [[patch.be32]]
+        address = "cave+0x5e0"
+        value = { tu0 = 0x80C61174, tu1 = 0x80C61174, apr2013 = 0x80C69074, jun2016 = 0x80C6408C }
+        expect = 0x00000000
+
+    [[patch.asm]]
+        at = "cave+0x5e4"
+        expect = "zeros"
+        code = '''
+                li      r7, 0
+                li      r9, 0
+                li      r10, 0
+                bl      d3d_resolve
+                lwz     r5, 0x6c(r1)
+                cmpwi   r5, 0
+                li      r4, 0
+                li      r5, 0
+                bne     cave+0x5bc
+                lwz     r3, 0x80(r1)
+                lwz     r4, 0x84(r1)
+                lwz     r5, 0x88(r1)
+                lfs     f1, 0x8c(r1)
+                addi    r1, r1, 0xa0
+                lwz     r12, -8(r1)
+                mtlr    r12
+                b       hand
+        '''
+
+    [[patch.asm]]
+        at = "hand_draw"
+        builds = ["tu0"]
+        expect = "bl hand_draw-0xf6c"
+        code = '''
+                bl      cave+0x580
+        '''
+
+    [[patch.asm]]
+        at = "hand_draw"
+        builds = ["tu1"]
+        expect = "bl hand_draw-0xec0"
+        code = '''
+                bl      cave+0x580
+        '''
+
+    [[patch.asm]]
+        at = "hand_draw"
+        builds = ["apr2013"]
+        expect = "bl hand_draw-0x1904"
+        code = '''
+                bl      cave+0x580
+        '''
+
+    [[patch.asm]]
+        at = "hand_draw"
+        builds = ["jun2016"]
+        expect = "bl hand_draw-0x2388"
+        code = '''
+                bl      cave+0x580
+        '''
+
+[[patch]]
+    name = "90 FOV"
+    desc = "Default FOV is 70. Also affects the viewmodel. FOV is decreased underwater by default."
+    author = "Margen67"
+    is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be16]]
+        address = 0x821B8726
+        value = 0x334
+
+[[patch]]
+    name = "Don't decrease FOV underwater"
+    author = "Margen67"
+    is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be16]]
+        address = 0x821B9308
+        value = 0x4280
+
+[[patch]]
+    name = "Debug Menu"
+    desc = "Replaced Credits with DebugMenu. Replaced How To Play with Debug Overlay. Do not open on the main menu."
+    author = "illusion, MinecraftDigger, Serenity"
+    is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be32]]
+        address = 0x8298EE94
+        value = 0x82105EBC
+
+    [[patch.be32]]
+        address = 0x8298EE80
+        value = 0x82106E64
+
+    [[patch.be32]]
+        address = 0x82106E8F
+        value = 0x0
+
+    [[patch.be32]]
+        address = 0x82106E94
+        value = 0x0
+
+[[patch]]
+    name = "Debug Menu"
+    desc = "Replaced Credits with DebugMenu. Replaced How To Play with Debug Overlay. Do not open on the main menu."
+    author = "Adrian, illusion, MinecraftDigger, Serenity"
+    is_enabled = false
+    builds = ["tu1", "tu2", "tu3", "tu4"]
+
+    [[patch.be32]]
+        address = "s1"
+        value = { tu1 = 0x821063CC, tu2 = 0x8210725C, tu3 = 0x82108E94, tu4 = 0x8210936C }
+
+    [[patch.be32]]
+        address = "s2"
+        value = { tu1 = 0x82107374, tu2 = 0x821082C4, tu3 = 0x82109FC4, tu4 = 0x8210A49C }
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x0
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x0
+
+[[patch]]
+    name = "FOV"
+    author = "Clippy95, Margen67"
+    is_enabled = false
+    builds = ["tu75"]
+
+    [[patch.be16]]
+        address = 0x820C63B4
+        value = 0x63B4
+
+    [[patch.f32]]
+        address = 0x820C63B4
+        value = 0x5A

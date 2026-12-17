@@ -1,0 +1,194 @@
+title_name = "Mass Effect 2"
+title_ids = ["454108CE"]
+
+[builds]
+tu2 = { hash = "3D790F44F99FCF0E" }
+stock = { hash = "2F1248679FD451B2" }
+
+#media_id = [
+#    "6EE5A52F", # Disc 1 (USA, Europe): https://redump.info/disc/12501
+#    "027D8AAF"  # Disc 2 (USA, Europe): https://redump.info/disc/12502
+#]
+
+[symbols]
+s1 = { tu2 = 0x82AA4DE7, stock = 0x82A94CA7 }
+s2 = { tu2 = 0x8244B254, stock = 0x8244B6E4 }
+s3 = { tu2 = 0x8337AFBB, stock = 0x8336AFD7 }
+s4 = { tu2 = 0x827D9988, stock = 0x827CAB80 }
+s5 = { tu2 = 0x827D98FC, stock = 0x827CAAF4 }
+s6 = { tu2 = 0x827DDE14, stock = 0x827CF00C }
+s7 = { tu2 = 0x827DDE34, stock = 0x827CF02C }
+s8 = { tu2 = 0x82862D70, stock = 0x82854280 }
+s9 = { tu2 = 0x8274AFB8, stock = 0x8274B508 }
+s10 = { tu2 = 0x8269DE54, stock = 0x8269ECEC }
+s11 = { tu2 = 0x82716CF8, stock = 0x827170E0 }
+s12 = { tu2 = 0x82716D14, stock = 0x827170FC }
+s13 = { tu2 = 0x822EA624, stock = 0x822EAFD4 }
+s14 = { tu2 = 0x822EA830, stock = 0x822EB1E0 }
+s15 = { tu2 = 0x8249E7DC, stock = 0x8249E9F4 }
+s16 = { tu2 = 0x8249E7E8, stock = 0x8249EA00 }
+s17 = { tu2 = 0x827E4A04, stock = 0x827D5BFC }
+s18 = { tu2 = 0x822EB294, stock = 0x822EBC44 }
+s19 = { tu2 = 0x822EB2A0, stock = 0x822EBC50 }
+s20 = { tu2 = 0x823B4498, stock = 0x823B4618 }
+s21 = { tu2 = 0x8269DAEC, stock = 0x8269E984 }
+s22 = { tu2 = 0x834C7EE0, stock = 0x834A7EE0 }
+s23 = { tu2 = 0x833D5D58, stock = 0x833C5D38 }
+s24 = { tu2 = 0x833D5D60, stock = 0x833C5D40 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Black Shading Fix"
+    desc = "Solves most dynamic lighting artifacts caused by an issue with light environments and MSAA tiling."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x0
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x39600800
+
+    [[patch.be32]]
+        address = "s7"
+        value = 0x93E70000
+
+    [[patch.be32]]
+        address = "s8"
+        value = 0x93860000
+
+    [[patch.be32]]
+        address = "s9"
+        value = 0x3B400000
+
+    [[patch.be32]]
+        address = "s10"
+        value = 0x3AE00000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "HouseofTudor"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s11"
+        value = 0x4800
+
+    [[patch.be32]]
+        address = "s12"
+        value = 0xC01E0000
+
+[[patch]]
+    name = "HQ Post-Processing"
+    desc = "Fixes pixelated DOF double-vision and forces bloom with higher sample count."
+    author = "HouseofTudor"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s13"
+        value = 0xC0050000
+
+    [[patch.be32]]
+        address = "s14"
+        value = 0x39600003
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s15"
+        value = 0x39400000
+
+    [[patch.be32]]
+        address = "s16"
+        value = 0x39600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s17"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Bloom"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s18"
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Low-Resolution Depth of Field"
+    desc = "Only enable if you're experiencing a pixelated image when upscaling. Affects other post-processing which uses the same shader pipeline DoF does."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s19"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s20"
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable All Post-Processing"
+    desc = "Dramatically changes the overall look of the game. Only enable unless troubleshooting upscaling-related artifacts or if any post-processing is considered undesirable."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s21"
+        value = 0x4800
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s22"
+        value = 0x60000000
+
+[[patch]]
+    name = "Show Frametime"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s23"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s24"
+        value = 0x1

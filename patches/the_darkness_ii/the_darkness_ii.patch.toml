@@ -1,0 +1,34 @@
+title_name = "The Darkness II"
+title_ids = ["5454088D"]
+
+[builds]
+tu2 = { hash = "90A01D38E700C142" }
+stock = { hash = "A54DC06050AE77D4" }
+
+#media_id = [
+#    "3F84FB2D"  # Disc (USA, Europe): https://redump.info/disc/60610
+#    "7157E342"  # Disc (UK):          https://redump.info/disc/35949
+#]
+
+[symbols]
+s1 = { tu2 = 0x82CB68E3, stock = 0x82CB5B83 }
+s2 = { tu2 = 0x82F13D60, stock = 0x82F13670 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Increases vsync target to 60FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000

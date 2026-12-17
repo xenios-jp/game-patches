@@ -1,0 +1,91 @@
+title_name = "Batman: Arkham Origins"
+title_ids = ["57520828"]
+
+[builds]
+tu3 = { hash = "5CB34559646397C5" }
+tu4 = { hash = "290C224437F4B2EF" }
+stock = { hash = "781A52190A894062" }
+
+#media_id = [
+#    "1E1F12E7", # Disc 1 (USA, Europe): https://redump.info/disc/50852
+#    "7F06EB44"  # Disc 2 (USA, Europe): https://redump.info/disc/50853
+#]
+
+[symbols]
+s1 = { tu3 = 0x82A702F3, tu4 = 0x82A7956B, stock = 0x82A651BB }
+s2 = { tu3 = 0x82447950, tu4 = 0x82448878, stock = 0x82445C50 }
+s3 = { tu3 = 0x8242C407, tu4 = 0x8242D6CF, stock = 0x8242AD77 }
+s4 = { tu3 = 0x826B2518, tu4 = 0x826B4B78, stock = 0x826AFF18 }
+s5 = { tu3 = 0x826DC948, tu4 = 0x826DF228, stock = 0x826DA5E0 }
+s6 = { tu3 = 0x827AB048, tu4 = 0x827ADB90, stock = 0x827A93E8 }
+s7 = { tu3 = 0x821371B0, tu4 = 0x82136798, stock = 0x821365E0 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Debug Menu"
+    desc = "Activate with RB+Start."
+    author = "dron_3"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x0
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x39600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s7"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable MLAA (Morphological Anti-Aliasing)"
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be16]]
+        address = 0x8236EC6A
+        value = 0x0

@@ -1,0 +1,38 @@
+title_name = "Alien: Isolation"
+title_ids = ["5345085E"]
+
+[builds]
+tu2 = { hash = "0C54A2759704615D" }
+stock = { hash = "42B77D03F09244A3" }
+
+#media_id = [
+#    "6C4728D7", # Disc 1 (USA, Europe): https://redump.info/disc/39140
+#    "7D5B2F26"  # Disc 2 (USA, Europe): https://redump.info/disc/39141
+#]
+
+[symbols]
+s1 = { tu2 = 0x8272513B, stock = 0x827125E3 }
+s2 = { tu2 = 0x8200562C, stock = 0x82005218 }
+s3 = { tu2 = 0x82005648, stock = 0x82005234 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Increases vsync target to 60FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+[[patch]]
+    name = "Disable Lens Flares"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x60000000

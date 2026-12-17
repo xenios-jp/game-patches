@@ -1,0 +1,47 @@
+title_name = "Transformers: Fall of Cybertron"
+title_ids = ["4156089C"]
+
+[builds]
+tu1 = { hash = "BD692426D88575FB" }
+tu2 = { hash = "CD1E22093B0ACD1E" }
+stock = { hash = "71315618DA5F8510" }
+
+#media_id = "4243559D" # Disc (USA): https://redump.info/disc/41958
+
+[symbols]
+s1 = { tu1 = 0x82E7692B, tu2 = 0x82E773C3, stock = 0x82E76AAB }
+s2 = { tu1 = 0x82AB815C, tu2 = 0x82AB7F54, stock = 0x82AB7D7C }
+s3 = { tu1 = 0x827AA75C, tu2 = 0x827AB53C, stock = 0x827AAA2C }
+s4 = { tu1 = 0x82A7A9FC, tu2 = 0x82A79EEC, stock = 0x82A7A614 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README. Some interactibles softlock above 30FPS. Interact while moving, not while stationary."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010

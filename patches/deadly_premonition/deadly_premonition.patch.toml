@@ -1,0 +1,46 @@
+title_name = "Deadly Premonition"
+title_ids = ["494F07D4", "4D5607D1"]
+
+[builds]
+stock = { hash = "439D4F4A66F41F9B" }
+pal = { hash = "90ABEF31A341543A" }
+
+#media_id = "5E4E45E2" # Disc (USA): https://redump.info/disc/14704
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README."
+    author = "ehw"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x8252A27C
+        value = 0xFDA00090
+
+    [[patch.be32]]
+        address = 0x8252A2A4
+        value = 0x48000010
+
+    [[patch.be32]]
+        address = 0x8252A310
+        value = 0x39000001
+
+[[patch]]
+    name = "60 FPS"
+    desc = "Enables 60 FPS with correct game timing."
+    author = "ehw, Pixelplix93"
+    is_enabled = false
+    builds = ["pal"]
+
+    [[patch.be32]]
+        address = 0x82522654
+        value = 0xFDA00090
+
+    [[patch.be32]]
+        address = 0x8252267C
+        value = 0x48000010
+
+    [[patch.be32]]
+        address = 0x825226E8
+        value = 0x39000001

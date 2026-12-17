@@ -1,0 +1,160 @@
+title_name = "Batman: Arkham City"
+title_ids = ["57520802"]
+
+#media_id = [
+#    "5D278B66", # Disc 1 (USA, Europe): https://redump.info/disc/50850
+#    "69B8A24F"  # Disc 2 (USA, Europe): https://redump.info/disc/50851
+#]
+
+[builds]
+tu6 = { hash = "DF9C269BB979E4A2" }
+stock = { hash = "74ED6FBB15218B9E" }
+
+#media_id = "7ACAB0B0" # Disc (World): https://redump.info/disc/50716
+
+
+[builds.goty]
+hashes = [
+    "BD0E0E99E84F554B" # Disc 1, default.xex
+#    "A2E1B657B4B6F71E" # Disc 2, default.xex
+]
+
+[symbols]
+s1 = { tu6 = 0x8244E9E4, stock = 0x8244E46C }
+s2 = { tu6 = 0x82436500, stock = 0x82435E20 }
+s3 = { tu6 = 0x8270D7E0, stock = 0x8270D308 }
+s4 = { tu6 = 0x827EA8C0, stock = 0x827EA770 }
+s5 = { tu6 = 0x8273CB80, stock = 0x8273CA60 }
+s6 = { tu6 = 0x82090621, stock = 0x8208FD21 }
+
+
+[[patch]]
+    builds = ["tu6", "stock"]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x8224F803
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+[[patch]]
+    builds = ["tu6", "stock"]
+    name = "Debug Menu"
+    desc = "Activate with RB+Start."
+    author = "dron_3"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x38600000
+
+[[patch]]
+    builds = ["tu6", "stock"]
+    name = "Disable Lens Flares"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    builds = ["tu6", "stock"]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010
+
+[[patch]]
+    builds = ["tu6", "stock"]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x39600000
+
+[[patch]]
+    builds = ["tu6", "stock"]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x60000000
+
+[[patch]]
+    builds = ["goty"]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8244f594
+        value = 0x60000000
+    [[patch.be8]]
+        address = 0x8224f803
+        value = 0x01 # 0x00=unlimited; 0x01=60FPS; 0x02=30FPS
+
+[[patch]]
+    builds = ["goty"]
+    name = "Disable Lens Flares"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8270e550
+        value = 0x39400000
+
+[[patch]]
+    builds = ["goty"]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x827eb480
+        value = 0x38a00010
+
+[[patch]]
+    builds = ["goty"]
+    name = "Debug Menu"
+    desc = "Activate with RB+Start."
+    author = "dron_3" # https://dron-3.blogspot.com/2020/11/batman-arkham-series-xbox-360-debug-menu.html
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x824370b8
+        value = 0x38600000
+
+[[patch]]
+    builds = ["goty"]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8273d9f8
+        value = 0x39600000
+
+[[patch]]
+    builds = ["goty"]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x820906f1
+        value = 0x60000000

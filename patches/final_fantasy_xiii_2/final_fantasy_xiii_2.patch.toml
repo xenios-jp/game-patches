@@ -1,0 +1,40 @@
+title_name = "Final Fantasy XIII-2"
+title_ids = ["53510806", "53518810"]
+
+[builds]
+stock = { hash = "0DAAEDF276921971" }
+id53518810 = { hash = "BA444FA06332074C" }
+
+#media_id = "7803DADA" # Disc (USA): https://redump.info/disc/43233
+
+[symbols]
+s1 = { stock = 0x82855494, id53518810 = 0x8285FCEC }
+s2 = { stock = 0x828554C8, id53518810 = 0x8285FD20 }
+
+[[patch]]
+    name = "60 FPS"
+    author = "illusion"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x39600001
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x39400001
+
+[[patch]]
+    name = "Debug Mode"
+    desc = "        Use controller 2 to open and navigate menus. Fonts will be black. Requires custom font built for the xenon version.\n        Can be found in ../data/ffxiii-fonts\n        (https://github.com/xenia-canary/game-patches/tree/main/data/FFXIII-font/)\n        Font goes into path below:\n        82247cf0 addi param_1=>s_sys/debug/...   = \"sys/debug/DebugFontTextureDDS\"\n        From fdsa, has font build scripts but I couldn't get them working in the xenon version.\n        TODO(illusion): Find a place to make cave to write custom playmode from stw at 82251fa4\n        I think only the first line is needed.\n        bne on 8225205c allows the menu to be opened.\n        nop should boot into debug playmode.\n        lVar5 = FUN_82253798(lVar5,\"alpha\");\n        (iVar1 + 0x2e4) = 2;\n        lVar5 = FUN_82253798(lVar5,\"beta\");\n        (iVar1 + 0x2e4) = 3;\n        lVar5 = FUN_82253798(lVar5,\"tgs\");\n        (iVar1 + 0x2e4) = 4;\n        lVar5 = FUN_82253798(lVar5,\"e3\");\n        (iVar1 + 0x2e4) = 5;\n        lVar5 = FUN_82253798(lVar5,\"debug\");\n        (iVar1 + 0x2e4) = 0;\n        lVar5 = FUN_82253798(lVar5,\"release\");\n        (iVar1 + 0x2e4) = 1; // default\n    "
+    author = "fdsa, illusion"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = 0x8225205C
+        value = 0x40
+
+    [[patch.be8]]
+        address = 0x82251D6C
+        value = 0x40

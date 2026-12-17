@@ -1,0 +1,58 @@
+title_name = "Iron Brigade"
+title_ids = ["58410A95"]
+
+[builds]
+tu6 = { hash = "CF37AF559A37B77C" }
+stock = { hash = "3DD6AB3FBD285A9B" }
+
+#media_id = "4836A4E6" # XBLA: 878AB257730B01956E00D0668E4DB846EF53039458
+
+[symbols]
+s1 = { tu6 = 0x8264D093, stock = 0x82646A83 }
+s2 = { tu6 = 0x82077F0C, stock = 0x82077DFC }
+s3 = { tu6 = 0x82B618B0, stock = 0x82B517F8 }
+s4 = { tu6 = 0x823709CC, stock = 0x8236C8FC }
+s5 = { tu6 = 0x823DF48A, stock = 0x823DBD22 }
+s6 = { tu6 = 0x823DF48E, stock = 0x823DBD26 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "Subtitles in prerendered cutscenes end prematurely."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be16]]
+        address = "s2"
+        value = 0x4270
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x3C888889
+
+[[patch]]
+    name = "Disable Anti Aliasing"
+    desc = "Improves overall sharpness at the cost of increased aliasing."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x60000000
+
+[[patch]]
+    name = "960x540 Resolution"
+    desc = "Original resolution is 1280x646."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s5"
+        value = 0x3C0
+
+    [[patch.be16]]
+        address = "s6"
+        value = 0x21C

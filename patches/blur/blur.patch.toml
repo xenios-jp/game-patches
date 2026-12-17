@@ -1,0 +1,58 @@
+title_name = "Blur"
+title_ids = ["41560845"]
+
+[builds]
+tu2 = { hash = "A9C00C97C7BFE65F" }
+stock = { hash = "47FCF886E8A8AFE8" }
+
+#media_id = "01C784D3" # Disc (USA, Europe): https://redump.info/disc/13442
+
+[symbols]
+s1 = { tu2 = 0x82254447, stock = 0x822544C7 }
+s2 = { tu2 = 0x82AB1D1F, stock = 0x82AAD85F }
+s3 = { tu2 = 0x82AB2BCF, stock = 0x82AAE70F }
+s4 = { tu2 = 0x8207A8FE, stock = 0x8207A6C6 }
+s5 = { tu2 = 0x8207A91A, stock = 0x8207A6E2 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Increases vsync target to 60FPS. Game speed tied to FPS above 60 FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+[[patch]]
+    name = "HDR fix"
+    desc = "Readback_resolve alternative. Disables HDR luminance. It's recommended to increase in-game brigthness to offset darker image."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s2"
+        value = 0x0
+
+[[patch]]
+    name = "Disable HDR"
+    desc = "Readback_resolve alternative. Disables HDR completely and affects multiple post-processing effects relying on HDR. Dramatically changes the overall look of the game."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x0
+
+[[patch]]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s4"
+        value = 0x0
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x0

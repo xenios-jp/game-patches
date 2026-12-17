@@ -1,0 +1,1371 @@
+title_name = "Grand Theft Auto V"
+title_ids = ["545408A7"]
+
+#media_id = "79E465C5" # Disc (World): https://redump.info/disc/37057
+
+#media_id = "79E465C5"
+
+#media_id = "79E465C5" # https://redump.info/disc/37057/
+
+[builds]
+disc = { hash = "C290B43AEEFA5166" } # default.xex, Disc 2 (Play), no title update
+tu10 = { hash = "3707521B52D05952" } # default.xex, TU10 Byrom Spoofed
+tu26 = { hash = "9CA9BEC3E4E5039A" } # default.xex
+tu27 = { hash = "A5A9398D2D412519" } # default.xex
+
+# Where the live size code (patches/grand_theft_auto_v/stubs.S) goes back to after each hook
+[symbols]
+grow_back = { disc = 0x8323F668 }
+record_back = { disc = 0x8323F684 }
+frame_back = { disc = 0x8251DBFC }
+world_back = { disc = 0x824ABDAC }
+
+# The live size code of Fill Screen, compiled from patches/grand_theft_auto_v/ (xenios/compiled.py)
+[code]
+live = { file = "live.code.toml", sources = ["stubs.S", "live.c"] }
+
+[scene]
+    camera = 8             # object to screen matrix
+    camera_columns = true
+    place = 0              # object to world matrix
+    place_columns = true
+    near = 0.5
+    cut_distance = 5
+
+# What the game copies of the picture as it draws it: the world's depth, the first part of its
+# surfaces, its light (the last copy before the glow is made), the glow, the world as a normal
+# screen shows it, and the finished picture with the HUD.
+[[picture]]
+    name = "depth"
+    from = "depth"
+[[picture]]
+    name = "surface"
+    from = "color0"
+[[picture]]
+    name = "quarter"
+    from = "color0"
+    divisor = 4
+[[picture]]
+    name = "light"
+    from = "color0"
+[[picture]]
+    name = "glow"
+    from = "color0"
+    divisor = 4
+[[picture]]
+    name = "toned"
+    from = "color0"
+[[picture]]
+    name = "final"
+    from = "color0"
+
+# HDR: the game keeps the light of its world up to 32 times white, sets an exposure, adds the
+# glow and draws it through a film curve that ends at white. This shows what is past that end
+# brighter than white, in the colour the game gives it and eased towards hdr_peak. The rest of
+# the picture, and the 2D over it, stays as it is.
+[[effect]]
+    name = "hdr"
+    hdr = "hdr_gain"
+    source = '''
+constexpr sampler v_hdr_linear_s(filter::linear, address::clamp_to_edge);
+constant float3 v_hdr_luma = float3(0.2126f, 0.7152f, 0.0722f);
+// The 10 bits of a 7e3 number: a 3 bit exponent and 7 bits after it.
+static inline float3 v_hdr_unpack(float3 coded) {
+  float3 c = round(coded * 1023.0f), e = floor(c / 128.0f), m = c / 128.0f - e;
+  return select((1.0f + m) * exp2(e - 3.0f), m * 0.25f, e < 0.5f);
+}
+// The light the film curve makes into y. curve: A, B, the white scale; ends: C B, D E, D F, E / F.
+static inline float v_hdr_unfilm(float y, float4 curve, float4 ends) {
+  float q = y / curve.z + ends.w;
+  float a = curve.x * (1.0f - q), b = ends.x - q * curve.y, c = ends.y - q * ends.z;
+  return (sqrt(max(b * b - 4.0f * a * c, 0.0f)) - b) / (2.0f * a);
+}
+static inline float3 v_hdr_glow(texture2d<float> glow, float2 at, float strength) {
+  return glow.sample(v_hdr_linear_s, at, level(0.0f)).rgb * strength * 0.25f;
+}
+
+// What the game multiplies its light with, found from what its curve made of it: the middle of
+// what 256 places in the picture say.
+kernel void v_hdr_find_exposure(texture2d<float> light [[texture(0)]], texture2d<float> glow [[texture(1)]],
+                                texture2d<float> toned [[texture(2)]],
+                                texture2d<float, access::write> out [[texture(3)]],
+                                constant Frame& frame [[buffer(0)]], uint2 at [[thread_position_in_grid]]) {
+  if (any(at != 0u)) return;
+  uint bins[64] = {};
+  float sums[64] = {};
+  uint count = 0;
+  for (uint i = 0; i < 256; ++i) {
+    float2 place = 0.2f + 0.6f * (float2(i & 15u, i >> 4) + 0.5f) / 16.0f;
+    uint2 p = uint2(place * frame.size);
+    float y = dot(pow(toned.read(p).rgb, 1.0f / v_grade.x), v_hdr_luma);
+    float l = dot(v_hdr_unpack(light.read(p).rgb), v_hdr_luma);
+    if (y < 0.01f || y > 0.9f || l < 0.004f) continue;
+    float x = v_hdr_unfilm(y, v_curve, v_ends) - dot(v_hdr_glow(glow, place, v_glow.y), v_hdr_luma);
+    if (x <= 0.0f) continue;
+    float stops = log2(x / l);
+    int bin = clamp(int((stops + 8.0f) * 4.0f), 0, 63);
+    ++bins[bin];
+    sums[bin] += stops;
+    ++count;
+  }
+  uint seen = 0;
+  float found = -100.0f;
+  for (uint i = 0; i < 64 && count >= 8; ++i) {
+    seen += bins[i];
+    if (seen * 2 >= count) {
+      found = sums[i] / float(bins[i]);
+      break;
+    }
+  }
+  out.write(float4(found, 0.0f, 0.0f, 0.0f), at);
+}
+
+// The world as a normal screen shows it, and its light in parts of the light that is white.
+kernel void v_hdr_keep(texture2d<float> light [[texture(0)]], texture2d<float> glow [[texture(1)]],
+                       texture2d<float> toned [[texture(2)]], texture2d<float> exposure [[texture(3)]],
+                       texture2d<float, access::write> out [[texture(4)]],
+                       constant Frame& frame [[buffer(0)]], uint2 at [[thread_position_in_grid]]) {
+  if (any(at >= uint2(out.get_width(), out.get_height()))) return;
+  float stops = exposure.read(uint2(0)).r, most = 0.0f;
+  if (stops > -50.0f) {
+    float2 place = (float2(at) + 0.5f) / frame.size;
+    float3 x = v_hdr_unpack(light.read(at).rgb) * exp2(stops) + v_hdr_glow(glow, place, v_glow.y);
+    most = max(max(x.r, x.g), x.b) / v_hdr_unfilm(1.0f, v_curve, v_ends);
+  }
+  out.write(float4(toned.read(at).rgb, most), at);
+}
+
+static inline float3 v_hdr_coded(texture2d<float> ramp, float3 front) {
+  uint3 i = uint3(saturate(front) * 1023.0f + 0.5f);
+  return float3(ramp.read(uint2(i.r, 0)).r, ramp.read(uint2(i.g, 0)).g, ramp.read(uint2(i.b, 0)).b);
+}
+static inline float3 v_hdr_linear(float3 coded) {
+  return select(pow((coded + 0.055f) / 1.055f, 2.4f), coded / 12.92f, coded <= 0.04045f);
+}
+
+kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finished [[texture(1)]],
+                  texture2d<float> ramp [[texture(2)]], texture2d<half, access::write> out [[texture(3)]],
+                  constant Frame& frame [[buffer(0)]], uint2 at [[thread_position_in_grid]]) {
+  if (any(at >= uint2(out.get_width(), out.get_height()))) return;
+  float3 f = finished.read(at).rgb;
+  float3 coded = v_hdr_coded(ramp, f);
+  half guide = half(dot(coded, v_hdr_luma));
+  float4 w = world.read(at);
+  if (w.a <= 1.0f) {
+    out.write(half4(0.0h, 0.0h, 0.0h, guide), at);
+    return;
+  }
+  // How much of the world the 2D lets through.
+  float3 q = (f + 0.01f) / (w.rgb + 0.01f);
+  float through = saturate(min(q.r, min(q.g, q.b)));
+  float added = max(max(f.r - w.r, f.g - w.g), f.b - w.b);
+  through *= 1.0f - smoothstep(0.02f, 0.08f, added);
+  through = through > 0.95f ? 1.0f : through;
+  // The colour as the game shows it: kept as it gets brighter.
+  float3 shown = v_hdr_linear(coded);
+  float brightest = max(max(shown.r, shown.g), max(shown.b, 1.0e-5f));
+  // Past white, hdr_stretch times as many stops as the light has past it, eased towards hdr_peak.
+  float e = pow(w.a, hdr_stretch), top = pow(16.0f, hdr_stretch) - 1.0f;
+  float room = hdr_peak - 1.0f, over = e - 1.0f;
+  e = 1.0f + min(over * (1.0f + over * room / (top * top)) / (1.0f + over / room), room);
+  float3 target = shown / brightest * max(e, brightest);
+  out.write(half4(half3(log2((target + hdr_offset) / (shown + hdr_offset)) * through), guide), at);
+}
+'''
+    [effect.values]
+        hdr_peak = 8.0        # times white, at most; the app fits it to the screen
+        hdr_stretch = 1.5     # past white: how much further, in stops
+        hdr_offset = 0.015625
+    [effect.pixel_constants]  # of the game's last step
+        v_glow = 135
+        v_curve = 136
+        v_ends = 137
+        v_grade = 186
+    [[effect.texture]]
+        name = "hdr_exposure"
+        format = "r32f"
+        scale = 0.0001
+    [[effect.texture]]
+        name = "hdr_world"
+        format = "rgba16f"
+    [[effect.texture]]
+        name = "hdr_gain"
+        format = "rgba16f"
+    [[effect.step]]
+        at = "before toned"
+        run = "v_hdr_find_exposure"
+        read = ["light", "glow", "color0"]
+        write = ["hdr_exposure"]
+    [[effect.step]]
+        at = "before toned"
+        run = "v_hdr_keep"
+        read = ["light", "glow", "color0", "hdr_exposure"]
+        write = ["hdr_world"]
+    [[effect.step]]
+        at = "after final"
+        run = "v_hdr"
+        read = ["hdr_world", "final", "ramp"]
+        write = ["hdr_gain"]
+
+[[patch]]
+    builds = ["tu10"]
+    name = "60 FPS"
+    author = "illusion, backported to TU10 by Byrom"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x820917f0
+        value = 0x3c000000
+
+[[patch]]
+    builds = ["tu10"]
+    name = "Skip Intro"
+    author = "illusion"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x822a63a4
+        value = 0x39600001
+    [[patch.be32]]
+        address = 0x822b971c
+        value = 0x39600000
+
+[[patch]]
+    builds = ["tu26"]
+    name = "GTA IV Wanted System"
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x82519333 # PC pattern provided by ghostie, used to find it on 360
+        value = 0x01 # Enables the GTA IV-like cop search radius (stay out of it to lose your wanted level)
+    [[patch.be8]]
+        address = 0x82519337 # Same as above
+        value = 0x00 # Disables the ability to lose your wanted level by hiding
+    [[patch.be8]]
+        address = 0x8254ce37
+        value = 0x00 # Disables the search cone for the cop blips
+    [[patch.be32]]
+        address = 0x8229d7a8
+        value = 0x4e800020 # Disable the wanted flash on the minimap as the GTA IV-like system has its own one
+    [[patch.be32]]
+        address = 0x8229583c
+        value = 0x60000000 # Disable the player minimap icon color change when not in sight
+    [[patch.be32]]
+        address = 0x822bc428
+        value = 0x4955aa50 # Workaround to not display the weird (possibly debug?) last seen arrow while the wanted circle is active
+    [[patch.be32]]
+        address = 0x83816e78
+        value = 0x3d608390
+    [[patch.be32]]
+        address = 0x83816e7c
+        value = 0x816b1164
+    [[patch.be32]]
+        address = 0x83816e80
+        value = 0x2b0b0000
+    [[patch.be32]]
+        address = 0x83816e84
+        value = 0x409a0018
+    [[patch.be32]]
+        address = 0x83816e88
+        value = 0x7ec4b378
+    [[patch.be32]]
+        address = 0x83816e8c
+        value = 0x4aaa55a0
+    [[patch.be32]]
+        address = 0x83816e9c
+        value = 0x4aaa559c # End of workaround
+
+[[patch]]
+    builds = ["tu26"]
+    name = "Disable Minimap Zoom"
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x8227e163
+        value = 0x01
+    [[patch.be8]]
+        address = 0x8228a37b
+        value = 0x01
+
+[[patch]]
+    builds = ["tu26"]
+    name = "Disable Snow/Raindrops"
+    author = "Tervel"
+    desc = "Avoid the vertex explosions that occur when snowing/raining"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x83178f18
+        value = 0x60000000
+
+[[patch]]
+    builds = ["tu26"]
+    name = "Disable Sunflare"
+    author = "Tervel"
+    desc = "Workaround that allows you to leave the occlusion query count untouched"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82f3b52c
+        value = 0x60000000
+
+[[patch]]
+    builds = ["tu26"]
+    name = "Disable Ocean Waves"
+    author = "Tervel"
+    desc = "Avoid the incorrect wave detection without readback resolve"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x827293b4
+        value = 0x60000000
+
+[[patch]]
+    builds = ["tu26"]
+    name = "Aspect Ratio"
+    author = "Clippy95"
+    is_enabled = false
+
+    [[patch.f32]]
+        address = 0x82003a4c
+        value = 2.38888888889
+
+[[patch]]
+    builds = ["tu26"]
+    name = "FPS Uncap"
+    desc = "Removes all of the FPS caps in the game, including the audio engine cap."
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x825a2d5c
+        value = 0x60000000
+    [[patch.be32]]
+        address = 0x824881c8
+        value = 0x60000000
+    [[patch.be32]]
+        address = 0x8248ea8c
+        value = 0x60000000
+    [[patch.be32]]
+        address = 0x831d8588
+        value = 0x409a0028
+    [[patch.be8]]
+        address = 0x8391d9d7
+        value = 0x00 # 0x01 for 60 FPS, 0x02 for 30 (default)
+
+[[patch]]
+    builds = ["tu26"]
+    name = "Skip Intro Logos"
+    author = "illusion"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x822f30a0
+        value = 0x38600000
+
+[[patch]]
+    builds = ["tu26"]
+    name = "60 FPS"
+    author = "illusion"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8208efa4
+        value = 0x3c000000
+
+[[patch]]
+    builds = ["tu27"]
+    name = "GTA IV Wanted System"
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x8251901b # PC pattern provided by ghostie, used to find it on 360
+        value = 0x01 # Enables the GTA IV-like cop search radius (stay out of it to lose your wanted level)
+    [[patch.be8]]
+        address = 0x8251901f # Same as above
+        value = 0x00 # Disables the ability to lose your wanted level by hiding
+    [[patch.be8]]
+        address = 0x8254ca17
+        value = 0x00 # Disables the search cone for the cop blips
+    [[patch.be32]]
+        address = 0x8229d338
+        value = 0x4e800020 # Disable the wanted flash on the minimap as the GTA IV-like system has its own one
+    [[patch.be32]]
+        address = 0x82295394
+        value = 0x60000000 # Disable the player minimap icon color change when not in sight
+    [[patch.be32]]
+        address = 0x822bbfa0
+        value = 0x4955f7dc # Workaround to not display the weird (possibly debug?) last seen arrow while the wanted circle is active
+    [[patch.be32]]
+        address = 0x8381b77c
+        value = 0x3d608390
+    [[patch.be32]]
+        address = 0x8381b780
+        value = 0x816b1164
+    [[patch.be32]]
+        address = 0x8381b784
+        value = 0x2b0b0000
+    [[patch.be32]]
+        address = 0x8381b788
+        value = 0x409a0020
+    [[patch.be32]]
+        address = 0x8381b78c
+        value = 0x7ec4b378
+    [[patch.be32]]
+        address = 0x8381b790
+        value = 0x4aaa0814
+    [[patch.be32]]
+        address = 0x8381b7a8
+        value = 0x4aaa0808 # End of workaround
+
+[[patch]]
+    builds = ["tu27"]
+    name = "Disable Minimap Zoom"
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x8227dd3b
+        value = 0x01
+    [[patch.be8]]
+        address = 0x8228a013
+        value = 0x01
+
+[[patch]]
+    builds = ["tu27"]
+    name = "Disable Snow/Raindrops"
+    author = "Tervel"
+    desc = "Avoid the vertex explosions that occur when snowing/raining"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x83179530
+        value = 0x60000000
+
+[[patch]]
+    builds = ["tu27"]
+    name = "Disable Sunflare"
+    author = "Tervel"
+    desc = "Workaround that allows you to leave the occlusion query count untouched"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82f3b164
+        value = 0x60000000
+
+[[patch]]
+    builds = ["tu27"]
+    name = "Disable Ocean Waves"
+    author = "Tervel"
+    desc = "Avoid the incorrect wave detection without readback resolve"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82729474
+        value = 0x60000000
+
+[[patch]]
+    builds = ["tu27"]
+    name = "Aspect Ratio"
+    author = "Clippy95"
+    is_enabled = false
+
+    [[patch.f32]]
+        address = 0x82003a4c
+        value = 2.38888888889
+
+[[patch]]
+    builds = ["tu27"]
+    name = "FPS Uncap"
+    desc = "Removes all of the FPS caps in the game, including the audio engine cap."
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x825a28dc
+        value = 0x60000000
+    [[patch.be32]]
+        address = 0x824881f0
+        value = 0x60000000
+    [[patch.be32]]
+        address = 0x8248eab4
+        value = 0x60000000
+    [[patch.be32]]
+        address = 0x831d8ab0
+        value = 0x409a0028
+    [[patch.be8]]
+        address = 0x8391d9d7
+        value = 0x00 # 0x01 for 60 FPS, 0x02 for 30 (default)
+
+[[patch]]
+    builds = ["tu27"]
+    # This patch requires a build of Xenia Canary that supports writable_code_segments, and having it enabled in the config.
+    # Commit 4ecd1bf or later.
+    name = "Loads 545408A7.xex"
+    author = "Adrian"
+    is_enabled = false
+
+    [[patch.string]]
+        address = 0x82036844
+        value = "game:\\545408A7.xex"
+
+    [[patch.array]]
+        address = 0x8378d770
+        value = "0x3d6082036163684448001ff9"  # LoadLibraryA("game:\\545408A7.xex");
+
+[[patch]]
+    builds = ["tu27"]
+    name = "Skip Intro Logos"
+    author = "illusion"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x822f2d30
+        value = 0x38600000
+
+[[patch]]
+    name = "Fill Screen"
+    edram = "extended"
+    code = "live"
+    metalfx = true
+    size_request = 0x83cd8000
+    desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. With the larger EDRAM the game draws 1600x896 instead of 1280x720. Turns on by itself."
+    author = "xenios-jp"
+    is_enabled = false
+    builds = ["disc"]
+    aspect_auto = true
+    aspect_min = 0.45
+    aspect_max = 2.4
+
+    # The game's own wide screen ratio: cameras and the HUD's layout
+    [[patch.f32]]
+        address = 0x82000ec8
+        value = 1.7777778
+        aspect_side = "fit"
+        aspect = "ratio"
+        expect = 0x3FE38E39
+
+    # Narrower than 1.25 the world shows more above and below instead of less at the sides
+    [[patch.f32]]
+        address = 0x83768800
+        value = 0.703125  # tan(fov / 2) x this
+        aspect_side = "fit"
+        aspect = "inverse"
+        aspect_hi = 1.25
+        expect = 0x00000000
+    [[patch.asm]]
+        at = 0x83768810
+        expect = "zeros"
+        code = '''
+                frsp    f12, f1                   # cameras of the screen's ratio only
+                lis     r11, 0x8200
+                lfs     f0, 0xec8(r11)
+                fcmpu   cr6, f31, f0
+                bne     cr6, l1
+                lis     r11, 0x8377
+                lfs     f0, -0x7800(r11)
+                fmuls   f12, f12, f0
+        l1:     blr
+        '''
+    [[patch.asm]]
+        at = 0x8233d124
+        expect = "frsp f12, f1"
+        code = '''
+                bl      0x83768810
+        '''
+
+    # Screen movies (loading art, HUD) take the live shape at every draw, not only when they load
+    [[patch.asm]]
+        at = 0x823088f8
+        expect = "beq cr6, 0x82308A98"
+        code = '''
+                nop
+        '''
+
+    # Screen movies (HUD, menus, radar) get the centred 16:9 part of their area, with square pixels, so none is stretched
+    [[patch.f32]]
+        address = 0x83768804
+        value = 1.0
+        expect = 0x00000000
+    [[patch.f32]]
+        address = 0x83768808
+        value = 0.5
+        expect = 0x00000000
+    [[patch.asm]]
+        at = 0x83768840
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                stwu    r1, -0x60(r1)
+                stw     r12, 0x40(r1)
+                bl      0x836233C0
+                lfs     f13, 0x6c(r31)
+                lis     r11, 0x8377
+                lfs     f12, -0x77fc(r11)
+                lfs     f7, -0x77f8(r11)
+                fmr     f6, f12
+                fmr     f5, f12
+                mr      r9, r31
+                lwz     r11, 0x44(r31)
+                cmpwi   cr6, r11, 0x2d0
+                ble     cr6, l1
+                lwz     r10, 0x40(r9)
+                extsw   r10, r10
+                std     r10, 0x48(r1)
+                lfd     f10, 0x48(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                lwz     r10, 0x44(r9)
+                extsw   r10, r10
+                std     r10, 0x48(r1)
+                lfd     f9, 0x48(r1)
+                fcfid   f9, f9
+                frsp    f9, f9
+                li      r10, 0x2d0
+                std     r10, 0x48(r1)
+                lfd     f6, 0x48(r1)
+                fcfid   f6, f6
+                frsp    f6, f6
+                li      r10, 0x500
+                std     r10, 0x48(r1)
+                lfd     f5, 0x48(r1)
+                fcfid   f5, f5
+                frsp    f5, f5
+                fdivs   f6, f6, f9
+                fmuls   f10, f10, f6
+                fdivs   f5, f5, f10
+        l1:     fcmpu   cr6, f13, f12
+                beq     cr6, l5
+                bgt     cr6, l2
+                fmr     f11, f13
+                addi    r9, r31, 4
+                fdivs   f6, f6, f13
+                b       l3
+        l2:     fdivs   f11, f12, f13
+        l3:     mr      r8, r9
+                mr      r9, r31
+                lis     r11, 0x8379
+                lfs     f0, -0x71e0(r11)
+                fcmpu   cr6, f0, f7
+                bgt     cr6, l4
+                lwz     r10, 0x40(r9)
+                extsw   r10, r10
+                std     r10, 0x48(r1)
+                lfd     f10, 0x48(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                lwz     r10, 0x50(r9)
+                extsw   r10, r10
+                std     r10, 0x48(r1)
+                lfd     f9, 0x48(r1)
+                fcfid   f9, f9
+                frsp    f9, f9
+                lfs     f0, -0x71e0(r11)
+                fmuls   f10, f10, f0
+                fsubs   f10, f10, f9
+                fabs    f10, f10
+                fcmpu   cr6, f10, f12
+                bgt     cr6, l4
+                lwz     r10, 0x44(r9)
+                extsw   r10, r10
+                std     r10, 0x48(r1)
+                lfd     f10, 0x48(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                lwz     r10, 0x54(r9)
+                extsw   r10, r10
+                std     r10, 0x48(r1)
+                lfd     f9, 0x48(r1)
+                fcfid   f9, f9
+                frsp    f9, f9
+                lfs     f0, -0x71dc(r11)
+                fmuls   f10, f10, f0
+                fsubs   f10, f10, f9
+                fabs    f10, f10
+                fcmpu   cr6, f10, f12
+                bgt     cr6, l4
+                b       l5
+        l4:     mr      r9, r8
+                lwz     r10, 0x40(r9)
+                extsw   r10, r10
+                std     r10, 0x48(r1)
+                lfd     f10, 0x48(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                lwz     r10, 0x48(r9)
+                extsw   r10, r10
+                std     r10, 0x48(r1)
+                lfd     f9, 0x48(r1)
+                fcfid   f9, f9
+                frsp    f9, f9
+                lwz     r10, 0x50(r9)
+                extsw   r10, r10
+                std     r10, 0x48(r1)
+                lfd     f8, 0x48(r1)
+                fcfid   f8, f8
+                frsp    f8, f8
+                fmuls   f10, f10, f7
+                fsubs   f9, f9, f10
+                fmuls   f9, f9, f11
+                fadds   f9, f9, f10
+                fmuls   f8, f8, f11
+                fadds   f9, f9, f7
+                fctiwz  f9, f9
+                stfd    f9, 0x48(r1)
+                lwz     r10, 0x4c(r1)
+                stw     r10, 0x48(r9)
+                fadds   f8, f8, f7
+                fctiwz  f8, f8
+                stfd    f8, 0x48(r1)
+                lwz     r10, 0x4c(r1)
+                stw     r10, 0x50(r9)
+        l5:     lfs     f0, 0x68(r31)
+                fmuls   f0, f0, f6
+                stfs    f0, 0x68(r31)
+                fmuls   f13, f13, f5
+                stfs    f13, 0x6c(r31)
+                lwz     r12, 0x40(r1)
+                addi    r1, r1, 0x60
+                mtlr    r12
+                blr
+        '''
+    [[patch.asm]]
+        at = 0x822b2344
+        expect = "bl 0x836233C0"
+        code = '''
+                bl      0x83768840
+        '''
+
+    # Menu movies lay themselves out in 1280x720 units whatever the picture's size
+    [[patch.asm]]
+        at = 0x825c6c5c
+        expect = "lwz r11, 0x4e60(r7)"
+        code = '''
+                li      r11, 0x500                # li r11,1280
+        '''
+    [[patch.asm]]
+        at = 0x825c6c7c
+        expect = "lwz r11, -0x7a30(r5)"
+        code = '''
+                li      r11, 0x2d0                # li r11,720
+        '''
+    [[patch.asm]]
+        at = 0x825bd33c
+        expect = "lwz r3, 0x4e60(r11)"
+        code = '''
+                li      r3, 0x500                 # li r3,1280
+        '''
+    [[patch.asm]]
+        at = 0x825bd348
+        expect = "lwz r3, -0x7a30(r10)"
+        code = '''
+                li      r3, 0x2d0                 # li r3,720
+        '''
+    [[patch.asm]]
+        at = 0x825bd82c
+        expect = "lwz r3, 0x4e60(r11)"
+        code = '''
+                li      r3, 0x500                 # li r3,1280
+        '''
+    [[patch.asm]]
+        at = 0x825bd838
+        expect = "lwz r3, -0x7a30(r10)"
+        code = '''
+                li      r3, 0x2d0                 # li r3,720
+        '''
+    [[patch.asm]]
+        at = 0x825ef738
+        expect = "lwz r3, 0x4e60(r11)"
+        code = '''
+                li      r3, 0x500                 # li r3,1280
+        '''
+    [[patch.asm]]
+        at = 0x825ef744
+        expect = "lwz r3, -0x7a30(r10)"
+        code = '''
+                li      r3, 0x2d0                 # li r3,720
+        '''
+
+    # The HUD's layout is made for 16:9 once, as the game loads it. The places above fit it to the shape at hand: the launch shape in it too would narrow the radar and the messages twice
+    [[patch.asm]]
+        at = 0x83768c00
+        expect = "zeros"
+        code = '''
+                lis     r3, 0x8377
+                addi    r3, r3, -0x7808
+                blr
+        '''
+    [[patch.be32]]
+        address = 0x82584e48
+        value = 0x491e3db9  # messages: ratio 16:9
+        expect = 0x4BCC0589
+    [[patch.asm]]
+        at = 0x83768ca0
+        expect = "zeros"
+        code = '''
+                lis     r11, 0x8200
+                lfs     f0, 0xfe0(r11)
+                lis     r12, 0x8377
+                lfs     f13, -0x77f4(r12)
+                fdivs   f0, f0, f13
+                lfs     f12, 0(r4)
+                fmuls   f12, f12, f0
+                stfs    f12, 0(r4)
+                lfs     f12, 0(r5)
+                fmuls   f12, f12, f0
+                stfs    f12, 0(r5)
+                blr
+        '''
+    [[patch.be32]]
+        address = 0x82587130
+        value = 0x491e1b71  # radar: 4:3 / 16:9
+        expect = 0x4BFF4949
+
+    # The logos at the start: the centred 16:9 part of the screen
+    [[patch.asm]]
+        at = 0x83768c10
+        expect = "zeros"
+        code = '''
+                lis     r12, 0x8377
+                lfs     f0, -0x77f8(r12)
+                lfs     f13, -0x77f4(r12)
+                lis     r11, 0x8200
+                lfs     f12, 0xec8(r11)
+                fcmpu   cr6, f12, f13
+                beq     cr6, l2
+                bgt     cr6, l1
+                fdivs   f12, f12, f13
+                lfs     f11, 0x64(r1)
+                lfs     f10, 0x6c(r1)
+                fadds   f9, f11, f10
+                fmuls   f9, f9, f0
+                fsubs   f11, f11, f9
+                fmuls   f11, f11, f12
+                fadds   f11, f11, f9
+                stfs    f11, 0x64(r1)
+                stfs    f11, 0x74(r1)
+                fsubs   f10, f10, f9
+                fmuls   f10, f10, f12
+                fadds   f10, f10, f9
+                stfs    f10, 0x6c(r1)
+                stfs    f10, 0x7c(r1)
+                b       l2
+        l1:     fdivs   f12, f13, f12
+                lfs     f10, 0x60(r1)
+                fmuls   f9, f10, f0
+                fmuls   f12, f12, f9
+                fsubs   f11, f9, f12
+                fadds   f10, f9, f12
+                stfs    f11, 0x70(r1)
+                stfs    f11, 0x78(r1)
+                stfs    f10, 0x60(r1)
+                stfs    f10, 0x68(r1)
+        l2:     b       0x830DB4A8
+        '''
+    [[patch.asm]]
+        at = 0x8258c380
+        expect = "bl 0x830DB4A8"
+        code = '''
+                bl      0x83768C10
+        '''
+
+    # The radar: the game copies its place for the drawing side once a frame (83788E00: position +18, size +20, clipping position +28, size +30). The copy moves into the centred 16:9 part, so map, plate, markers and the radar's movies agree. Not for a map as wide as the screen (pause menu)
+    [[patch.f32]]
+        address = 0x8376880c
+        value = 1.7777778
+        expect = 0x00000000
+    [[patch.asm]]
+        at = 0x83768a60
+        expect = "zeros"
+        code = '''
+                lfs     f5, 0x20(r31)
+                lis     r12, 0x8377
+                lfs     f7, -0x77f8(r12)
+                fcmpu   cr6, f5, f7
+                bgt     cr6, l3
+                lfs     f6, -0x77f4(r12)
+                lis     r12, 0x8200
+                lfs     f5, 0xec8(r12)
+                fcmpu   cr6, f5, f6
+                beq     cr6, l3
+                bgt     cr6, l1
+                fdivs   f6, f5, f6
+                addi    r9, r31, 4
+                b       l2
+        l1:     fdivs   f6, f6, f5
+                mr      r9, r31
+        l2:     lfs     f0, 0x18(r9)
+                fsubs   f0, f0, f7
+                fmuls   f0, f0, f6
+                fadds   f0, f0, f7
+                stfs    f0, 0x18(r9)
+                lfs     f0, 0x28(r9)
+                fsubs   f0, f0, f7
+                fmuls   f0, f0, f6
+                fadds   f0, f0, f7
+                stfs    f0, 0x28(r9)
+                lfs     f0, 0x20(r9)
+                fmuls   f0, f0, f6
+                stfs    f0, 0x20(r9)
+                lfs     f0, 0x30(r9)
+                fmuls   f0, f0, f6
+                stfs    f0, 0x30(r9)
+        l3:     clrlwi  r11, r30, 0x18            # clrlwi r11,r30,24
+                blr
+        '''
+    [[patch.asm]]
+        at = 0x825319c8
+        expect = "clrlwi r11, r30, 0x18"
+        code = '''
+                bl      0x83768A60
+        '''
+
+    # The screen's record (ratio, size) is worked out at every use, not only after the game's own video settings change: cameras, radar and pause menu follow the live shape
+    [[patch.asm]]
+        at = 0x822453ec
+        expect = "beqlr cr6"
+        code = '''
+                nop
+        '''
+    [[patch.f32]]
+        address = 0x837c231c
+        value = 1.7777778  # the copy made once at start
+        aspect_side = "fit"
+        aspect = "ratio"
+        expect = 0x3F800000
+
+    # With 40 MB of EDRAM the game draws 1600x896 instead of 1280x720. The G-buffer is drawn in two halves as in the stock game, which follow the size by themselves. A width has to be a multiple of 80, an EDRAM tile: the depth the game puts back misses a strip near the right edge otherwise
+    [[patch.be32]]
+        address = 0x8383bbd4
+        value = 0x00000640  # width
+        edram = "extended"
+        expect = 0x00000500
+    [[patch.be32]]
+        address = 0x8383bbd8
+        value = 0x00000380  # height
+        edram = "extended"
+        expect = 0x000002D0
+    [[patch.asm]]
+        at = 0x82043cf0
+        edram = "extended"
+        expect = "addic r9, r18, 0x3830"
+        code = '''
+                addic   r9, r22, 0x3030           # text: the device's width
+        '''
+    [[patch.asm]]
+        at = 0x82043cec
+        edram = "extended"
+        expect = "addic. r25, r18, 0x3000"
+        code = '''
+                addi    r1, r25, 0x3600           # text: its height
+        '''
+    [[patch.asm]]
+        at = 0x828fc7b0
+        edram = "extended"
+        expect = "lis r8, 0x39"
+        code = '''
+                lis     r8, 0x57                  # bytes of each full-size memory pool
+        '''
+    [[patch.asm]]
+        at = 0x828fc7bc
+        edram = "extended"
+        expect = "ori r31, r8, 0x8000"
+        code = '''
+                ori     r31, r8, 0x8000
+        '''
+    [[patch.asm]]
+        at = 0x828fca2c
+        edram = "extended"
+        expect = "lis r9, 0x73"
+        code = '''
+                lis     r9, 0xaf                  # the pool of two pictures
+        '''
+    [[patch.asm]]
+        at = 0x828fc720
+        edram = "extended"
+        expect = "lis r10, 0x1a"
+        code = '''
+                lis     r10, 0x2a                 # the pools of the half-size pictures, which the light tiles are sorted in, grow alike
+        '''
+    [[patch.asm]]
+        at = 0x828fc728
+        edram = "extended"
+        expect = "ori r9, r10, 0xdc00"
+        code = '''
+                ori     r9, r10, 0
+        '''
+    [[patch.asm]]
+        at = 0x828fc76c
+        edram = "extended"
+        expect = "lis r5, 0x32"
+        code = '''
+                lis     r5, 0x4e
+        '''
+    [[patch.asm]]
+        at = 0x836b1294
+        edram = "extended"
+        expect = "cmplwi cr6, r11, 0x800"
+        code = '''
+                cmplwi  cr6, r11, 0x1800          # Direct3D's EDRAM allocator may use all 6144 tiles of its map
+        '''
+    [[patch.asm]]
+        at = 0x836b12f4
+        edram = "extended"
+        expect = "rlwimi r3, r11, 0, 0, 0x13"
+        code = '''
+                rlwimi  r3, r11, 0, 0, 0x12       # 13 bits of an EDRAM base
+        '''
+    [[patch.asm]]
+        at = 0x82370b3c
+        edram = "extended"
+        expect = "clrlwi r10, r9, 0x14"
+        code = '''
+                clrlwi  r10, r9, 0x13             # 13 bits here too
+        '''
+    [[patch.asm]]
+        at = 0x82370be0
+        edram = "extended"
+        expect = "clrlwi r10, r9, 0x14"
+        code = '''
+                clrlwi  r10, r9, 0x13             # 13 bits here too
+        '''
+    # The picture's size changes while the game runs. Everything is made for the High size. After each shown frame the code below compares the size in use with the size wanted, which the app
+    # keeps current through size_request, and fits every picture-sized target to it in place, with the rectangles the lights are sorted in and the places the nearest depth is read from. The GPU finishes the last frame first. While the pause menu shows its kept picture of the world the change waits
+    [[patch.be32]]
+        address = 0x83cd8008
+        value = 0x00000640  # width wanted
+        edram = "extended"
+        value_medium = 1360
+        value_original = 1280
+        expect = 0x00000000
+    [[patch.be32]]
+        address = 0x83cd800c
+        value = 0x00000380  # height wanted
+        edram = "extended"
+        value_medium = 768
+        value_original = 720
+        expect = 0x00000000
+    [[patch.asm]]
+        at = 0x836c0f80
+        edram = "extended"
+        expect = "rlwimi r4, r6, 0x10, 0, 0xf"
+        code = '''
+                li      r4, 0                     # li r4, 0: the video scaler shows the whole front buffer, not its size at the start
+        '''
+    [[patch.asm]]
+        at = 0x8323f664
+        expect = "addi r9, r1, 0x50"
+        code = '''
+                b       hook_grow                 # a new picture-sized target gets the memory of the High size
+        '''
+    [[patch.asm]]
+        at = 0x8323f680
+        expect = "mr r31, r3"
+        code = '''
+                b       hook_record               # the new target is kept in a list
+        '''
+    [[patch.asm]]
+        at = 0x824abda8
+        expect = "lis r11, 0x8396"
+        code = '''
+                b       hook_world                # the world is drawn in this frame
+        '''
+    [[patch.asm]]
+        at = 0x8251dbf8
+        expect = "addi r1, r1, 0x80"
+        code = '''
+                b       hook_frame                # after a frame was shown
+        '''
+
+[[patch]]
+    name = "16x anisotropic filtering"
+    desc = "Sharper ground and walls at a distance. The game asks for 16x wherever it uses anisotropic filtering."
+    author = "xenios-jp"
+    is_enabled = false
+    builds = ["disc"]
+
+    [[patch.asm]]
+        at = 0x836af630
+        expect = "addi r11, r4, 0x30"
+        code = '''
+                b       0x83768B40
+        '''
+
+    [[patch.asm]]
+        at = 0x83768b40
+        expect = "zeros"
+        code = '''
+                li      r5, 0x10
+                addi    r11, r4, 0x30
+                b       0x836AF634
+        '''
+
+[[patch]]
+    name = "Uncapped frame rate"
+    desc = "No frame rate limit, for screens above 60 Hz. The game keeps its speed, and loads in about half the time."
+    author = "xenios-jp"
+    is_enabled = true
+    builds = ["disc"]
+    refresh_cap = false
+
+    [[patch.be32]]
+        address = 0x837ca13c
+        value = 0x00000000
+        expect = 0x00000002
+
+    [[patch.asm]]
+        at = 0x829895ac
+        expect = "li r3, 2"
+        code = '''
+                li      r3, 0
+        '''
+
+    # The sound update waits up to a second for the next 16 ms of sound, which holds the game at 62.5 frames a second. This is the game's own way on once that wait has timed out
+    [[patch.asm]]
+        at = 0x83159280
+        expect = "bne cr6, 0x831592FC"
+        code = '''
+                b       0x831592FC
+        '''
+
+    # The game's clocks count whole milliseconds and drop the rest at every frame: 6% slow at 120 frames a second. The rest is kept for the next frame, in a number of each clock the game never uses
+    [[patch.asm]]
+        at = 0x83768e00
+        expect = "zeros"
+        code = '''
+                stfd    f0, -8(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2ee0(r12)
+                fsubs   f0, f8, f0
+                fctidz  f6, f0
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                stfd    f1, -0x10(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2ee0(r12)
+                fadds   f0, f0, f7
+                fctidz  f1, f0
+                fcfid   f1, f1
+                fsubs   f1, f0, f1
+                stfs    f1, -0x2ee0(r12)
+                fctiwz  f5, f0
+                lfd     f1, -0x10(r1)
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2e6c(r12)
+                fsubs   f0, f11, f0
+                fctidz  f8, f0
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                stfd    f1, -0x10(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2e6c(r12)
+                fadds   f0, f0, f10
+                fctidz  f1, f0
+                fcfid   f1, f1
+                fsubs   f1, f0, f1
+                stfs    f1, -0x2e6c(r12)
+                fctiwz  f7, f0
+                lfd     f1, -0x10(r1)
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2efc(r12)
+                fsubs   f0, f5, f0
+                fctidz  f3, f0
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                stfd    f1, -0x10(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2efc(r12)
+                fadds   f0, f0, f4
+                fctidz  f1, f0
+                fcfid   f1, f1
+                fsubs   f1, f0, f1
+                stfs    f1, -0x2efc(r12)
+                fctiwz  f2, f0
+                lfd     f1, -0x10(r1)
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2ea8(r12)
+                fsubs   f0, f10, f0
+                fctidz  f8, f0
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                stfd    f1, -0x10(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2ea8(r12)
+                fadds   f0, f0, f9
+                fctidz  f1, f0
+                fcfid   f1, f1
+                fsubs   f1, f0, f1
+                stfs    f1, -0x2ea8(r12)
+                fctiwz  f7, f0
+                lfd     f1, -0x10(r1)
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2e4c(r12)
+                fsubs   f0, f7, f0
+                fctidz  f6, f0
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                stfd    f1, -0x10(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2e4c(r12)
+                fadds   f0, f0, f8
+                fctidz  f1, f0
+                fcfid   f1, f1
+                fsubs   f1, f0, f1
+                stfs    f1, -0x2e4c(r12)
+                fctiwz  f7, f0
+                lfd     f1, -0x10(r1)
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2ec4(r12)
+                fsubs   f0, f12, f0
+                fctidz  f8, f0
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                stfd    f1, -0x10(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2ec4(r12)
+                fadds   f0, f0, f10
+                fctidz  f1, f0
+                fcfid   f1, f1
+                fsubs   f1, f0, f1
+                stfs    f1, -0x2ec4(r12)
+                fctiwz  f6, f0
+                lfd     f1, -0x10(r1)
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2f18(r12)
+                fsubs   f0, f9, f0
+                fctidz  f5, f0
+                lfd     f0, -8(r1)
+                blr
+                stfd    f0, -8(r1)
+                stfd    f1, -0x10(r1)
+                lis     r12, 0x83c6
+                lfs     f0, -0x2f18(r12)
+                fadds   f0, f0, f7
+                fctidz  f1, f0
+                fcfid   f1, f1
+                fsubs   f1, f0, f1
+                stfs    f1, -0x2f18(r12)
+                fctiwz  f4, f0
+                lfd     f1, -0x10(r1)
+                lfd     f0, -8(r1)
+                blr
+        '''
+    [[patch.asm]]
+        at = 0x824bc46c
+        expect = "fctidz f6, f8"
+        code = '''
+                bl      0x83768E00
+        '''
+    [[patch.asm]]
+        at = 0x824bc478
+        expect = "fctiwz f5, f7"
+        code = '''
+                bl      0x83768E1C
+        '''
+    [[patch.asm]]
+        at = 0x824bc520
+        expect = "fctidz f8, f11"
+        code = '''
+                bl      0x83768E50
+        '''
+    [[patch.asm]]
+        at = 0x824bc52c
+        expect = "fctiwz f7, f10"
+        code = '''
+                bl      0x83768E6C
+        '''
+    [[patch.asm]]
+        at = 0x824bc584
+        expect = "fctidz f3, f5"
+        code = '''
+                bl      0x83768EA0
+        '''
+    [[patch.asm]]
+        at = 0x824bc590
+        expect = "fctiwz f2, f4"
+        code = '''
+                bl      0x83768EBC
+        '''
+    [[patch.asm]]
+        at = 0x824bc5d8
+        expect = "fctidz f8, f10"
+        code = '''
+                bl      0x83768EF0
+        '''
+    [[patch.asm]]
+        at = 0x824bc5e4
+        expect = "fctiwz f7, f9"
+        code = '''
+                bl      0x83768F0C
+        '''
+    [[patch.asm]]
+        at = 0x824bc65c
+        expect = "fctidz f6, f7"
+        code = '''
+                bl      0x83768F40
+        '''
+    [[patch.asm]]
+        at = 0x824bc68c
+        expect = "fctiwz f7, f8"
+        code = '''
+                bl      0x83768F5C
+        '''
+    [[patch.asm]]
+        at = 0x824bc754
+        expect = "fctidz f8, f12"
+        code = '''
+                bl      0x83768F90
+        '''
+    [[patch.asm]]
+        at = 0x824bc760
+        expect = "fctiwz f6, f10"
+        code = '''
+                bl      0x83768FAC
+        '''
+    [[patch.asm]]
+        at = 0x824bc774
+        expect = "fctidz f5, f9"
+        code = '''
+                bl      0x83768FE0
+        '''
+    [[patch.asm]]
+        at = 0x824bc790
+        expect = "fctiwz f4, f7"
+        code = '''
+                bl      0x83768FFC
+        '''
+
+[[patch]]
+    name = "HDR"
+    desc = "On a screen that can show brighter than white: lamps, the sun, flashes and explosions as bright as the game makes them. The HUD and the rest of the picture stay as they are."
+    author = "xenios-jp"
+    is_enabled = false
+    builds = ["disc"]
+    effect = "hdr"

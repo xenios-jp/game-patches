@@ -1,0 +1,69 @@
+title_name = "Flashback"
+title_ids = ["584113FE"]
+
+[builds]
+tu1 = { hash = "F0714444D8288246" }
+stock = { hash = "AD76DCA3312AEB24" }
+
+#media_id = "27960299" # XBLA: AE7FE87EEDAD897576C94D13BC0E04C523B8B01658
+
+[symbols]
+s1 = { tu1 = 0x82AD7B27, stock = 0x82AD5287 }
+s2 = { tu1 = 0x8253B130, stock = 0x82539500 }
+s3 = { tu1 = 0x82878F48, stock = 0x82878C18 }
+s4 = { tu1 = 0x82413640, stock = 0x82411CF0 }
+s5 = { tu1 = 0x8298F194, stock = 0x8298EFCC }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x83916448
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x8391645C
+        value = 0x1

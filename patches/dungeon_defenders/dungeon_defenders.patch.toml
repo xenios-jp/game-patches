@@ -1,0 +1,72 @@
+title_name = "Dungeon Defenders"
+title_ids = ["58410B6D"]
+
+[builds]
+tu2 = { hash = "803E2C7920B0A202" }
+stock = { hash = "B3412AA5BC53A2FA" }
+
+#media_id = "6DEC0B16" # XBLA: 01E9D20124D14A2277BE973B966011B35250EA5258
+
+[symbols]
+s1 = { tu2 = 0x82985AB7, stock = 0x82982317 }
+s2 = { tu2 = 0x824DE4D8, stock = 0x824DDE78 }
+s3 = { tu2 = 0x828987AC, stock = 0x828973A4 }
+s4 = { tu2 = 0x82920894, stock = 0x8291EE1C }
+s5 = { tu2 = 0x8291408C, stock = 0x829125F4 }
+s6 = { tu2 = 0x82FD105C, stock = 0x82FC1054 }
+s7 = { tu2 = 0x82FD1064, stock = 0x82FC105C }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x60000000
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s6"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s7"
+        value = 0x1

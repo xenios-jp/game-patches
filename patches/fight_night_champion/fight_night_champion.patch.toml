@@ -1,0 +1,32 @@
+title_name = "Fight Night Champion"
+title_ids = ["45410915"]
+
+[builds]
+tu0 = { hash = "97B9D53B524CBC5C" }
+tu1 = { hash = "2F283ECC76483762" }
+tu2 = { hash = "7BF0B50F84DF7641" }
+
+#media_id = "2DC50868" # Disc (Europe): https://redump.info/disc/74672
+
+[symbols]
+s1 = { tu0 = 0x82215CAC, tu1 = 0x822186D4, tu2 = 0x82218884 }
+s2 = { tu0 = 0x82008430, tu1 = 0x82008574, tu2 = 0x82008574 }
+
+[[patch]]
+    name = "Debug Menu"
+    desc = "Hold left on left stick and click it to open the debug menu."
+    author = "Adrian"
+    is_enabled = false
+
+    [[patch.string]]
+        address = "s1"
+        value = "IsDebug"
+
+[[patch]]
+    name = "Unlock FPS"
+    author = "illusion"
+    is_enabled = false
+
+    [[patch.f32]]
+        address = "s2"
+        value = 0x3E8

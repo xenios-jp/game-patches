@@ -1,0 +1,16 @@
+title_name = "Dead or Alive 5 Ultimate" # DOA
+title_ids = ["4B5607E8"] # KV-2024
+#media_id = "4C6BA48E" # Disc (Europe): https://redump.info/disc/72662
+
+[builds]
+stock = { hash = "39AC4DD4A180524A" } # default.xex
+
+[[patch]]
+    name = "Aspect Ratio"
+    desc = "See note about aspect ratio patches in the README."
+    author = "Margen67"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82101b0c
+        value = 0x4018e38e

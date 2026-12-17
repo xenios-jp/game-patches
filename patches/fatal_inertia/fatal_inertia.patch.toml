@@ -1,0 +1,50 @@
+title_name = "Fatal Inertia"
+title_ids = ["4B4F07D7"]
+
+[builds]
+tu1 = { hash = "DF51BEE032A6D969" }
+stock = { hash = "F97F7C0C3071DC58" }
+
+#media_id = "3329B940" # Disc (USA): https://redump.info/disc/16842
+
+[symbols]
+s1 = { tu1 = 0x826E243F, stock = 0x826E2307 }
+s2 = { tu1 = 0x82342FAC, stock = 0x82342C14 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Increases vsync target to 60FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+[[patch]]
+    name = "Black Shading Fix"
+    desc = "Disables MSAA"
+    author = "HouseofTudor, Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x82FA57BB
+        value = 0x4
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma, Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show Frametime"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x82FFBDA0
+        value = 0x1

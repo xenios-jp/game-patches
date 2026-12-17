@@ -1,0 +1,122 @@
+title_name = "Call Of Duty 3"
+title_ids = ["415607E1"]
+
+[builds]
+tu3 = { hash = "7CAEC18CD0C372B6" }
+tu3_2 = { hash = "C4EA5EACCA7CA7CD" }
+other = { hash = "D1CC65DC0F0C0CBB" }
+stock = { hash = "B796871E700C5C6B" }
+
+#media_id = "2E07093A" # Disc (USA, Europe): https://redump.info/disc/12479/
+
+[symbols]
+s1 = { tu3 = 0x823F7A60, tu3_2 = 0x823D6450, other = 0x82410F78, stock = 0x823F7A60 }
+s2 = { tu3 = 0x82551DEC, stock = 0x825523BC }
+s3 = { tu3_2 = 0x82539BE4, other = 0x8257453C }
+s4 = { tu3_2 = 0x82426FC0, other = 0x824642B8 }
+s5 = { tu3_2 = 0x82C37D24, other = 0x82C77E44 }
+s6 = { tu3 = 0x8245C1F8, tu3_2 = 0x8243C604, other = 0x82477034, stock = 0x8245C208 }
+s7 = { tu3 = 0x8207CE40, tu3_2 = 0x8207BF4C, other = 0x82085B6C, stock = 0x8207CE40 }
+s8 = { tu3 = 0x82064214, tu3_2 = 0x82059488, other = 0x82063058, stock = 0x82064214 }
+s9 = { tu3 = 0x82078EFC, tu3_2 = 0x8206E990, other = 0x82078610, stock = 0x82078EFC }
+s10 = { tu3 = 0x8207CB70, tu3_2 = 0x8207BBEC, other = 0x8208580C, stock = 0x8207CB70 }
+
+[[patch]]
+    name = "Remove Grass"
+    desc = "Fixes stretching grass artifact."
+    author = "Clippy95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x4E800020
+
+[[patch]]
+    name = "Disable Depth Of Field"
+    desc = "Fixes blurring entire screen when ADS"
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["tu3", "stock"]
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+    [[patch.f32]]
+        address = 0x82A96E94
+        value = 0x186A0
+
+[[patch]]
+    name = "Disable Depth Of Field"
+    desc = "Fixes blurring entire screen when ADS"
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["tu3_2", "other"]
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x60000000
+
+    [[patch.f32]]
+        address = "s5"
+        value = 0x186A0
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Clippy95, fragsareus"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s6"
+        value = { tu3 = 0x4E800020, tu3_2 = 0x60000000, other = 0x60000000, stock = 0x4E800020 }
+
+[[patch]]
+    name = "Aspect Ratio"
+    desc = "HUD scale lowers resolution of HUD, it's calculated with (4/3) / (Width/Height)"
+    author = "Clippy95"
+    is_enabled = false
+
+    [[patch.f32]]
+        address = "s7"
+        value = 2.38888888889
+
+    [[patch.f32]]
+        address = "s8"
+        value = { tu3 = 0.55813953488, tu3_2 = 0.55813953488, other = 2.38888888889, stock = 0.55813953488 }
+
+[[patch]]
+    name = "cg_fov"
+    author = "Clippy95"
+    is_enabled = false
+
+    [[patch.string]]
+        address = "s9"
+        value = { tu3 = "80", tu3_2 = "90", other = "90", stock = "80" }
+
+[[patch]]
+    name = "Fovscale"
+    desc = "Raises the scaling of FOV similar to cg_fovscale in IW 3.0+"
+    author = "Clippy95"
+    is_enabled = false
+
+    [[patch.f32]]
+        address = "s10"
+        value = 167.479957692
+
+[[patch]]
+    name = "Unlimited Sprint"
+    author = "fragsareus, Clippy95"
+    is_enabled = false
+    builds = ["tu3_2"]
+
+    [[patch.be32]]
+        address = 0x8245AFE4
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x8245B364
+        value = 0x60000000

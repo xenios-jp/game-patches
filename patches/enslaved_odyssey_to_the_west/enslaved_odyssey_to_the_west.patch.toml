@@ -1,0 +1,61 @@
+title_name = "Enslaved: Odyssey to the West"
+title_ids = ["4E4D07F1"]
+
+[builds]
+tu1 = { hash = "BBD70C6C2FF754FB" }
+stock = { hash = "24270DA013B91DF4" }
+
+#media_id = "68F2B28B" # Disc (USA, Europe): https://redump.info/disc/16210
+
+[symbols]
+s1 = { tu1 = 0x82B2673F, stock = 0x82A8B797 }
+s2 = { tu1 = 0x825766EC, stock = 0x824F47E4 }
+s3 = { tu1 = 0x829BC934, stock = 0x82935C2C }
+s4 = { tu1 = 0x82A7FEAC, stock = 0x829F952C }
+s5 = { tu1 = 0x8330BDEC, stock = 0x8321824C }
+s6 = { tu1 = 0x8330BDF4, stock = 0x83218254 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README. FPS higher than 60 can cause an issue in Chapter 13."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = { tu1 = 0x39600000, stock = 0x39400000 }
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show Frametime"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s6"
+        value = 0x1

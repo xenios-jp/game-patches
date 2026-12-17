@@ -1,0 +1,37 @@
+title_name = "Sniper Elite V2"
+title_ids = ["464F07E8"]
+
+[builds]
+sse_goty = { hash = "88B5A291232ACA04" }
+tu2 = { hash = "69BFF7E0D5E5EAF6" }
+stock = { hash = "E41780313AC68DED" }
+
+#media_id = "40D59EC2" # Disc (USA, Europe): https://redump.info/disc/88058
+
+[symbols]
+s1 = { sse_goty = 0x825E519B, tu2 = 0x825E5413, stock = 0x825C7BFB }
+s2 = { sse_goty = 0x82139B88, tu2 = 0x82138228, stock = 0x82137C40 }
+s3 = { sse_goty = 0x82139B94, tu2 = 0x82138234, stock = 0x82137C4C }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Increases vsync target to 60FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+[[patch]]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s2"
+        value = 0x0
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x0

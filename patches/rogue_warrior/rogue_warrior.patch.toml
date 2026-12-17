@@ -1,0 +1,20 @@
+title_name = "Rogue Warrior"
+title_ids = ["425307D3"]
+
+[builds]
+tu1 = { hash = "88EFF9A42987C0DF" }
+stock = { hash = "067A23A41AE09828" }
+
+#media_id = "0A3D6C7E" # Disc (USA, Europe): https://redump.info/disc/14039
+
+[symbols]
+s1 = { tu1 = 0x823360A0, stock = 0x82336208 }
+
+[[patch]]
+    name = "60 FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000

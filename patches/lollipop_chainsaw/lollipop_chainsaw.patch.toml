@@ -1,0 +1,144 @@
+title_name = "Lollipop Chainsaw"
+title_ids = ["565707D0"]
+
+[builds]
+premium_edition = { hash = "788B0C3E7B074F18" }
+stock = { hash = "9FEE77798A2E765C" }
+
+#media_id = "3759EFF2" # Disc (Japan): https://redump.info/disc/65899
+
+[symbols]
+s1 = { premium_edition = 0x829EB10B, stock = 0x829EAA0B }
+s2 = { premium_edition = 0x8253BC58, stock = 0x8253A7E0 }
+s3 = { premium_edition = 0x82890140, stock = 0x8288F2D0 }
+s4 = { premium_edition = 0x829887AC, stock = 0x829877AC }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "Framerates higher than 60 FPS See note about framerate patches in the README."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "Image Quality Fix"
+    desc = "Disables film grain, vignette, comic-book filter and other post-processing effects that do not render correctly."
+    author = "boma"
+    is_enabled = false
+    builds = ["premium_edition"]
+
+    [[patch.be16]]
+        address = 0x827E1650
+        value = 0x4800
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Film Grain"
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x823E4448
+        value = 0xC01B002C
+
+    [[patch.be32]]
+        address = 0x823E4450
+        value = 0xC01B002C
+
+[[patch]]
+    name = "Post-Processing, Option A: Disable Gaussian Blur (helps upscaling)"
+    desc = "Reduces ghosting and checkerboard artifacts when upscaling. Using this patch in tandem with Disable Film Grain achieves a much cleaner look without having to disable all post-processing."
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x827D6244
+        value = 0xEC210828
+
+    [[patch.be32]]
+        address = 0x827D624C
+        value = 0x60000000
+
+[[patch]]
+    name = "Post-Processing, Option B: Disable All Effects"
+    desc = "Disables all post-processing effects, including color grading, gamma correction, and tonemapping. If this patch makes the game appear too flat, use Option A instead."
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be16]]
+        address = 0x827E0560
+        value = 0x4800
+
+[[patch]]
+    name = "21:9 Ultrawide Aspect Ratio Patch"
+    desc = "Must set present_letterbox = FALSE in the xenia canary config. Expands gameplay, cutscene, and UI rendering to true 21:9 ultrawide, updates the FOV axis constraint for proper framing, and adds pillarboxing for pre-rendered videos. Subtitles will occasionally get cropped. Because the game now renders at 1280x550, certain elements may appear more aliased."
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = 0x8297F657
+        value = 0x26
+
+    [[patch.be16]]
+        address = 0x82620334
+        value = 0x4800
+
+    [[patch.be32]]
+        address = 0x82AC5134
+        value = 0x38800001
+
+    [[patch.be32]]
+        address = 0x826203BC
+        value = 0x4BCD8C30
+
+    [[patch.be32]]
+        address = 0x822F8FEC
+        value = 0x3D60822F
+
+    [[patch.be32]]
+        address = 0x822F8FF0
+        value = 0x616B9000
+
+    [[patch.be32]]
+        address = 0x822F8FF4
+        value = 0xC00B0000
+
+    [[patch.be32]]
+        address = 0x822F8FF8
+        value = 0x483273C8
+
+    [[patch.f32]]
+        address = 0x822F9000
+        value = 0.0106355
+
+    [[patch.f32]]
+        address = 0x820822E8
+        value = 2.3272

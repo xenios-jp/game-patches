@@ -1,0 +1,70 @@
+title_name = "Transformers War for Cybertron"
+title_ids = ["4156084C"]
+
+[builds]
+tu1 = { hash = "3AF46199AE02D5C7" }
+stock = { hash = "0D6CA1E3F19F0087" }
+
+#media_id = [
+#    "02619995", # Disc (USA): https://redump.info/disc/14254/
+#    "3AFEC771" # Disc (Europe): https://redump.info/disc/67200/
+#]
+
+[symbols]
+s1 = { tu1 = 0x8249E3EF, stock = 0x8248E3F7 }
+s2 = { tu1 = 0x826FD274, stock = 0x826ED364 }
+s3 = { tu1 = 0x830E7B10, stock = 0x830D54D8 }
+s4 = { tu1 = 0x82FF93AC, stock = 0x82FE684C }
+s5 = { tu1 = 0x829F4D4C, stock = 0x829E3204 }
+s6 = { tu1 = 0x833170FF, stock = 0x83304DAF }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Unlimited Ammo"
+    author = "cochcoder"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38600000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39400000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications. Coalesced still has to be decrypted/encrypted."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s6"
+        value = 0x0

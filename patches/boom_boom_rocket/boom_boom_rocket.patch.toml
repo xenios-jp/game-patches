@@ -1,0 +1,26 @@
+title_name = "Boom Boom Rocket"
+title_ids = ["5841086A"]
+
+[builds]
+tu2 = { hash = "92D0F8C8B22EEC66" }
+stock = { hash = "9A94EBB5BC7A2585" }
+
+#media_id = "1853E06B" # XBLA: B5E072E74D680F44619103EEBA838E8CC7710B6258
+
+[symbols]
+s1 = { tu2 = 0x820CE27E, stock = 0x820CC8EE }
+s2 = { tu2 = 0x820CE286, stock = 0x820CC8F6 }
+
+[[patch]]
+    name = "1920x1080 Resolution"
+    desc = "Internal_display_resolution must be set to 12 or more. Original resolution is 1280x1024."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s1"
+        value = 0x780
+
+    [[patch.be16]]
+        address = "s2"
+        value = 0x438

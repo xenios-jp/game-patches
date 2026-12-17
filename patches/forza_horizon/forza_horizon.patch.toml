@@ -1,0 +1,335 @@
+title_name = "Forza Horizon (E3 Demo 2012-06-01)"
+title_ids = ["4D5309C9"]
+
+[builds]
+e3_demo = { hash = "3F31395956B42BCD" }
+tu4 = { hash = "336A44DC03EC8782" }
+stock = { hash = "D48ABF1704CE5C4A" }
+
+#media_id = "00000000"
+
+[symbols]
+s1 = { tu4 = 0x82E3A924, stock = 0x82D7894C }
+s2 = { tu4 = 0x8248AB7C, stock = 0x8245B494 }
+s3 = { tu4 = 0x82487B54, stock = 0x8245846C }
+s4 = { tu4 = 0x82487B84, stock = 0x8245849C }
+s5 = { tu4 = 0x824709B8, stock = 0x824408B0 }
+s6 = { tu4 = 0x82472698, stock = 0x82442478 }
+
+[[patch]]
+    name = "Disable Demo Boundaries"
+    desc = "Removes roadbloacks and fadeout when crossing barriers."
+    author = "illusion"
+    is_enabled = false
+    builds = ["e3_demo"]
+
+    [[patch.be32]]
+        address = 0x831FC8F8
+        value = 0x82218BDF
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "illusion"
+    is_enabled = false
+    builds = ["tu4", "stock"]
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Depth of Field"
+    author = "illusion"
+    is_enabled = false
+    builds = ["tu4", "stock"]
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable Shadows"
+    author = "illusion"
+    is_enabled = false
+    builds = ["tu4", "stock"]
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable hash checks"
+    desc = "Allows modifying protected files. Certain files are overwritten by TU and are no longer read from the game folder."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu4"]
+
+    [[patch.be32]]
+        address = 0x83610004
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable hash checks"
+    desc = "Allows modifying protected files."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x83520004
+        value = 0x60000000
+
+[[patch]]
+    name = "1920x1080 Resolution"
+    desc = "Requires extended edram_tile_count."
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x8247250C
+        value = 0x9B6B00B4
+
+    [[patch.be32]]
+        address = 0x82484694
+        value = 0x38E00438
+
+    [[patch.be32]]
+        address = 0x8248469C
+        value = 0x38C00780
+
+    [[patch.be32]]
+        address = 0x8257C294
+        value = 0x39600780
+
+    [[patch.be32]]
+        address = 0x8257C29C
+        value = 0x39400438
+
+    [[patch.be32]]
+        address = 0x825934A0
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = 0x825E6F5C
+        value = 0x38E00438
+
+    [[patch.be32]]
+        address = 0x825E6F64
+        value = 0x38C00780
+
+    [[patch.be32]]
+        address = 0x829E7D0C
+        value = 0x2B0B1000
+
+    [[patch.be32]]
+        address = 0x829EBBA0
+        value = 0x48803A60
+
+    [[patch.be32]]
+        address = 0x82C32C20
+        value = 0x39400780
+
+    [[patch.be32]]
+        address = 0x82C32C28
+        value = 0x39200438
+
+    [[patch.be32]]
+        address = 0x82C32C44
+        value = 0x2F040780
+
+    [[patch.be32]]
+        address = 0x82C32C50
+        value = 0x2F050438
+
+    [[patch.be32]]
+        address = 0x82D7B590
+        value = 0x39000780
+
+    [[patch.be32]]
+        address = 0x82D7B598
+        value = 0x38E00438
+
+    [[patch.be32]]
+        address = 0x82DDEF78
+        value = 0x3B800FF0
+
+    [[patch.be32]]
+        address = 0x82DDEFD0
+        value = 0x396B0660
+
+    [[patch.be32]]
+        address = 0x82E6404C
+        value = 0x4838B6B4
+
+    [[patch.be64]]
+        address = 0x82004DC8
+        value = 0x44F0000044870000
+
+    [[patch.be64]]
+        address = 0x823F0B20
+        value = 0x3900078038E00438
+
+    [[patch.be64]]
+        address = 0x824537E0
+        value = 0x3940078039600438
+
+    [[patch.be64]]
+        address = 0x82453B38
+        value = 0x38A0043838800780
+
+    [[patch.be64]]
+        address = 0x824549E8
+        value = 0x38A0043838800780
+
+    [[patch.be64]]
+        address = 0x82484888
+        value = 0x3960078039400438
+
+    [[patch.be64]]
+        address = 0x825861AC
+        value = 0x38E0043838C00780
+
+    [[patch.be64]]
+        address = 0x82589B74
+        value = 0x38E0043838C00780
+
+    [[patch.be64]]
+        address = 0x8259D6BC
+        value = 0x38E0043838C00780
+
+    [[patch.be64]]
+        address = 0x825EFEC0
+        value = 0x38E0043838C00780
+
+    [[patch.be64]]
+        address = 0x8265EEB0
+        value = 0x38E0043838C00780
+
+    [[patch.be64]]
+        address = 0x826604F0
+        value = 0x38A0043838800780
+
+    [[patch.be64]]
+        address = 0x82C32C64
+        value = 0x214B0780216B0438
+
+    [[patch.be64]]
+        address = 0x82C32CC4
+        value = 0x38C0078039200438
+
+    [[patch.be64]]
+        address = 0x82C32F80
+        value = 0x3880043838600780
+
+    [[patch.be64]]
+        address = 0x82C32FCC
+        value = 0x3880043838600780
+
+    [[patch.be64]]
+        address = 0x82C333A8
+        value = 0x3900078039200438
+
+    [[patch.be64]]
+        address = 0x82C33CDC
+        value = 0x38C0078039200438
+
+    [[patch.be64]]
+        address = 0x82DDB1DC
+        value = 0x3960078039400438
+
+    [[patch.be64]]
+        address = 0x82DDEF50
+        value = 0x3880043838600780
+
+    [[patch.be64]]
+        address = 0x82DDEF6C
+        value = 0x3880021C386003C0
+
+    [[patch.be64]]
+        address = 0x82DDEF98
+        value = 0x3880043838600780
+
+    [[patch.be64]]
+        address = 0x82DDEFB8
+        value = 0x3880021C386003C0
+
+    [[patch.be64]]
+        address = 0x82DDEFE8
+        value = 0x3880043838600780
+
+    [[patch.be64]]
+        address = 0x832A4864
+        value = 0x78000000438
+
+    [[patch.be64]]
+        address = 0x832A4888
+        value = 0x78000000180
+
+    [[patch.be64]]
+        address = 0x832A4D34
+        value = 0x78000000438
+
+    [[patch.be64]]
+        address = 0x832A4D58
+        value = 0x78000000300
+
+    [[patch.be64]]
+        address = 0x832A5204
+        value = 0x78000000438
+
+    [[patch.be64]]
+        address = 0x832A5228
+        value = 0x78000000438
+
+    [[patch.be64]]
+        address = 0x832A56D4
+        value = 0x78000000438
+
+    [[patch.be64]]
+        address = 0x832A56F8
+        value = 0x6900000036C
+
+    [[patch.be64]]
+        address = 0x832A5BA4
+        value = 0x78000000438
+
+    [[patch.be64]]
+        address = 0x832A5BC8
+        value = 0x78000000220
+
+    [[patch.array]]
+        address = 0x832A4894
+        value = "000001800000078000000300"
+
+    [[patch.array]]
+        address = 0x832A48A4
+        value = "000003000000078000000438"
+
+    [[patch.array]]
+        address = 0x832A4D64
+        value = "000003000000078000000438"
+
+    [[patch.array]]
+        address = 0x831EF600
+        value = "80ff007480e7000854e711ba7cfe3a147fc6f378390600107f083840419900c4812600003d400002614a20807f095040409a003881460004816600087d4a5b79408200988146000c3d6002d0616b05007f0a5840409a00843d400438614a07809146000c480000743d40c000614a60007f095040409a0064390600547f083840419900583c80831e6084f8007cc3337838a000157ca903a681430000816400007f0a5840409a003438630004388400044200ffe87cc3337838a000157ca903a6814400009143000038630004388400044200fff038c6005038c600044bffff38815f006c4b7fc4c0"
+
+    [[patch.array]]
+        address = 0x831EF700
+        value = "39400001995f00b47fe3fb784bc74944"
+
+    [[patch.array]]
+        address = 0x831EF800
+        value = "c000600000000003c0032d0100040080000000000000000001000500c00060000000000cc0032d01000400807f0000000100000002000500c000600000000030c0032d01000400807e0000000200000002d00500c000600000000003c0032d0100040080000000000000000001800780c00060000000000cc0032d01000400807e8000000180000003000780c000600000000030c0032d01000400807d0000000300000004380780"

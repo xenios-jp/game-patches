@@ -1,0 +1,51 @@
+title_name = "007: Quantum of Solace"
+title_ids = ["415607FF"]
+
+[builds]
+tu2 = { hash = "590402F61DEF8050" }
+other = { hash = "BC3F3CCCF880F4EC" }
+stock = { hash = "A29428CB1432DD9E" }
+
+#media_id = "06DD88A0" # Disc (USA, Europe): https://redump.info/disc/12335
+
+[symbols]
+s1 = { tu2 = 0x8225F7C8, other = 0x8225E8E0 }
+s2 = { tu2 = 0x8225F7FC, other = 0x8225E924 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu2", "other"]
+
+    [[patch.be8]]
+        address = 0x820F2283
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README. FPS higher than 30 can cause softlocks in certain missions."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = 0x820F2283
+        value = 0x1
+
+    [[patch.be32]]
+        address = 0x8229B808
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x8229B86C
+        value = 0x60000000

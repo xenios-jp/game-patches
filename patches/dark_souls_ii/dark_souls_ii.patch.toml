@@ -1,0 +1,111 @@
+title_name = "Dark Souls II"
+title_ids = ["465307E4"]
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+
+[builds]
+stock = { hash = "BB7817EB9EE3D824" }
+
+[symbols]
+code_829a5e28 = { pattern = "78 C6 FF E6  7D 48 50 2E  7C C8 3C 36  51 49 C9 0C", at = 4 }  # 829A5E28
+code_82f05cf4 = { pattern = "1D 4A 00 03  7D 6A 58 50  91 7F ?? ??  41 82 ?? ??  FF 1D F0 00  40 98 ?? ??  ED BE E8 28", at = 12 }  # 82F05CF4
+code_82f05de0 = { pattern = "FC 00 D0 18  D0 1F ?? ??  FF 1D F0 00  D3 C1 00 50  C0 0B ?? ??  D0 01 00 58  40 98", at = 24 }  # 82F05DE0
+code_82f36844 = { pattern = "40 99 ?? ??  80 64 ?? ??  38 A0 ?? ??  38 80 ?? ??  ?? ?? ?? ??  81 7F ?? ??  7C 7B 1B 78  7F 85 E3 78  7F A4 EB 78  7F C3 F3 78  91 7B ?? ??  81 7F ?? ??  91 7B ?? ??  81 7F ?? ??  91 7B ?? ??  81 7F ?? ??  91 7B ?? ??  ?? ?? ?? ??  81 7F ?? ??  93 61 00 54" }  # 82F36844
+code_82f3688c = { pattern = "81 7F ?? ??  93 61 00 54  38 A1 00 50  7F E4 FB 78  7F C3 F3 78  91 61 00 50  ?? ?? ?? ??  7F C3 F3 78  ?? ?? ?? ??  38 21 00 90  ?? ?? ?? ??  7D 88 02 A6  ?? ?? ?? ??  DB C1 FF A0  DB E1 FF A8  94 21 FE 50" }  # 82F3688C
+code_82f43b0c = { pattern = "EF 80 03 72  FC 20 F0 90  C0 4B ?? ??  ?? ?? ?? ??  ED 5E 08 28  D1 41 00 50  C0 1D" }  # 82F43B0C
+code_82f43c98 = { pattern = "C1 BD ?? ??  C1 8B ?? ??  EC 0C 00 24  EF 60 03 72  ?? ?? ?? ??  FF 60 F8 90" }  # 82F43C98
+code_82fecc10 = { pattern = "55 6B 06 3E  7F 0B 50 40  4D 9A 00 20  3D 40 ?? ??  91 63 ?? ??  81 4A ?? ??  7D 2A 5A 14  91 23 ?? ??  4E 80 00 20  00 00 00 00  54 6B 65 3E  54 6A 00 FE" }  # 82FECC10
+code_82f05dc4 = { pattern = "3D 60 ?? ??  FC 00 D0 18  D0 1F ?? ??  FF 1D F0 00  D3 C1 00 50  C0 0B" }  # 82F05DC4
+code_82f05dec = { pattern = "D0 1F ?? ??  FF 1D F0 00  D3 C1 00 50  C0 0B ?? ??  D0 01 00 58  40 98 ?? ??  39 61 00 50  ?? ?? ?? ??  FF 1D 00 00", at = 32 }  # 82F05DEC
+
+[[patch]]
+    name = "High quality FXAA"
+    desc = "Uses the best of the three edge smoothing filters the game contains."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_82f3688c"
+        expect = "lwz r11, 0xc(r31)"
+        code = '''
+                li      r11, 2
+        '''
+
+[[patch]]
+    name = "No FXAA"
+    desc = "Turns the game's edge smoothing filter off: sharper, with more jagged edges, and a little faster."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_82f36844"
+        expect = "ble cr6, code_82f36844+0x6c"
+        code = '''
+                b       code_82f3688c+0x24
+        '''
+
+[[patch]]
+    name = "16x anisotropic filtering"
+    desc = "Surfaces seen at a slant stay sharp: the game asks for 16x filtering wherever it uses a lower level."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_829a5e28"
+        expect = "lwzx r10, r8, r10"
+        code = '''
+                li      r10, 5
+        '''
+
+[[patch]]
+    name = "No motion blur"
+    desc = "Turning and running stay sharp: the blur the game adds to movement is off."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_82f43c98"
+        expect = "lfs f13, 0x20(r29)"
+        code = '''
+                fmr     f13, f31
+        '''
+
+[[patch]]
+    name = "No depth of field"
+    desc = "Near and far things stay sharp: the lens blur of the game is off."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_82f43b0c"
+        expect = "fmuls f28, f0, f13"
+        code = '''
+                fsubs   f28, f13, f13
+        '''
+
+[[patch]]
+    name = "Uncapped frame rate"
+    refresh_cap = false
+    desc = "The game runs as fast as the device can draw it instead of 30 frames a second, at its normal speed."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_82fecc10"
+        expect = "clrlwi r11, r11, 0x18"
+        code = '''
+                li      r11, 0
+        '''
+    [[patch.asm]]
+        at = "code_82f05cf4"
+        expect = "beq code_82f05cf4+0xd0"
+        code = '''
+                b       code_82f05dc4
+        '''
+    [[patch.asm]]
+        at = "code_82f05de0"
+        expect = "bge cr6, code_82f05de0+0xc"
+        code = '''
+                b       code_82f05dec
+        '''

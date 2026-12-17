@@ -1,0 +1,60 @@
+title_name = "Metro: Last Light"
+title_ids = ["4B4D07F5"]
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+
+[builds]
+stock = { hash = "4FD6F9E746A55D7B" } # default.xex
+
+[symbols]
+code_8243401c = { pattern = "39 60 00 02  ?? ?? ?? ??  39 60 00 01  81 5F ?? ??  55 6B 40 2E  80 9F ?? ??  55 4A 4E 7E  81 3F ?? ??  7D 4B 5B 78" }  # 8243401C
+code_82e21340 = { pattern = "54 6A 06 3F  39 6B ?? ??  81 6B ?? ??  21 6B 00 00  7D 6B 59 10  55 6B 07 3A  3B CB", at = 24 }  # 82E21340
+code_82e5f308 = { pattern = "00 00 00 00  7D 88 02 A6  91 81 FF F8  94 21 FF A0  3D 60 ?? ??  3D 00 ?? ??  39 2B ?? ??  3D 40 ?? ??  38 68 ?? ??  38 8A ?? ??  39 00 00 00  C0 69 ?? ??  C0 49 ?? ??  C0 29 ?? ??  ?? ?? ?? ??  3C E0 ?? ??  38 67 ?? ??  ?? ?? ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  94 21 FF A0  3D 60 ?? ??  3D 00 ?? ??  39 2B ?? ??  3D 40 ?? ??  38 68 ?? ??  C0 4B", at = 52 }  # 82E5F308
+
+[[patch]]
+    name = "Uncapped frame rate"
+    desc = "Shows every frame as soon as it is ready instead of waiting for the 30 FPS beat."
+    author = "xenios-jp"
+    is_enabled = false
+    refresh_cap = false
+
+    [[patch.asm]]
+        at = "code_8243401c"
+        expect = "li r11, 2"
+        code = '''
+                li      r11, 0
+        '''
+
+    [[patch.asm]]
+        at = "code_8243401c+0x8"
+        expect = "li r11, 1"
+        code = '''
+                li      r11, 0
+        '''
+
+[[patch]]
+    name = "16x anisotropic filtering"
+    desc = "Ground and walls stay sharp at flat angles (the game uses 4x)."
+    author = "xenios-jp"
+    is_enabled = true
+
+    [[patch.asm]]
+        at = "code_82e21340"
+        expect = "addi r30, r11, 4"
+        code = '''
+                li      r30, 0x10
+        '''
+
+[[patch]]
+    name = "No motion blur"
+    desc = "Raises the motion blur threshold to its maximum."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_82e5f308"
+        expect = "lfs f1, 4(r9)"
+        code = '''
+                lfs     f1, 0x214(r9)
+        '''

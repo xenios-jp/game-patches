@@ -1,0 +1,15 @@
+title_name = "Family Guy: Back to the Multiverse" # BTTM
+title_ids = ["415608C5"] # AV-2245
+#media_id = "55DA4FA1" # Disc (USA): https://redump.info/disc/55407
+
+[builds]
+stock = { hash = "36FD25C7924904C3" } # default.xex
+
+[[patch]]
+    name = "Fix hang on BINK videos"
+    author = "Gliniak"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82636a9c
+        value = 0x2b0b0000

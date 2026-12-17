@@ -1,0 +1,40 @@
+title_name = "Forza Horizon 2 Presents Fast & Furious"
+title_ids = ["4D530AB5"]
+
+[builds]
+tu1 = { hash = "F1875F898DE8972F" }
+stock = { hash = "8C3DE088F2294F02" }
+
+#media_id = "11BC0A01" # XBL Marketplace: CE244B3FDB40B753497B43F6F2C90D4C4D
+
+[symbols]
+s1 = { tu1 = 0x82DF0AAC, stock = 0x82DF080C }
+s2 = { tu1 = 0x824322E8, stock = 0x82432300 }
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Mutantovich, Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Shadows"
+    author = "illusion, Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable hash checks"
+    desc = "Allows modifying protected files."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x83540004
+        value = 0x60000000

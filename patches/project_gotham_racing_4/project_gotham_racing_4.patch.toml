@@ -1,0 +1,42 @@
+title_name = "Project Gotham Racing 4"
+title_ids = ["4D5307F9"]
+
+[builds]
+tu2 = { hash = "DC8AF285927D06D6" }
+stock = { hash = "C68266E1F9C7F634" }
+
+#media_id = "5A381A4E" # Disc (World): https://redump.info/disc/11813
+
+[symbols]
+s1 = { tu2 = 0x826CAD54, stock = 0x826957EC }
+s2 = { tu2 = 0x829DEAA7, stock = 0x829A9A9F }
+s3 = { tu2 = 0x829D703F, stock = 0x829A89EF }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "Some video playback may run at double speed."
+    author = "illusion"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x39400001
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "illusion"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s2"
+        value = 0x0
+
+[[patch]]
+    name = "Disable HDR"
+    desc = "Allows for upscaling without major flickering issues."
+    author = "remco, SuperType1"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x0

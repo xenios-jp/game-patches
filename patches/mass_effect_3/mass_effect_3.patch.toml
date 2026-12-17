@@ -1,0 +1,49 @@
+title_name = "Mass Effect 3"
+title_ids = ["4541095D"]
+
+[builds]
+tu6 = { hash = "A1207A38D9B33B66" }
+stock = { hash = "CE537D474E2CC944" }
+
+#media_id = [
+#    "445C882A", # Disc 1 (World): https://redump.info/disc/35945
+#    "3FCD7B99"  # Disc 2 (World): https://redump.info/disc/35946
+#]
+
+[symbols]
+s1 = { tu6 = 0x82E91B53, stock = 0x82E7BD63 }
+s2 = { tu6 = 0x82736EA8, stock = 0x82737A70 }
+s3 = { tu6 = 0x827EFD9C, stock = 0x827F0164 }
+s4 = { tu6 = 0x82B701B4, stock = 0x82B6F034 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010

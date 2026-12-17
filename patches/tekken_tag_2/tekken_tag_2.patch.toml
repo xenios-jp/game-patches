@@ -1,0 +1,21 @@
+title_name = "TEKKEN TAG 2"
+title_ids = ["4E4D0859"]
+
+[builds]
+tu0 = { hash = "CA0E150A3A39374E" }
+tu1 = { hash = "3803382B9FB0921F" }
+
+#media_id = "5D762D06" # Disc (USA, Europe): https://redump.info/disc/57385
+
+[symbols]
+s1 = { tu0 = 0x8224C1A8, tu1 = 0x8225C1C0 }
+
+[[patch]]
+    name = "Reduce input lag"
+    desc = "Reduce the delay of your button presses by 2 frames in all offline modes. This works by completely disabling the forced 'Input Delay' system listed in Practice Mode."
+    author = "WAZAAAAA"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000

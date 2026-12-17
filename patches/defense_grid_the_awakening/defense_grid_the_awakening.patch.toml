@@ -1,0 +1,36 @@
+title_name = "Defense Grid: The Awakening"
+title_ids = ["584108CB"]
+
+[builds]
+tu5 = { hash = "32731B775461C75B" }
+stock = { hash = "721BED8154B02256" }
+
+#media_id = "6A39B357" # XBLA: 28D935C7B0D5AC69FF0C085F6DFBDC1A254BA61958
+
+[symbols]
+s1 = { tu5 = 0x82829BE6, stock = 0x829EA1EE }
+s2 = { tu5 = 0x82829BEE, stock = 0x829EA1F6 }
+s3 = { tu5 = 0x828705F2, stock = 0x82A2F422 }
+s4 = { tu5 = 0x828705FA, stock = 0x82A2F42A }
+
+[[patch]]
+    name = "1920x1080 Resolution"
+    desc = "Original resolution is 1280x720."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s1"
+        value = 0x780
+
+    [[patch.be16]]
+        address = "s2"
+        value = 0x438
+
+    [[patch.be16]]
+        address = "s3"
+        value = 0x780
+
+    [[patch.be16]]
+        address = "s4"
+        value = 0x438

@@ -1,0 +1,47 @@
+title_name = "Borderlands"
+title_ids = ["545407E7"]
+
+[builds]
+tu5 = { hash = "6B65E4D060FA700E" }
+stock = { hash = "84FDDE09DD33636B" }
+
+#media_id = "380D3355" # Disc (World): https://redump.info/disc/12477
+
+[symbols]
+s1 = { tu5 = 0x82C40057, stock = 0x82C265E7 }
+s2 = { tu5 = 0x82A3E400, stock = 0x82A3BE40 }
+s3 = { tu5 = 0x82A1B6B4, stock = 0x82A1A19C }
+s4 = { tu5 = 0x83750004, stock = 0x836D0004 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x60000000

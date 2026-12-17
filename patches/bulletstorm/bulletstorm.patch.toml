@@ -1,0 +1,104 @@
+title_name = "Bulletstorm"
+title_ids = ["454108EF"]
+
+[builds]
+tu3 = { hash = "6A7504D7D0275AA5" }
+stock = { hash = "D61EAED8BB6A1365" }
+
+#media_id = "1D93E609" # Disc (USA, Europe): https://redump.info/disc/21494
+
+[symbols]
+s1 = { tu3 = 0x82C7D597, stock = 0x82C7BB5F }
+s2 = { tu3 = 0x82592BD0, stock = 0x82591DE8 }
+s3 = { tu3 = 0x8293DBE8, stock = 0x8293C978 }
+s4 = { tu3 = 0x82A51FE4, stock = 0x82A514CC }
+s5 = { tu3 = 0x825E7D30, stock = 0x825E6870 }
+s6 = { tu3 = 0x824231F0, stock = 0x82422708 }
+s7 = { tu3 = 0x8266D2B8, stock = 0x8266B920 }
+s8 = { tu3 = 0x828470B8, stock = 0x82845CB8 }
+s9 = { tu3 = 0x82D33A37, stock = 0x82D32057 }
+s10 = { tu3 = 0x833E697C, stock = 0x833D593C }
+s11 = { tu3 = 0x833E6988, stock = 0x833D5948 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Motion Blur"
+    desc = "Removes both gaussian blur and radial blur."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s7"
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable Ambient Occlusion"
+    desc = "Might help with upscaling artifacts or slightly improve GPU performance. Also prevents blacked out textures on Nvidia GPUs with driver 526.47 - 591.86."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s8"
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s9"
+        value = 0x0
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s10"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s11"
+        value = 0x1

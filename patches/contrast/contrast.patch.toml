@@ -1,0 +1,72 @@
+title_name = "Contrast"
+title_ids = ["5841141A"]
+
+[builds]
+tu1 = { hash = "AF9D29DEE6DCAC7C" }
+stock = { hash = "C798A62DCA9EFE16" }
+
+#media_id = "4D3E2750" # XBLA: B5447CE6F5100D9803CA5B11063E0D95A3AA2A0158
+
+[symbols]
+s1 = { tu1 = 0x828BF1B3, stock = 0x828BCD4B }
+s2 = { tu1 = 0x82459E60, stock = 0x82459BE0 }
+s3 = { tu1 = 0x8276CCA8, stock = 0x8276D488 }
+s4 = { tu1 = 0x82251830, stock = 0x822514E8 }
+s5 = { tu1 = 0x82838FFC, stock = 0x828398F4 }
+s6 = { tu1 = 0x82D9890C, stock = 0x82D9834C }
+s7 = { tu1 = 0x82D98924, stock = 0x82D98364 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Depth of Field"
+    desc = "Dramatically changes the overall look of the game, but solves DoF related issues."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s6"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s7"
+        value = 0x1

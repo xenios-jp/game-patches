@@ -1,0 +1,259 @@
+title_name = "Crackdown 2"
+title_ids = ["4D5308BC", "4D5388BF"]
+
+[builds]
+tu0 = { hash = "398B324B93B0AE59" }
+tu5 = { hash = "8309EB7166C1B9C3" }
+id4d5388bf = { hash = "54F6EF3FCB37D4C2" }
+
+#media_id = "18B6CD67" # Disc (World): https://redump.info/disc/14538
+
+[symbols]
+s1 = { tu0 = 0x828C14DC, tu5 = 0x82956B6C }
+s2 = { tu0 = 0x82FFD0B8, tu5 = 0x830A0547 }
+s3 = { tu0 = 0x82244810, tu5 = 0x82256C28 }
+s4 = { tu0 = 0x822056BC, tu5 = 0x82216C64 }
+s5 = { tu0 = 0x82223E9C, tu5 = 0x82235D84 }
+s6 = { tu0 = 0x825354C0, tu5 = 0x82547AB8 }
+s7 = { tu0 = 0x836C6F2C, tu5 = 0x83801B0C }
+s8 = { tu0 = 0x836C6E21, tu5 = 0x83801A01 }
+s9 = { tu0 = 0x836C6E20, tu5 = 0x83801A00 }
+s10 = { tu0 = 0x836C614E, tu5 = 0x83800AEF }
+s11 = { tu0 = 0x836C6E21, tu5 = 0x83801A01 }
+s12 = { tu0 = 0x836C6F2C, tu5 = 0x83801B0C }
+s13 = { tu0 = 0x836C6E20, tu5 = 0x83801A00 }
+s14 = { tu0 = 0x836C614E, tu5 = 0x83800AEF }
+s15 = { tu0 = 0x82FFD0BF, tu5 = 0x830A054E }
+s16 = { tu0 = 0x82FFD0C4, tu5 = 0x830A054F }
+s17 = { tu0 = 0x82FFD0B5, tu5 = 0x830A0544 }
+s18 = { tu0 = 0x836C66F8, tu5 = 0x83801164 }
+s19 = { tu0 = 0x82FFCA8B, tu5 = 0x830A0542 }
+s20 = { tu0 = 0x82FFCA8B, tu5 = 0x830A0542 }
+s21 = { tu0 = 0x82FFD0B5, tu5 = 0x830A0544 }
+s22 = { tu0 = 0x82FFD0B4, tu5 = 0x830A0543 }
+s23 = { tu0 = 0x836C68B5, tu5 = 0x83801320 }
+s24 = { tu0 = 0x82FFD0BF, tu5 = 0x830A054E }
+s25 = { tu0 = 0x836C66F8, tu5 = 0x83801164 }
+
+[[patch]]
+    name = "Disable Achievements"
+    desc = "Fixes achievement audio loop, note this will prevent the in-game achievement dialog. Improves audio log."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x41
+
+[[patch]]
+    name = "Global Lights Rendering"
+    desc = "Disable rendering of lights to fix lights through walls. During reticle target collaboration red lights will not render."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be8]]
+        address = "s2"
+        value = 0x0
+
+[[patch]]
+    name = "Infinite Ammo"
+    author = "Adrian, Crippy"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x41
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x60000000
+
+[[patch]]
+    name = "God Mode"
+    author = "Adrian, Crippy"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x60000000
+
+[[patch]]
+    name = "On-screen FPS counter"
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be8]]
+        address = "s7"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s8"
+        value = 0x0
+
+    [[patch.be8]]
+        address = "s9"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s10"
+        value = 0x1
+
+[[patch]]
+    name = "Show CPU/GPU Performance Graphs"
+    desc = "This will show FPS and Performance Graphs."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be8]]
+        address = "s11"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s12"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s13"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s14"
+        value = 0x1
+
+[[patch]]
+    name = "Light Bloom"
+    desc = "Toggle fullbright, may improve performance."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be8]]
+        address = "s15"
+        value = 0x1
+
+[[patch]]
+    name = "Toggle Shadows"
+    desc = "May improve performance."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be8]]
+        address = "s16"
+        value = 0x0
+
+[[patch]]
+    name = "Helicam / Fly around the map"
+    desc = "Teleport your character. Cheat Engine address: 1836C615B"
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be8]]
+        address = 0x836C615B
+        value = 0x1
+
+[[patch]]
+    name = "Helicam / Fly around the map"
+    desc = "Teleport your character. Cheat Engine address: 183800B00"
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu5"]
+
+    [[patch.be8]]
+        address = 0x83800B00
+        value = 0x1
+
+[[patch]]
+    name = "Toggle Map Outlines"
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be8]]
+        address = "s17"
+        value = 0x1
+
+[[patch]]
+    name = "Outline Mode"
+    desc = "Must have outlines enabled."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be32]]
+        address = "s18"
+        value = 0x2
+
+[[patch]]
+    name = "Opaque Pass / Dark Mode"
+    desc = "Disable Rendering"
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be8]]
+        address = "s19"
+        value = 0x0
+
+[[patch]]
+    name = "Dark Mode"
+    desc = "Map stencil with white outlines in dark mode."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0", "tu5"]
+
+    [[patch.be8]]
+        address = "s20"
+        value = 0x0
+
+    [[patch.be8]]
+        address = "s21"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s22"
+        value = 0x0
+
+    [[patch.be8]]
+        address = "s23"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s24"
+        value = 0x0
+
+    [[patch.be32]]
+        address = "s25"
+        value = 0x2
+
+[[patch]]
+    name = "Demo Mode"
+    desc = "Alternatively create a demo.txt next to default.xex"
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be8]]
+        address = 0x836C6DAF
+        value = 0x1
+
+[[patch]]
+    name = "Freeze Demo Timer"
+    author = "Serenity"
+    is_enabled = false
+    builds = ["id4d5388bf"]
+
+    [[patch.be32]]
+        address = 0x82815380
+        value = 0x60000000

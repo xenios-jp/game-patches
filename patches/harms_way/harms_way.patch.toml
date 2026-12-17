@@ -1,0 +1,16 @@
+title_name = "Harm's Way"
+title_ids = ["58410A70"] # XA-2672
+#media_id = "336F22CD"
+
+[builds]
+stock = { hash = "B599434564E4D7E1" } # default.xex
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "illusion, Margen67"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82d08d10
+        value = 0x39600000

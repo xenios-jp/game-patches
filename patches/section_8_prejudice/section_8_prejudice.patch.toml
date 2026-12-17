@@ -1,0 +1,72 @@
+title_name = "Section 8: Prejudice"
+title_ids = ["58410B45"]
+
+[builds]
+tu2 = { hash = "725589D4AB362E87" }
+stock = { hash = "C32C51664A0E3167" }
+
+#media_id = "083F8E41" # XBLA: CD0E5DF6A17270F4A4059C88BC8E15C0990ECC3E58
+
+[symbols]
+s1 = { tu2 = 0x82CDBB4F, stock = 0x82CD9B27 }
+s2 = { tu2 = 0x82626500, stock = 0x82625F10 }
+s3 = { tu2 = 0x829FC48C, stock = 0x829FC19C }
+s4 = { tu2 = 0x82AFE37C, stock = 0x82AFDDDC }
+s5 = { tu2 = 0x835642E0, stock = 0x83558AE0 }
+s6 = { tu2 = 0x835642E8, stock = 0x83558AE8 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s6"
+        value = 0x1
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications. Not required on TU2."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = 0x82ECA03F
+        value = 0x0

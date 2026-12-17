@@ -1,0 +1,32 @@
+title_name = "Dead Island: Riptide"
+title_ids = ["4B4D07F2"]
+
+[builds]
+complete_edition = { hash = "8702278D8AF60A96" }
+tu2 = { hash = "799E6E92E3886A15" }
+stock = { hash = "D1DAACAFACF4A5F3" }
+
+#media_id = "148AAE50" # Disc (Europe): https://redump.info/disc/121152
+
+[symbols]
+s1 = { complete_edition = 0x82742363, tu2 = 0x827414A3, stock = 0x82741A93 }
+s2 = { complete_edition = 0x82DE22B0, tu2 = 0x82DE2338, stock = 0x82DDE9A8 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Increases vsync target to 60FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000

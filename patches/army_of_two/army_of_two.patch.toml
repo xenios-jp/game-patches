@@ -1,0 +1,64 @@
+title_name = "Army of Two"
+title_ids = ["454107F8", "4541084C"]
+
+[builds]
+usa_tu2 = { hash = "33D8BF773EF962B0" }
+usa = { hash = "2EDC4C4CEC3F7F8D" }
+europe_tu2 = { hash = "A7CA8E7F5FA44611" }
+europe = { hash = "AA1EA03FEC9A549C" }
+
+#media_id = "38595BF0" # Disc (USA): https://redump.info/disc/13278
+
+[symbols]
+s1 = { usa_tu2 = 0x82B231C7, usa = 0x82A56447, europe_tu2 = 0x82B231C7, europe = 0x82A56447 }
+s2 = { usa_tu2 = 0x82545AF0, usa = 0x8247D550, europe_tu2 = 0x82545AF0, europe = 0x8247D550 }
+s3 = { usa_tu2 = 0x831876D7, usa = 0x830B6FE7, europe_tu2 = 0x831876D7, europe = 0x830B6FE7 }
+s4 = { usa_tu2 = 0x82AA22C0, usa = 0x829D57D0, europe_tu2 = 0x82AA22C0, europe = 0x829D57D0 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README. Game speed tied to FPS, kicks in above ~90FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Black Shading Fix"
+    desc = "Disables MSAA"
+    author = "HouseofTudor, Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x4
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Upscaling Fix - Disable Gaussian Blur (sharper, less bloom/DoF)"
+    desc = "Forces the blur radius to 0, disabling gaussian blur. Helps upscaling without having to disable all post-processing."
+    author = "boma"
+    is_enabled = false
+    builds = ["usa"]
+
+    [[patch.be32]]
+        address = 0x825600A0
+        value = 0xEC210828
+
+    [[patch.be32]]
+        address = 0x825600C4
+        value = 0xEC210828

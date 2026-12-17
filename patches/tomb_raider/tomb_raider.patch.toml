@@ -1,0 +1,23 @@
+title_name = "Tomb Raider"
+title_ids = ["53510802"]
+
+[builds]
+tu3 = { hash = "EEBBD0E3F7DDEB72" }
+stock = { hash = "34E3C875D0D9D552" }
+
+#media_id = [
+#    "6A6BC1B7", # Disc (Russia):      https://redump.info/disc/109505
+#    "03B32B71"  # Disc (USA, Europe): https://redump.info/disc/38453
+#]
+
+[symbols]
+s1 = { tu3 = 0x82000C78, stock = 0x82000C90 }
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x0

@@ -1,0 +1,36 @@
+title_name = "Enemy Front"
+title_ids = ["435907D5"]
+
+[builds]
+tu1 = { hash = "4796BA1D4BBD38C8" }
+stock = { hash = "A2C91F93FB0DF7D8" }
+
+#media_id = "40C7D6E5" # Disc (USA, Europe): https://redump.info/disc/54086
+
+[symbols]
+s1 = { tu1 = 0x835A650B, stock = 0x835A5553 }
+s2 = { tu1 = 0x83001538, stock = 0x83000AD8 }
+s3 = { tu1 = 0x820EA9E2, stock = 0x820EA7FA }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x60000000

@@ -1,0 +1,15 @@
+title_name = "Peggle"
+title_ids = ["58410889"] # XA-2185
+#media_id = "111272B2"
+
+[builds]
+stock = { hash = "FF5142737F72B8F4" } # default.xex
+
+[[patch]]
+    name = "Unlimited Balls"
+    author = "Credit to the creators of Peek Poker"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8227da20
+        value = 0x60000000

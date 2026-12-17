@@ -1,0 +1,1020 @@
+title_name = "The Elder Scrolls IV: Oblivion (GOTY)"
+title_ids = ["425307D1"]
+
+[builds]
+goty = { hash = "40AFA2A39DE3C37D" }
+
+[scene]
+    camera = [248, 0, 4, 9]  # 248: the camera's world to screen matrix, kept there by Fill Screen; the others: each object's own
+    near = 10              # its near plane
+    cut_distance = 350     # about 5 m: further than this between two frames is a cut
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+[symbols]
+code_8211797c = { pattern = "91 43 ?? ??  91 23 ?? ??  91 03 ?? ??  80 78 ?? ??  ?? ?? ?? ??  80 78 ?? ??  ?? ?? ?? ??  38 A0 ?? ??  80 78 ?? ??  FC 20 F8 90  ?? ?? ?? ??  3D 60 ?? ??  3D 40 ?? ??  89 6B ?? ??  99 6A", at = 52 }  # 8211797C
+code_8211c938 = { pattern = "FF A0 08 90  7C 9E 23 78  FF E0 10 90  7C BB 2B 78  FF 60 18 90  7C DC 33 78  FF 80 20 90", at = 24 }  # 8211C938
+code_821c9554 = { pattern = "81 6B ?? ??  91 7D ?? ??  41 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  3B 2A ?? ??  3D 40 ?? ??  81 6B ?? ??  3B 4A ?? ??  91 79 ?? ??  3D 60 ?? ??  81 6B ?? ??  91 7A" }  # 821C9554
+code_821c96dc = { pattern = "38 C0 00 03  81 1D ?? ??  60 E7 01 96  80 9A ?? ??  38 A0 ?? ??  80 79", at = 24 }  # 821C96DC
+code_821d2e80 = { pattern = "83 EB ?? ??  80 7F ?? ??  81 63 ?? ??  7D 69 03 A6  4E 80 04 21  38 9E ?? ??  80 7F ?? ??  ?? ?? ?? ??  7F A4 EB 78  7F C3 F3 78  ?? ?? ?? ??  80 7F ?? ??  38 80 00 00  81 43 ?? ??  7D 49 03 A6  4E 80 04 21  38 21 00 70  ?? ?? ?? ??  00 00 00 00  3D 60 ?? ??  38 6B", at = 28 }  # 821D2E80
+code_821d3078 = { pattern = "2F 0A 00 01  40 99 ?? ??  80 7E ?? ??  38 80 00 01  80 A3 ?? ??  7C A9 03 A6  4E 80 04 21  7F A4 EB 78  80 7E ?? ??  ?? ?? ?? ??  3B 80 00 01  7F C4 F3 78  7F E3 FB 78  ?? ?? ?? ??  57 84 06 3E", at = 36 }  # 821D3078
+code_822d9afc = { pattern = "C1 8B ?? ??  ED A9 03 32  D1 A1 00 80  81 61 00 80  D1 A1 00 B0" }  # 822D9AFC
+code_822e7c38 = { pattern = "38 21 01 A0  CB C1 FF A8  CB E1 FF B0  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  39 81 FF 90", at = 20 }  # 822E7C38
+code_822ec860 = { pattern = "00 00 00 00  3D 60 ?? ??  81 6B ?? ??  7D 6A 07 B4  3D 60 ?? ??  F9 41 FF F0  81 6B ?? ??  7D 69 07 B4", at = 4 }  # 822EC860
+code_822ec8c0 = { pattern = "4E 80 00 20  3D 60 ?? ??  81 6B ?? ??  7D 6A 07 B4  3D 60 ?? ??  F9 41 FF F0  81 6B ?? ??  7D 69 07 B4  F9 21 FF F8", at = 4 }  # 822EC8C0
+code_822fec24 = { pattern = "F8 E1 00 60  C8 01 00 60  FD A0 06 9C  FD 20 68 18  ?? ?? ?? ??  ED 89 08 24", at = 16 }  # 822FEC24
+code_822fee54 = { pattern = "C9 61 00 60  FD 40 5E 9C  FD 20 50 18  ?? ?? ?? ??  ED 29 08 24", at = 12 }  # 822FEE54
+code_82417fe4 = { pattern = "FC 40 20 1E  7C 40 1F AE  FC 20 18 1E  7C 20 5F AE" }  # 82417FE4
+code_8255af20 = { pattern = "7D 63 AA 14  2B 0B 08 00  40 99 ?? ??  7E A4 AB 78  ?? ?? ?? ??  ?? ?? ?? ??  81 7F ?? ??  2F 17 00 00  65 6B 80 00", at = 4 }  # 8255AF20
+code_825a23b8 = { pattern = "7D 88 02 A6  91 81 FF F8  39 81 FF F8  ?? ?? ?? ??  39 63 ?? ??  C0 03 ?? ??  C1 A3 ?? ??  89 43 ?? ??  C0 A3 ?? ??  ED 00 68 28" }  # 825A23B8
+code_8278c4d0 = { pattern = "80 A6 ?? ??  7C A9 03 A6  4E 80 04 21  7F 1D 18 40  41 98 ?? ??  7F C3 F3 78  ?? ?? ?? ??  7F C3 F3 78  ?? ?? ?? ??  38 60 00 01  38 21 01 10  CB E1 FF A0  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6", at = 56 }  # 8278C4D0
+code_8278c9c0 = { pattern = "7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 7F 1B 78  ?? ?? ?? ??  3B DF ?? ??  80 7E ?? ??  2B 03 00 00  41 9A ?? ??  81 63 ?? ??  81 4B ?? ??  7D 49 03 A6  4E 80 04 21  38 80 ?? ??  7F C3 F3 78  ?? ?? ?? ??  81 3F ?? ??  2B 09 00 01  40 9A ?? ??  81 1F ?? ??  7F E3 FB 78  80 E8 ?? ??  7C E9 03 A6  4E 80 04 21  38 7F ?? ??  80 C3" }  # 8278C9C0
+code_8278ca68 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  DB A1 FF A0  DB C1 FF A8  DB E1 FF B0  94 21 FE D0" }  # 8278CA68
+code_82826b18 = { pattern = "7D 09 38 16  55 0B A3 3E  7F AB EA 14  2F 1D 08 00", at = 12 }  # 82826B18
+code_82826bc0 = { pattern = "7C E8 38 16  54 EB A3 3E  38 60 00 00  7C CB EA 14  2F 06 08 00", at = 16 }  # 82826BC0
+code_82826f44 = { pattern = "7C DB 33 78  7C FF 3B 78  ?? ?? ?? ??  7C 6B 1B 78  7F E7 FB 78  21 6B 07 FF  7F 66 DB 78  7F 85 E3 78  7F A4 EB 78  7F C3 F3 78  91 7F ?? ??  ?? ?? ?? ??  2B 03 00 00  40 9A ?? ??  3C 60 ?? ??  60 63 00 0E", at = 20 }  # 82826F44
+cave_82a4d400 = { pattern = "57 0B 10 3A  C1 06 ?? ??  7C EB 24 2E  EC C8 01 F2  7C CB 25 2E", at = 344 }  # 82A4D400
+data_82a5ff08 = { pattern = "3B 7F ?? ??  3B 4B ?? ??  3B C0 00 00  3B BA ?? ??  57 CB F0 BE  81 5D ?? ??  7F 84 E3 78  39 2B ?? ??  39 6B", at = 4, ea = true }  # 82A5FEC8
+code_8211c93c = { pattern = "FF A0 08 90  7C 9E 23 78  FF E0 10 90  7C BB 2B 78  FF 60 18 90  7C DC 33 78  FF 80 20 90  3B A0 00 00", at = 28 }  # 8211C93C
+code_822ec920 = { pattern = "ED 4D 00 24  3D 60 ?? ??  C0 0B ?? ??  EC 2A 00 32  4E 80 00 20  3D 60 ?? ??  C0 2B ?? ??  4E 80 00 20  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  DB E1 FF E8", at = 32 }  # 822EC920
+code_822f97d8 = { pattern = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  38 80 ?? ??  38 60 ?? ??  ?? ?? ?? ??  7C 7F 1B 78  80 7F ?? ??  2B 03 00 00  41 9A ?? ??  38 80 ?? ??  ?? ?? ?? ??  89 7F ?? ??  2B 0B 00 00  41 9A ?? ??  39 40 00 00  3D 60 ?? ??  99 5F ?? ??  80 6B ?? ??  ?? ?? ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  7D 88 02 A6  ?? ?? ?? ??  DB C1 FF 90  DB E1 FF 98" }  # 822F97D8
+code_8255bed8 = { pattern = "F9 7F ?? ??  38 21 01 30  CB C1 FF 70  CB E1 FF 78  ?? ?? ?? ??  93 9E ?? ??  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6", at = 32 }  # 8255BED8
+code_82562ef8 = { pattern = "55 63 4E 7E  4E 80 00 20  00 00 00 00  FB E1 FF F8  7D 03 22 14  78 86 00 20", at = 12 }  # 82562EF8
+code_82563218 = { pattern = "55 63 07 FE  4E 80 00 20  39 00 00 01  78 89 00 20  79 08 FF E6  39 44 ?? ??  39 63", at = 8 }  # 82563218
+code_825638e8 = { pattern = "1D 64 00 18  7D 6B 1A 14  81 6B ?? ??  7D 6B 58 F8  55 63 AF FE  4E 80 00 20  7D 88 02 A6", at = 24 }  # 825638E8
+code_8278c4d4 = { pattern = "80 A6 ?? ??  7C A9 03 A6  4E 80 04 21  7F 1D 18 40  41 98 ?? ??  7F C3 F3 78  ?? ?? ?? ??  7F C3 F3 78  ?? ?? ?? ??  38 60 00 01  38 21 01 10  CB E1 FF A0  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6", at = 60 }  # 8278C4D4
+code_82791690 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FE 70  7C 7E 1B 78  7C 9C 23 78  7C BB 2B 78  7C DA 33 78  7C F9 3B 78  7D 18 43 78" }  # 82791690
+cave_82a4d428 = { pattern = "57 0B 10 3A  C1 06 ?? ??  7C EB 24 2E  EC C8 01 F2  7C CB 25 2E", at = 384 }  # 82A4D428
+cave_82a4d42c = { pattern = "57 0B 10 3A  C1 06 ?? ??  7C EB 24 2E  EC C8 01 F2  7C CB 25 2E", at = 388 }  # 82A4D42C
+cave_82a4ddf8 = { pattern = "57 0B 10 3A  C1 06 ?? ??  7C EB 24 2E  EC C8 01 F2  7C CB 25 2E", at = 2896 }  # 82A4DDF8
+cave_82a4df70 = { pattern = "57 0B 10 3A  C1 06 ?? ??  7C EB 24 2E  EC C8 01 F2  7C CB 25 2E", at = 3272 }  # 82A4DF70
+cave_82a4df74 = { pattern = "57 0B 10 3A  C1 06 ?? ??  7C EB 24 2E  EC C8 01 F2  7C CB 25 2E", at = 3276 }  # 82A4DF74
+data_82a85f78 = { pattern = "81 6B ?? ??  F8 A1 00 58  7D 67 07 B4  F8 E1 00 50  C9 41 00 58", ea = true }  # 82A85F78
+data_82a85f7c = { pattern = "81 6B ?? ??  7D 63 07 B4  7C 8B 23 78  F8 61 00 58  F9 61 00 50  C8 A1 00 58", ea = true }  # 82A85F7C
+
+[[patch]]
+    name = "Fill Screen"
+    desc = "Fills the screen at any shape: more of the world at the sides on wide screens, more above and below on upright ones. Menus, HUD and movies keep their shape, in the middle. Follows the screen while the game runs."
+    author = "xenios-jp"
+    builds = ["goty"]
+    is_enabled = true
+    edram = "extended"
+    aspect_auto = true
+    aspect_min = 0.45
+    aspect_max = 2.4
+
+    # numbers the code reads
+    [[patch.f32]]
+        address = "cave_82a4d400"
+        value = 1.7777778  # the screen ratio
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "ratio"
+    [[patch.f32]]
+        address = "cave_82a4d400+0x4"
+        value = 1.0  # 2D x scale = min(1, 1/k)
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "inverse"
+        aspect_lo = 1.7777778
+    [[patch.f32]]
+        address = "cave_82a4d400+0x8"
+        value = 1.0  # 2D y scale = min(1, k)
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "scale"
+        aspect_hi = 1.7777778
+    [[patch.f32]]
+        address = "cave_82a4d400+0xc"
+        value = 1.7777778  # 16:9
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_82a4d400+0x10"
+        value = 1.25  # narrower than this the world view grows up and down
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_82a4d400+0x14"
+        value = 0.02  # tolerance
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_82a4d400+0x18"
+        value = 0.5
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_82a4d400+0x1c"
+        value = 20480.0  # far plane of the menu cameras
+        expect = 0x00000000
+
+    # camera frustum
+    [[patch.asm]]
+        at = "code_825a23b8"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82a4d400+0x40        # camera matrix builder: to the frustum code
+        '''
+    [[patch.asm]]
+        at = "cave_82a4d400+0x40"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_82a4d400)
+                lfs     f0, lo(cave_82a4d400)(r11)
+                lfs     f8, lo(cave_82a4d400+0xc)(r11)
+                lis     r12, ha(data_82a85f78)
+                lwz     r0, lo(data_82a85f78)(r12)
+                std     r0, -0x20(r1)
+                lfd     f10, -0x20(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                lwz     r0, lo(data_82a85f7c)(r12)
+                std     r0, -0x20(r1)
+                lfd     f11, -0x20(r1)
+                fcfid   f11, f11
+                frsp    f11, f11
+                fdivs   f12, f10, f11
+                lfs     f1, 0x240(r3)
+                lfs     f2, 0x244(r3)
+                lfs     f3, 0x248(r3)
+                lfs     f4, 0x24c(r3)
+                fsubs   f5, f2, f1
+                fsubs   f6, f3, f4
+                lfs     f13, -0x2bd8(r11)
+                fcmpu   cr6, f6, f13
+                beq     cr6, l7
+                fdivs   f7, f5, f6
+                lhz     r0, 0x25a(r3)
+                cmplwi  cr6, r0, 0x4653
+                beq     cr6, l1
+                fsubs   f9, f7, f12
+                fabs    f9, f9
+                lfs     f10, -0x2bec(r11)
+                fcmpu   cr6, f9, f10
+                bgt     cr6, l7
+                fcmpu   cr6, f0, f8
+                beq     cr6, l7
+        l1:     lfs     f9, 0x254(r3)
+                lfs     f10, -0x2be4(r11)
+                fcmpu   cr6, f9, f10
+                bne     cr6, l2
+                lfs     f13, -0x2bc4(r11)
+                b       l3
+        l2:     lfs     f13, -0x2bf0(r11)
+        l3:     fcmpu   cr6, f0, f8
+                bne     cr6, l4
+                fmr     f0, f12
+        l4:     fmr     f9, f6
+                fcmpu   cr6, f7, f13
+                bge     cr6, l5
+                fdivs   f9, f5, f13
+        l5:     fmuls   f10, f0, f9
+                fmr     f11, f9
+                fcmpu   cr6, f0, f13
+                bge     cr6, l6
+                fmuls   f10, f13, f9
+                fdivs   f11, f10, f0
+        l6:     lfs     f12, -0x2be8(r11)
+                fadds   f5, f1, f2
+                fmuls   f5, f5, f12
+                fadds   f6, f3, f4
+                fmuls   f6, f6, f12
+                fmuls   f10, f10, f12
+                fmuls   f11, f11, f12
+                fsubs   f1, f5, f10
+                fadds   f2, f5, f10
+                fadds   f3, f6, f11
+                fsubs   f4, f6, f11
+                stfs    f1, 0x240(r3)
+                stfs    f2, 0x244(r3)
+                stfs    f3, 0x248(r3)
+                stfs    f4, 0x24c(r3)
+                li      r0, 0x4653
+                sth     r0, 0x25a(r3)
+        l7:     mflr    r12
+                b       code_825a23b8+0x4
+        '''
+
+    # camera frustum
+    [[patch.asm]]
+        at = "code_8278ca68"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82a4d400+0x170       # camera matrix builder: to the frustum code
+        '''
+    [[patch.asm]]
+        at = "cave_82a4d400+0x170"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_82a4d400)
+                lfs     f0, lo(cave_82a4d400)(r11)
+                lfs     f8, lo(cave_82a4d400+0xc)(r11)
+                lis     r12, ha(data_82a85f78)
+                lwz     r0, lo(data_82a85f78)(r12)
+                std     r0, -0x20(r1)
+                lfd     f10, -0x20(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                lwz     r0, lo(data_82a85f7c)(r12)
+                std     r0, -0x20(r1)
+                lfd     f11, -0x20(r1)
+                fcfid   f11, f11
+                frsp    f11, f11
+                fdivs   f12, f10, f11
+                lfs     f1, 0(r8)
+                lfs     f2, 4(r8)
+                lfs     f3, 8(r8)
+                lfs     f4, 0xc(r8)
+                fsubs   f5, f2, f1
+                fsubs   f6, f3, f4
+                lfs     f13, -0x2bd8(r11)
+                fcmpu   cr6, f6, f13
+                beq     cr6, l7
+                fdivs   f7, f5, f6
+                lhz     r0, 0x1a(r8)
+                cmplwi  cr6, r0, 0x4653
+                beq     cr6, l1
+                fsubs   f9, f7, f12
+                fabs    f9, f9
+                lfs     f10, -0x2bec(r11)
+                fcmpu   cr6, f9, f10
+                bgt     cr6, l7
+                fcmpu   cr6, f0, f8
+                beq     cr6, l7
+        l1:     lfs     f9, 0x14(r8)
+                lfs     f10, -0x2be4(r11)
+                fcmpu   cr6, f9, f10
+                bne     cr6, l2
+                lfs     f13, -0x2bc4(r11)
+                b       l3
+        l2:     lfs     f13, -0x2bf0(r11)
+        l3:     fcmpu   cr6, f0, f8
+                bne     cr6, l4
+                fmr     f0, f12
+        l4:     fmr     f9, f6
+                fcmpu   cr6, f7, f13
+                bge     cr6, l5
+                fdivs   f9, f5, f13
+        l5:     fmuls   f10, f0, f9
+                fmr     f11, f9
+                fcmpu   cr6, f0, f13
+                bge     cr6, l6
+                fmuls   f10, f13, f9
+                fdivs   f11, f10, f0
+        l6:     lfs     f12, -0x2be8(r11)
+                fadds   f5, f1, f2
+                fmuls   f5, f5, f12
+                fadds   f6, f3, f4
+                fmuls   f6, f6, f12
+                fmuls   f10, f10, f12
+                fmuls   f11, f11, f12
+                fsubs   f1, f5, f10
+                fadds   f2, f5, f10
+                fadds   f3, f6, f11
+                fsubs   f4, f6, f11
+                stfs    f1, 0(r8)
+                stfs    f2, 4(r8)
+                stfs    f3, 8(r8)
+                stfs    f4, 0xc(r8)
+                li      r0, 0x4653
+                sth     r0, 0x1a(r8)
+        l7:     lbz     r0, 0x18(r8)
+                cmplwi  cr6, r0, 0
+                bne     cr6, l8
+                lwz     r10, 0x808(r3)
+                cmplwi  cr6, r10, 0
+                beq     cr6, l8
+                lwz     r10, 0xec4(r10)
+                cmplwi  cr6, r10, 0
+                beq     cr6, l8
+                lis     r11, ha(cave_82a4d428)
+                lfs     f13, lo(cave_82a4d428)(r11)
+                lfs     f12, lo(cave_82a4d400+0x18)(r11)
+                lfs     f1, 0(r8)
+                lfs     f2, 4(r8)
+                fsubs   f7, f2, f1
+                fmuls   f7, f7, f12
+                lfs     f1, 8(r8)
+                lfs     f2, 0xc(r8)
+                fsubs   f8, f1, f2
+                fmuls   f8, f8, f12
+                lfs     f6, 0x10(r8)
+                lfs     f2, 0x14(r8)
+                fsubs   f9, f2, f6
+                fdivs   f9, f9, f2
+                fcmpu   cr6, f7, f13
+                beq     cr6, l8
+                fcmpu   cr6, f8, f13
+                beq     cr6, l8
+                fcmpu   cr6, f9, f13
+                beq     cr6, l8
+                fmr     f5, f13
+                lfs     f1, 0(r7)
+                lfs     f2, 0(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                fdivs   f1, f1, f7
+                stfs    f1, 0x1700(r10)
+                lfs     f1, 4(r7)
+                lfs     f2, 4(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                fdivs   f1, f1, f7
+                stfs    f1, 0x1704(r10)
+                lfs     f1, 8(r7)
+                lfs     f2, 8(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                fdivs   f1, f1, f7
+                stfs    f1, 0x1708(r10)
+                fdivs   f5, f5, f7
+                stfs    f5, 0x170c(r10)
+                fmr     f5, f13
+                lfs     f1, 0(r6)
+                lfs     f2, 0(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                fdivs   f1, f1, f8
+                stfs    f1, 0x1710(r10)
+                lfs     f1, 4(r6)
+                lfs     f2, 4(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                fdivs   f1, f1, f8
+                stfs    f1, 0x1714(r10)
+                lfs     f1, 8(r6)
+                lfs     f2, 8(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                fdivs   f1, f1, f8
+                stfs    f1, 0x1718(r10)
+                fdivs   f5, f5, f8
+                stfs    f5, 0x171c(r10)
+                fmr     f5, f13
+                lfs     f1, 0(r5)
+                lfs     f2, 0(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                fdivs   f1, f1, f9
+                stfs    f1, 0x1720(r10)
+                lfs     f1, 4(r5)
+                lfs     f2, 4(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                fdivs   f1, f1, f9
+                stfs    f1, 0x1724(r10)
+                lfs     f1, 8(r5)
+                lfs     f2, 8(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                fdivs   f1, f1, f9
+                stfs    f1, 0x1728(r10)
+                fsubs   f5, f5, f6
+                fdivs   f5, f5, f9
+                stfs    f5, 0x172c(r10)
+                fmr     f5, f13
+                lfs     f1, 0(r5)
+                lfs     f2, 0(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                stfs    f1, 0x1730(r10)
+                lfs     f1, 4(r5)
+                lfs     f2, 4(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                stfs    f1, 0x1734(r10)
+                lfs     f1, 8(r5)
+                lfs     f2, 8(r4)
+                fmuls   f2, f2, f1
+                fsubs   f5, f5, f2
+                stfs    f1, 0x1738(r10)
+                stfs    f5, 0x173c(r10)
+                lwz     r0, 0x14(r10)
+                ori     r0, r0, 2
+                stw     r0, 0x14(r10)
+        l8:     lis     r11, ha(cave_82a4ddf8)
+                lwz     r0, lo(cave_82a4ddf8)(r11)
+                cmplwi  cr6, r0, 0
+                beq     cr6, l9
+                lfs     f9, 0x14(r8)
+                lis     r12, ha(cave_82a4d400+0x1c)
+                lfs     f10, lo(cave_82a4d400+0x1c)(r12)
+                fcmpu   cr6, f9, f10
+                bne     cr6, l9
+                li      r0, 0
+                stw     r0, -0x2208(r11)
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0xb0(r1)
+                stw     r3, 0x6c(r1)
+                stw     r4, 0x70(r1)
+                stw     r5, 0x74(r1)
+                stw     r6, 0x78(r1)
+                stw     r7, 0x7c(r1)
+                stw     r8, 0x80(r1)
+                stw     r9, 0x84(r1)
+                lwz     r3, 0x28c(r3)
+                li      r0, 0
+                stw     r0, 0x50(r1)
+                stw     r0, 0x54(r1)
+                li      r0, 1
+                stw     r0, 0x58(r1)
+                stw     r0, 0x5c(r1)
+                li      r4, 1
+                addi    r5, r1, 0x50
+                li      r6, 0xf
+                li      r7, 0
+                li      r9, 0
+                li      r10, 0
+                lis     r11, ha(cave_82a4d428)
+                lfs     f1, lo(cave_82a4d428)(r11)
+                bl      code_8255bed8
+                lwz     r3, 0x6c(r1)
+                lwz     r4, 0x70(r1)
+                lwz     r5, 0x74(r1)
+                lwz     r6, 0x78(r1)
+                lwz     r7, 0x7c(r1)
+                lwz     r8, 0x80(r1)
+                lwz     r9, 0x84(r1)
+                addi    r1, r1, 0xb0
+                lwz     r12, -8(r1)
+                mtlr    r12
+        l9:     mflr    r12
+                b       code_8278ca68+0x4
+        '''
+
+    # movies keep 16:9
+    [[patch.asm]]
+        at = "code_8211c938"
+        expect = "fmr f28, f4"
+        code = '''
+                b       cave_82a4d400+0x524       # movie quad
+        '''
+    [[patch.asm]]
+        at = "cave_82a4d400+0x524"
+        expect = "zeros"
+        code = '''
+                fmr     f28, f4
+                lis     r11, ha(cave_82a4d400+0x18)
+                lfs     f9, lo(cave_82a4d400+0x18)(r11)
+                std     r5, 0x50(r1)
+                lfd     f10, 0x50(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                fmuls   f10, f10, f27
+                fmuls   f10, f10, f9
+                fadds   f12, f29, f10
+                lfs     f0, lo(cave_82a4d400+0x4)(r11)
+                fmuls   f27, f27, f0
+                fmuls   f10, f10, f0
+                fsubs   f29, f12, f10
+                std     r6, 0x50(r1)
+                lfd     f10, 0x50(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                fmuls   f10, f10, f28
+                fmuls   f10, f10, f9
+                fadds   f12, f31, f10
+                lfs     f0, -0x2bf8(r11)
+                fmuls   f28, f28, f0
+                fmuls   f10, f10, f0
+                fsubs   f31, f12, f10
+                lis     r12, ha(cave_82a4d400+0x20)
+                lwz     r0, lo(cave_82a4d400+0x20)(r12)
+                std     r0, 0x50(r1)
+                lfd     f10, 0x50(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                lis     r12, ha(data_82a85f78)
+                lwz     r0, lo(data_82a85f78)(r12)
+                std     r0, 0x50(r1)
+                lfd     f12, 0x50(r1)
+                fcfid   f12, f12
+                frsp    f12, f12
+                fdivs   f10, f10, f12
+                fmuls   f27, f27, f10
+                fmuls   f29, f29, f10
+                lis     r12, ha(cave_82a4d400+0x24)
+                lwz     r0, lo(cave_82a4d400+0x24)(r12)
+                std     r0, 0x50(r1)
+                lfd     f10, 0x50(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                lis     r12, ha(data_82a85f7c)
+                lwz     r0, lo(data_82a85f7c)(r12)
+                std     r0, 0x50(r1)
+                lfd     f12, 0x50(r1)
+                fcfid   f12, f12
+                frsp    f12, f12
+                fdivs   f10, f10, f12
+                fmuls   f28, f28, f10
+                fmuls   f31, f31, f10
+                b       code_8211c93c
+        '''
+
+    # fades to black: the quad is 8 times the half frame, so it covers every shape
+    [[patch.asm]]
+        at = "code_822d9afc"
+        expect = "lfs f12, -0x1f30(r11)"
+        code = '''
+                lfs     f12, 0x6c40(r11)          # lfs f12, 8.0 instead of 0.5
+        '''
+
+    # 40 MB of EDRAM: a picture with more pixels, the same for every shape; 10 MB keeps the stock size
+    [[patch.be32]]
+        address = "cave_82a4d400+0x20"
+        value = 0x00000690  # picture width: one size for every shape, so a live change ends like a fresh start; near 16:9, the ratio the engine gives its cameras
+        expect = 0x00000000
+        value_medium = 1520
+        value_original = 1024
+        edram = "extended"
+    [[patch.be32]]
+        address = "cave_82a4d400+0x20"
+        value = 0x00000400  # the same with 10 MB
+        expect = 0x00000000
+        edram = "standard"
+    [[patch.be32]]
+        address = "cave_82a4d400+0x24"
+        value = 0x000003b0  # picture height
+        expect = 0x00000000
+        value_medium = 856
+        value_original = 600
+        edram = "extended"
+    [[patch.be32]]
+        address = "cave_82a4d400+0x24"
+        value = 0x00000258  # the same with 10 MB
+        expect = 0x00000000
+        edram = "standard"
+    [[patch.asm]]
+        at = "cave_82a4d400+0x60c"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_82a4d400+0x20)
+                lwz     r3, lo(cave_82a4d400+0x20)(r11)
+                lwz     r4, lo(cave_82a4d400+0x24)(r11)
+                b       code_82791690
+        '''
+    [[patch.be32]]
+        address = "code_821c96dc"
+        value = 0x48884331  # create the renderer
+        expect = 0x485C7FB5
+        edram = "extended"
+        value_original = 1214021557
+    [[patch.asm]]
+        at = "code_82826b18"
+        edram = "extended"
+        expect = "cmpwi cr6, r29, 0x800"
+        code = '''
+                cmpwi   cr6, r29, 0xc00           # room for a band: 3072 tiles
+        '''
+    [[patch.asm]]
+        at = "code_82826bc0"
+        edram = "extended"
+        expect = "cmpwi cr6, r6, 0x800"
+        code = '''
+                cmpwi   cr6, r6, 0xc00            # room for a band: 3072 tiles
+        '''
+    [[patch.asm]]
+        at = "code_82826f44"
+        edram = "extended"
+        expect = "subfic r11, r11, 0x7ff"
+        code = '''
+                subfic  r11, r11, 0xfff           # depth ends at tile 4096
+        '''
+    [[patch.asm]]
+        at = "code_8255af20"
+        edram = "extended"
+        expect = "cmplwi cr6, r11, 0x800"
+        code = '''
+                cmplwi  cr6, r11, 0x1800          # what its tile map holds
+        '''
+
+    # the world keeps being drawn behind menus, so it follows a change of shape while paused (bStaticMenuBackground off)
+    [[patch.asm]]
+        at = "code_8211797c"
+        expect = "lbz r11, 0x7954(r11)"
+        code = '''
+                li      r11, 0
+        '''
+
+    # boxes that cut off what is in them (the compass): in pixels of the real picture
+    [[patch.asm]]
+        at = "code_821d2e80"
+        expect = "bl code_821d2e80+0x390a68"
+        code = '''
+                bl      cave_82a4d400+0x624
+        '''
+    [[patch.asm]]
+        at = "code_821d3078"
+        expect = "bl code_821d3078+0x390870"
+        code = '''
+                bl      cave_82a4d400+0x624
+        '''
+    [[patch.asm]]
+        at = "cave_82a4d400+0x624"
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0x90(r1)
+                lis     r11, ha(cave_82a4d400+0x18)
+                lis     r12, ha(data_82a85f78)
+                lfs     f9, lo(cave_82a4d400+0x18)(r11)
+                lwz     r10, lo(data_82a85f78)(r12)
+                std     r10, 0x70(r1)
+                lfd     f10, 0x70(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                lwz     r9, lo(cave_82a4d400+0x20)(r11)
+                std     r9, 0x70(r1)
+                lfd     f11, 0x70(r1)
+                fcfid   f11, f11
+                frsp    f11, f11
+                fdivs   f11, f11, f10
+                fmuls   f12, f10, f9
+                lfs     f13, -0x2bfc(r11)
+                lwz     r8, 0(r4)
+                li      r7, 0
+                cmpwi   cr6, r8, 0
+                ble     cr6, l1
+                extsw   r8, r8
+                std     r8, 0x70(r1)
+                lfd     f0, 0x70(r1)
+                fcfid   f0, f0
+                frsp    f0, f0
+                fmuls   f0, f0, f11
+                fadds   f0, f0, f9
+                fctiwz  f0, f0
+                stfd    f0, 0x70(r1)
+                lwz     r7, 0x74(r1)
+        l1:     stw     r7, 0x50(r1)
+                lwz     r8, 8(r4)
+                mr      r7, r9
+                cmpw    cr6, r8, r10
+                bge     cr6, l2
+                extsw   r8, r8
+                std     r8, 0x70(r1)
+                lfd     f0, 0x70(r1)
+                fcfid   f0, f0
+                frsp    f0, f0
+                fmuls   f0, f0, f11
+                fadds   f0, f0, f9
+                fctiwz  f0, f0
+                stfd    f0, 0x70(r1)
+                lwz     r7, 0x74(r1)
+        l2:     stw     r7, 0x58(r1)
+                lwz     r10, 0x5f7c(r12)
+                std     r10, 0x70(r1)
+                lfd     f10, 0x70(r1)
+                fcfid   f10, f10
+                frsp    f10, f10
+                lwz     r9, -0x2bdc(r11)
+                std     r9, 0x70(r1)
+                lfd     f11, 0x70(r1)
+                fcfid   f11, f11
+                frsp    f11, f11
+                fdivs   f11, f11, f10
+                fmuls   f12, f10, f9
+                lfs     f13, -0x2bf8(r11)
+                lwz     r8, 4(r4)
+                li      r7, 0
+                cmpwi   cr6, r8, 0
+                ble     cr6, l3
+                extsw   r8, r8
+                std     r8, 0x70(r1)
+                lfd     f0, 0x70(r1)
+                fcfid   f0, f0
+                frsp    f0, f0
+                fmuls   f0, f0, f11
+                fadds   f0, f0, f9
+                fctiwz  f0, f0
+                stfd    f0, 0x70(r1)
+                lwz     r7, 0x74(r1)
+        l3:     stw     r7, 0x54(r1)
+                lwz     r8, 0xc(r4)
+                mr      r7, r9
+                cmpw    cr6, r8, r10
+                bge     cr6, l4
+                extsw   r8, r8
+                std     r8, 0x70(r1)
+                lfd     f0, 0x70(r1)
+                fcfid   f0, f0
+                frsp    f0, f0
+                fmuls   f0, f0, f11
+                fadds   f0, f0, f9
+                fctiwz  f0, f0
+                stfd    f0, 0x70(r1)
+                lwz     r7, 0x74(r1)
+        l4:     stw     r7, 0x5c(r1)
+                addi    r4, r1, 0x50
+                bl      code_825638e8
+                addi    r1, r1, 0x90
+                lwz     r12, -8(r1)
+                mtlr    r12
+                blr
+        '''
+    [[patch.f32]]
+        address = "cave_82a4d400+0x30"
+        value = 0.0  # the ratio the menus have now
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_82a4d400+0x34"
+        value = 960.0  # canvas height
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_82a4d400+0x38"
+        value = 1280.0  # least canvas width
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_82a4d400+0x3c"
+        value = 1.3333333333333333
+        expect = 0x00000000
+
+    # menus and HUD: the game's own screen width and height follow the real screen, also while it changes
+    [[patch.asm]]
+        at = "code_822ec860"
+        expect = "lis r11, 0x82a8"
+        code = '''
+                b       cave_82a4d400+0x7b4       # screen width
+        '''
+    [[patch.asm]]
+        at = "code_822ec8c0"
+        expect = "lis r11, 0x82a8"
+        code = '''
+                b       cave_82a4d400+0x7f0       # screen height
+        '''
+    [[patch.asm]]
+        at = "code_822e7c38"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82a4d400+0x82c       # every frame: has the shape changed?
+        '''
+    [[patch.asm]]
+        at = "code_822fec24"
+        expect = "bl code_822fec24-0x12364"
+        code = '''
+                bl      cave_82a4d400+0x824       # picture sizes are chosen as on 16:9
+        '''
+    [[patch.asm]]
+        at = "code_822fee54"
+        expect = "bl code_822fee54-0x12594"
+        code = '''
+                bl      cave_82a4d400+0x824       # picture sizes are chosen as on 16:9
+        '''
+    [[patch.asm]]
+        at = "cave_82a4d400+0x7b4"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_82a4d400)
+                lfs     f0, lo(cave_82a4d400)(r11)
+                lfs     f13, lo(cave_82a4d400+0xc)(r11)
+                fcmpu   cr6, f0, f13
+                beq     cr6, l2
+                lfs     f13, -0x2bc4(r11)
+                fcmpu   cr6, f0, f13
+                bge     cr6, l1
+                lfs     f1, -0x2bc8(r11)
+                blr
+        l1:     lfs     f1, -0x2bcc(r11)
+                fmuls   f1, f1, f0
+                blr
+        l2:     lis     r11, 0x82a8
+                b       code_822ec860+0x4
+                lis     r11, ha(cave_82a4d400)
+                lfs     f0, lo(cave_82a4d400)(r11)
+                lfs     f13, lo(cave_82a4d400+0xc)(r11)
+                fcmpu   cr6, f0, f13
+                beq     cr6, l4
+                lfs     f13, -0x2bc4(r11)
+                fcmpu   cr6, f0, f13
+                bge     cr6, l3
+                lfs     f1, -0x2bc8(r11)
+                fdivs   f1, f1, f0
+                blr
+        l3:     lfs     f1, -0x2bcc(r11)
+                blr
+        l4:     lis     r11, 0x82a8
+                b       code_822ec8c0+0x4
+                lis     r11, ha(cave_82a4d400)
+                lfs     f0, lo(cave_82a4d400)(r11)
+                lfs     f13, lo(cave_82a4d400+0x30)(r11)
+                fcmpu   cr6, f0, f13
+                beq     cr6, l8
+                stfs    f0, -0x2bd0(r11)
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0x90(r1)
+                stw     r3, 0x50(r1)
+                stw     r4, 0x54(r1)
+                stw     r5, 0x58(r1)
+                stfd    f1, 0x60(r1)
+                lwz     r11, 0x68(r3)
+                cmplwi  cr6, r11, 0
+                beq     cr6, l7
+                li      r4, 0
+                li      r5, 0
+                bl      code_822ec920
+                lwz     r3, 0x50(r1)
+                lwz     r11, 0x68(r3)
+                lwz     r11, 0x34(r11)
+        l5:     cmplwi  cr6, r11, 0
+                beq     cr6, l6
+                lwz     r10, 8(r11)
+                lwz     r9, 0x2c(r10)
+                ori     r9, r9, 1
+                stw     r9, 0x2c(r10)
+                lwz     r11, 0(r11)
+                b       l5
+        l6:     li      r3, 0
+                bl      code_822f97d8
+        l7:     lfd     f1, 0x60(r1)
+                lwz     r3, 0x50(r1)
+                lwz     r4, 0x54(r1)
+                lwz     r5, 0x58(r1)
+                addi    r1, r1, 0x90
+                lwz     r12, -8(r1)
+                mtlr    r12
+        l8:     mflr    r12
+                b       code_822e7c38+0x4
+        '''
+
+    # loading screens clear the whole picture
+    [[patch.asm]]
+        at = "code_8278c9c0"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82a4d400+0x8d8       # a frame is shown
+        '''
+    [[patch.asm]]
+        at = "code_8278c4d0"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82a4d400+0x8f4       # clear
+        '''
+    [[patch.asm]]
+        at = "cave_82a4d400+0x8d8"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_82a4d42c)
+                li      r12, 1
+                stw     r12, lo(cave_82a4d42c)(r11)
+                lis     r11, ha(cave_82a4ddf8)
+                stw     r12, lo(cave_82a4ddf8)(r11)
+                mflr    r12
+                b       code_8278c9c0+0x4
+                lis     r11, ha(cave_82a4d42c)
+                lwz     r12, lo(cave_82a4d42c)(r11)
+                cmplwi  cr6, r12, 0
+                beq     cr6, l1
+                li      r12, 0
+                stw     r12, -0x2bd4(r11)
+                cmplwi  cr6, r5, 0
+                beq     cr6, l1
+                ori     r5, r5, 1
+        l1:     mflr    r12
+                b       code_8278c4d4
+        '''
+
+[[patch]]
+    name = "Uncapped frame rate"
+    replaces = ["60 FPS"]
+    desc = "Removes the 30 frames per second limit: the game draws as fast as the device can. Its clock and physics follow the real time of each frame."
+    author = "xenios-jp"
+    is_enabled = false
+    refresh_cap = false
+    [[patch.asm]]
+        at = "code_821c9554"
+        expect = "lwz r11, 0x7acc(r11)"
+        code = '''
+                lis     r11, 0x8000               # present at once
+        '''
+    [[patch.asm]]
+        at = "code_82417fe4"
+        expect = "fctiwz f2, f4"
+        code = '''
+                b       cave_82a4d400+0xb80       # stick turn: keep the remainder, so slow turns work at high frame rates
+        '''
+    [[patch.asm]]
+        at = "cave_82a4d400+0xb80"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(cave_82a4df70)
+                lfs     f0, lo(cave_82a4df70)(r12)
+                fadds   f4, f4, f0
+                fctidz  f13, f4
+                fcfid   f13, f13
+                fsubs   f0, f4, f13
+                stfs    f0, lo(cave_82a4df70)(r12)
+                lfs     f0, lo(cave_82a4df74)(r12)
+                fadds   f3, f3, f0
+                fctidz  f13, f3
+                fcfid   f13, f13
+                fsubs   f0, f3, f13
+                stfs    f0, lo(cave_82a4df74)(r12)
+                fctiwz  f2, f4
+                b       code_82417fe4+0x4
+        '''
+
+[[patch]]
+    name = "16x anisotropic filtering"
+    desc = "Sharper ground and walls seen at an angle (the game uses none). Menus and shadows stay as they are."
+    author = "xenios-jp"
+    builds = ["goty"]
+    is_enabled = true
+    [[patch.be32]]
+        address = "data_82a5ff08+0x74"
+        value = 0x00000010  # default anisotropy of every sampler
+        expect = 0x00000001
+    [[patch.asm]]
+        at = "data_82a5ff08+0x40"
+        expect = "lwz r18, 0x2ef8(r22)"
+        code = '''
+                lwz     r21, -0x2200(r4)          # set the filter for small sizes
+        '''
+    [[patch.asm]]
+        at = "data_82a5ff08+0x4c"
+        expect = "lwz r18, 0x3218(r22)"
+        code = '''
+                lwz     r21, -0x21e4(r4)          # set the mip filter
+        '''
+    [[patch.asm]]
+        at = "cave_82a4d400+0xa00"
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0x70(r1)
+                stw     r3, 0x50(r1)
+                stw     r4, 0x54(r1)
+                bl      code_82562ef8
+                b       l1
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0x70(r1)
+                stw     r3, 0x50(r1)
+                stw     r4, 0x54(r1)
+                bl      code_82563218
+                b       l1
+        l1:     lwz     r3, 0x50(r1)
+                lwz     r4, 0x54(r1)
+                addi    r11, r4, 0x30
+                mulli   r11, r11, 0x18
+                add     r11, r11, r3
+                lwz     r10, 0xc(r11)
+                lwz     r9, 0x10(r11)
+                rlwinm  r8, r10, 9, 0x1e, 0x1f
+                rlwinm  r7, r10, 0xb, 0x1e, 0x1f
+                rlwinm  r6, r9, 0x15, 0x1f, 0x1f
+                cmplwi  cr6, r8, 1
+                bne     cr6, l2
+                cmplwi  cr6, r7, 1
+                bne     cr6, l3
+                cmplwi  cr6, r6, 0
+                bne     cr6, l3
+                li      r5, 4
+                bl      code_82562ef8
+                b       l3
+        l2:     cmplwi  cr6, r6, 0
+                beq     cr6, l3
+                li      r5, 1
+                bl      code_82562ef8
+        l3:     addi    r1, r1, 0x70
+                lwz     r12, -8(r1)
+                mtlr    r12
+                blr
+        '''
+
+[[patch]]
+    name = "1280x720 resolution"
+    replaces = ["1280x720 Resolution"]
+    desc = "Original resolution is 1024x600."
+    author = "Margen67"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = 0x821c95ae
+        value = 0x02d0
+    [[patch.be16]]
+        address = 0x821c95be
+        value = 0x0500
+
+[[patch]]
+    name = "960x540 resolution"
+    replaces = ["960x540 Resolution"]
+    desc = "Original resolution is 1024x600."
+    author = "Margen67"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = 0x821c95ae
+        value = 0x021c
+    [[patch.be16]]
+        address = 0x821c95be
+        value = 0x03c0
+
+[[patch]]
+    name = "No MSAA"
+    replaces = ["Disable MSAA (Multi-Sample Anti-Aliasing)"]
+    author = "Margen67"
+    is_enabled = true
+
+    [[patch.be8]]
+        address = 0x821c966f
+        value = 0x00

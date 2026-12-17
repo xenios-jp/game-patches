@@ -1,0 +1,36 @@
+title_name = "Catherine"
+title_ids = ["415407D7", "4B4D07EA"]
+
+[builds]
+usa = { hash = "C451BB35FB61698F" }
+europe = { hash = "C763782F9B444A55" }
+
+#media_id = "580DEC6A" # Disc (USA): https://redump.info/disc/50527
+
+[symbols]
+s1 = { usa = 0x8204A9A2, europe = 0x8205443A }
+s2 = { usa = 0x8204A9A6, europe = 0x8205443E }
+s3 = { usa = 0x821DC332, europe = 0x821E93EA }
+s4 = { usa = 0x821DC336, europe = 0x821E93EE }
+
+[[patch]]
+    name = "1920x1080 Resolution"
+    desc = "Original resolution is 1280x720."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s1"
+        value = 0x780
+
+    [[patch.be16]]
+        address = "s2"
+        value = 0x438
+
+    [[patch.be16]]
+        address = "s3"
+        value = 0x438
+
+    [[patch.be16]]
+        address = "s4"
+        value = 0x780

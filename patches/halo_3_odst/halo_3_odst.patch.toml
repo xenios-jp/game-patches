@@ -1,0 +1,1825 @@
+title_name = "Halo 3: ODST"
+title_ids = ["4D530877"]
+
+# For upscaling over time: where the game keeps the camera of the world it draws.
+
+[builds]
+stock = { hash = "7CCC3CAA0D45D19F" }
+
+[scene]
+    camera = 0             # vertex constant of the world to screen matrix
+    near = 0.0078125       # its near plane
+    held_near = 0.025      # near plane of the gun and hands
+    held_depth = 0.04      # nothing else is drawn this close
+    held_place = 16        # vertex constant of the matrix placing them
+    cut_distance = 1.5
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+[symbols]
+data_8203d2e0 = { pattern = "13 E0 38 C7  39 45 ?? ??  7C 8B 4A 14  13 E0 41 C7  81 66", at = 4, ea = true }  # 8203D2E0
+data_8203dba0 = { pattern = "44 90 00 00  44 20 00 00  35 80 00 00  30 80 00 00  40 43 12 6F  C4 FA 00 00" }  # 8203DBA0
+code_82098968 = { pattern = "7D 5F E0 2E  FB CA ?? ??  7D 3F E0 2E  FB A9 ?? ??  7D 1F E0 2E  FB 08 ?? ??  38 21 00 B0", at = 28 }  # 82098968
+code_820aa480 = { pattern = "A1 7F ?? ??  7D 6B 07 34  2F 0B FF FF  41 9A ?? ??  7D 3C E8 2E  1D 4B 00 E4  80 7F ?? ??  81 7E", at = -4 }  # 820AA480
+code_820aa6a4 = { pattern = "81 66 ?? ??  91 7F ?? ??  81 46 ?? ??  91 5F ?? ??  81 26 ?? ??  91 3F ?? ??  C3 D4 ?? ??  7E A9 03 A6", at = -8 }  # 820AA6A4
+code_820b2a68 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  3D 60 ?? ??  7C 7E 1B 78  7C 9D 23 78  3B E0 00 00  2F 03 00 00  81 4B ?? ??  40 99 ?? ??  ?? ?? ?? ??  54 6B 06 3E  2B 0B 00 00  40 9A ?? ??  ?? ?? ?? ??  54 6B 06 3E  2B 0B 00 00  40 9A ?? ??  ?? ?? ?? ??  3B FF ?? ??  7F 1F F0 00  41 98 ?? ??  38 21 00 80  ?? ?? ?? ??  7F 1F F0 00" }  # 820B2A68
+code_820b2ab0 = { pattern = "3B FF ?? ??  7F 1F F0 00  41 98 ?? ??  38 21 00 80  ?? ?? ?? ??  7F 1F F0 00  40 98 ?? ??  2F 1F 00 00  40 9A ?? ??  3D 60 ?? ??  C0 0B ?? ??  D0 1D", at = -4 }  # 820B2AB0
+code_82109f2c = { pattern = "55 1A B7 FE  ?? ?? ?? ??  39 60 00 0A  7C 64 1B 78  7D 26 5B D6  7F CA 07 34" }  # 82109F2C
+code_82151490 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 10  3F E0 ?? ??  3F C0 ?? ??  3D 00 ?? ??  3D 40 ?? ??  3F A0 ?? ??  88 DF" }  # 82151490
+code_821515bc = { pattern = "3D 20 ?? ??  39 60 04 80  39 09 ?? ??  39 40 02 80  91 61 00 50  91 61 00 B8", at = 4 }  # 821515BC
+code_8215310c = { pattern = "C0 1F ?? ??  ED A0 07 32  C1 9F ?? ??  ED 6C 07 F2  C1 5F ?? ??  C1 3F" }  # 8215310C
+code_8215d1b8 = { pattern = "89 67 ?? ??  99 68 ?? ??  41 9A ?? ??  57 EB 08 3C  38 E0 01 14  7C BF 5A 14" }  # 8215D1B8
+code_8215d3cc = { pattern = "34 6B 26 F8  41 82 ?? ??  38 81 00 A0  ?? ?? ?? ??  38 A1 00 60  38 81 00 A0  38 61 00 60  ?? ?? ?? ??  38 7D", at = 8 }  # 8215D3CC
+code_8215d698 = { pattern = "92 8B ?? ??  40 99 ?? ??  39 40 ?? ??  1C AA 00 34  38 6B ?? ??  ?? ?? ?? ??  3B 39 ?? ??  7F 23 CB 78  38 21 01 40", at = 20 }  # 8215D698
+code_821649e0 = { pattern = "55 28 07 FE  2B 08 00 00  41 9A ?? ??  81 7C ?? ??  39 40 00 FF  99 4B ?? ??  38 21 00 B0  ?? ?? ?? ??  00 00 00 00  FB C1 FF F0", at = 36 }  # 821649E0
+code_82165024 = { pattern = "7F EB FA 14  7C 88 53 96  7F E5 FB 78  ?? ?? ?? ??  80 F2 ?? ??  7F FB FB 78  60 E6 40 00", at = 8 }  # 82165024
+code_82165084 = { pattern = "54 6B 06 3E  2B 0B 00 00  41 9A ?? ??  39 60 00 08  A1 5F ?? ??  A1 3F ?? ??  39 00 00 34  A0 FF", at = -4 }  # 82165084
+code_8216e484 = { pattern = "7F 63 DB 78  ?? ?? ?? ??  7F 63 DB 78  ?? ?? ?? ??  C0 01 00 EC  C1 61 00 F0  FF 00 D8 00  41 99 ?? ??  FF 0B D8 00", at = -4 }  # 8216E484
+code_82170104 = { pattern = "FC E0 30 18  D0 FF ?? ??  81 23 ?? ??  7D 28 07 B4  F9 01 00 50", at = 4 }  # 82170104
+code_82197658 = { pattern = "81 29 ?? ??  81 08 ?? ??  7D 29 07 34  7D 08 07 34  7D 6B 07 34  C0 1F ?? ??  7D 08 07 34" }  # 82197658
+code_82198484 = { pattern = "39 20 01 E0  B1 41 00 56  B1 21 00 54  38 81 00 50  88 DF ?? ??  38 60 ?? ??  80 BF", at = 28 }  # 82198484
+code_8219d18c = { pattern = "79 04 FF E6  79 46 00 20  38 BD ?? ??  7C 8A 34 36  81 2B", at = 8 }  # 8219D18C
+code_821a2cec = { pattern = "7D 77 20 50  7C A3 07 B4  7D 6A 07 B4  F8 61 00 50", at = 4 }  # 821A2CEC
+code_821b6600 = { pattern = "38 21 00 70  81 81 FF F8  7D 88 03 A6  4E 80 00 20  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  DB A1 FF C8  DB C1 FF D0  DB E1 FF D8  94 21 FD E0", at = -4 }  # 821B6600
+code_822757a8 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 30  83 2D ?? ??  3B 00 00 74  54 7C 23 36  7C 76 1B 78  7D 79 C0 2E" }  # 822757A8
+code_82275b10 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FE 60  82 8D ?? ??  3A 60 00 74  54 72 23 36  90 61 01 B4" }  # 82275B10
+code_82300a64 = { pattern = "7F 2A 28 00  40 98 ?? ??  39 80 00 01  79 8C 07 E6  7D 4A 62 14  F9 4B ?? ??  38 21 00 70  81 81 FF F8  7D 88 03 A6  EB C1 FF E8  EB E1 FF F0  4E 80 00 20", at = 44 }  # 82300A64
+code_82301cfc = { pattern = "FF 00 E8 00  40 99 ?? ??  C1 A7 ?? ??  FF 00 68 00  40 98 ?? ??  81 65 ?? ??  55 6A C7 FE  2B 0A 00 00  40 9A ?? ??  55 6A BF FE", at = 8 }  # 82301CFC
+code_823020c8 = { pattern = "89 78 ?? ??  2B 0B 00 00  40 9A ?? ??  89 78 ?? ??  2B 0B 00 00  39 60 00 00  41 9A ?? ??  39 60 00 01  55 6B 06 3E  7F C8 F3 78  2B 0B 00 00  41 9A ?? ??  7D 20 00 A6  7D A1 01 64  7D 60 40 28", at = -4 }  # 823020C8
+code_8230a5c4 = { pattern = "7F 03 C3 78  ?? ?? ?? ??  7F 03 C3 78  ?? ?? ?? ??  38 E1 00 90  7F A6 EB 78  7F A5 EB 78  38 80 ?? ??  7F E3 FB 78  ?? ?? ?? ??  81 7E ?? ??  35 6B FF FF  91 7E ?? ??  41 80 ?? ??  55 6B 10 3A  7C 6B D0 2E", at = -4 }  # 8230A5C4
+code_8232c4a4 = { pattern = "7C 20 04 AC  7D 40 00 A6  7D A1 01 64  7D 60 D0 28  7F 00 D1 2D  7D 41 01 64" }  # 8232C4A4
+code_8232c4f8 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  81 63 ?? ??  7C 7F 1B 78  81 43 ?? ??  7D 2B 53 D6  7D 09 51 D6  7C E8 58 50" }  # 8232C4F8
+code_8233fe30 = { pattern = "2F 1F 00 01  40 9A ?? ??  38 C0 00 00  38 A1 00 60  38 81 00 68  38 61 00 50  ?? ?? ?? ??  38 C0 00 00  38 A0 ?? ??  38 81 00 60  38 60 ?? ??  ?? ?? ?? ??  3D 60 ?? ??  39 6B", at = 44 }  # 8233FE30
+code_8234b58c = { pattern = "55 49 06 F6  2B 09 00 00  41 9A ?? ??  34 8B 26 F8  41 82 ?? ??  38 A1 00 B0  38 61 00 B0", at = 20 }  # 8234B58C
+code_82351fdc = { pattern = "EF C0 07 72  ?? ?? ?? ??  FF 1D 00 00  40 98 ?? ??  ED BF E8 24  EF ED 00 32", at = 4 }  # 82351FDC
+code_82517d40 = { pattern = "D0 C1 00 6C  D1 A1 00 70  EC AC 42 7A  D0 A1 00 68" }  # 82517D40
+code_82518864 = { pattern = "7E E6 BB 78  7F 05 C3 78  38 81 00 60  38 61 01 40  ?? ?? ?? ??  2B 16 00 00", at = 16 }  # 82518864
+code_82528de0 = { pattern = "39 60 02 F0  1D 4E 03 C8  7D 71 58 2E  7F CB 52 14" }  # 82528DE0
+code_82528f00 = { pattern = "B2 01 00 9C  9A 01 00 9E  B3 0B ?? ??  B7 0B ?? ??  B6 0A ?? ??  42 00 ?? ??  38 61 00 90", at = 24 }  # 82528F00
+code_82529de0 = { pattern = "80 67 ?? ??  ?? ?? ?? ??  54 66 06 3E  2B 06 00 00  40 9A ?? ??  38 21 01 50  CB E1 FF B0  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6", at = 36 }  # 82529DE0
+code_825a4ee8 = { pattern = "7F A3 EB 78  ?? ?? ?? ??  57 CB 10 3A  3D 40 ?? ??  7D 3E 5A 14  39 6A ?? ??  55 2A 20 36", at = -4 }  # 825A4EE8
+code_825e4c7c = { pattern = "55 6B 83 DE  55 2A 05 3E  2F 18 FF FF  7D 6B 53 78", at = 4 }  # 825E4C7C
+code_825e4d20 = { pattern = "51 0B 25 B6  55 2A 05 3E  55 6B 81 9E  7D 6B 53 78", at = 4 }  # 825E4D20
+cave_82762e00 = { pattern = "7D 08 32 14  99 0A ?? ??  89 0B ?? ??  7D 08 3A 14  99 0A ?? ??  89 6B", at = 5516 }  # 82762E00
+data_827b6d1c = { pattern = "3D 20 ?? ??  39 60 04 80  39 09 ?? ??  39 40 02 80  91 61 00 50  91 61 00 B8", at = 8, ea = true }  # 827B6D1C
+data_827bc7b8 = { pattern = "39 4A ?? ??  39 20 00 00  39 4A ?? ??  7D 69 03 A6  95 2A ?? ??  42 00 ?? ??  3D 40 ?? ??  3D 60 ?? ??  3B 4A ?? ??  3B 8B ?? ??  7F 5F D3 78", at = 32, ea = true }  # 827BC738
+data_827bcb60 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 0A  00 00 00 00  00 00 00 4F  00 00 00 00  00 00 00 00  00 00 00 00  FF FF FF FF  00 00 00 00" }  # 827BCB60
+data_827bcba8 = { pattern = "00 00 04 C0  FF FF FF FF  00 00 00 0A  00 00 00 00  00 00 00 29  00 00 00 00  00 00 00 00  00 00 00 00  FF FF FF FF  00 00 00 00" }  # 827BCBA8
+data_827bcc38 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 0F  00 00 00 00  00 00 00 07  00 00 00 00  3F 80 00 00  3F 80 00 00" }  # 827BCC38
+data_827bcc80 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 0E  00 00 00 00  00 00 00 07  00 00 00 00  3F 80 00 00  3F 80 00 00  18 28 01 86  00 00 00 00" }  # 827BCC80
+data_827bccc8 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 0E  00 00 00 00  00 00 00 07  00 00 00 00  3F 80 00 00  3F 80 00 00  1A 20 01 87  00 00 00 00" }  # 827BCCC8
+data_827bcd10 = { pattern = "00 00 04 C0  FF FF FF FF  00 00 00 0F  00 00 00 00  00 00 00 01  00 00 00 00  3F 80 00 00  3F 80 00 00" }  # 827BCD10
+data_827bcd58 = { pattern = "FF FF FF FB  00 00 04 C0  FF FF FF FF  00 00 00 0E  00 00 00 00  00 00 00 21", at = 4 }  # 827BCD58
+data_827bcda0 = { pattern = "FF FF FF FB  00 00 04 C0  FF FF FF FF  00 00 00 0E  00 00 00 00  00 00 00 00  00 00 00 00  44 48 00 00", at = 4 }  # 827BCDA0
+data_827bcde8 = { pattern = "44 48 00 00  2D 22 AB 9F  00 00 00 00  00 00 00 00  00 00 00 00  00 00 02 60  FF FF FF FF  00 00 00 00", at = 20 }  # 827BCDE8
+data_827bce30 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 17  00 00 00 00  00 00 00 01  00 00 00 00  40 80 00 00  40 80 00 00" }  # 827BCE30
+data_827bce78 = { pattern = "40 80 00 00  1A 22 AB 5D  00 00 00 00  00 00 00 00  00 00 00 00  00 00 02 60  FF FF FF FF  00 00 00 17", at = 20 }  # 827BCE78
+data_827bcec0 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 19  00 00 00 00  00 00 00 01  00 00 00 00  41 00 00 00  41 00 00 00  1A 22 AB 60  00 00 00 00" }  # 827BCEC0
+data_827bcf08 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 19  00 00 00 00  00 00 00 01  00 00 00 00  40 AA AA AB  41 00 00 00" }  # 827BCF08
+data_827bcf50 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 19  00 00 00 00  00 00 00 01  00 00 00 00  41 80 00 00  41 80 00 00" }  # 827BCF50
+data_827bcf98 = { pattern = "41 80 00 00  18 28 01 86  00 00 00 00  00 00 00 00  00 00 00 00  00 00 07 20  FF FF FF FF  00 00 00 00", at = 20 }  # 827BCF98
+data_827bcfe0 = { pattern = "40 80 00 00  1A 22 AB 5D  00 00 00 00  00 00 00 00  00 00 00 00  00 00 02 60  FF FF FF FF  00 00 00 00", at = 20 }  # 827BCFE0
+data_827bd028 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 1E  00 00 00 00  00 00 00 01  00 00 00 00  41 00 00 00  41 00 00 00  1A 22 AB 60  00 00 00 00" }  # 827BD028
+data_827bd070 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 1E  00 00 00 00  00 00 00 01  00 00 00 00  40 AA AA AB  41 00 00 00" }  # 827BD070
+data_827bd0b8 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 1E  00 00 00 00  00 00 00 01  00 00 00 00  41 80 00 00  41 80 00 00" }  # 827BD0B8
+data_827bd100 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 17  00 06 40 00  00 00 00 01  00 00 00 00  41 80 00 00  42 00 00 00" }  # 827BD100
+data_827bd148 = { pattern = "41 80 00 00  42 00 00 00  1A 22 AB 5D  00 00 00 00  00 00 00 00  00 00 00 00  00 00 02 60  FF FF FF FF", at = 24 }  # 827BD148
+data_827bd190 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 22  00 00 00 00  00 00 00 01  00 00 00 00  41 AA AA AB  42 00 00 00" }  # 827BD190
+data_827bd1d8 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 22  00 00 00 00  00 00 00 01  00 00 00 00  42 80 00 00  42 80 00 00" }  # 827BD1D8
+data_827bd220 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 17  00 0C 80 00  00 00 00 01  00 00 00 00  42 80 00 00  43 00 00 00" }  # 827BD220
+data_827bd268 = { pattern = "42 80 00 00  43 00 00 00  1A 22 AB 5D  00 00 00 00  00 00 00 00  00 00 00 00  00 00 02 60  FF FF FF FF", at = 24 }  # 827BD268
+data_827bd2b0 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 26  00 00 00 00  00 00 00 01  00 00 00 00  42 AA AA AB  43 00 00 00" }  # 827BD2B0
+data_827bd2f8 = { pattern = "42 AA AA AB  43 00 00 00  1A 22 AB 5D  00 00 00 00  00 00 00 00  00 00 00 00  00 00 02 60  FF FF FF FF", at = 24 }  # 827BD2F8
+data_827bd340 = { pattern = "00 00 00 26  00 00 00 00  00 00 00 00  00 00 00 00  3F 80 00 00  3F 80 00 00  1A 22 AB 60  00 00 00 00  00 00 00 00  00 00 00 00  3F 80 00 00  3F 80 00 00  1A 22 AB 5D  00 00 00 00  00 00 00 00  00 00 00 00", at = 64 }  # 827BD340
+data_827bd388 = { pattern = "FF FF FF FF  00 00 00 26  00 00 00 00  00 00 00 00  00 00 00 00  3F 80 00 00  3F 80 00 00  1A 22 AB 60", at = 140 }  # 827BD388
+data_827bd538 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 21  00 00 00 00  40 00 00 00  40 00 00 00  18 28 01 86  00 00 00 00" }  # 827BD538
+data_827bd580 = { pattern = "00 00 02 60  FF FF FF FF  00 00 00 0F  00 00 00 00  00 00 00 21  00 00 00 00  40 80 00 00  40 80 00 00" }  # 827BD580
+data_827bd5c8 = { pattern = "40 80 00 00  18 28 01 86  00 00 00 00  01 00 00 00  00 00 00 00  00 00 02 60  FF FF FF FF  00 00 00 0F", at = 20 }  # 827BD5C8
+data_827bd610 = { pattern = "2D 20 01 99  00 00 00 00  00 00 00 00  FF FF FF FB  00 00 04 C0  FF FF FF FF", at = 16 }  # 827BD610
+data_827bd658 = { pattern = "43 40 00 00  1A 22 01 97  00 00 00 00  00 00 00 00  00 00 00 00  00 00 07 20  FF FF FF FF  00 00 00 02", at = 20 }  # 827BD658
+data_827bd6e8 = { pattern = "4E 80 00 20  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  3D 60 ?? ??  3B EB ?? ??  81 7F ?? ??  81 6B ?? ??  2F 0B 00 00  40 99 ?? ??  3D 60 ?? ??  3F A0 ?? ??  3B 8B", at = 52, ea = true }  # 827BDA84
+data_82925483 = { pattern = "3A 60 FF F7  3E E0 ?? ??  3B 08 ?? ??  3A C9 ?? ??  3A AA ?? ??  3B CB ?? ??  E9 47 ?? ??  7C 20 04 AC  89 77", at = 32, ea = true }  # 82925483
+code_82156678 = { pattern = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  3D 60 ?? ??  54 6A 10 3A  39 2B ?? ??  54 8B 10 3A  3D 00 ?? ??  7C E4 5A 14" }  # 82156678
+code_8215bc58 = { pattern = "3B E0 01 FF  9B C1 04 8F  38 61 02 90  ?? ?? ?? ??  7F E3 FB 78  38 21 05 30  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6", at = 32 }  # 8215BC58
+code_821719c8 = { pattern = "FC 40 58 18  FC 60 60 18  FC 80 68 18  FC 20 00 18  ?? ?? ?? ??  38 21 00 70  81 81 FF F8  7D 88 03 A6  4E 80 00 20  7D 88 02 A6", at = 36 }  # 821719C8
+code_821a0700 = { pattern = "7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 7E 1B 78  ?? ?? ?? ??  3F E0 ?? ??  80 7F ?? ??  ?? ?? ?? ??  57 CB 06 3E  2B 0B 00 00  41 9A ?? ??  80 7F ?? ??  ?? ?? ?? ??  38 21 00 70  81 81 FF F8  7D 88 03 A6  EB C1 FF E8  EB E1 FF F0  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  3D 60 ?? ??  3D 00 ?? ??  3B EB ?? ??  7C 7E 1B 78  39 40 00 00  39 20 00 00  39 08 ?? ??  38 E0 ?? ??  38 7F ?? ??  ?? ?? ?? ??  54 6A 08 3C" }  # 821A0700
+code_821a1048 = { pattern = "7C CB 2B 78  90 7F ?? ??  50 9D C0 10  90 FF ?? ??  91 7F ?? ??  7F C3 F3 78  93 BF ?? ??  ?? ?? ?? ??  38 21 00 90  ?? ?? ?? ??  7D 88 02 A6", at = 40 }  # 821A1048
+code_821a1218 = { pattern = "1D 6B 00 AC  7C 6B 52 14  4E 80 00 20  7D 88 02 A6  ?? ?? ?? ??  39 81 FF 68  ?? ?? ?? ??  94 21 FE 20  39 60 00 01  90 A1 02 04  38 A0 ?? ??  91 63", at = 12 }  # 821A1218
+code_821a1850 = { pattern = "91 72 ?? ??  7F 16 50 00  41 98 ?? ??  7E 03 83 78  38 21 01 E0  39 81 FF 68  ?? ?? ?? ??  ?? ?? ?? ??  7D 88 02 A6", at = 32 }  # 821A1850
+code_82352030 = { pattern = "EF FF 00 32  7F C8 07 34  C0 1D ?? ??  7F E9 07 34  F9 01 00 58", at = 4 }  # 82352030
+code_8251b0f0 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  39 81 FF B0  ?? ?? ?? ??  94 21 FE B0  7C 9E 23 78  38 81 00 90  7C 7F 1B 78  7C BC 2B 78  7C DB 33 78  ?? ?? ?? ??  38 A1 00 90" }  # 8251B0F0
+code_82521988 = { pattern = "90 61 00 60  91 21 00 70  91 01 00 6C  7C 6B 50 2E  ?? ?? ?? ??  38 21 00 80  81 81 FF F8  7D 88 03 A6  4E 80 00 20  7D 88 02 A6", at = 36 }  # 82521988
+code_825e1be8 = { pattern = "38 6B ?? ??  90 7F ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 9E 23 78  38 84 ?? ??  7C 7F 1B 78  ?? ?? ?? ??  2C 03 00 00  40 82 ?? ??  7F E3 FB 78  ?? ?? ?? ??  7F E3 FB 78  ?? ?? ?? ??  7F C4 F3 78  7F E3 FB 78  ?? ?? ?? ??  2C 03 00 00  40 82 ?? ??  7F E3 FB 78  ?? ?? ?? ??  3C 60 ?? ??  60 63 00 0E", at = 32 }  # 825E1BE8
+cave_82763598 = { pattern = "7D 08 32 14  99 0A ?? ??  89 0B ?? ??  7D 08 3A 14  99 0A ?? ??  89 6B", at = 7460 }  # 82763598
+cave_8276359c = { pattern = "7D 08 32 14  99 0A ?? ??  89 0B ?? ??  7D 08 3A 14  99 0A ?? ??  89 6B", at = 7464 }  # 8276359C
+cave_82764000 = { pattern = "7D 08 32 14  99 0A ?? ??  89 0B ?? ??  7D 08 3A 14  99 0A ?? ??  89 6B", at = 10124 }  # 82764000
+data_8285788c = { pattern = "38 EB ?? ??  C1 63 ?? ??  D1 61 00 74  90 A1 00 7C  A1 6B ?? ??  38 68", ea = true }  # 8285788C
+data_828610e8 = { pattern = "3D 00 ?? ??  7D 27 2E 70  39 48 ?? ??  54 EB 10 3A  55 26 06 FE", at = 8, ea = true }  # 828610E8
+data_82861108 = { pattern = "3D 00 ?? ??  7C E4 5A 14  39 68 ?? ??  7C 8A 49 2E  54 EA 20 36", at = 8, ea = true }  # 82861108
+data_82924ad0_3 = { pattern = "39 00 00 D4  3B EB ?? ??  3C E0 ?? ??  1D 5C 3B F8  7D 68 48 2E", at = 4, ea = true }  # 82924AD0
+data_82924ad0_4 = { pattern = "39 00 00 D4  3B EB ?? ??  3C E0 ?? ??  1D 5C 3B F8  7D 68 48 2E", at = 4, ea = true }  # 82924AD0
+data_8292515c = { pattern = "89 4B ?? ??  2B 0A 00 00  41 9A ?? ??  3D 60 ?? ??  38 80 ?? ??  39 6B ?? ??  38 6B ?? ??  ?? ?? ?? ??  3F C0 ?? ??  83 83 ?? ??  80 7E", ea = true }  # 8292515C
+data_82925264 = { pattern = "93 49 ?? ??  7F 4A D3 78  9B 48 ?? ??  7F 7F DB 78  3B 80 00 01  3B A0 00 04", ea = true }  # 82925264
+data_82947abc = { pattern = "88 9F ?? ??  80 7D ?? ??  ?? ?? ?? ??  89 7F ?? ??  99 7E ?? ??  3F E0 ?? ??  3D 20 ?? ??  81 5F ?? ??  81 69", at = 32, ea = true }  # 82947ABC
+
+[[patch]]
+    name = "Fill Screen"
+    replaces = ["Aspect Ratio"]
+    metalfx = true
+    desc = "Fits the view and the HUD to the screen's shape, wider, narrower or upright, and follows it when the screen changes. Menus and videos keep their shape in the middle of the screen. Turns on by itself."
+    author = "xenios-jp"
+    is_enabled = false
+    edram = "extended"
+    size_request = "cave_82762e00+0x1200"
+    aspect_auto = true
+    aspect_min = 0.45
+
+    # What follows the screen
+    [[patch.f32]]
+        address = "cave_82762e00+0x100"
+        value = 1.0  # view: width over height, against 16:9
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "scale"
+    [[patch.f32]]
+        address = "cave_82762e00+0x104"
+        value = 0.703125  # view: taller than 1.25 sees more above and below, not less at the sides
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "inverse"
+        aspect_hi = 1.25
+    [[patch.f32]]
+        address = "cave_82762e00+0x108"
+        value = 1.0  # HUD canvas width = max(1, k)
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "scale"
+        aspect_lo = 1.7777778
+    [[patch.f32]]
+        address = "cave_82762e00+0x10c"
+        value = 1.0  # HUD canvas height = max(1, 1/k)
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "inverse"
+        aspect_hi = 1.7777778
+
+    # 3D view: every camera goes through this point
+    [[patch.asm]]
+        at = "cave_82762e00"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_82762e00+0x100)      # scale aspect and tangent
+                lfs     f0, lo(cave_82762e00+0x100)(r11)
+                fmuls   f28, f28, f0
+                lfs     f0, lo(cave_82762e00+0x104)(r11)
+                fmuls   f31, f31, f0
+                lfs     f0, 0x18(r31)
+                blr
+        '''
+    [[patch.asm]]
+        at = "code_8215310c"
+        expect = "lfs f0, 0x18(r31)"
+        code = '''
+                bl      cave_82762e00             # was lfs f0,0x18(r31)
+        '''
+
+    # HUD: its canvas has the shape of the screen, so it sits at the screen edges and keeps its shape
+    [[patch.asm]]
+        at = "cave_82762e00+0x1c"
+        expect = "zeros"
+        code = '''
+                stfd    f13, -0x20(r1)                     # HUD canvas width
+                lis     r12, ha(cave_82762e00+0x108)
+                lfs     f13, lo(cave_82762e00+0x108)(r12)
+                fmuls   f7, f7, f13
+                lfd     f13, -0x20(r1)
+                stfs    f7, 0x88(r31)
+                blr
+        '''
+    [[patch.asm]]
+        at = "code_82170104"
+        expect = "stfs f7, 0x88(r31)"
+        code = '''
+                bl      cave_82762e00+0x1c        # was d0ff0088
+        '''
+    [[patch.asm]]
+        at = "cave_82762e00+0x38"
+        expect = "zeros"
+        code = '''
+                stfd    f13, -0x20(r1)                     # HUD canvas height
+                lis     r12, ha(cave_82762e00+0x10c)
+                lfs     f13, lo(cave_82762e00+0x10c)(r12)
+                fmuls   f7, f7, f13
+                lfd     f13, -0x20(r1)
+                stfs    f7, 0x8c(r31)
+                blr
+        '''
+    [[patch.asm]]
+        at = "code_82170104+0x20"
+        expect = "stfs f7, 0x8c(r31)"
+        code = '''
+                bl      cave_82762e00+0x38        # was d0ff008c
+        '''
+
+    # Menus and other interface windows: drawn in a centred 16:9 viewport. Movies: the same shape.
+    [[patch.f32]]
+        address = "cave_82762e00+0x200"
+        value = 1.0
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_82762e00+0x204"
+        value = 1.0
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "inverse"  # movie width x 1/k
+    [[patch.f32]]
+        address = "cave_82762e00+0x208"
+        value = 1.0
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "scale"  # movie height x k
+    [[patch.be32]]
+        address = "cave_82762e00+0x20c"
+        value = 0x00010000
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "inverse"  # UI viewport width x 1/k (16.16)
+    [[patch.be32]]
+        address = "cave_82762e00+0x210"
+        value = 0x00010000
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "scale"  # UI viewport height x k (16.16)
+    [[patch.f32]]
+        address = "cave_82762e00+0x214"
+        value = 0.0
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_82762e00+0x218"
+        value = 1.7777778  # fixed 16:9 for the movie fit
+        expect = 0x00000000
+    [[patch.asm]]
+        at = "code_8216e484"
+        expect = "bl code_8216e484+0x3b3504"
+        code = '''
+                bl      cave_82762e00+0x220
+        '''
+    [[patch.asm]]
+        at = "code_82198484"
+        expect = "bl code_82198484+0x389504"
+        code = '''
+                bl      cave_82762e00+0x220
+        '''
+    [[patch.asm]]
+        at = "code_821b6600"
+        expect = "bl code_821b6600+0x36b388"
+        code = '''
+                bl      cave_82762e00+0x220
+        '''
+    [[patch.asm]]
+        at = "code_8230a5c4"
+        expect = "bl code_8230a5c4+0x2173c4"
+        code = '''
+                bl      cave_82762e00+0x220
+        '''
+    [[patch.asm]]
+        at = "code_8233fe30"
+        expect = "bl code_8233fe30+0x1e1b58"
+        code = '''
+                bl      cave_82762e00+0x220
+        '''
+    [[patch.asm]]
+        at = "code_82351fdc"
+        expect = "b code_82351fdc+0x54"
+        code = '''
+                b       code_82351fdc+0x3c
+        '''
+    [[patch.asm]]
+        at = "code_82351fdc+0x8"
+        expect = "bge cr6, code_82351fdc+0x54"
+        code = '''
+                bge     cr6, code_82351fdc+0x3c
+        '''
+    [[patch.asm]]
+        at = "code_82351fdc+0x14"
+        expect = "b code_82351fdc+0x54"
+        code = '''
+                b       code_82351fdc+0x3c
+        '''
+    [[patch.asm]]
+        at = "code_82351fdc+0x3c"
+        expect = "bl code_82351fdc-0x1b22b4"
+        code = '''
+                bl      cave_82762e00+0x33c
+        '''
+    [[patch.asm]]
+        at = "code_82351fdc+0x40"
+        expect = "lwz r8, 0xc(r3)"
+        code = '''
+                b       code_82352030
+        '''
+    [[patch.asm]]
+        at = "cave_82762e00+0x220"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(cave_82762e00-0x7860)
+                ori     r12, r12, lo(cave_82762e00+0x7a0)
+                b       l1
+        l1:     mflr    r0
+                stw     r0, -8(r1)
+                stwu    r1, -0x90(r1)
+                stw     r12, 0x50(r1)
+                stw     r3, 0x54(r1)
+                stw     r4, 0x58(r1)
+                stw     r5, 0x5c(r1)
+                stw     r6, 0x60(r1)
+                stw     r7, 0x64(r1)
+                stw     r8, 0x68(r1)
+                lis     r11, ha(data_8285788c)
+                addi    r11, r11, lo(data_8285788c)
+                lwz     r9, 0(r11)
+                lwz     r10, 4(r11)
+                stw     r9, 0x70(r1)
+                stw     r10, 0x74(r1)
+                lha     r9, 2(r11)
+                lha     r10, 6(r11)
+                lis     r8, ha(cave_82762e00+0x20c)
+                lwz     r7, lo(cave_82762e00+0x20c)(r8)
+                bl      l2
+                sth     r9, 0x72(r1)
+                sth     r10, 0x76(r1)
+                lha     r9, 0(r11)
+                lha     r10, 4(r11)
+                lwz     r7, 0x3010(r8)
+                bl      l2
+                sth     r9, 0x70(r1)
+                sth     r10, 0x74(r1)
+                addi    r3, r1, 0x70
+                lis     r11, ha(cave_82762e00+0x214)
+                lfs     f1, lo(cave_82762e00+0x214)(r11)
+                lfs     f2, lo(cave_82762e00+0x200)(r11)
+                bl      code_8215bc58
+                lwz     r3, 0x54(r1)
+                lwz     r4, 0x58(r1)
+                lwz     r5, 0x5c(r1)
+                lwz     r6, 0x60(r1)
+                lwz     r7, 0x64(r1)
+                lwz     r8, 0x68(r1)
+                lwz     r12, 0x50(r1)
+                mtctr   r12
+                bctrl
+                stw     r3, 0x6c(r1)
+                lis     r3, ha(data_8285788c)
+                addi    r3, r3, lo(data_8285788c)
+                lis     r11, ha(cave_82762e00+0x214)
+                lfs     f1, lo(cave_82762e00+0x214)(r11)
+                lfs     f2, lo(cave_82762e00+0x200)(r11)
+                bl      code_8215bc58
+                lwz     r3, 0x6c(r1)
+                addi    r1, r1, 0x90
+                lwz     r0, -8(r1)
+                mtlr    r0
+                blr
+        l2:     lis     r6, 1
+                cmpw    r7, r6
+                ble     l3
+                mr      r7, r6
+        l3:     add     r5, r9, r10
+                subf    r6, r9, r10
+                mullw   r6, r6, r7
+                srawi   r6, r6, 0x10
+                subf    r5, r6, r5
+                srawi   r5, r5, 1
+                add     r10, r5, r6
+                mr      r9, r5
+                blr
+                lis     r11, ha(cave_82762e00+0x204)
+                lfs     f0, lo(cave_82762e00+0x204)(r11)
+                lfs     f13, lo(cave_82762e00+0x200)(r11)
+                fsubs   f12, f13, f0
+                fsel    f0, f12, f0, f13
+                fmuls   f30, f30, f0
+                lfs     f0, lo(cave_82762e00+0x208)(r11)
+                fsubs   f12, f13, f0
+                fsel    f0, f12, f0, f13
+                fmuls   f31, f31, f0
+                blr
+        '''
+
+    # Every menu bitmap sets the whole-screen viewport again before it draws: give it the centred one too
+    [[patch.asm]]
+        at = "cave_82762e00+0x600"
+        expect = "zeros"
+        code = '''
+                mflr    r0                               # centred 16:9 viewport
+                stw     r0, -8(r1)
+                stwu    r1, -0x80(r1)
+                lha     r9, 2(r3)
+                lha     r10, 6(r3)
+                lis     r8, ha(cave_82762e00+0x20c)
+                lwz     r7, lo(cave_82762e00+0x20c)(r8)
+                lis     r6, 1
+                cmpw    r7, r6
+                ble     l1
+                mr      r7, r6
+        l1:     subf    r6, r9, r10
+                mullw   r5, r6, r7
+                srawi   r5, r5, 0x10
+                subf    r6, r5, r6
+                srawi   r6, r6, 1
+                add     r9, r9, r6
+                add     r10, r9, r5
+                sth     r9, 0x72(r1)
+                sth     r10, 0x76(r1)
+                lha     r9, 0(r3)
+                lha     r10, 4(r3)
+                lis     r8, ha(cave_82762e00+0x210)
+                lwz     r7, lo(cave_82762e00+0x210)(r8)
+                lis     r6, 1
+                cmpw    r7, r6
+                ble     l2
+                mr      r7, r6
+        l2:     subf    r6, r9, r10
+                mullw   r5, r6, r7
+                srawi   r5, r5, 0x10
+                subf    r6, r5, r6
+                srawi   r6, r6, 1
+                add     r9, r9, r6
+                add     r10, r9, r5
+                sth     r9, 0x70(r1)
+                sth     r10, 0x74(r1)
+                addi    r3, r1, 0x70
+                bl      code_8215bc58
+                addi    r1, r1, 0x80
+                lwz     r0, -8(r1)
+                mtlr    r0
+                blr
+        '''
+    [[patch.asm]]
+        at = "code_825a4ee8"
+        expect = "bl code_825a4ee8-0x449290"
+        code = '''
+                bl      cave_82762e00+0x600       # was bl 0x8215BC58
+        '''
+    [[patch.asm]]
+        at = "cave_82762e00+0x7a0"
+        expect = "zeros"
+        code = '''
+                mflr    r12                       # while menus draw, their page is 1152x640 whatever the picture size
+                stw     r12, -8(r1)
+                stwu    r1, -0x70(r1)
+        '''
+    [[patch.be32]]
+        address = "cave_82762e00+0x7ac"
+        value = 0x3d808276
+    [[patch.asm]]
+        at = "cave_82762e00+0x7b0"
+        expect = "zeros"
+        code = '''
+                li      r0, 0x480
+                stw     r0, lo(cave_82763598)(r12)
+                li      r0, 0x280
+                stw     r0, lo(cave_8276359c)(r12)
+                lis     r11, ha(data_827b6d1c)
+                lwz     r10, lo(data_827b6d1c)(r11)
+                lwz     r11, lo(data_827b6d1c+0x4)(r11)
+                lha     r9, 0(r4)
+                mulli   r9, r9, 0x280                    # mulli r9, r9, 640
+                divw    r9, r9, r11
+                sth     r9, 0x50(r1)
+                lha     r9, 2(r4)
+                mulli   r9, r9, 0x480                    # mulli r9, r9, 1152
+                divw    r9, r9, r10
+                sth     r9, 0x52(r1)
+                lha     r9, 4(r4)
+                mulli   r9, r9, 0x280                    # mulli r9, r9, 640
+                divw    r9, r9, r11
+                sth     r9, 0x54(r1)
+                lha     r9, 6(r4)
+                mulli   r9, r9, 0x480                    # mulli r9, r9, 1152
+                divw    r9, r9, r10
+                sth     r9, 0x56(r1)
+                addi    r4, r1, 0x50
+                bl      code_82521988
+                lis     r12, ha(cave_82763598)
+                li      r0, 0
+                stw     r0, lo(cave_82763598)(r12)
+                addi    r1, r1, 0x70
+                lwz     r12, -8(r1)
+                mtlr    r12
+                blr
+        '''
+    [[patch.be32]]
+        address = "cave_82762e00+0x830"
+        value = 0x3d808276  # the size page pixels are measured against
+    [[patch.asm]]
+        at = "cave_82762e00+0x834"
+        expect = "zeros"
+        code = '''
+                lwz     r9, lo(cave_82763598)(r12)
+                lwz     r8, lo(cave_8276359c)(r12)
+                cmpwi   r9, 0
+                bnelr
+                lis     r12, ha(data_827b6d1c)
+                lwz     r9, lo(data_827b6d1c)(r12)
+                lwz     r8, lo(data_827b6d1c+0x4)(r12)
+                blr
+        '''
+    [[patch.asm]]
+        at = "code_82197658"
+        expect = "lwz r9, 0x6d1c(r9)"
+        code = '''
+                bl      cave_82762e00+0x830       # was lwz r9, 0x6d1c(r9)
+        '''
+    [[patch.asm]]
+        at = "code_82197658+0x4"
+        expect = "lwz r8, 4(r8)"
+        code = '''
+                nop                               # nop (done there)
+        '''
+    [[patch.asm]]
+        at = "cave_82762e00+0x854"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(cave_82763598)       # letters of a menu are measured against its page too (821A2C20 draws them)
+                lwz     r12, lo(cave_82763598)(r12)
+                cmpwi   r12, 0
+                beq     l1
+                mr      r11, r12
+                li      r5, 0x280
+                li      r23, 0
+                li      r24, 0
+        l1:     extsw   r3, r5
+                blr
+        '''
+    [[patch.asm]]
+        at = "code_821a2cec"
+        expect = "extsw r3, r5"
+        code = '''
+                bl      cave_82762e00+0x854       # was extsw r3, r5
+        '''
+    [[patch.f32]]
+        address = "cave_82762e00+0x87c"
+        value = 0.9  # of the HUD canvas at 16:9
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_82762e00+0x880"
+        value = 0.5
+        expect = 0x00000000
+    [[patch.asm]]
+        at = "cave_82762e00+0x884"
+        expect = "zeros"
+        code = '''
+                lfs     f0, 0x34(r3)                       # HUD pieces as wide as the 16:9 canvas and low (the visor band) reach the edges of a wider screen
+                lfs     f13, 0x38(r3)
+                fsubs   f13, f13, f0
+                lfs     f12, 0xc(r3)
+                fmuls   f13, f13, f12
+                fabs    f13, f13
+                clrlwi  r0, r5, 0x18                       # clrlwi r0, r5, 24
+                cmpwi   r0, 0
+                beq     l1
+                fadds   f13, f13, f13
+        l1:     lfs     f0, 0x3c(r3)
+                lfs     f11, 0x40(r3)
+                fsubs   f11, f11, f0
+                lfs     f0, 0x10(r3)
+                fmuls   f11, f11, f0
+                fabs    f11, f11
+                lis     r12, ha(cave_82762e00+0x108)
+                lfs     f10, lo(cave_82762e00+0x108)(r12)
+                lis     r12, ha(cave_82762e00+0x87c)
+                lfs     f9, lo(cave_82762e00+0x87c)(r12)
+                lfs     f8, lo(cave_82762e00+0x880)(r12)
+        '''
+    [[patch.be32]]
+        address = "cave_82762e00+0x8d8"
+        value = 0x3d808292
+    [[patch.asm]]
+        at = "cave_82762e00+0x8dc"
+        expect = "zeros"
+        code = '''
+                lfs     f7, lo(data_82924ad0_3+0x88)(r12)
+                lfs     f6, lo(data_82924ad0_4+0x8c)(r12)
+                fmuls   f13, f13, f10
+                fmuls   f7, f7, f9
+                fcmpu   cr0, f13, f7
+                blt     l1
+                fmuls   f6, f6, f8
+                fcmpu   cr0, f11, f6
+                bgt     l1
+                fmuls   f12, f12, f10
+                stfs    f12, 0xc(r3)
+        l1:     b       code_8251b0f0
+        '''
+    [[patch.asm]]
+        at = "code_82518864"
+        expect = "bl code_82518864+0x288c"
+        code = '''
+                bl      cave_82762e00+0x884
+        '''
+    [[patch.asm]]
+        at = "cave_82762e00+0x90c"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(cave_82762e00+0x10c)      # the grenade counter keeps its distance from the bottom of a taller screen
+                lfs     f7, lo(cave_82762e00+0x10c)(r12)
+                fsubs   f11, f0, f6
+                fdivs   f11, f11, f7
+                fsubs   f6, f0, f11
+                stfs    f6, 0x6c(r1)
+                blr
+        '''
+    [[patch.asm]]
+        at = "code_82517d40"
+        expect = "stfs f6, 0x6c(r1)"
+        code = '''
+                bl      cave_82762e00+0x90c       # was stfs f6, 0x6c(r1)
+        '''
+
+    # Picture sizes, with 40 MB of EDRAM: High, Medium, Original (the numbers of the game's own tables)
+    [[patch.be32]]
+        address = "data_8203d2e0"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x4"
+        edram = "extended"
+        value = 1344
+        expect = 0x00000280
+        value_medium = 1008
+        value_original = 640
+    [[patch.be32]]
+        address = "data_8203d2e0+0x8"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0xc"
+        edram = "extended"
+        value = 1344
+        expect = 0x00000280
+        value_medium = 1008
+        value_original = 640
+    [[patch.be32]]
+        address = "data_8203d2e0+0x20"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x24"
+        edram = "extended"
+        value = 1344
+        expect = 0x00000280
+        value_medium = 1008
+        value_original = 640
+    [[patch.be32]]
+        address = "data_8203d2e0+0x98"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x9c"
+        edram = "extended"
+        value = 1344
+        expect = 0x00000280
+        value_medium = 1008
+        value_original = 640
+    [[patch.be32]]
+        address = "data_8203d2e0+0xa0"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0xa4"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 512
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0xb8"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0xbc"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 512
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0xc4"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 512
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0xc8"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0xcc"
+        edram = "extended"
+        value = 1344
+        expect = 0x00000280
+        value_medium = 1008
+        value_original = 640
+    [[patch.be32]]
+        address = "data_8203d2e0+0x130"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x134"
+        edram = "extended"
+        value = 1344
+        expect = 0x00000280
+        value_medium = 1008
+        value_original = 640
+    [[patch.be32]]
+        address = "data_8203d2e0+0x138"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x13c"
+        edram = "extended"
+        value = 288
+        expect = 0x000000A0
+        value_medium = 256
+        value_original = 160
+    [[patch.be32]]
+        address = "data_8203d2e0+0x140"
+        edram = "extended"
+        value = 5
+        expect = 0x00000004
+        value_medium = 4
+        value_original = 4
+    [[patch.be32]]
+        address = "data_8203d2e0+0x150"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x154"
+        edram = "extended"
+        value = 288
+        expect = 0x000000A0
+        value_medium = 256
+        value_original = 160
+    [[patch.be32]]
+        address = "data_8203d2e0+0x15c"
+        edram = "extended"
+        value = 288
+        expect = 0x000000A0
+        value_medium = 256
+        value_original = 160
+    [[patch.be32]]
+        address = "data_8203d2e0+0x160"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x164"
+        edram = "extended"
+        value = 576
+        expect = 0x00000140
+        value_medium = 512
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0x16c"
+        edram = "extended"
+        value = 576
+        expect = 0x00000140
+        value_medium = 512
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0x170"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x174"
+        edram = "extended"
+        value = 864
+        expect = 0x000001E0
+        value_medium = 768
+        value_original = 480
+    [[patch.be32]]
+        address = "data_8203d2e0+0x17c"
+        edram = "extended"
+        value = 864
+        expect = 0x000001E0
+        value_medium = 768
+        value_original = 480
+    [[patch.be32]]
+        address = "data_8203d2e0+0x180"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x184"
+        edram = "extended"
+        value = 1152
+        expect = 0x00000280
+        value_medium = 1008
+        value_original = 640
+    [[patch.be32]]
+        address = "data_8203d2e0+0x18c"
+        edram = "extended"
+        value = 1152
+        expect = 0x00000000
+        value_medium = 0
+        value_original = 0
+    [[patch.be32]]
+        address = "data_8203d2e0+0x190"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000000
+        value_medium = 0
+        value_original = 0
+    [[patch.be32]]
+        address = "data_8203d2e0+0x194"
+        edram = "extended"
+        value = 1344
+        expect = 0x00000000
+        value_medium = 0
+        value_original = 0
+    [[patch.be32]]
+        address = "data_8203d2e0+0x1c8"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x1cc"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 504
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0x1d0"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x1d4"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 504
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0x1e8"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "data_8203d2e0+0x1ec"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 504
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0x260"
+        edram = "extended"
+        value = 960
+        expect = 0x00000240
+        value_medium = 720
+        value_original = 576
+    [[patch.be32]]
+        address = "data_8203d2e0+0x264"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 504
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0x268"
+        edram = "extended"
+        value = 960
+        expect = 0x00000240
+        value_medium = 720
+        value_original = 576
+    [[patch.be32]]
+        address = "data_8203d2e0+0x26c"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 504
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0x280"
+        edram = "extended"
+        value = 960
+        expect = 0x00000240
+        value_medium = 720
+        value_original = 576
+    [[patch.be32]]
+        address = "data_8203d2e0+0x284"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 504
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0x2f8"
+        edram = "extended"
+        value = 1440
+        expect = 0x00000360
+        value_medium = 1080
+        value_original = 864
+    [[patch.be32]]
+        address = "data_8203d2e0+0x2fc"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 504
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0x300"
+        edram = "extended"
+        value = 1440
+        expect = 0x00000360
+        value_medium = 1080
+        value_original = 864
+    [[patch.be32]]
+        address = "data_8203d2e0+0x304"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 504
+        value_original = 320
+    [[patch.be32]]
+        address = "data_8203d2e0+0x318"
+        edram = "extended"
+        value = 1440
+        expect = 0x00000360
+        value_medium = 1080
+        value_original = 864
+    [[patch.be32]]
+        address = "data_8203d2e0+0x31c"
+        edram = "extended"
+        value = 672
+        expect = 0x00000140
+        value_medium = 504
+        value_original = 320
+    [[patch.f32]]
+        address = "data_8203dba0"
+        edram = "extended"
+        value = 1920.0
+        expect = 0x44900000
+        value_medium = 1440.0
+        value_original = 1152.0
+    [[patch.f32]]
+        address = "data_8203dba0+0x4"
+        edram = "extended"
+        value = 1344.0
+        expect = 0x44200000
+        value_medium = 1008.0
+        value_original = 640.0
+    [[patch.be32]]
+        address = "cave_82762e00+0x1220"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000000
+        value_medium = 1440
+        value_original = 1152
+    [[patch.be32]]
+        address = "cave_82762e00+0x1224"
+        edram = "extended"
+        value = 1344
+        expect = 0x00000000
+        value_medium = 1008
+        value_original = 640
+    [[patch.be32]]
+        address = "data_827b6d1c"
+        edram = "extended"
+        value = 1920
+        expect = 0x00000480
+        value_medium = 1440
+        value_original = 1152
+        aspect_at = "start"
+    [[patch.be32]]
+        address = "data_827b6d1c+0x4"
+        edram = "extended"
+        value = 1344
+        expect = 0x00000280
+        value_medium = 1008
+        value_original = 640
+        aspect_at = "start"
+    [[patch.be32]]
+        address = "data_827bc7b8+0x80"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bc7b8+0xc8"
+        edram = "extended"
+        value = 6048
+        expect = 0x00000720
+        value_medium = 3456
+        value_original = 1824
+    [[patch.f32]]
+        address = "data_827bc7b8+0x170"
+        edram = "extended"
+        value = 960.0
+        expect = 0x44100000
+        value_medium = 720.0
+        value_original = 576.0
+    [[patch.f32]]
+        address = "data_827bc7b8+0x174"
+        edram = "extended"
+        value = 672.0
+        expect = 0x43A00000
+        value_medium = 504.0
+        value_original = 320.0
+    [[patch.f32]]
+        address = "data_827bc7b8+0x188"
+        edram = "extended"
+        value = 960.0
+        expect = 0x44100000
+        value_medium = 720.0
+        value_original = 576.0
+    [[patch.f32]]
+        address = "data_827bc7b8+0x18c"
+        edram = "extended"
+        value = 672.0
+        expect = 0x43A00000
+        value_medium = 504.0
+        value_original = 320.0
+    [[patch.f32]]
+        address = "data_827bc7b8+0x1b8"
+        edram = "extended"
+        value = 720.0
+        expect = 0x43D80000
+        value_medium = 540.0
+        value_original = 432.0
+    [[patch.f32]]
+        address = "data_827bc7b8+0x1bc"
+        edram = "extended"
+        value = 672.0
+        expect = 0x43A00000
+        value_medium = 504.0
+        value_original = 320.0
+    [[patch.f32]]
+        address = "data_827bc7b8+0x1d0"
+        edram = "extended"
+        value = 720.0
+        expect = 0x43D80000
+        value_medium = 540.0
+        value_original = 432.0
+    [[patch.f32]]
+        address = "data_827bc7b8+0x1d4"
+        edram = "extended"
+        value = 672.0
+        expect = 0x43A00000
+        value_medium = 504.0
+        value_original = 320.0
+    [[patch.be32]]
+        address = "data_827bc7b8+0x398"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bc7b8+0x3e0"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bcb60"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bcba8"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bcc38"
+        edram = "extended"
+        value = 2016
+        expect = 0x000002D0
+        value_medium = 1152
+        value_original = 720
+    [[patch.be32]]
+        address = "data_827bcc80"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bccc8"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bcd10"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bcd58"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bcda0"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bcde8"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bce30"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bce78"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bcec0"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bcf08"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bcf50"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bcf98"
+        edram = "extended"
+        value = 6048
+        expect = 0x00000720
+        value_medium = 3456
+        value_original = 1824
+    [[patch.be32]]
+        address = "data_827bcfe0"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd028"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd070"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd0b8"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd100"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd148"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd190"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd1d8"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd220"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd268"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd2b0"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd2f8"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd340"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd388"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd388+0x48"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd388+0x90"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd388+0xd8"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd388+0x120"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd388+0x168"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd538"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd580"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd5c8"
+        edram = "extended"
+        value = 2016
+        expect = 0x00000260
+        value_medium = 1152
+        value_original = 608
+    [[patch.be32]]
+        address = "data_827bd610"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bd658"
+        edram = "extended"
+        value = 6048
+        expect = 0x00000720
+        value_medium = 3456
+        value_original = 1824
+    [[patch.be32]]
+        address = "data_827bd6e8-0x39c"
+        edram = "extended"
+        value = 6048
+        expect = 0x00000720
+        value_medium = 3456
+        value_original = 1824
+    [[patch.be32]]
+        address = "data_827bd6e8-0x354"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bd6e8-0x30c"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bd6e8-0x2c4"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bd6e8-0x27c"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bd6e8-0x234"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bd6e8-0x1ec"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bd6e8-0x1a4"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bd6e8-0x15c"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "data_827bd6e8-0x114"
+        edram = "extended"
+        value = 4032
+        expect = 0x000004C0
+        value_medium = 2304
+        value_original = 1216
+    [[patch.be32]]
+        address = "cave_82762e00+0x1220"
+        edram = "standard"
+        value = 1152
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_82762e00+0x1224"
+        edram = "standard"
+        value = 640
+        expect = 0x00000000
+    [[patch.asm]]
+        at = "code_825e4c7c"
+        edram = "extended"
+        expect = "clrlwi r10, r9, 0x14"
+        code = '''
+                clrlwi  r10, r9, 0x13             # EDRAM base: 13 bits (was 12)
+        '''
+    [[patch.asm]]
+        at = "code_825e4d20"
+        edram = "extended"
+        expect = "clrlwi r10, r9, 0x14"
+        code = '''
+                clrlwi  r10, r9, 0x13             # EDRAM base: 13 bits (was 12)
+        '''
+    [[patch.asm]]
+        at = "cave_82762e00+0x1300"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_82764000)              # take the wanted picture size
+                lwz     r10, lo(cave_82764000)(r11)
+                cmpwi   r10, 0
+                beq     l2
+                lwz     r9, 0(r10)
+                mtctr   r9
+        l1:     lwz     r8, 4(r10)
+                lwzu    r7, 8(r10)
+                stw     r7, 0(r8)
+                bdnz    l1
+                li      r9, 0
+                stw     r9, 0x4000(r11)
+        l2:     lis     r11, ha(data_82925264)
+                lwz     r11, lo(data_82925264)(r11)
+                cmpwi   r11, 0
+                beq     l4
+                lis     r11, ha(cave_82762e00+0x1220)
+                lwz     r10, lo(cave_82762e00+0x1220)(r11)
+                lwz     r7, lo(cave_82762e00+0x1224)(r11)
+                lis     r9, ha(data_827b6d1c)
+                lwz     r8, lo(data_827b6d1c)(r9)
+                lwz     r6, lo(data_827b6d1c+0x4)(r9)
+                cmpw    r8, r10
+                bne     l3
+                cmpw    r6, r7
+                beq     l4
+        l3:     stw     r10, 0x6d1c(r9)
+                stw     r7, 0x6d20(r9)
+                li      r8, 1
+                lis     r9, ha(data_82947abc)
+                stw     r8, lo(data_82947abc)(r9)
+        l4:     mflr    r12
+                b       code_82151490+0x4
+        '''
+    [[patch.asm]]
+        at = "code_82151490"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82762e00+0x1300      # display mode update, every frame (was mflr r12)
+        '''
+    [[patch.asm]]
+        at = "code_821515bc"
+        expect = "li r11, 0x480"
+        code = '''
+                lwz     r11, lo(data_827b6d1c)(r9)  # device reset: the frame size as it is now
+        '''
+    [[patch.asm]]
+        at = "code_821515bc+0x8"
+        expect = "li r10, 0x280"
+        code = '''
+                lwz     r10, 4(r8)                # device reset: the frame size as it is now
+        '''
+    [[patch.asm]]
+        at = "cave_82762e00+0x1384"
+        expect = "zeros"
+        code = '''
+                mflr    r12                          # free the render surfaces, reset the device, make them again
+                stw     r12, -8(r1)
+                stwu    r1, -0x80(r1)
+                stw     r31, 0x60(r1)
+                stw     r30, 0x64(r1)
+                stw     r29, 0x68(r1)
+                stw     r3, 0x50(r1)
+                stw     r4, 0x54(r1)
+                li      r3, 1
+                bl      code_821a0700
+                li      r31, 0
+        l1:     mr      r3, r31
+                li      r4, 0
+                bl      code_82156678
+                addi    r31, r31, 1
+                cmpwi   r31, 4
+                blt     l1
+                li      r3, 0
+                bl      code_821719c8
+                lis     r31, ha(data_82861108)
+                addi    r31, r31, lo(data_82861108)
+                li      r30, 0x41
+        l2:     mr      r3, r31
+                bl      code_821a1850
+                addi    r31, r31, 0x50
+                addi    r30, r30, -1
+                cmpwi   r30, 0
+                bgt     l2
+                li      r11, 0
+                lis     r10, ha(data_82925264)
+                stw     r11, lo(data_82925264)(r10)
+                lis     r10, ha(data_8292515c)
+                stb     r11, lo(data_8292515c)(r10)
+                lwz     r3, 0x50(r1)
+                lwz     r4, 0x54(r1)
+                bl      code_825e1be8
+                lis     r10, ha(data_828610e8)
+                addi    r10, r10, lo(data_828610e8)
+                li      r11, 0
+                stw     r11, 0(r10)
+                stw     r11, 4(r10)
+                stw     r11, 8(r10)
+                stw     r11, 0xc(r10)
+                stw     r11, 0x10(r10)
+                stw     r11, 0x14(r10)
+                stw     r11, 0x18(r10)
+                lis     r31, ha(data_82861108)
+                addi    r31, r31, lo(data_82861108)
+                lis     r30, ha(data_827bc7b8)
+                addi    r30, r30, lo(data_827bc7b8)
+                li      r29, 0
+        l3:     mr      r3, r31
+                mr      r4, r30
+                mr      r5, r29
+                li      r6, 0
+                bl      code_821a1218
+                addi    r31, r31, 0x50
+                addi    r30, r30, 0x48
+                addi    r29, r29, 1
+                cmpwi   r29, 0x41
+                blt     l3
+                bl      code_821a1048
+                li      r11, 1
+                lis     r10, ha(data_8292515c)
+                stb     r11, lo(data_8292515c)(r10)
+                lwz     r31, 0x60(r1)
+                lwz     r30, 0x64(r1)
+                lwz     r29, 0x68(r1)
+                addi    r1, r1, 0x80
+                lwz     r12, -8(r1)
+                mtlr    r12
+                blr
+        '''
+    [[patch.asm]]
+        at = "code_821515bc+0x2c"
+        expect = "bl code_821515bc+0x49062c"
+        code = '''
+                bl      cave_82762e00+0x1384      # device reset
+        '''
+
+# Other options
+[[patch]]
+    name = "No motion blur"
+    desc = "Turns off the blur when the camera turns. Less graphics work while turning."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_8215d1b8"
+        expect = "lbz r11, 0(r7)"
+        code = '''
+                li      r11, 0                      # the per-view motion blur switch reads as off (was lbz r11, 0(r7)); same code as Halo 3 at 8215333C
+        '''
+[[patch]]
+    name = "16x anisotropic filtering"
+    desc = "Surfaces seen at an angle stay sharp: wherever the game filters that way, it now asks for 16x. Other textures are left alone."
+    author = "xenios-jp"
+    is_enabled = true
+
+    [[patch.asm]]
+        at = "code_8219d18c"
+        expect = "addi r5, r29, -2"
+        code = '''
+                li      r5, 0x10                    # li r5, 16 (was addi r5, r29, -2, so 1 to 4): the anisotropy the game asks for
+        '''
+[[patch]]
+    name = "Uncapped frame rate"
+    replaces = ["60 FPS"]
+    refresh_cap = false
+    desc = "Removes the 30 fps lock. The game still runs 30 ticks a second; the camera, objects, characters and the first-person view are blended between ticks, as Halo 3 in MCC does."
+    author = "xenios-jp"
+    is_enabled = true
+
+    [[patch.be8]]
+        address = "data_82925483"
+        value = 0x01
+        expect = 0x00
+        # no vblank wait in the main loop
+    [[patch.array]]
+        address = "cave_82762e00+0x3200"
+        value = "0xF8410110F8610118F8810120F8A10128F8C10130F8E10138F9010140F9210148F9410150F9610158F9810160F9A10168F9C10170F9E10178FA010180FA210188FA410190FA610198FA8101A0FAA101A8FAC101B0FAE101B8FB0101C0FB2101C8FB4101D0FB6101D8FB8101E0FBA101E8FBC101F0FBE101F87C0902A6F80102087C000026F80102107C0102A6F8010218D8010230D8210238D8410240D8610248D8810250D8A10258D8C10260D8E10268D9010270D9210278D9410280D9610288D9810290D9A102984E800020C8010230C8210238C8410240C8610248C8810250C8A10258C8C10260C8E10268C9010270C9210278C9410280C9610288C9810290C9A10298E80102087C0903A6E80102107C0FF120E80102187C0103A6E8410110E8610118E8810120E8A10128E8C10130E8E10138E9010140E9210148E9410150E9610158E9810160E9C10170E9E10178EA010180EA210188EA410190EA610198EA8101A0EAA101A8EAC101B0EAE101B8EB0101C0EB2101C8EB4101D0EB6101D8EB8101E0EBA101E8EBC101F0EBE101F8E80101004E8000209421FD00F80101007C0802A6F80102004BFFFE59386101003880000048000E754BFFFF15E80102007C0803A6E801010038210300396002F04E8000209421FD00F80101007C0802A6F80102004BFFFE1D386101003880000048000EC54BFFFED9E80102007C0803A6E801010038210300386100904E8000209421FD00F80101007C0802A6F80102004BFFFDE1386101003880170348000FA14BFFFE9DE80102007C0803A6E801010038210300388100A04E8000209421FD00F80101007C0802A6F80102004BFFFDA53861010038801E0448000F654BFFFE61E80102007C0803A6E80101003821030038A100B04E8000209421FD00F80101007C0802A6F80102004BFFFD69386101003880000048001DF14BFFFE25E80102007C0803A6E8010100382103007C2004AC4E8000209421FD00F80101007C0802A6F80102004BFFFD2D386101003880000048001AED4BFFFDE9E80102007C0803A6E8010100382103007FE5FB784E8000209421FD00F80101007C0802A6F80102004BFFFCF1480003AD9421FD00F80101004BFFFCE1386104003881010048000AE14BFFFD9D38210300F8010100E80102007C0803A6E8010100382103004E8000209421FD00F80101007C0802A6F80102004BFFFCA1480003659421FD00F80101004BFFFC913861040038810100480019354BFFFD4D38210300F8010100E80102007C0803A6E8010100382103004E8000209421FD00F80101007C0802A6F80102004BFFFC51386101003880002848001AA54BFFFD0D4800030DF8010100E80102007C0803A6E8010100382103004E8000209421FD00F80101007C0802A6F80102004BFFFC11386101003880000048001D014BFFFCCD480002D59421FD00F80101004BFFFBF1386104003881010048001D114BFFFCAD38210300F8010100E80102007C0803A6E8010100382103004E8000209421FD00F80101007C0802A6F80102004BFFFBB13861010038800000480004954BFFFC6D4800027D9421FD00F80101004BFFFB9138610400388101004800061D4BFFFC4D38210300F8010100E80102007C0803A6E8010100382103004E8000209421FD00F80101007C0802A6F80102004BFFFB513861010038800000480006454BFFFC0D4B94C67D9421FD00F80101004BFFFB313861040038810100480006E94BFFFBED38210300F8010100E80102007C0803A6E8010100382103004E8000209421FD00F80101007C0802A6F80102004BFFFAF1480001D59421FD00F80101004BFFFAE13861040038810100480018454BFFFB9D38210300F8010100E80102007C0803A6E8010100382103004E8000207C0802A6900100049421FF807C6903A67C8323787CA42B787CC533787CE63B7838E000004E80042138210080800100047C0803A64E8000209421FD00F80101007C0802A6F80102004BFFFA694B9437759421FD00F80101004BFFFA59386104003881010048000FE14BFFFB1538210300F8010100E80102007C0803A6E8010100382103004E8000209421FD00F80101007C0802A6F80102004BFFFA194B948A5D9421FD00F80101004BFFFA093861040038810100480013694BFFFAC538210300F8010100E80102007C0803A6E8010100382103004E8000209421FD00F80101007C0802A6F80102004BFFF9C93861010038800000480013A54BFFFA85E80102007C0803A6E801010038210300551AB7FE4E8000209421FD00F80101007C0802A6F80102004BFFF98D3861010038800B04480014554BFFFA49E80102007C0803A6E8010100382103004BE674789421FD00F80101004BFFF95D7DA36B78480000B9D82102384BFFFA19382103004BE673E47D8802A64BB0F0E8FBC1FFF04B9FE3187D8802A64BDC37107D8802A64BBC5E207D8802A64B94C3887D8802A64BB0F4283D6083207D8C42A6918B57144E8000203D608276C1AB670C4E8000203C0888893D608320816B571C386000007F0B68404C9A00203D603F8091660000386000014E8000203D6082BE816BFDA82F0B00014C9A00207D8802A69181FFF8FBC1FFE8FBE1FFF09421FF9083ED00003BC000D04B929B507C0802A69421FFD0900100343C80829293C100287C7E1B78386000019361001C9381002093A10024986454833C808320609C5714809C0004280400003C800000609BF05C4082008C907C00047C6C42A63CA000803881001460A5300038C00004907C00003860000038E00000906100183C6009C560632558906100143C608275606300BC7C6903A6386100184E8004212C03FFFF83A10018408100382C1D000041820030389B41847FA3EB784800039D806100183883C7803863C1003C8400053C630685909D08A8907D08AC93BCFFFC3C6082773C804330C00385A43C608277C023859C3C608277C04385947C6C42A680BC00007CA518509081000890A1000CC861000880BE0000FC630028FC60181828050000EC6300724182003C80A5007C28050000418200307CC5D8AE280600004182002488C50000280600004082001888A500012C0500004182000CFC0310004180FF9C3C808277907C0000C02485A0FC03080041810008FC20189083C1002883A10024838100208361001C80010034382100307C0803A64E8000207C0802A69421FFE0900100243C80832093A1001493C1001883C457108063006C8063000028030000418200342C1E0000806300C0418200282C0300004182002083A3000C807E08A07C1D18004080000C7FC3F3784800002193BE08A083C1001883A1001480010024382100207C0803A64E8000207C0802A69421FFC090010044930100203B000000932100243B230998934100283B40FFFF9361002C3B6308B0938100303B80000893A100343BA0000093C100387C7E1B7892A1001492C1001892E1001C1C784BED388008005475103A7C75F2147EFBAA143AC3098C38770124480001DD3877F12438800FA03C630001480001CD7FBBA92E7F8903A69756000893B600044200FFF83877000438800038480001AD3B18000138792FB4281800043F2300014082FFA0387E0768388000404800018D387E00083880004048000181387E01083880000D48000175387E08683880000D48000169386000003880013C907E0004987E0002387E013C4800015183C1003883A10034838100308361002C83410028832100248301002082E1001C82C1001882A1001480010044382100407C0803A64E8000203C80832080845710280400004D8200208063006C3CA082778063000028030000C005858841820014806300C02803000041820008C00300143C608277C02385ACFC00080041810008FC2000903C608277C0438588FC00100041800008FC400890D04400044E8000207C0802A69421FFF0900100143C60832093C1000883C35710281E00004182007C887E08A438A0000138C0FFFF889E000038630001989E0001546407BE3860000098BE00021CA44BED989E08A4989E000054A4103A38A000087C9E2214906408B07CA903A638A4098C94C50008906500044200FFF8386408B43880003848000031387E07683880004048000025387E08683880000D4800001983C1000880010014382100107C0803A64E80002038A000003863FFFC7C8903A694A300044200FFFC4E8000207C0802A69421FFA07D800026900100643C60832091C1001891E1001C9201002092210024924100289261002C9281003092A1003492C1003892E1003C9301004093210044934100489361004C9381005093A1005493C1005893E1005C9181001483C35710281E00004182015C887E00003CA0019F3B7E076860A5FE603B200800889E00017FA329D63B0000007F8429D63CA0000060A599D47D03200038A595E03CA500017CC329D67CA429D67CFE3214386599D490E100103AE539D4388699D47CA5F2143AC639D43AA629D43E8300013E640001388509D0386529D238A709D03A4000013A20FFFD5706E8FA570806FE7CFB302E7FFE32147E5A403080DF00083A05000439E3000239C400047CC63B787CC6D03940820064418A005480840004908500043884FFFF7C048840A0A300027CBEAB2E41810038809E08A81CA5000D7C7D22147C9C2214480000DD7C7EB2147C9EBA1438A00003480000CD7C7E9A147C9EA21438A00003480000BD807F00087C63D378907F00083B39FFFF3B180001281900003A94000C3AF7000C3A73000C3AD6000C3AB500023BBD33CC3B9C33CC7DC473787DE37B787E0583784181FF3C8081001038600000987E000238600001906408B0818100147D92012083E1005C83C1005883A10054838100508361004C83410048832100448301004082E1003C82C1003882A10034828100308261002C82410028822100248201002081E1001C81C1001880010064382100607C0803A64E800020280500004D8200203884FFFC3863FFFC7CA903A684A4000494A300044200FFF84E8000207C0802A69421FFD0900100343C80832093210014934100189361001C9381002093A1002493C1002883845710281C000041820140889C0002280400004182013483C3001C8063006C7FC4F378806300004800014928030000418201187C7D1B7857DA043E480001792C03000041820104281A07FF418100FC887C0000809D00041CA34BED7084000154A4103A7F7C2214418100D0A89D013A3CA04EC460A5EC4F7C8428165499E13E281900FF418000083B2000FF1C630808809C08A87C63D214A8BD013C1C6333CC7C641A147C9D2A141CB9000D4BFFFF091C7A000C389D00507F5B1A14387A39D438A000034BFFFEF1387A99D47FC4F3783CA300013C60820A6063F04838C0000038E000004BFFF63957C313BA57C506FE7C7B1A1438C0000193C309D457C30BFC7CC628307C7B1A14B32329D457C3ECFA7C7C1A148083076880E300087C84337838C0FFFE908307685CC4283E7CE42038908300084800001457C313BA3880FFFF7C7B1A14908309D483C1002883A10024838100208361001C834100188321001480010034382100307C0803A64E8000202C0300007C651B78386000004D8200202C04FFFF4D82002080A50074280500004D82002080A50044548623365484843E7CC5326E7C0430404C8200208065000C4E800020806300003C80828F8084947454631B787C641A1480630004280300004182001C806300402C03FFFF386000004D820020386000014E800020386000004E8000207C0802A69421FFF0900100143C80832093C1000880845710280400004182005C80A300FC8063007480C5000070C600104182004888C400022C0600004182003C280300034181003488C400001C6300381CC64BED54C6103A7C8432147FC41A14387E08B8388526F838A0000D4BFFFD5538600001907E08B483C1000880010014382100107C0803A64E8000207C0802A69421FFE0900100243C808320934100089361000C9381001093A1001493C1001883C4571083A300FC2C1E0000808300748063008C806302FC418200B82C030000418200B01CA44F307C632A1438A300307C1D28404180009C88BE00027C63E850280400033863FFD02E85000028834E77419600804E812B82419400782803273B386000014181000838600000839D0874549B083C507B07FE281C00FF418000083B8000FF8B5E00001CBC000D1C7A0808809E08A87C63DA141C6333CC7C632214386360003C63019E389D087C4BFFFC651C7A4BED80BD00A8576418385463103A7C7E1A147C63221490A309949383099883C1001883A10014838100108361000C8341000880010024382100207C0803A64E8000207C0802A69421FFE0900100249381001093A100147C9D237893C100187C7E1B783C6083208083571057A3D9787C7E1A142C04000080630004418200D028030003418100C880DE006C7C85237880E4089C7C0638404082001488A408A528050000418200A838A4062C890500011D230038894500001D084BED5508103A1D4A4BED554A103A7D0442147D4452147D084A147D2A4A14816808B4814908B47C0B5000408200682C0A00004182006089450002280A0000408200547C063800808408AC418200103CC0019F60C6FE604800000C3CC0034060C6308C1C630034C02500047C661A147F832214386808B8388908B87F85E3784800003157A31E38388000007C9E196E939E000483C1001883A100148381001080010024382100207C0803A64E8000207C0802A69421FFB090010054938100387C7C1B783863000493A1003C7C9D23783881002893C100407CBE2B78DBE10048FFE0089048000EAD387D00043881001848000EA1C06100183C608277C1210028C081001CEC030272C0A1002CC0C10020EC240172EC00082AC0E10030C1010024EC4601F2EC00102AC1410034C0238588ED6802B23C608277EC00582AC04385ACFC000800EC02F8284180000CFD60F89048000008FD60F850ED200272EC6302F2EC8402F2ECA00172ECC602F2ECE001F2ED0802F2ED4002B2EC69182AEC85202AD0610008D081000CECC7302AECEA402AD0C10010ECA300F2ED040132D0E10014ED2601B2EC65402AED4701F2EC69182AECAA182AFC600890FC050800FC8008904E8308424194003CC02385ACEC40282C38800004386100047C8903A6EC211024C4430004EC4100B2D04300004200FFF4C0810008C061000CC0210010C0410014ECA40132ECC300F23C608277ECE10072ECA5302AECA5382AC0E385A8ECC200B2ECA5302AFC0538004E811B82419400103C608277C0A38588480000103C608277C0C385B0ECA62824ECC10172ECE301723C608277ECA40172ED0301F2ED240172ECA20172ED4201F2ECE401F2EC4201B2EC2101B2ED671028EC47102AD05E0008D17E0010EC8401B2EC4301B2C0C385ACEC62282AECE4502AD07E0018D0FE001CEC61402AEC21482AEC260828EC845028D03E0014D09E000CEC28482AEC422828D05E0020EC661828EC260828D07E0004D03E0024C03C0000C05D0000EC200072EC5F00B2EC21102AD03E0000C03C0028C05D0028EC200072EC5F00B2EC21102AD03E0028C03C002CC05D002CEC200072EC5F00B2EC21102AD03E002CC03C0030EC000072C03D0030EC3F0072CBE10048EC00082A83A1003CD01E003083C100408381003880010054382100507C0803A64E8000207C0802A69421FFC07D800026900100443C80832093210024934100289361002C9381003093A1003493C100389181002083845710281C0000418201208363006C8323001C83C300247F24CB78835B00007F43D3784BFFF9BD28030000418200FC7C7D1B787F83E3787F64DB787F25CB784800011928030000418200487C641B785726043E38E100147F83E37838A00000480001C1833D00102C8300004D0630422C19FFFF4082002C408800B0388100147FC3F37838A000034BFFF79D4800009C833D00104D0841822C19FFFF4182008C7F43D3787F24CB784BFFF93928030000418200787C7A1B787F83E3787F64DB787F25CB787F46D378480002452C0300004E881342409400547C7C1B784D22104241880014389D00503861001438A000034BFFF7354189000CA87A013C7F9A1A14887D001438A100147FC6F37838E000007C6307741C6300347C83E2143C60820B6063CCE84BFFEE69818100207D92012083C1003883A10034838100308361002C834100288321002480010044382100407C0803A64E8000207C0802A69421FFE0900100249381001054BC043E93A100147C7D1B7893C100187CBE2B7848000C552C0300003880000041820078281C07FF4181007057C5ECFA57C606FE7CA32A1480A500087CA5343070A500014181005488A300011CA54BED54A5103A7CDD2A1457C513BA7CC62A1480C609D47C06F04040820030888300003CC0000160C62FB47C8431D67C9D22147C842A14808409D47C04F04041820008386000007C641B787C83237883C1001883A100148381001080010024382100207C0803A64E800020892400001D0560001CC6000C88A400011D294BED552A103A1CA54BED54A9103A7CA352147D634A147CA542147D6B42147CA532147D6B3214C00539D4C02B39D4C04539D8EC000828EC000032C06B39D8C02539DCEC4218283CA08277EC4200B2C08B39DCEC212028EC00102AC045858C38A00000EC210072EC00082AFC001000408000647CAA42147D094214C00400043D2082777C853214C02985AC7CA832147C841A147CA51A14386439D0EC210028388539D038A7FFFC38C00000C443000438C600042806000CEC4000B2C4640004EC6100F2EC42182AD44500044082FFE038A000017CA32B784E8000207C0802A69421FFE0900100249361000C7CDB3378938100107CBC2B7893A100147C7D1B7893C100187C9E23784BFFFE2128030000418200447C641B78A87B013A3CA04EC460A5EC4F5786043E7C6328165468E13E280800FF41800008390000FF7FA3EB787FC5F37838E000003920000148000AD9480000083860000083C1001883A10014838100108361000C80010024382100207C0803A64E8000207C0802A69421FFE0900100243C8083209381001093A1001493C1001883C45710281E00004182003C8383001C7C7D1B788083006C7FC3F3787F85E3784BFFFD75280300004182001C80FD00247C641B785786043E7FC3F37838A000014BFFFE1D83C1001883A100148381001080010024382100207C0803A64E8000207C0802A69421FFE0900100243C808320934100089361000C9381001093A1001493C1001883A45710281D00004182009C7C7E1B788383006C807D089C7C1C1800387D000141820008387D0000886308A6280300004182004C837E00E4835E005C7F64DB78807C00004BFFF5557C03D040408200587FA3EB787F84E3787F65DB787F46D3784BFFFE65280300004182003C38800000907E003C909E00384800002C38800004807E02887C8903A63C808277388485B43884FFFC84A400047C0518404182FF984200FFF483C1001883A10014838100108361000C8341000880010024382100207C0803A64E8000207C0802A69421FFE090010024934100089361000C938100107C9C23783C80832093A1001493C1001883C45710281E0000418200BC7C7A1B787383040083BA006C5783F6387C7A1A148363000441820008837B0004807D00007F64DB784BFFF47528030000418200887C671B7857831E387F5A1A143CA04EC4807A000460A5EC4FA887013C7C8722147D0418507CA8281654A6E13E1CA600347CA540514082005073850800408200187FC3F3787FA4EB787F65DB784800005D480000207C0320404082002C7FC3F3787FA4EB787F65DB787CE63B784BFFFD29280300004182001038800000907A0004909A000083C1001883A10014838100108361000C8341000880010024382100207C0803A64E8000207C0802A69421FFE0900100249361000C7CBB2B78938100107C7C1B7893A100147C9D237893C100187CDE33784BFFFB0D280300007C641B78386000004182007088A400001CA54BED54A5103A7CDC2A1457650BFC7CC62A14A0C629D47C1E30405766043E4080004888E400013D00000161082FB47CE741D67CFC3A147CA72A14A0A529D47C1E2840408000247F83E3787FA5EB787FC7F3783900000139200001480007951C9E00347C63221483C1001883A10014838100108361000C80010024382100207C0803A64E8000207C0802A69421FFE0900100243C8083209361000C9381001093A1001493C1001883C45710281E0000418200788383006C83A3001C836300347FA4EB78807C00004BFFF2B52C030000418200582C1B0000418200507C661B78806300003C80828F8084947454631B787C641A1480630004280300004182002C806300402C03FFFF418200207FC3F3787F84E3787FA5EB784BFFFB912803000041820008907B000083C1001883A10014838100108361000C80010024382100207C0803A64E8000207C0802A69421FFE09001002438A0000038C0000038E000008083006C93C100183FC0832093A100143BA00000909E571C8083001C3C60821660634EC84BFFE7A593BE571C83C1001883A1001480010024382100207C0803A64E8000207C0802A69421FFE0900100243C8083209361000C9381001093A1001493C1001883A45710281D00004182004C8383006C7C7E1B78836300A4807C00007F64DB784BFFF199280300004182002C7C661B787FA3EB787F84E3787F65DB784BFFFAA9280300004182001038800000907E00FC909E00F883C1001883A10014838100108361000C80010024382100207C0803A64E8000207C0802A69421FFF0900100143CA0832093C1000880E55710280700004182003854851E388103006C5486D97E7FC32A147CE33B7880BE00047D0443784800002D280300004182001038800000907E0004909E000083C1000880010014382100107C0803A64E8000207C0802A69421FFC09001004492A1001492C1001892E1001C9301002093210024934100289361002C938100307C7C1B7893A1003493C100383BC0000080640000280300004182014C806302FC7C9D23782C030000388308AC418201387C052040418001307C8328503C60677360635F2B7CDB33787F0418163CC0068657039B7E1C634F307C63205060C65F3938E3F7547C6730165477C23E1C77273C7C6338505466043E28874E781CC64EC554DA653E3CC0000160D62FB41F3A003438D60D0C7C0430407C9918504E8022027084FFFF4E941202409400BC7C6328507FA4EB7882A3F82C7F83E378480003E528030000418200A07C641B78886300007CA3B1D65703A33C7C771A147CBC2A14546618387CA5321480E509947C07A8404082007488E400017CE7B1D67CFC3A147CC7321480E609947C07A8404082005880A50998280500004182004C80C609987C053000408200407C05D04040810038281B0000418200083B40000038C3080039000001418200087CA82B787F83E3787FA5EB787F47D37839200000480003C97FC3CA147FC3F37883C1003883A10034838100308361002C83410028832100248301002082E1001C82C1001882A1001480010044382100407C0803A64E8000207C0802A69421FFF0900100143C8083208084571080A300FC2C0400006CA582C041820038280510A040820030806300DC3863EF603C637D402803003F4181001C5463E13E38A0004F1C63013C7C641A143863013C4BFFED0180010014382100107C0803A64E80002080A3001C8085006C2C0400004081001880A5004C7CC523D67C8621D67C842850480000083880FFFF9083012C4E8000207C0802A69421FFF0900100143CA0832093C1000883C55710281E00004182007480A3001C6CA582C0280510A0408200648084001C80A301042C0400003885F08438A0FD5C3C847DD0418200487C042840418000408083012C8063006C28040003907E089C38600000987E08A5418100241C64013C38A0004F7C9E1A14387E062C3884013C4BFFEC3938600001987E08A583C1000880010014382100107C0803A64E800020C02300103CA08277C0430000C0030020EC61102AC0858588EC60182AFC0320004E8308424194006C3CA08277C00585AC3CA08277C0258598EC03002A3CA08277EC00002CC0458590EC000072D004000CEC220024C0030014C043001CEC001028EC010032D0040000C0030018C0430008EC001028EC010032D0040004C0030004C043000CEC001028EC01003248000130FC0110003900000138A0000041810008390000005506203638E000027C23342E38C00002FC000800418100087D0643784181000838A80001280600004182000838E6FFFF54C820361D25000C7C03442E54A820367C23442E54E820361D47000C54E7103A7C43442EEC0008283D0082777D234A14C02885ACEC0010283D00827754A5103A7D435214EC00082AC02885983D008277EC00002CC048859054C8103A1CC6000C7C633214EC0000727C04452EEC2200247C093C2E7C4A2C2EEC001028EC000072D004000C7C09442E7C432C2EEC00102AEC0100327C042D2E7C0A442E7C433C2E3C608277EC00102AEC010032C02385887C043D2EC004000CFC0008004C800020FC000050D004000CC0040000FC000050D0040000C0040004FC000050D0040004C0040008FC000050D00400084E80002080A3089C7C0428407C651B7840820014888308A5280400004182006038A3062C8885000228040000388000004082005088C500001CC64BED54C6103A7CC3321480C608B02806000041820034888500013CC0000160C62FB47C8431D67C632214806308B03880000028030000418200107CA42B7848000008388000007C8323784E8000207C0802A69421FFC07D800026900100449321001C93410020936100249381002893A1002C7C9D237893C100307D1E4378918100188083089C7C052040808308AC38A60809DBE100384182000838A600007D1E3A141CA533CC7C0740407F852214408000D8889D00013CA0019F1CC633CC60A5FE60891D00007C8429D61CE70034806308A87CA829D63D008277C3E8858C7C8322147C632A147C8432147C6332142D0900007F7C3A147F443A147F233A14418A0048C0190030C03A0030C059002CEC000828EC000032C07A002CC0990028EC421828EC4200B2C03A0028EC240828EC210072EC22082AEC00082AFC00F8004E801B824094001CC03D00047F43D3787F24CB787F65DB784BFFEDD1480000147F63DB787F24CB7838A0000D4BFFE8B53BDEFFFF3B7B0034281E00003B5A00343B3900344181FF7C818100187F83E3787D920120CBE1003883C1003083A1002C8381002883610024834100208321001C80010044382100407C0803A64E80002000000000446100003E8000003A83126F3F00000032ABCC77412000005980000038D1B7173F80000040000000820AA438820AA478820AA4F8820AA5A8"
+        # frame pacing and blending between ticks (halo/uncap-odst)
+    [[patch.asm]]
+        at = "code_82098968+0x8"
+        expect = "lwz r10, 0(r13)"
+        code = '''
+                li      r3, 0                       # frame_clock_requires_vblank: li r3, 0 (was 0x814D0000)
+        '''
+    [[patch.asm]]
+        at = "code_82098968+0xc"
+        expect = "li r11, 0x7c"
+        code = '''
+                blr                                 # blr: no vblank waits (was 0x3960007C)
+        '''
+    [[patch.asm]]
+        at = "code_82098968"
+        expect = "b code_82098968+0x535138"
+        code = '''
+                b       cave_82762e00+0x389c        # frame clock: time from the time base instead of vblanks (was 0x48535138)
+        '''
+    [[patch.asm]]
+        at = "code_82300a64"
+        expect = "blr"
+        code = '''
+                b       cave_82762e00+0x38f0        # main_time_reset: restart that time too (was 0x4E800020)
+        '''
+    [[patch.asm]]
+        at = "code_82301cfc"
+        expect = "lfs f13, 0(r7)"
+        code = '''
+                bl      cave_82762e00+0x3900        # shortest frame 1/120 s in the engine update, was 1/40 (was 0xC1A70000)
+        '''
+    [[patch.asm]]
+        at = "code_820b2a68"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82762e00+0x3640        # simulation ticks: keeps the part of a tick left over (was 0x7D8802A6)
+        '''
+    [[patch.asm]]
+        at = "code_820b2ab0"
+        expect = "bl code_820b2ab0+0x90"
+        code = '''
+                bl      cave_82762e00+0x36a0        # around every game tick: next snapshot (was 0x48000091)
+        '''
+    [[patch.asm]]
+        at = "code_823020c8"
+        expect = "bl code_823020c8-0x271e58"
+        code = '''
+                bl      cave_82762e00+0x3934        # publish every frame to the render thread (was 0x4BD8E1A9)
+        '''
+    [[patch.asm]]
+        at = "code_8232c4a4"
+        expect = "lwsync"
+        code = '''
+                bl      cave_82762e00+0x3488        # publish: hand over which two ticks to blend (was 0x7C2004AC)
+        '''
+    [[patch.asm]]
+        at = "code_8232c4f8"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82762e00+0x35e0        # render thread takes it (was 0x7D8802A6)
+        '''
+    [[patch.asm]]
+        at = "code_82528de0"
+        expect = "li r11, 0x2f0"
+        code = '''
+                bl      cave_82762e00+0x3398        # record the camera parent each tick (was 0x396002F0)
+        '''
+    [[patch.asm]]
+        at = "code_8234b58c"
+        expect = "addi r5, r1, 0xb0"
+        code = '''
+                bl      cave_82762e00+0x344c        # camera: blended parent (was 0x38A100B0)
+        '''
+    [[patch.asm]]
+        at = "code_8215d3cc"
+        expect = "addi r4, r1, 0xa0"
+        code = '''
+                bl      cave_82762e00+0x3410        # first-person drawing: blended parent (was 0x388100A0)
+        '''
+    [[patch.asm]]
+        at = "code_822757a8"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82762e00+0x3500        # record the nodes of each object each tick (was 0x7D8802A6)
+        '''
+    [[patch.asm]]
+        at = "code_821649e0"
+        expect = "std r30, -0x10(r1)"
+        code = '''
+                b       cave_82762e00+0x3550        # models are drawn from blended nodes (was 0xFBC1FFF0)
+        '''
+    [[patch.asm]]
+        at = "code_82528f00"
+        expect = "addi r3, r1, 0x90"
+        code = '''
+                bl      cave_82762e00+0x33d4        # record the first-person nodes each tick (was 0x38610090)
+        '''
+    [[patch.asm]]
+        at = "code_82529de0"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82762e00+0x35a0        # first-person models are drawn from blended nodes (was 0x7D8802A6)
+        '''
+    [[patch.asm]]
+        at = "code_82275b10"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82762e00+0x3700        # tick: animate the nodes only drawing uses here (was 0x7D8802A6)
+        '''
+    [[patch.asm]]
+        at = "code_82165084"
+        expect = "bl code_82165084+0x51594"
+        code = '''
+                bl      cave_82762e00+0x3910        # and not again while drawing (was 0x48051595)
+        '''
+    [[patch.asm]]
+        at = "code_82165024"
+        expect = "mr r5, r31"
+        code = '''
+                bl      cave_82762e00+0x34c4        # characters are skinned from blended nodes (was 0x7FE5FB78)
+        '''
+    [[patch.asm]]
+        at = "code_820aa6a4"
+        expect = "bl code_820aa6a4-0x994"
+        code = '''
+                bl      cave_82762e00+0x3788        # camera on foot: blended position (was 0x4BFFF66D)
+        '''
+    [[patch.asm]]
+        at = "code_820aa480"
+        expect = "bl code_820aa480+0x4bc8"
+        code = '''
+                bl      cave_82762e00+0x37d8        # camera in a vehicle: blended centre (was 0x48004BC9)
+        '''
+    [[patch.asm]]
+        at = "code_82109f2c"
+        expect = "rlwinm r26, r8, 0x16, 0x1f, 0x1f"
+        code = '''
+                bl      cave_82762e00+0x3828        # camera markers: blended nodes (was 0x551AB7FE)
+        '''
+    [[patch.asm]]
+        at = "code_8215d698"
+        expect = "bl code_8215d698+0x470478"
+        code = '''
+                bl      cave_82762e00+0x3864        # first-person body: blended nodes (was 0x48470479)
+        '''

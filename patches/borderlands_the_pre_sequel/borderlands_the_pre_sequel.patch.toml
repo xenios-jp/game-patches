@@ -1,0 +1,47 @@
+title_name = "Borderlands: The Pre-Sequel!"
+title_ids = ["545408B4"]
+
+[builds]
+tu9 = { hash = "4C41A9620B19A503" }
+stock = { hash = "4FB22DA70D606550" }
+
+#media_id = "3B9FF6CD" # Disc (World): https://redump.info/disc/43229
+
+[symbols]
+s1 = { tu9 = 0x82ED98B7, stock = 0x82E27737 }
+s2 = { tu9 = 0x82639070, stock = 0x825E7BC8 }
+s3 = { tu9 = 0x82B14F5C, stock = 0x82AC2C04 }
+s4 = { tu9 = 0x831FBA2F, stock = 0x83149297 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s4"
+        value = 0x0

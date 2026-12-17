@@ -1,0 +1,68 @@
+title_name = "Painkiller: Hell & Damnation"
+title_ids = ["354807D1"]
+
+[builds]
+tu1 = { hash = "56209C4732826FCF" }
+stock = { hash = "C93226A24A871C0E" }
+
+#media_id = "35185D64" # Disc (Europe): https://redump.info/disc/71444
+
+[symbols]
+s1 = { tu1 = 0x82A00797, stock = 0x82A00807 }
+s2 = { tu1 = 0x8250FA48, stock = 0x8250F9C0 }
+s3 = { tu1 = 0x823EE130, stock = 0x823EE0A8 }
+s4 = { tu1 = 0x8295177C, stock = 0x829517EC }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8283CDB8
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x837F04B0
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x837F04C4
+        value = 0x1

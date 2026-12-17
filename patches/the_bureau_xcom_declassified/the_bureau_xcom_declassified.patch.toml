@@ -1,0 +1,48 @@
+title_name = "The Bureau: XCOM Declassified"
+title_ids = ["545407DD"]
+
+[builds]
+tu1 = { hash = "35885346223315AB" }
+stock = { hash = "C075E7B7EE3DA59E" }
+
+#media_id = [
+#    "2E24D800", # Disc (Europe): https://redump.info/disc/57371
+#    "271B66A0"  # Disc (World):  https://redump.info/disc/67799
+#]
+
+[symbols]
+s1 = { tu1 = 0x826D76BC, stock = 0x826D6234 }
+s2 = { tu1 = 0x8290E3A0, stock = 0x8290D6B0 }
+s3 = { tu1 = 0x82AE3054, stock = 0x82AE2564 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x823BA55B
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s2"
+        value = 0x0
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00010

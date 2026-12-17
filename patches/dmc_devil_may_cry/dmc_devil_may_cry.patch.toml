@@ -1,0 +1,57 @@
+title_name = "DmC: Devil May Cry"
+title_ids = ["43430824"]
+
+[builds]
+tu1 = { hash = "C48862A2CB0389FB" }
+stock = { hash = "81CA50FFA700F9D8" }
+
+#media_id = "021BEF7B" # Disc (USA, Europe): https://redump.info/disc/53445
+
+[symbols]
+s1 = { tu1 = 0x82538527, stock = 0x825384B7 }
+s2 = { tu1 = 0x827C4160, stock = 0x827C3CB8 }
+s3 = { tu1 = 0x82E15B3C, stock = 0x82E10A7C }
+s4 = { tu1 = 0x83663AA4, stock = 0x83663AB4 }
+s5 = { tu1 = 0x83663AB8, stock = 0x83663AC8 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Increases vsync target to 60FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+[[patch]]
+    name = "Debug Menu"
+    desc = "Activate with Back+Start."
+    author = "dron_3, illusion"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x38600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s4"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x1

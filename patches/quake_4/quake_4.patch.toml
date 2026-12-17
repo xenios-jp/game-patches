@@ -1,0 +1,29 @@
+title_name = "Quake 4"
+title_ids = ["415607D2", "415607D7"]
+
+[builds]
+stock = { hashes = ["4768B579A3C5F134", "2B6EE9E95E23E2A5"] }
+germany = { hash = "D506EE87FFB9E3DC" }
+
+#media_id = [
+#    "00000000", # Disc (USA, Europe): https://redump.info/disc/16840
+#    "4C27792A"  # Disc (USA, Europe): https://redump.info/disc/72288
+#]
+
+[symbols]
+s1 = { stock = 0x821B7140, germany = 0x821B7548 }
+s2 = { stock = 0x821B7420, germany = 0x821B7828 }
+
+[[patch]]
+    name = "Performance fix"
+    desc = "Not required since Canary d680f5a. Can be used to disable FPS limit, but game speed is tied to FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x39600001
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x39600001

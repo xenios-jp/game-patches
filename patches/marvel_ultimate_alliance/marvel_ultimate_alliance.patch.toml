@@ -1,0 +1,43 @@
+title_name = "Marvel: Ultimate Alliance"
+title_ids = ["415607DA"]
+
+[builds]
+special_edition = { hash = "3C79FD35938D985D" }
+tu2 = { hash = "1141BBAD734B478F" }
+stock = { hash = "7FF9FFABF2E048FE" }
+
+#media_id = "26848425" # Disc (USA): https://redump.info/disc/103810
+
+[symbols]
+s1 = { special_edition = 0x82497F97, tu2 = 0x824982CF, stock = 0x8248A21B }
+s2 = { special_edition = 0x8212145C, tu2 = 0x8212145C, stock = 0x8211144C }
+s3 = { special_edition = 0x82455C1E, tu2 = 0x82455F2E, stock = 0x8243DF96 }
+s4 = { special_edition = 0x82455C22, tu2 = 0x82455F32, stock = 0x8243DF9A }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "1920x1080 Resolution"
+    desc = "Internal_display_resolution must be set to 16. Some post-processing doesn't scale properly, could be improved. Original resolution is 1280x720."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s3"
+        value = 0x780
+
+    [[patch.be16]]
+        address = "s4"
+        value = 0x438

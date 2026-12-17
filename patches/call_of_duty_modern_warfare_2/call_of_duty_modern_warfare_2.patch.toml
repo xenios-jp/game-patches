@@ -1,0 +1,69 @@
+title_name = "Call of Duty: Modern Warfare 2"
+title_ids = ["41560817"]
+
+[builds]
+tu0 = { hash = "A19F21C38721F84F" }
+tu9 = { hash = "0BF957FE8ABE4B7C" }
+tu0_2 = { hash = "57581F341CEC2F16" }
+tu9_2 = { hash = "766CC31C6293CB73" }
+tu6 = { hash = "A3FFB7C11B688FE5" }
+
+#media_id = "2C8C0267" # Disc (USA, Europe): https://redump.info/disc/11809
+
+[symbols]
+s1 = { tu0 = 0x8238E61E, tu9 = 0x8238E68E, tu0_2 = 0x823C2D3E, tu9_2 = 0x8234C6A6 }
+s2 = { tu0 = 0x8238E622, tu9 = 0x8238E692, tu0_2 = 0x823C2D42, tu9_2 = 0x8234C6AA }
+s3 = { tu0 = 0x8238E636, tu9 = 0x8238E6A6, tu0_2 = 0x823C2D56, tu9_2 = 0x8234C6BE }
+
+[[patch]]
+    name = "Native 1280x720 resolution"
+    desc = "Reduces flickering on upscaled resolutions x2 and x3"
+    author = "mo"
+    is_enabled = false
+    builds = ["tu0", "tu9", "tu0_2", "tu9_2"]
+
+    [[patch.be16]]
+        address = "s1"
+        value = 0x500
+
+    [[patch.be16]]
+        address = "s2"
+        value = 0x2D0
+
+    [[patch.be16]]
+        address = "s3"
+        value = 0x0
+
+[[patch]]
+    name = "120 FPS"
+    desc = "Sets frame rate limit to 120 FPS. Anything higher may break some physics interactions."
+    author = "iTzZ Fenix"
+    is_enabled = false
+    builds = ["tu6"]
+
+    [[patch.be8]]
+        address = 0x82280588
+        value = 0x78
+
+[[patch]]
+    name = "Remove RSA Checks"
+    desc = "Enables GSC Mods"
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu6"]
+
+    [[patch.be32]]
+        address = 0x821AF694
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x821AF600
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x821AF7D4
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x821AF75C
+        value = 0x60000000

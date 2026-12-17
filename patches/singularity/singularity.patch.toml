@@ -1,0 +1,47 @@
+title_name = "Singularity"
+title_ids = ["415607EF"]
+
+[builds]
+tu2 = { hash = "E3D3817546C9A20F" }
+stock = { hash = "AFB45E9586F98A97" }
+
+#media_id = "1B62BF41" # Disc (USA, Europe): https://redump.info/disc/14264
+
+[symbols]
+s1 = { tu2 = 0x82691F17, stock = 0x82691EAF }
+s2 = { tu2 = 0x83348430, stock = 0x83348238 }
+s3 = { tu2 = 0x82DBBDD4, stock = 0x82DBBD94 }
+s4 = { tu2 = 0x829FC6C7, stock = 0x829FC4D7 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s4"
+        value = 0x0

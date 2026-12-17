@@ -1,0 +1,81 @@
+title_name = "Forza Horizon 2"
+title_ids = ["4D530AA4"]
+
+[builds]
+may_4_2014_prototype = { hash = "01CD4E45407DC7E9" }
+tu2 = { hash = "92D3C7CA892E747B" }
+stock = { hash = "64E28BBC49532373" }
+
+#media_id = "00000000"
+
+[symbols]
+s1 = { tu2 = 0x82F0483C, stock = 0x82F04494 }
+s2 = { tu2 = 0x824526F8, stock = 0x82452608 }
+
+[[patch]]
+    name = "Force insecure=true parameter"
+    desc = "Allows modifying protected files."
+    author = "Doliman100"
+    is_enabled = false
+    builds = ["may_4_2014_prototype"]
+
+    [[patch.be32]]
+        address = 0x82540028
+        value = 0x9BBF0DE3
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Mutantovich"
+    is_enabled = false
+    builds = ["tu2", "stock"]
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Shadows"
+    author = "illusion, Sowa_95"
+    is_enabled = false
+    builds = ["tu2", "stock"]
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable hash checks"
+    desc = "Allows modifying protected files. Certain files are overwritten by TU and are no longer read from the game folder."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu2"]
+
+    [[patch.be32]]
+        address = 0x83660004
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable hash checks"
+    desc = "Allows modifying protected files."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x83660004
+        value = 0x60000000
+
+[[patch]]
+    name = "60 FPS"
+    desc = "Game logic is frame rate independent; tested at normal speed in races."
+    author = "tecmax0ne"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x82B713A8
+        value = 0x3BA00001
+
+    [[patch.be32]]
+        address = 0x8248BAEC
+        value = 0x60000000

@@ -1,0 +1,62 @@
+title_name = "Deadlight"
+title_ids = ["58410B8D"]
+
+[builds]
+tu1 = { hash = "A05A2F1120EAB086" }
+stock = { hash = "14E0D504B14AA95D" }
+
+#media_id = "5F7A6572" # XBLA: 528F64F7BA74EFF04E34D59B78605A065C99011058
+
+[symbols]
+s1 = { tu1 = 0x829701C7, stock = 0x8297045F }
+s2 = { tu1 = 0x824E2B18, stock = 0x824E2328 }
+s3 = { tu1 = 0x82801A28, stock = 0x82803358 }
+s4 = { tu1 = 0x82537BDC, stock = 0x822E3BF4 }
+s5 = { tu1 = 0x83743CB4, stock = 0x8370E5F0 }
+s6 = { tu1 = 0x83743CC8, stock = 0x8370E604 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Depth of Field"
+    desc = "Dramatically changes the overall look of the game, but solves DoF related issues."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39600000
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s6"
+        value = 0x1

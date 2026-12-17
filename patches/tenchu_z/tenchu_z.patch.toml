@@ -1,0 +1,16 @@
+title_name = "Tenchu Z"
+title_ids = ["465307D7"] # FS-2007
+#media_id = "7A0ADB06" Disc (USA, Europe): https://redump.info/disc/11829
+
+[builds]
+stock = { hash = "408592AA61518C06" } # default.xex
+
+[[patch]]
+    name = "60 FPS"
+    desc = "Cutscenes are 2x speed."
+    author = "Bigorados"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8241beb4
+        value = 0x39400000

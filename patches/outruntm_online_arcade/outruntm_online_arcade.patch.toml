@@ -1,0 +1,16 @@
+title_name = "Outrun™ Online Arcade"
+title_ids = ["58410968"] # XA-2408
+#media_id = "3CB8E563"
+
+[builds]
+outrun_online_arcade = { hash = "304700FE68719E8C" } # default.xex
+
+[[patch]]
+    name = "Aspect Ratio"
+    desc = "See note about aspect ratio patches in the README."
+    author = "Margen67"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8209f18c
+        value = 0x4018e388

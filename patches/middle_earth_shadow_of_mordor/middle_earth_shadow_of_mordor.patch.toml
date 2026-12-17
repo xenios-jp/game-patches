@@ -1,0 +1,29 @@
+title_name = "Middle-Earth: Shadow of Mordor"
+title_ids = ["5752082C"]
+
+[builds]
+tu2 = { hash = "12C6F9738F696AD2" }
+stock = { hash = "BB56CDFB30C504B8" }
+
+#media_id = [
+#    "01219FCA", # Disc 1 (World): https://redump.info/disc/38987
+#    "4451D6B8"  # Disc 2 (World): https://redump.info/disc/38988
+#]
+
+[symbols]
+s1 = { tu2 = 0x82C35003, stock = 0x82C30EC3 }
+s2 = { tu2 = 0x82BEA230, stock = 0x82BE61F8 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README. Very high FPS can cause issues."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000

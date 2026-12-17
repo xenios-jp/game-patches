@@ -1,0 +1,30 @@
+title_name = "Sonic Generations"
+title_ids = ["53450848"]
+
+[builds]
+tu2 = { hash = "2ACF25AAA5102F0C" }
+stock = { hash = "A2B4FE86257B769F" }
+
+#media_id = "6BD87620" # Disc (World): https://redump.info/disc/37081
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README."
+    author = "boma, Xbox 360 Forever, Windsurf7, ICUP321"
+    is_enabled = false
+    builds = ["tu2"]
+
+    [[patch.be8]]
+        address = 0x82DC70B3
+        value = 0x1
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README."
+    author = "boma, Xbox 360 Forever, Windsurf7"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = 0x82DC44E3
+        value = 0x1

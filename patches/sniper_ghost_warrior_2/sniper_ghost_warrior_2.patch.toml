@@ -1,0 +1,36 @@
+title_name = "Sniper: Ghost Warrior 2"
+title_ids = ["435907D4"]
+
+[builds]
+tu2 = { hash = "B67AC9C28D3D7600" }
+stock = { hash = "2915A32A7F4B81EF" }
+
+#media_id = "079424BE" # Disc (USA, Europe): https://redump.info/disc/60677
+
+[symbols]
+s1 = { tu2 = 0x834C4463, stock = 0x834C1EE3 }
+s2 = { tu2 = 0x82F8CB88, stock = 0x82F8B6B0 }
+s3 = { tu2 = 0x820E2396, stock = 0x820E221E }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x60000000

@@ -1,0 +1,42 @@
+title_name = "Halo: Reach"
+title_ids = ["4D53085B"]
+
+[builds]
+stock = { hash = "17887E84979FCCC7" }
+tu1 = { hash = "DBC44902DBD3BCD8" }
+
+#media_id = "566C10D3" # Disc (World): https://redump.info/disc/16109
+
+[symbols]
+s1 = { stock = 0x82245464, tu1 = 0x822453B4 }
+
+[[patch]]
+    name = "Aspect Ratio"
+    desc = "Makes FMVs stretch vertically. See note about aspect ratio patches in the README."
+    author = "Margen67"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x82047C38
+        value = 0x4018E38E
+
+[[patch]]
+    name = "Super Speed"
+    desc = "Makes player run super fast."
+    author = "Serenity"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = 0x8213D85F
+        value = 0x20
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "boma, Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s1"
+        value = 0x4800

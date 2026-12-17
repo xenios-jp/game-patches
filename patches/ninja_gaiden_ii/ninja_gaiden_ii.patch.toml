@@ -1,0 +1,63 @@
+title_name = "Ninja Gaiden II"
+title_ids = ["544307D5"]
+
+[builds]
+japan_tu3 = { hash = "4CC4201C0C4ED58B" }
+world = { hash = "AFF931BFF00F8A0A" }
+world_tu2 = { hash = "1DB607EDA25BFED7" }
+
+#media_id = "0E6FB1CE", # Disc (Japan): https://redump.info/disc/93943
+
+[symbols]
+s1 = { japan_tu3 = 0x83648A76, world = 0x836261E6, world_tu2 = 0x83648AEE }
+s2 = { japan_tu3 = 0x83648A7A, world = 0x837C62FE, world_tu2 = 0x837EBA46 }
+s3 = { japan_tu3 = 0x837EB9F2, world = 0x836261EA, world_tu2 = 0x83648AF2 }
+s4 = { japan_tu3 = 0x837EB9F6, world = 0x837C62FA, world_tu2 = 0x837EBA42 }
+
+[[patch]]
+    name = "1280x720 Resolution"
+    desc = "Original resolution is 1120x584."
+    author = "Margen67"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s1"
+        value = 0x2D0
+
+    [[patch.be16]]
+        address = "s2"
+        value = { japan_tu3 = 0x500, world = 0x2D0, world_tu2 = 0x2D0 }
+
+    [[patch.be16]]
+        address = "s3"
+        value = 0x500
+
+    [[patch.be16]]
+        address = "s4"
+        value = { japan_tu3 = 0x2D0, world = 0x500, world_tu2 = 0x500 }
+
+[[patch]]
+    name = "Chapter 12 Crash Workaround"
+    desc = "Causes issues outside of Ch12. Use it only to skip the crash in Ch12."
+    author = "Gliniak"
+    is_enabled = false
+    builds = ["japan_tu3"]
+
+    [[patch.be32]]
+        address = 0x8285A2E4
+        value = 0x3BC00000
+
+    [[patch.be32]]
+        address = 0x8285A24C
+        value = 0x3BC00000
+
+[[patch]]
+    name = "Chapter 12 Crash Workaround"
+    desc = "Causes issues outside of Ch12. Use it only to skip the crash in Ch12."
+    author = "Gliniak"
+    is_enabled = false
+    builds = ["world"]
+
+    [[patch.be32]]
+        address = 0x82834C78
+        value = 0x3BC00000

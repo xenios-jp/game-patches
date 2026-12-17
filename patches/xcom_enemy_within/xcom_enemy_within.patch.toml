@@ -1,0 +1,45 @@
+title_name = "XCOM: Enemy Within"
+title_ids = ["545408AE"]
+
+[builds]
+tu1 = { hash = "6A23BE57D5715B6D" }
+stock = { hash = "3B33B5481D1AB6D8" }
+
+#media_id = "39BC979B" # Disc (USA, Europe): https://redump.info/disc/72080
+
+[symbols]
+s1 = { tu1 = 0x824FCFF4, stock = 0x824FEB24 }
+s2 = { tu1 = 0x8271F4C8, stock = 0x8271FCA8 }
+s3 = { tu1 = 0x828DE91C, stock = 0x828DEFD4 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x8224BC67
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s2"
+        value = 0x0
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00010

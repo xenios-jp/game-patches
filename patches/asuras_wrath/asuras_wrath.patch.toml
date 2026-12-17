@@ -1,0 +1,66 @@
+title_name = "Asura's Wrath"
+title_ids = ["43430817"]
+
+[builds]
+tu1 = { hash = "A6050F0D2B3E3A4F" }
+stock = { hash = "904B784109438B34" }
+
+#media_id = "11DFADD6" # Disc (World): https://redump.info/disc/38905
+
+[symbols]
+s1 = { tu1 = 0x8299A71F, stock = 0x8299A70F }
+s2 = { tu1 = 0x824D71C8, stock = 0x824D7130 }
+s3 = { tu1 = 0x8273F940, stock = 0x8273F610 }
+s4 = { tu1 = 0x8273FA9C, stock = 0x8273F76C }
+s5 = { tu1 = 0x8273FC08, stock = 0x8273F8D8 }
+s6 = { tu1 = 0x82742204, stock = 0x82741ED4 }
+s7 = { tu1 = 0x82742220, stock = 0x82741EF0 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README. Button mashing QTEs are tied to framerate and when vsync is disabled it's difficult to correctly time them."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x828D921C
+        value = 0x38A00010
+
+[[patch]]
+    name = "Resolution Scaling Fix / Disable All Post-Processing"
+    desc = "Dramatically changes the overall look of the game, but fixes all edge-detection overcorrection and color smearing."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00001
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00000
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x38800004
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x38A00000
+
+    [[patch.be32]]
+        address = "s7"
+        value = 0x60000000

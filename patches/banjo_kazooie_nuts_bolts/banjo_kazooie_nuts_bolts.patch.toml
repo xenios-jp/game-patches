@@ -1,0 +1,292 @@
+title_name = "Banjo-Kazooie Nuts & Bolts (Sep 18, 2008 Prototype)"
+title_ids = ["4D5307ED"]
+
+[builds]
+sep_18_2008_prototype = { hash = "CC167C77FC8D6D79" }
+tu3 = { hash = "13D07541617C6257" }
+stock = { hash = "C03916823ADAC91B" }
+
+#media_id = "00000000"
+
+[[patch]]
+    name = "Fix crashing on start-up"
+    desc = "Fixed BanjoXT_Xenon_062.xex from crashing."
+    author = "Adrian, OlieGamerTV"
+    is_enabled = false
+    builds = ["sep_18_2008_prototype"]
+
+    [[patch.be32]]
+        address = 0x826110E4
+        value = 0x60000000
+
+[[patch]]
+    name = "60 FPS"
+    author = "Margen67, ICUP321"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be8]]
+        address = 0x8225885F
+        value = 0x1
+
+[[patch]]
+    name = "60 FPS"
+    author = "Margen67"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = 0x8228A83B
+        value = 0x1
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma, ICUP321"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x82BF2DBC
+        value = 0x38A00010
+
+    [[patch.be32]]
+        address = 0x82BF2E50
+        value = 0x38A00010
+
+    [[patch.be32]]
+        address = 0x82BF2BD8
+        value = 0x38A00010
+
+    [[patch.be32]]
+        address = 0x82374DD0
+        value = 0x38A00010
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x82B96D7C
+        value = 0x38A00010
+
+    [[patch.be32]]
+        address = 0x82B96E10
+        value = 0x38A00010
+
+    [[patch.be32]]
+        address = 0x82B96B98
+        value = 0x38A00010
+
+    [[patch.be32]]
+        address = 0x823A8308
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "boma, ICUP321"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be16]]
+        address = 0x8226D348
+        value = 0x4800
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be16]]
+        address = 0x8229F480
+        value = 0x4800
+
+[[patch]]
+    name = "Disable SSAO"
+    author = "boma, ICUP321"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be16]]
+        address = 0x8232DD58
+        value = 0x4800
+
+[[patch]]
+    name = "Disable SSAO"
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be16]]
+        address = 0x8235F350
+        value = 0x4800
+
+[[patch]]
+    name = "Disable LoD"
+    author = "retroben, ICUP321"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x82BC40B0
+        value = 0x48000018
+
+[[patch]]
+    name = "Disable LoD"
+    author = "retroben"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x82B680F8
+        value = 0x48000018
+
+[[patch]]
+    name = "Notes Never Decrease"
+    author = "Etokapa, Serenity, ICUP321"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x824E9228
+        value = 0x60000000
+
+[[patch]]
+    name = "Notes Never Decrease"
+    author = "Etokapa, Serenity"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x8250C3B0
+        value = 0x60000000
+
+[[patch]]
+    name = "Fuel and Ammo Never Decreases"
+    author = "retroben, ICUP321"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x822463E4
+        value = 0x60000000
+
+[[patch]]
+    name = "Fuel and Ammo Never Decreases"
+    author = "retroben"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x822784E8
+        value = 0x60000000
+
+[[patch]]
+    name = "Max Acquired Parts Access"
+    author = "retroben, ICUP321"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x824FACF8
+        value = 0x38E000FF
+
+    [[patch.be32]]
+        address = 0x824FB6F4
+        value = 0x394000FF
+
+    [[patch.be32]]
+        address = 0x825425C4
+        value = 0x392000FF
+
+[[patch]]
+    name = "Max Acquired Parts Access"
+    author = "retroben"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x8251D428
+        value = 0x38E000FF
+
+    [[patch.be32]]
+        address = 0x8251DCCC
+        value = 0x394000FF
+
+    [[patch.be32]]
+        address = 0x8255ED1C
+        value = 0x392000FF
+
+[[patch]]
+    name = "Extended Build Range"
+    author = "retroben, ICUP321"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x826333EC
+        value = 0x2F09001F
+
+    [[patch.be32]]
+        address = 0x82633408
+        value = 0x2F09001F
+
+    [[patch.be32]]
+        address = 0x82633424
+        value = 0x2F0B001F
+
+    [[patch.be32]]
+        address = 0x82633510
+        value = 0x21290020
+
+    [[patch.be32]]
+        address = 0x82633580
+        value = 0x216B0020
+
+[[patch]]
+    name = "Extended Build Range"
+    author = "retroben"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x8264AC14
+        value = 0x2F09001F
+
+    [[patch.be32]]
+        address = 0x8264AC30
+        value = 0x2F09001F
+
+    [[patch.be32]]
+        address = 0x8264AC4C
+        value = 0x2F0B001F
+
+    [[patch.be32]]
+        address = 0x8264AD38
+        value = 0x21290020
+
+    [[patch.be32]]
+        address = 0x8264ADA8
+        value = 0x216B0020
+
+[[patch]]
+    name = "Screen Always Bright"
+    author = "Serenity, ICUP321"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x82A3A0F0
+        value = 0x60000000
+
+[[patch]]
+    name = "Screen Always Bright"
+    author = "Serenity"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x829DD0D4
+        value = 0x60000000

@@ -1,0 +1,15 @@
+title_name = "Bionicle Heroes"
+title_ids = ["534307E2"] # SC-2018
+#media_id = "39D1B5B2" # Disc (USA): https://redump.info/disc/16209
+
+[builds]
+stock = { hash = "D9CAB223E2E5AC2E" } # default.xex
+
+[[patch]]
+    name = "60 FPS"
+    author = "Margen67"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x8228d763
+        value = 0x01

@@ -1,0 +1,47 @@
+title_name = "XCOM: Enemy Unknown"
+title_ids = ["54540882"]
+
+[builds]
+tu1 = { hash = "8F4A93C17ADC7606" }
+tu2 = { hash = "BA2D0207A6921537" }
+stock = { hash = "150D9A7FBC155CA9" }
+
+#media_id = "24F29664" # Disc (USA, Europe): https://redump.info/disc/39565
+
+[symbols]
+s1 = { tu1 = 0x82A3FD8F, tu2 = 0x82A3FD8F, stock = 0x82A3D70F }
+s2 = { tu1 = 0x824F32B0, tu2 = 0x824F32B0, stock = 0x824F1358 }
+s3 = { tu1 = 0x8239BFD0, tu2 = 0x8239BFD0, stock = 0x82399DC0 }
+s4 = { tu1 = 0x828E95F4, tu2 = 0x828E95F4, stock = 0x828E7C4C }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x0
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010

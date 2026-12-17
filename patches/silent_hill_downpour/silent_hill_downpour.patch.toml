@@ -1,0 +1,80 @@
+title_name = "Silent Hill: Downpour"
+title_ids = ["4B4E0823"]
+
+[builds]
+tu1 = { hash = "447C77B772CDEC47" }
+stock = { hash = "7A3D5809776EE6AB" }
+
+#media_id = "7D387D17" # Disc (USA, Europe): https://redump.info/disc/58138
+
+[symbols]
+s1 = { tu1 = 0x82D21EB3, stock = 0x82D20F83 }
+s2 = { tu1 = 0x825C72E8, stock = 0x825C64C8 }
+s3 = { tu1 = 0x829D43B4, stock = 0x829D342C }
+s4 = { tu1 = 0x837AA494, stock = 0x837A9B14 }
+s5 = { tu1 = 0x837AA4A0, stock = 0x837A9B20 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README. Camera movement slows down over 60 FPS."
+    author = "illusion, Aphelion, boma"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable FXAA"
+    author = "boma"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be32]]
+        address = 0x82A119D4
+        value = 0x39600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s4"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x1
+
+[[patch]]
+    name = "Disable FXAA & MLAA"
+    desc = "Post-process anti-aliasing can significantly impact image sharpness and definition. This patch is particularly useful when using resolution upscaling or FSR."
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be16]]
+        address = 0x82A1095F
+        value = 0x6441
+
+    [[patch.be32]]
+        address = 0x82A04BA0
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x82A10964
+        value = 0x39600000

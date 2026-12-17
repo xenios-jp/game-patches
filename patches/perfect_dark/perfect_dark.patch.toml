@@ -1,0 +1,22 @@
+title_name = "Perfect Dark (Dec 3, 2009 Prototype)"
+title_ids = ["584109C2"]
+
+[builds]
+dec_3_2009_prototype = { hash = "EC379B5CAE85D8B6" }
+mar_4_2010_prototype = { hash = "F11821D5051987EE" }
+tu3 = { hash = "B2ECA054AE5B440C" }
+stock = { hash = "5DD4BF4A8AF6F019" }
+
+#media_id = "00000000"
+
+[symbols]
+s1 = { dec_3_2009_prototype = 0x820146FB, mar_4_2010_prototype = 0x82014B9B, tu3 = 0x82014C1B, stock = 0x82014B7B }
+
+[[patch]]
+    name = "Fix texture noise on NVIDIA GPUs"
+    author = "Adrian, The Devils Own"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x30

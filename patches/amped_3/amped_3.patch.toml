@@ -1,0 +1,15 @@
+title_name = "Amped 3"
+title_ids = ["545407D4"] # TT-2004
+#media_id = "2DFD68C2" # Disc (Europe): https://redump.info/disc/7747
+
+[builds]
+stock = { hash = "238CB75F05301491" } # default.xex
+
+[[patch]]
+    name = "Unlock FPS"
+    author = "Margen67"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x825ab5d7
+        value = 0x00

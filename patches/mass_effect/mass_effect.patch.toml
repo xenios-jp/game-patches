@@ -1,0 +1,343 @@
+title_name = "Mass Effect"
+title_ids = ["4D5307E8"]
+
+[builds]
+japan = { hash = "64BF4A18E169C250" }
+usa_rev_1 = { hash = "8B5DAEAF86BFDD29" }
+stock = { hashes = ["D29E208F252C9051", "F41D9C07DAD397F4", "6B421E084407EDC0", "E395D130B2F31B6F"] }
+
+#media_id = "5F50F8E6" # Disc (Japan): https://redump.info/disc/59553
+
+[symbols]
+s1 = { japan = 0x8224BE2B, usa_rev_1 = 0x82233BC3, stock = 0x822339B3 }
+s2 = { japan = 0x82EA007F, usa_rev_1 = 0x82E5DCB7, stock = 0x82E5DCD7 }
+s3 = { japan = 0x82314A1C, usa_rev_1 = 0x8223B3F8, stock = 0x8223B1E8 }
+s4 = { japan = 0x8288C78C, usa_rev_1 = 0x826DEEAC, stock = 0x826DF864 }
+s5 = { japan = 0x8288CCF7, usa_rev_1 = 0x826DE80F, stock = 0x826DF2BF }
+s6 = { japan = 0x82F0A4DC, usa_rev_1 = 0x82EAF10C, stock = 0x82EAF12C }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Increases vsync target to 60FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+[[patch]]
+    name = "Black Shading Fix"
+    desc = "Disables MSAA."
+    author = "HouseofTudor"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s2"
+        value = 0x0
+
+[[patch]]
+    name = "Skip Intro Movies"
+    author = "HouseofTudor"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x41
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma, Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x0
+
+[[patch]]
+    name = "Show Frametime"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s6"
+        value = 0x1
+
+[[patch]]
+    name = "Upscaling Fix (Choose One), Option A: 1440P Post-Processing"
+    desc = "Only use with 2x2 resolution upscaling. Rebuilds post-process effects that rely on 720P assumptions to be more upscaling friendly."
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x82673870
+        value = 0x4BCF116D
+
+    [[patch.be32]]
+        address = 0x826738E0
+        value = 0x4BCF1119
+
+    [[patch.be32]]
+        address = 0x823649DC
+        value = 0x3D808236
+
+    [[patch.be32]]
+        address = 0x823649E0
+        value = 0x618C4A48
+
+    [[patch.be32]]
+        address = 0x823649E4
+        value = 0xC1AC0000
+
+    [[patch.be32]]
+        address = 0x823649E8
+        value = 0xEC000372
+
+    [[patch.be32]]
+        address = 0x823649EC
+        value = 0xD0010050
+
+    [[patch.be32]]
+        address = 0x823649F0
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x823649F8
+        value = 0x3D808236
+
+    [[patch.be32]]
+        address = 0x823649FC
+        value = 0x618C4A48
+
+    [[patch.be32]]
+        address = 0x82364A00
+        value = 0xC1AC0000
+
+    [[patch.be32]]
+        address = 0x82364A04
+        value = 0xEC000372
+
+    [[patch.be32]]
+        address = 0x82364A08
+        value = 0xD0010054
+
+    [[patch.be32]]
+        address = 0x82364A0C
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x82364A10
+        value = 0xEC2006F2
+
+    [[patch.be32]]
+        address = 0x82364A14
+        value = 0x3D808236
+
+    [[patch.be32]]
+        address = 0x82364A18
+        value = 0x618C4A4C
+
+    [[patch.be32]]
+        address = 0x82364A1C
+        value = 0xC1AC0000
+
+    [[patch.be32]]
+        address = 0x82364A20
+        value = 0xEC210372
+
+    [[patch.be32]]
+        address = 0x82364A24
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x82364A2C
+        value = 0xEC2006F2
+
+    [[patch.be32]]
+        address = 0x82364A30
+        value = 0x3D808236
+
+    [[patch.be32]]
+        address = 0x82364A34
+        value = 0x618C4A4C
+
+    [[patch.be32]]
+        address = 0x82364A38
+        value = 0xC1AC0000
+
+    [[patch.be32]]
+        address = 0x82364A3C
+        value = 0xEC210372
+
+    [[patch.be32]]
+        address = 0x82364A40
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x826738A4
+        value = 0x4BCF116D
+
+    [[patch.be32]]
+        address = 0x826738CC
+        value = 0x4BCF1161
+
+    [[patch.f32]]
+        address = 0x82364A48
+        value = 0.5
+
+    [[patch.f32]]
+        address = 0x82364A4C
+        value = 1.75
+
+[[patch]]
+    name = "Upscaling Fix (Choose One), Option B: 4K Post-Processing"
+    desc = "Only use with 3x3 resolution upscaling. Rebuilds post-process effects that rely on 720P assumptions to be more upscaling friendly."
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x82673870
+        value = 0x4BCF116D
+
+    [[patch.be32]]
+        address = 0x826738E0
+        value = 0x4BCF1119
+
+    [[patch.be32]]
+        address = 0x823649DC
+        value = 0x3D808236
+
+    [[patch.be32]]
+        address = 0x823649E0
+        value = 0x618C4A48
+
+    [[patch.be32]]
+        address = 0x823649E4
+        value = 0xC1AC0000
+
+    [[patch.be32]]
+        address = 0x823649E8
+        value = 0xEC000372
+
+    [[patch.be32]]
+        address = 0x823649EC
+        value = 0xD0010050
+
+    [[patch.be32]]
+        address = 0x823649F0
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x823649F8
+        value = 0x3D808236
+
+    [[patch.be32]]
+        address = 0x823649FC
+        value = 0x618C4A48
+
+    [[patch.be32]]
+        address = 0x82364A00
+        value = 0xC1AC0000
+
+    [[patch.be32]]
+        address = 0x82364A04
+        value = 0xEC000372
+
+    [[patch.be32]]
+        address = 0x82364A08
+        value = 0xD0010054
+
+    [[patch.be32]]
+        address = 0x82364A0C
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x82364A10
+        value = 0xEC2006F2
+
+    [[patch.be32]]
+        address = 0x82364A14
+        value = 0x3D808236
+
+    [[patch.be32]]
+        address = 0x82364A18
+        value = 0x618C4A4C
+
+    [[patch.be32]]
+        address = 0x82364A1C
+        value = 0xC1AC0000
+
+    [[patch.be32]]
+        address = 0x82364A20
+        value = 0xEC210372
+
+    [[patch.be32]]
+        address = 0x82364A24
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x82364A2C
+        value = 0xEC2006F2
+
+    [[patch.be32]]
+        address = 0x82364A30
+        value = 0x3D808236
+
+    [[patch.be32]]
+        address = 0x82364A34
+        value = 0x618C4A4C
+
+    [[patch.be32]]
+        address = 0x82364A38
+        value = 0xC1AC0000
+
+    [[patch.be32]]
+        address = 0x82364A3C
+        value = 0xEC210372
+
+    [[patch.be32]]
+        address = 0x82364A40
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x826738A4
+        value = 0x4BCF116D
+
+    [[patch.be32]]
+        address = 0x826738CC
+        value = 0x4BCF1161
+
+    [[patch.f32]]
+        address = 0x82364A48
+        value = 0.33333334
+
+    [[patch.f32]]
+        address = 0x82364A4C
+        value = 2.25
+
+[[patch]]
+    name = "Upscaling Fix (Choose One), Option C: Disable Gaussian Blur (sharper, less bloom/DoF)"
+    desc = "Forces the blur radius to 0, disabling gaussian blur. Helps upscaling without having to disable all post-processing."
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x826738A4
+        value = 0xEC210828
+
+    [[patch.be32]]
+        address = 0x826738D0
+        value = 0xEC210828

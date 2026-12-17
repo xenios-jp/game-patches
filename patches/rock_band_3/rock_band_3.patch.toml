@@ -1,0 +1,42 @@
+title_name = "Rock Band 3"
+title_ids = ["45410914"]
+
+[builds]
+tu5 = { hashes = ["464451C1022FFF32", "51C7133FD9E500E8", "8AAC25DB8A376427"] }
+stock = { hash = "88E6DC86853C2522" }
+
+#media_id = "4FC9256F" # Disc (USA, Europe): https://redump.info/disc/43236
+
+[symbols]
+s1 = { tu5 = 0x82272E90, stock = 0x8226045C }
+
+[[patch]]
+    name = "Skip SEH usage to prevent nullptr write"
+    author = "Gliniak"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = { tu5 = 0x4280D1F1, stock = 0x485B5DDC }
+
+[[patch]]
+    name = "Load RB3Enhanced.dll"
+    author = "InvoxiPlayGames"
+    is_enabled = false
+    builds = ["tu5"]
+
+    [[patch.be32]]
+        address = 0x8283CD64
+        value = 0x3C6082C6
+
+    [[patch.be32]]
+        address = 0x8283CD68
+        value = 0x60634350
+
+    [[patch.be32]]
+        address = 0x8283CD6C
+        value = 0x48007F0D
+
+    [[patch.string]]
+        address = 0x82C64350
+        value = "RB3Enhanced.dll"

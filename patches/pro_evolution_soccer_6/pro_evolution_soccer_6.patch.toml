@@ -1,0 +1,93 @@
+title_name = "Pro Evolution Soccer 6"
+title_ids = ["4B4E07DA"]
+
+[builds]
+tu3 = { hash = "38A7B87C6B6071C4" }
+stock = { hash = "109264B0C9B0C630" }
+
+#media_id = "617138EB" # Disc (Europe): https://redump.info/disc/7746
+
+[symbols]
+s1 = { tu3 = 0x8209469A, stock = 0x8209466A }
+s2 = { tu3 = 0x8210310A, stock = 0x821031D2 }
+s3 = { tu3 = 0x82094692, stock = 0x82094662 }
+s4 = { tu3 = 0x8209469E, stock = 0x8209466E }
+s5 = { tu3 = 0x82103112, stock = 0x821031DA }
+s6 = { tu3 = 0x8209469A, stock = 0x8209466A }
+s7 = { tu3 = 0x8210310A, stock = 0x821031D2 }
+s8 = { tu3 = 0x82094692, stock = 0x82094662 }
+s9 = { tu3 = 0x8209469E, stock = 0x8209466E }
+s10 = { tu3 = 0x82103112, stock = 0x821031DA }
+s11 = { tu3 = 0x8209469A, stock = 0x8209466A }
+s12 = { tu3 = 0x82094692, stock = 0x82094662 }
+s13 = { tu3 = 0x8209469E, stock = 0x8209466E }
+
+[[patch]]
+    name = "3840x2160 Resolution"
+    desc = "Original resolution is 1024x576."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s1"
+        value = 0xF00
+
+    [[patch.be16]]
+        address = "s2"
+        value = 0xF00
+
+    [[patch.be16]]
+        address = "s3"
+        value = 0x870
+
+    [[patch.be16]]
+        address = "s4"
+        value = 0x870
+
+    [[patch.be16]]
+        address = "s5"
+        value = 0x870
+
+[[patch]]
+    name = "1920x1080 Resolution"
+    desc = "Original resolution is 1024x576."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s6"
+        value = 0x780
+
+    [[patch.be16]]
+        address = "s7"
+        value = 0x780
+
+    [[patch.be16]]
+        address = "s8"
+        value = 0x438
+
+    [[patch.be16]]
+        address = "s9"
+        value = 0x438
+
+    [[patch.be16]]
+        address = "s10"
+        value = 0x438
+
+[[patch]]
+    name = "1280x720 Resolution"
+    desc = "Original resolution is 1024x576."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s11"
+        value = 0x500
+
+    [[patch.be16]]
+        address = "s12"
+        value = 0x2D0
+
+    [[patch.be16]]
+        address = "s13"
+        value = 0x2D0

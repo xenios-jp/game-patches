@@ -1,0 +1,45 @@
+title_name = "Lost Planet 3"
+title_ids = ["43430830"]
+
+[builds]
+tu1 = { hash = "2D722B68C09659CD" }
+stock = { hash = "3F74E86B6D9AC1C8" }
+
+#media_id = "09C0B498" # Disc (USA, Europe): https://redump.info/disc/40497
+
+[symbols]
+s1 = { tu1 = 0x82C513D0, stock = 0x82C526E8 }
+s2 = { tu1 = 0x82B07358, stock = 0x82B08160 }
+s3 = { tu1 = 0x82987940, stock = 0x829887AC }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x823E0A7F
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x39400000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00010

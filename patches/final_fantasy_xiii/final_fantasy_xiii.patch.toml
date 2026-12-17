@@ -1,0 +1,514 @@
+title_name = "Final Fantasy XIII"
+title_ids = ["535107E4"]
+
+[builds]
+stock = { hash = "E46FA24DF368DA8B" }
+
+[scene]
+camera = 8
+camera_columns = true
+place = 0
+place_columns = true
+near = 0.1
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+[symbols]
+data_821352d8 = { pattern = "39 08 ?? ??  54 A7 F0 BE  80 CB ?? ??  38 84 ?? ??  83 EB ?? ??  3B C0 00 01  7C DD 33 78  54 C6 B7 FE", ea = true }  # 821352D0
+data_82196034 = { pattern = "81 6B ?? ??  3D 40 ?? ??  39 4A ?? ??  55 6B 10 3A  7C 8B 50 2E  ?? ?? ?? ??  3C 80 ?? ??  80 7F ?? ??  ?? ?? ?? ??  38 80 ?? ??  80 7F", at = 8, ea = true }  # 82196030
+code_823b2ac4 = { pattern = "C1 81 00 70  ED 6C 00 2A  ED 4B 07 F2  12 E0 F1 C7" }  # 823B2AC4
+code_823b2f74 = { pattern = "EF 5E 40 24  FC 60 E0 90  FC 20 D8 90  FC A0 D0 90" }  # 823B2F74
+code_823c21b8 = { pattern = "7F BF 21 2E  7D 7F 19 2E  ?? ?? ?? ??  93 DF ?? ??  93 DF ?? ??  38 60 00 0C" }  # 823C21B8
+code_82488ba4 = { pattern = "7F 4B D3 78  7D 7E F3 78  39 4A ?? ??  54 E7 08 3E  42 00 ?? ??  39 60 00 10", at = 20 }  # 82488BA4
+code_8251cf8c = { pattern = "C0 6B ?? ??  EC 43 08 24  C0 8A ?? ??  FC 20 00 90  ?? ?? ?? ??  39 21 00 50  39 01 00 60  38 E1 00 70  38 C0 00 10", at = 16 }  # 8251CF8C
+code_82702824 = { pattern = "40 82 ?? ??  3C 80 ?? ??  7F E3 FB 78  ?? ?? ?? ??  ?? ?? ?? ??  80 61 00 50  7D 63 F2 14  2B 0B 08 00", at = 28 }  # 82702824
+code_82721688 = { pattern = "7C A5 F8 2E  7C 84 F8 2E  7C 63 F8 2E  ?? ?? ?? ??  3D 60 ?? ??  81 5F ?? ??  39 21 00 50  FC 40 F0 90", at = 28 }  # 82721688
+code_82757e70 = { pattern = "81 21 00 54  7D 4B 53 D2  7D 2B 0E 70  7D 6B 01 94" }  # 82757E70
+code_8275fb84 = { pattern = "38 A0 02 D0  91 63 ?? ??  39 00 01 00  D0 03 ?? ??  D0 03 ?? ??  91 23", at = 20 }  # 8275FB84
+code_827619fc = { pattern = "C0 0A ?? ??  39 08 ?? ??  39 40 00 01  C1 A9 ?? ??  D0 03 ?? ??  91 03 ?? ??  D1 A3 ?? ??  99 43 ?? ??  99 63" }  # 827619FC
+code_82776c9c = { pattern = "C0 3F ?? ??  ?? ?? ?? ??  39 41 00 60  39 21 00 70  39 7F ?? ??  39 01 00 80  38 E0 00 10  38 C1 00 90  13 E0 50 C7  38 A0 00 20", at = 4 }  # 82776C9C
+code_8278b06c = { pattern = "54 6B 06 3F  41 82 ?? ??  81 7F ?? ??  7F E3 FB 78  81 6B ?? ??  7D 69 03 A6  4E 80 04 21  54 6B 06 3F  98 7E ?? ??  41 82 ?? ??  81 7F ?? ??  7F E3 FB 78  81 6B ?? ??  7D 69 03 A6  4E 80 04 21  D0 3E ?? ??  7F E3 FB 78  81 7F ?? ??  81 6B ?? ??  7D 69 03 A6  4E 80 04 21  D0 3E", at = 24 }  # 8278B06C
+code_8278b40c = { pattern = "81 6B ?? ??  7D 69 03 A6  4E 80 04 21  D0 3E ?? ??  81 7F ?? ??  7F E3 FB 78  81 6B ?? ??  7D 69 03 A6  4E 80 04 21  D0 3E ?? ??  81 7F ?? ??  7F E3 FB 78  81 6B ?? ??  7D 69 03 A6  4E 80 04 21  98 7E ?? ??  7F E3 FB 78  81 7F ?? ??  81 6B ?? ??  7D 69 03 A6  4E 80 04 21  90 7E", at = 8 }  # 8278B40C
+code_8278b4fc = { pattern = "81 6B ?? ??  7D 69 03 A6  4E 80 04 21  54 6B 06 3F  98 7E ?? ??  41 82 ?? ??  81 7F ?? ??  38 9E ?? ??  7F E3 FB 78  81 6B ?? ??  7D 69 03 A6  4E 80 04 21  81 7F ?? ??  7F E3 FB 78  81 6B ?? ??  7D 69 03 A6  4E 80 04 21  D0 3E ?? ??  3B BE", at = 8 }  # 8278B4FC
+code_82a35d88 = { pattern = "C0 3F ?? ??  ?? ?? ?? ??  39 41 00 50  39 21 00 60  39 7F ?? ??  39 01 00 70  38 E0 00 10  38 C1 00 80  13 E0 50 C7  38 A0 00 20", at = 4 }  # 82A35D88
+code_82a36304 = { pattern = "DB C1 FF D8  DB E1 FF E0  94 21 FF 40  A1 63 ?? ??  7C 7F 1B 78  71 6B 01 71  28 0B 00 00  41 82", at = 28 }  # 82A36304
+code_82a36388 = { pattern = "FD 80 08 18  D1 81 00 50  39 00 00 10  D3 E1 00 70" }  # 82A36388
+code_82a363e0 = { pattern = "D0 01 00 84  D0 01 00 8C  C0 1F ?? ??  EC 00 03 32  D0 01 00 64", at = 8 }  # 82A363E0
+cave_82a55b00 = { pattern = "38 6B ?? ??  38 80 00 01  ?? ?? ?? ??  44 00 00 42  4E 80 00 20  60 00 00 00  60 00 00 00  44 00 00 42  4E 80 00 20  60 00 00 00  60 00 00 00  44 00 00 42  4E 80 00 20  60 00 00 00  60 00 00 00  44 00 00 42", at = 3104 }  # 82A55B00
+data_820012c8 = { pattern = "C3 EB ?? ??  ?? ?? ?? ??  2B 0B 17 6A  41 9A ?? ??  2B 0B 17 70  40 9A ?? ??  3D 60 ?? ??  C3 EB ?? ??  ?? ?? ?? ??  3D 60 ?? ??  C3 EB ?? ??  80 7F", at = 40, ea = true }  # 820012C8
+data_82001c38 = { pattern = "83 D9 ?? ??  7C C9 03 A6  4E 80 04 21  3C A0 ?? ??  80 9E ?? ??  7F 23 CB 78  C0 05 ?? ??  7C 89 03 A6  EC 21 00 32", at = 24, ea = true }  # 82001C38
+data_8203e930 = { pattern = "C0 0A ?? ??  13 E0 48 C7  C1 A8 ?? ??  C1 87 ?? ??  C1 66 ?? ??  D0 1F ?? ??  D1 BF ?? ??  D1 9F ?? ??  D1 7F", at = 16, ea = true }  # 8203E930
+code_823b2aec = { pattern = "EC E0 40 28  EC C7 07 B2  EC A6 03 72  D0 A1 00 60" }  # 823B2AEC
+code_82488ba8 = { pattern = "7F 4B D3 78  7D 7E F3 78  39 4A ?? ??  54 E7 08 3E  42 00 ?? ??  39 60 00 10  7F 64 DB 78", at = 24 }  # 82488BA8
+code_8251cc10 = { pattern = "13 9F 41 C7  38 21 00 A0  81 81 FF F8  7D 88 03 A6  CB A1 FF D8  CB C1 FF E0  CB E1 FF E8  EB E1 FF F0  4E 80 00 20  7D 88 02 A6", at = 36 }  # 8251CC10
+code_8272168c = { pattern = "7F 85 E3 78  FC 20 F8 90  7F 63 DB 78  81 6B ?? ??  80 8A ?? ??  89 0B ?? ??  7D 07 00 34  54 E6 DF FE  68 CB 00 01" }  # 8272168C
+cave_82c49600 = { pattern = "49 B6 BA E7  49 D4 EA B7  49 F8 17 28  34 00 00 00", at = 292 }  # 82C49600
+
+[[patch]]
+    name = "Fill Screen"
+    desc = "Fills any screen shape: the 3D view widens or grows taller, nothing is stretched. Turns on by itself."
+    author = "xenios-jp"
+    is_enabled = false
+    aspect_auto = true
+    metalfx = true
+    aspect_min = 0.45
+
+    # One camera class; the field of view is horizontal. Only cameras with the screen shape 16:9 follow the screen.
+    [[patch.f32]]
+        address = "cave_82a55b00+0x400"
+        value = 1.0  # view x scale = 1/k, not below the pivot
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "inverse"
+        aspect_lo = 1.25
+    [[patch.f32]]
+        address = "cave_82a55b00+0x404"
+        value = 1.4222222  # view y scale = R / pivot below the pivot, else 1
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "scale"
+        aspect_hi = 1.25
+    [[patch.f32]]
+        address = "cave_82a55b00+0x408"
+        value = 1.7777778  # the screen
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "ratio"
+    [[patch.asm]]
+        at = "code_82a36304"
+        expect = "beq code_82a36304+0x148"
+        code = '''
+                nop                               # always rebuild, so a change of shape is picked up
+        '''
+    [[patch.asm]]
+        at = "cave_82a55b00"
+        expect = "zeros"
+        code = '''
+                frsp    f12, f1
+                lfs     f9, 0xb0(r31)
+                lis     r12, ha(data_8203e930)
+                lfs     f10, lo(data_8203e930)(r12)
+                fcmpu   cr6, f9, f10
+                bne     cr6, l1
+                lis     r12, ha(cave_82a55b00+0x400)
+                lfs     f10, lo(cave_82a55b00+0x400)(r12)
+                fmuls   f12, f12, f10
+        l1:     b       code_82a36388+0x4
+        '''
+    [[patch.asm]]
+        at = "code_82a36388"
+        expect = "frsp f12, f1"
+        code = '''
+                b       cave_82a55b00
+        '''
+    [[patch.asm]]
+        at = "cave_82a55b00+0x28"
+        expect = "zeros"
+        code = '''
+                lfs     f0, 0xb0(r31)
+                lis     r12, ha(data_8203e930)
+                lfs     f10, lo(data_8203e930)(r12)
+                fcmpu   cr6, f0, f10
+                bne     cr6, l1
+                lis     r12, ha(cave_82a55b00+0x408)
+                lfs     f0, lo(cave_82a55b00+0x408)(r12)
+        l1:     b       code_82a363e0+0x4
+        '''
+    [[patch.asm]]
+        at = "code_82a363e0"
+        expect = "lfs f0, 0xb0(r31)"
+        code = '''
+                b       cave_82a55b00+0x28
+        '''
+
+    # 2D layer: the 1280x720 canvas stays whole and centred; its frustum grows sideways or upwards.
+    [[patch.f32]]
+        address = "cave_82a55b00+0x410"
+        value = 1.0  # 2D width
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "scale"
+        aspect_lo = 1.7777778
+    [[patch.f32]]
+        address = "cave_82a55b00+0x414"
+        value = 1.0  # 2D height
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "inverse"
+        aspect_hi = 1.7777778
+    [[patch.asm]]
+        at = "cave_82a55b00+0x48"
+        expect = "zeros"
+        code = '''
+                fdivs   f26, f30, f8
+                lis     r12, ha(cave_82a55b00+0x410)
+                lfs     f0, lo(cave_82a55b00+0x410)(r12)
+                lfs     f13, lo(cave_82a55b00+0x414)(r12)
+                fmuls   f30, f30, f0
+                fmuls   f29, f29, f13
+                fneg    f28, f29
+                fneg    f27, f30
+                fmr     f4, f29
+                fmr     f2, f30
+                b       code_823b2f74+0x4
+        '''
+    [[patch.asm]]
+        at = "code_823b2f74"
+        expect = "fdivs f26, f30, f8"
+        code = '''
+                b       cave_82a55b00+0x48
+        '''
+
+    # Second camera class and plain 3D views: the finished projection is scaled when its shape is 16:9.
+    [[patch.f32]]
+        address = "cave_82a55b00+0x418"
+        value = 0.01
+        expect = 0x00000000
+    [[patch.asm]]
+        at = "cave_82a55b00+0x74"
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                stw     r12, -8(r1)
+                stw     r31, -0xc(r1)
+                stfd    f31, -0x18(r1)
+                stwu    r1, -0x70(r1)
+                mr      r31, r3
+                fmr     f31, f2
+                bl      code_8251cc10
+                lis     r12, ha(data_8203e930)
+                lfs     f0, lo(data_8203e930)(r12)
+                fsubs   f0, f31, f0
+                fabs    f0, f0
+                lis     r12, ha(cave_82a55b00+0x418)
+                lfs     f13, lo(cave_82a55b00+0x418)(r12)
+                fcmpu   cr7, f0, f13
+                bgt     cr7, l1
+                lfs     f0, 0x5f00(r12)
+                lfs     f13, 0(r31)
+                fmuls   f13, f13, f0
+                stfs    f13, 0(r31)
+                lfs     f0, 0x5f04(r12)
+                lfs     f13, 0x14(r31)
+                fmuls   f13, f13, f0
+                stfs    f13, 0x14(r31)
+        l1:     mr      r3, r31
+                addi    r1, r1, 0x70
+                lwz     r12, -8(r1)
+                mtlr    r12
+                lwz     r31, -0xc(r1)
+                lfd     f31, -0x18(r1)
+                blr
+        '''
+    [[patch.asm]]
+        at = "code_82a35d88"
+        expect = "bl code_82a35d88-0x519178"
+        code = '''
+                bl      cave_82a55b00+0x74
+        '''
+    [[patch.asm]]
+        at = "code_82776c9c"
+        expect = "bl code_82776c9c-0x25a08c"
+        code = '''
+                bl      cave_82a55b00+0x74
+        '''
+
+    # Films: the game fits a film's own shape into the screen's shape; it is given the real one.
+    [[patch.f32]]
+        address = "cave_82a55b00+0x41c"
+        value = 0.5625  # the screen, height over width
+        expect = 0x00000000
+        aspect_side = "fit"
+        aspect = "inverse"
+    [[patch.asm]]
+        at = "cave_82a55b00+0xf0"
+        expect = "zeros"
+        code = '''
+                lis     r7, ha(cave_82a55b00+0x41c)
+                lfs     f2, lo(cave_82a55b00+0x41c)(r7)
+                b       code_8272168c
+        '''
+    [[patch.asm]]
+        at = "code_82721688"
+        expect = "fmr f2, f30"
+        code = '''
+                b       cave_82a55b00+0xf0
+        '''
+
+    # Battle display and subtitles have a camera of their own: their 1280x720 canvas stays whole and centred too.
+    [[patch.asm]]
+        at = "cave_82a55b00+0xfc"
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                stw     r12, -8(r1)
+                stw     r31, -0xc(r1)
+                stwu    r1, -0x70(r1)
+                mr      r31, r3
+                bl      code_8251cc10
+                lis     r12, ha(cave_82a55b00+0x410)
+                lfs     f0, lo(cave_82a55b00+0x410)(r12)
+                lfs     f13, 0(r31)
+                fdivs   f13, f13, f0
+                stfs    f13, 0(r31)
+                lfs     f0, lo(cave_82a55b00+0x414)(r12)
+                lfs     f13, 0x14(r31)
+                fdivs   f13, f13, f0
+                stfs    f13, 0x14(r31)
+                mr      r3, r31
+                addi    r1, r1, 0x70
+                lwz     r12, -8(r1)
+                mtlr    r12
+                lwz     r31, -0xc(r1)
+                blr
+        '''
+    [[patch.asm]]
+        at = "code_8251cf8c"
+        expect = "bl code_8251cf8c-0x37c"
+        code = '''
+                bl      cave_82a55b00+0xfc
+        '''
+
+    # Marks over people and things in the world: from the screen to the canvas.
+    [[patch.be32]]
+        address = "cave_82a55b00+0x150"
+        value = 0x3d8082a5
+    [[patch.asm]]
+        at = "cave_82a55b00+0x154"
+        expect = "zeros"
+        code = '''
+                lfs     f12, 0x70(r1)
+                lfs     f13, 0x5f10(r12)
+                fmuls   f12, f12, f13
+                lis     r12, ha(data_82001c38)
+                lfs     f13, lo(data_82001c38)(r12)
+                b       code_823b2ac4+0x4
+        '''
+    [[patch.asm]]
+        at = "code_823b2ac4"
+        expect = "lfs f12, 0x70(r1)"
+        code = '''
+                b       cave_82a55b00+0x150
+        '''
+    [[patch.asm]]
+        at = "cave_82a55b00+0x16c"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(cave_82a55b00+0x414)
+                lfs     f8, 0x74(r1)
+                lfs     f7, lo(cave_82a55b00+0x414)(r12)
+                fmuls   f8, f8, f7
+                b       code_823b2aec
+        '''
+    [[patch.asm]]
+        at = "code_823b2ac4+0x24"
+        expect = "lfs f8, 0x74(r1)"
+        code = '''
+                b       cave_82a55b00+0x16c
+        '''
+
+    # The game's own edge smoothing (MSAA) is off at the High and Medium picture sizes; Original keeps it.
+    [[patch.be32]]
+        address = "code_823c21b8"
+        value = 0x7fdf212e  # MSAA setting 0 (none) instead of 1 (2X)
+        expect = 0x7FBF212E
+        value_medium = 2145329454
+        value_original = 2143232302
+
+[[patch]]
+    name = "Uncapped frame rate"
+    replaces = ["60 FPS"]
+    refresh_cap = false
+    desc = "Takes off the 30 frames a second lock: the game runs as fast as the device can. Game speed stays the same."
+    author = "xenios-jp"
+    is_enabled = false
+    [[patch.asm]]
+        at = "code_827619fc"
+        expect = "lfs f0, 0x35fc(r10)"
+        code = '''
+                lfs     f0, lo(data_820012c8)(r10)  # target rate 29.97 -> 59.94 (used for the first step only)
+        '''
+
+    # The step is the time that passed, not rounded to whole screen refreshes; never longer than the game allows (1/15 s).
+    [[patch.asm]]
+        at = "code_82757e70"
+        expect = "lwz r9, 0x54(r1)"
+        code = '''
+                li      r9, 1                     # step unit 1/300000 s
+        '''
+
+    # Pictures are shown without waiting for the screen.
+    [[patch.be32]]
+        address = "data_82196034+0x4"
+        value = 0x80000000  # D3D present interval for 1 refresh a picture: at once
+        expect = 0x00000001
+
+    # Menu key repeat counted 1/30 s a picture: it takes the time since the last picture now, 1/30 s at most.
+    [[patch.asm]]
+        at = "cave_82a55b00+0x440"
+        expect = "zeros"
+        code = '''
+                mftb    r12
+                lis     r11, ha(cave_82c49600)
+                lwz     r10, lo(cave_82c49600)(r11)
+                subf    r8, r10, r12
+                cmplwi  cr6, r8, 0x61a8
+                blt     cr6, l3
+                stw     r12, -0x6a00(r11)
+                lis     r9, 0x1a
+                cmplw   cr6, r8, r9
+                ble     cr6, l1
+                mr      r8, r9
+        l1:     mulli   r8, r8, 6                    # x 6
+                li      r9, 0x3e8
+                divwu   r12, r8, r9                  # / 1000: clock to 1/300000 s
+                cmplwi  cr6, r12, 0x271a
+                ble     cr6, l2
+                li      r12, 0x271a
+        l2:     stw     r12, -0x69fc(r11)
+        l3:     lwz     r12, -0x69fc(r11)
+                li      r11, 0x10
+                b       code_82488ba8
+        '''
+    [[patch.asm]]
+        at = "code_82488ba4"
+        expect = "li r11, 0x10"
+        code = '''
+                b       cave_82a55b00+0x440
+        '''
+    [[patch.asm]]
+        at = "code_82488ba4+0x2c"
+        expect = "addi r11, r10, 0x271a"
+        code = '''
+                add     r11, r10, r12
+        '''
+
+[[patch]]
+    name = "16x anisotropic filtering"
+    desc = "Surfaces seen at a slant stay sharp. The game asks for 2x or 4x filtering; this gives it 16x."
+    author = "xenios-jp"
+    is_enabled = false
+
+    # Direct3D's table from the anisotropy a game asks for (2 to 12) to the graphics chip's setting; 5 is 16x. Textures the game filters without it stay as they are.
+    [[patch.be32]]
+        address = "data_821352d8+0x8"
+        value = 0x00000005  # 2x
+        expect = 0x00000002
+    [[patch.be32]]
+        address = "data_821352d8+0xc"
+        value = 0x00000005  # 3x
+        expect = 0x00000002
+    [[patch.be32]]
+        address = "data_821352d8+0x10"
+        value = 0x00000005  # 4x
+        expect = 0x00000003
+    [[patch.be32]]
+        address = "data_821352d8+0x14"
+        value = 0x00000005  # 5x
+        expect = 0x00000003
+    [[patch.be32]]
+        address = "data_821352d8+0x18"
+        value = 0x00000005  # 6x
+        expect = 0x00000003
+    [[patch.be32]]
+        address = "data_821352d8+0x1c"
+        value = 0x00000005  # 7x
+        expect = 0x00000004
+    [[patch.be32]]
+        address = "data_821352d8+0x20"
+        value = 0x00000005  # 8x
+        expect = 0x00000004
+    [[patch.be32]]
+        address = "data_821352d8+0x24"
+        value = 0x00000005  # 9x
+        expect = 0x00000004
+    [[patch.be32]]
+        address = "data_821352d8+0x28"
+        value = 0x00000005  # 10x
+        expect = 0x00000004
+    [[patch.be32]]
+        address = "data_821352d8+0x2c"
+        value = 0x00000005  # 11x
+        expect = 0x00000004
+    [[patch.be32]]
+        address = "data_821352d8+0x30"
+        value = 0x00000005  # 12x
+        expect = 0x00000004
+
+[[patch]]
+    name = "No depth of field"
+    desc = "Turns off the blur of things out of focus."
+    author = "xenios-jp"
+    is_enabled = false
+
+    # Where the renderer copies the camera post settings (8278AD30).
+    [[patch.asm]]
+        at = "code_8278b06c"
+        expect = "bctrl"
+        code = '''
+                li      r3, 0                     # focus blur: off
+        '''
+
+[[patch]]
+    name = "No motion blur"
+    desc = "Turns off the blur the game lays over the whole picture in fast or dream-like scenes."
+    author = "xenios-jp"
+    is_enabled = false
+
+    # Where the renderer copies the camera post settings (8278AD30).
+    [[patch.asm]]
+        at = "code_8278b4fc"
+        expect = "bctrl"
+        code = '''
+                li      r3, 0                     # screen blur: off
+        '''
+
+[[patch]]
+    name = "No film grain"
+    desc = "Turns off the fine noise over the picture."
+    author = "xenios-jp"
+    is_enabled = false
+
+    # Where the renderer copies the camera post settings (8278AD30).
+    [[patch.asm]]
+        at = "code_8278b40c"
+        expect = "bctrl"
+        code = '''
+                li      r11, 0                    # 0
+        '''
+    [[patch.asm]]
+        at = "code_8278b40c+0x4"
+        expect = "stfs f1, 0x218(r30)"
+        code = '''
+                stw     r11, 0x218(r30)           # noise amount = 0
+        '''
+
+[[patch]]
+    name = "1280x720 resolution"
+    edram = "extended"
+    desc = "Draws the 3D scene at 1280x720 instead of 1024x576. Needs the 40 MB of picture memory."
+    author = "xenios-jp"
+    is_enabled = false
+
+    # Boot settings (white::InitialConfiguration); every picture target is made from them.
+    [[patch.asm]]
+        at = "code_8275fb84"
+        edram = "extended"
+        expect = "stw r9, 0x18(r3)"
+        code = '''
+                stw     r6, 0x18(r3)              # scene width 1024 -> output width
+        '''
+    [[patch.asm]]
+        at = "code_8275fb84+0x4"
+        edram = "extended"
+        expect = "stw r7, 0x1c(r3)"
+        code = '''
+                stw     r5, 0x1c(r3)              # scene height 576 -> output height
+        '''
+    [[patch.asm]]
+        at = "code_82702824"
+        edram = "extended"
+        expect = "cmplwi cr6, r11, 0x800"
+        code = '''
+                cmplwi  cr6, r11, 0x1000          # D3D: surfaces may lie past 10 MB
+        '''

@@ -1,0 +1,57 @@
+title_name = "Bioshock Infinite"
+title_ids = ["5454085D"]
+
+[builds]
+tu7 = { hash = "3C7ACE1C65C88004" }
+stock = { hash = "F965DFB1F254E4E2" }
+
+#media_id = "7F5C4901" # Disc (USA, Europe): https://redump.info/disc/52057
+
+[symbols]
+s1 = { tu7 = 0x8229FCC7, stock = 0x8227FE7F }
+s2 = { tu7 = 0x82564D50, stock = 0x8253D9B0 }
+s3 = { tu7 = 0x8260DC10, stock = 0x825E6370 }
+s4 = { tu7 = 0x82700414, stock = 0x826D7984 }
+s5 = { tu7 = 0x827370C8, stock = 0x8270D7B8 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README. Alternatively use framerate option in-game, it will fully unlock FPS regardless of Xenia's vsync setting."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010
+
+[[patch]]
+    name = "16x Anisotropic Filtering - alternative"
+    desc = "Original patch doesn't filter properly, some textures look even worse than default. It might have something to do with ambient occlusion."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x38A00010

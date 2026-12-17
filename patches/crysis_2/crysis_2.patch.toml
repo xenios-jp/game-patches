@@ -1,0 +1,36 @@
+title_name = "Crysis 2"
+title_ids = ["454108E3"]
+
+[builds]
+tu4 = { hash = "329BA0A669E3A538" }
+stock = { hash = "5806D7FB6E48CE49" }
+
+#media_id = "6A9CA6D7" # Disc (World): https://redump.info/disc/35659
+
+[symbols]
+s1 = { tu4 = 0x836F6307, stock = 0x836E009F }
+s2 = { tu4 = 0x828939A0, stock = 0x82883FD0 }
+s3 = { tu4 = 0x8208F9DE, stock = 0x8208F82E }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x60000000

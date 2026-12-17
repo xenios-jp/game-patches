@@ -1,0 +1,15 @@
+title_name = "Hail to the Chimp"
+title_ids = ["475007D2"] # GP-2002
+#media_id = "773093A4"
+
+[builds]
+stock = { hash = "7F1716671834E201" } # default.xex
+
+[[patch]]
+    name = "60 FPS"
+    author = "Margen67"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x8268f517
+        value = 0x01

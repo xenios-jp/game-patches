@@ -1,0 +1,32 @@
+title_name = "Dead Island"
+title_ids = ["4B4D07DF"]
+
+[builds]
+goty = { hash = "E1084E471E88C070" }
+tu2 = { hash = "0217B8D589CC9B13" }
+stock = { hash = "F8C667E9C2A02881" }
+
+#media_id = "02C977C2" # Disc (USA, Europe): https://redump.info/disc/35660
+
+[symbols]
+s1 = { goty = 0x8314C17F, tu2 = 0x8314CFAF, stock = 0x83127A1F }
+s2 = { goty = 0x829AD134, tu2 = 0x829AE1B4, stock = 0x8299F864 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Increases vsync target to 60FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000

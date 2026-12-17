@@ -1,0 +1,69 @@
+title_name = "Zeno Clash 2"
+title_ids = ["58411277"]
+
+[builds]
+tu1 = { hash = "2773BDBB472A895A" }
+stock = { hash = "87ED637D615A0B8E" }
+
+#media_id = "47797890" # XBLA: 18BE756E72FFF70673A96A4D76818327E888E47158
+
+[symbols]
+s1 = { tu1 = 0x829811E7, stock = 0x82981187 }
+s2 = { tu1 = 0x824F0D50, stock = 0x824F0CF8 }
+s3 = { tu1 = 0x82929B8C, stock = 0x82929B2C }
+s4 = { tu1 = 0x82CF0FCF, stock = 0x82CF0F6F }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82812718
+        value = 0x39400000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s4"
+        value = 0x0
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x83767A88
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x83767A9C
+        value = 0x1

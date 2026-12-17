@@ -1,0 +1,660 @@
+title_name = "Bean (GoldenEye 007) Community Edition"
+title_ids = ["584108A9"]
+
+[builds]
+goldeneye_007_community_edition = { hashes = ["55FE9ECAB778EE4A", "49CAD59B32AB3217"] }
+goldeneye_007 = { hash = "282F7B8D1572ECF0" }
+
+#media_id = "00000000"
+
+[[patch]]
+    name = "Restore music"
+    desc = "Restores three music features that were compiled out of this leaked build (its track fade system was also left as an empty stub, so Rare disabled all of them): 1) Dynamic X music - the boss/alarm 'energy tune' switch, e.g. Cradle X during the final Trevelyan fight (the AI 'enery tune on/off' commands only printed a debug line; now they stop the main track and drive the music state machine). 2) The 007 Watch Theme in the watch/pause menu - level and ambient music is paused via the real IXACTCue::Pause and resumes exactly where it left off when the watch is closed (X music restarts, as it also did on the N64). 3) Main menu music after finishing or quitting a mission - the frontend only armed its menu music on boot, now it checks whether the menu tune is actually playing on track 0 and restarts it if not. Code stubs live in .text tail padding (0x824103A0-0x82411104), saved state in .data padding (0x830CC340)."
+    author = "LuismaSP89"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x824102C0
+        value = 0x7D8802A6
+
+    [[patch.be32]]
+        address = 0x824102C4
+        value = 0x9181FFF8
+
+    [[patch.be32]]
+        address = 0x824102C8
+        value = 0x9421FFC0
+
+    [[patch.be32]]
+        address = 0x824102CC
+        value = 0x3D608306
+
+    [[patch.be32]]
+        address = 0x824102D0
+        value = 0x814B6750
+
+    [[patch.be32]]
+        address = 0x824102D4
+        value = 0x2C0A0001
+
+    [[patch.be32]]
+        address = 0x824102D8
+        value = 0x4182001C
+
+    [[patch.be32]]
+        address = 0x824102DC
+        value = 0x2C0A0004
+
+    [[patch.be32]]
+        address = 0x824102E0
+        value = 0x41820028
+
+    [[patch.be32]]
+        address = 0x824102E4
+        value = 0x38210040
+
+    [[patch.be32]]
+        address = 0x824102E8
+        value = 0x8181FFF8
+
+    [[patch.be32]]
+        address = 0x824102EC
+        value = 0x7D8803A6
+
+    [[patch.be32]]
+        address = 0x824102F0
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x824102F4
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x824102F8
+        value = 0x4BD34789
+
+    [[patch.be32]]
+        address = 0x824102FC
+        value = 0x38600002
+
+    [[patch.be32]]
+        address = 0x82410300
+        value = 0x4BD34961
+
+    [[patch.be32]]
+        address = 0x82410304
+        value = 0x4BFFFFE0
+
+    [[patch.be32]]
+        address = 0x82410308
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x8241030C
+        value = 0x4BD34775
+
+    [[patch.be32]]
+        address = 0x82410310
+        value = 0x38600005
+
+    [[patch.be32]]
+        address = 0x82410314
+        value = 0x4BD3494D
+
+    [[patch.be32]]
+        address = 0x82410318
+        value = 0x4BFFFFCC
+
+    [[patch.be32]]
+        address = 0x82410320
+        value = 0x7D8802A6
+
+    [[patch.be32]]
+        address = 0x82410324
+        value = 0x9181FFF8
+
+    [[patch.be32]]
+        address = 0x82410328
+        value = 0x9421FFC0
+
+    [[patch.be32]]
+        address = 0x8241032C
+        value = 0x3D608306
+
+    [[patch.be32]]
+        address = 0x82410330
+        value = 0x814B6750
+
+    [[patch.be32]]
+        address = 0x82410334
+        value = 0x2C0A0002
+
+    [[patch.be32]]
+        address = 0x82410338
+        value = 0x4182001C
+
+    [[patch.be32]]
+        address = 0x8241033C
+        value = 0x2C0A0005
+
+    [[patch.be32]]
+        address = 0x82410340
+        value = 0x41820028
+
+    [[patch.be32]]
+        address = 0x82410344
+        value = 0x38210040
+
+    [[patch.be32]]
+        address = 0x82410348
+        value = 0x8181FFF8
+
+    [[patch.be32]]
+        address = 0x8241034C
+        value = 0x7D8803A6
+
+    [[patch.be32]]
+        address = 0x82410350
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x82410354
+        value = 0x38600001
+
+    [[patch.be32]]
+        address = 0x82410358
+        value = 0x4BD34729
+
+    [[patch.be32]]
+        address = 0x8241035C
+        value = 0x38600001
+
+    [[patch.be32]]
+        address = 0x82410360
+        value = 0x4BD34901
+
+    [[patch.be32]]
+        address = 0x82410364
+        value = 0x48000014
+
+    [[patch.be32]]
+        address = 0x82410368
+        value = 0x38600001
+
+    [[patch.be32]]
+        address = 0x8241036C
+        value = 0x4BD34715
+
+    [[patch.be32]]
+        address = 0x82410370
+        value = 0x38600004
+
+    [[patch.be32]]
+        address = 0x82410374
+        value = 0x4BD348ED
+
+    [[patch.be32]]
+        address = 0x82410378
+        value = 0x3D608306
+
+    [[patch.be32]]
+        address = 0x8241037C
+        value = 0x806B674C
+
+    [[patch.be32]]
+        address = 0x82410380
+        value = 0x4BD35041
+
+    [[patch.be32]]
+        address = 0x82410384
+        value = 0x7C641B78
+
+    [[patch.be32]]
+        address = 0x82410388
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x8241038C
+        value = 0x4BD3481D
+
+    [[patch.be32]]
+        address = 0x82410390
+        value = 0x4BFFFFB4
+
+    [[patch.be32]]
+        address = 0x82135C08
+        value = 0x482DA6B9
+
+    [[patch.be32]]
+        address = 0x82135C20
+        value = 0x482DA701
+
+    [[patch.be32]]
+        address = 0x824103C0
+        value = 0x3D608306
+
+    [[patch.be32]]
+        address = 0x824103C4
+        value = 0x396B4DF4
+
+    [[patch.be32]]
+        address = 0x824103C8
+        value = 0x546A103A
+
+    [[patch.be32]]
+        address = 0x824103CC
+        value = 0x7D6A582E
+
+    [[patch.be32]]
+        address = 0x824103D0
+        value = 0x280B0000
+
+    [[patch.be32]]
+        address = 0x824103D4
+        value = 0x4D820020
+
+    [[patch.be32]]
+        address = 0x824103D8
+        value = 0x806B0000
+
+    [[patch.be32]]
+        address = 0x824103DC
+        value = 0x81630000
+
+    [[patch.be32]]
+        address = 0x824103E0
+        value = 0x816B0030
+
+    [[patch.be32]]
+        address = 0x824103E4
+        value = 0x7D6903A6
+
+    [[patch.be32]]
+        address = 0x824103E8
+        value = 0x4E800420
+
+    [[patch.be32]]
+        address = 0x82411000
+        value = 0x7D8802A6
+
+    [[patch.be32]]
+        address = 0x82411004
+        value = 0x9181FFF8
+
+    [[patch.be32]]
+        address = 0x82411008
+        value = 0x9421FFA0
+
+    [[patch.be32]]
+        address = 0x8241100C
+        value = 0x38000001
+
+    [[patch.be32]]
+        address = 0x82411010
+        value = 0x900B0320
+
+    [[patch.be32]]
+        address = 0x82411014
+        value = 0x3D608306
+
+    [[patch.be32]]
+        address = 0x82411018
+        value = 0x814B6750
+
+    [[patch.be32]]
+        address = 0x8241101C
+        value = 0x2C0A0003
+
+    [[patch.be32]]
+        address = 0x82411020
+        value = 0x41820044
+
+    [[patch.be32]]
+        address = 0x82411024
+        value = 0x2C0A0000
+
+    [[patch.be32]]
+        address = 0x82411028
+        value = 0x4182003C
+
+    [[patch.be32]]
+        address = 0x8241102C
+        value = 0x2C0A0006
+
+    [[patch.be32]]
+        address = 0x82411030
+        value = 0x40800034
+
+    [[patch.be32]]
+        address = 0x82411034
+        value = 0x3D20830D
+
+    [[patch.be32]]
+        address = 0x82411038
+        value = 0x9149C340
+
+    [[patch.be32]]
+        address = 0x8241103C
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x82411040
+        value = 0x38800001
+
+    [[patch.be32]]
+        address = 0x82411044
+        value = 0x4BFFF37D
+
+    [[patch.be32]]
+        address = 0x82411048
+        value = 0x38600002
+
+    [[patch.be32]]
+        address = 0x8241104C
+        value = 0x38800001
+
+    [[patch.be32]]
+        address = 0x82411050
+        value = 0x4BFFF371
+
+    [[patch.be32]]
+        address = 0x82411054
+        value = 0x38600001
+
+    [[patch.be32]]
+        address = 0x82411058
+        value = 0x4BD33A29
+
+    [[patch.be32]]
+        address = 0x8241105C
+        value = 0x38600003
+
+    [[patch.be32]]
+        address = 0x82411060
+        value = 0x4BD33C01
+
+    [[patch.be32]]
+        address = 0x82411064
+        value = 0x38210060
+
+    [[patch.be32]]
+        address = 0x82411068
+        value = 0x8181FFF8
+
+    [[patch.be32]]
+        address = 0x8241106C
+        value = 0x7D8803A6
+
+    [[patch.be32]]
+        address = 0x82411070
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x82411080
+        value = 0x7D8802A6
+
+    [[patch.be32]]
+        address = 0x82411084
+        value = 0x9181FFF8
+
+    [[patch.be32]]
+        address = 0x82411088
+        value = 0x9421FFA0
+
+    [[patch.be32]]
+        address = 0x8241108C
+        value = 0x38000000
+
+    [[patch.be32]]
+        address = 0x82411090
+        value = 0x900B02F0
+
+    [[patch.be32]]
+        address = 0x82411094
+        value = 0x3D608306
+
+    [[patch.be32]]
+        address = 0x82411098
+        value = 0x814B6750
+
+    [[patch.be32]]
+        address = 0x8241109C
+        value = 0x2C0A0003
+
+    [[patch.be32]]
+        address = 0x824110A0
+        value = 0x40820054
+
+    [[patch.be32]]
+        address = 0x824110A4
+        value = 0x3D20830D
+
+    [[patch.be32]]
+        address = 0x824110A8
+        value = 0x8149C340
+
+    [[patch.be32]]
+        address = 0x824110AC
+        value = 0x2C0A0000
+
+    [[patch.be32]]
+        address = 0x824110B0
+        value = 0x41820044
+
+    [[patch.be32]]
+        address = 0x824110B4
+        value = 0x2C0A0006
+
+    [[patch.be32]]
+        address = 0x824110B8
+        value = 0x4080003C
+
+    [[patch.be32]]
+        address = 0x824110BC
+        value = 0x91410050
+
+    [[patch.be32]]
+        address = 0x824110C0
+        value = 0x38600001
+
+    [[patch.be32]]
+        address = 0x824110C4
+        value = 0x4BD339BD
+
+    [[patch.be32]]
+        address = 0x824110C8
+        value = 0x80610050
+
+    [[patch.be32]]
+        address = 0x824110CC
+        value = 0x4BD33B95
+
+    [[patch.be32]]
+        address = 0x824110D0
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x824110D4
+        value = 0x38800000
+
+    [[patch.be32]]
+        address = 0x824110D8
+        value = 0x4BFFF2E9
+
+    [[patch.be32]]
+        address = 0x824110DC
+        value = 0x38600002
+
+    [[patch.be32]]
+        address = 0x824110E0
+        value = 0x38800000
+
+    [[patch.be32]]
+        address = 0x824110E4
+        value = 0x4BFFF2DD
+
+    [[patch.be32]]
+        address = 0x824110E8
+        value = 0x3D20830D
+
+    [[patch.be32]]
+        address = 0x824110EC
+        value = 0x38000000
+
+    [[patch.be32]]
+        address = 0x824110F0
+        value = 0x9009C340
+
+    [[patch.be32]]
+        address = 0x824110F4
+        value = 0x38210060
+
+    [[patch.be32]]
+        address = 0x824110F8
+        value = 0x8181FFF8
+
+    [[patch.be32]]
+        address = 0x824110FC
+        value = 0x7D8803A6
+
+    [[patch.be32]]
+        address = 0x82411100
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x820B8B58
+        value = 0x483584A9
+
+    [[patch.be32]]
+        address = 0x820B937C
+        value = 0x48357D05
+
+    [[patch.be32]]
+        address = 0x824103A0
+        value = 0x3D6082DF
+
+    [[patch.be32]]
+        address = 0x824103A4
+        value = 0x816BE9F0
+
+    [[patch.be32]]
+        address = 0x824103A8
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x824103AC
+        value = 0x2C0B0017
+
+    [[patch.be32]]
+        address = 0x824103B0
+        value = 0x4D820020
+
+    [[patch.be32]]
+        address = 0x824103B4
+        value = 0x38600001
+
+    [[patch.be32]]
+        address = 0x824103B8
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = 0x820ED794
+        value = 0x48322C0D
+
+    [[patch.be32]]
+        address = 0x820ED798
+        value = 0x2F030000
+
+    [[patch.be32]]
+        address = 0x820EE260
+        value = 0x48322141
+
+    [[patch.be32]]
+        address = 0x820EE264
+        value = 0x2F030000
+
+    [[patch.be32]]
+        address = 0x820EEB4C
+        value = 0x48321855
+
+    [[patch.be32]]
+        address = 0x820EEB50
+        value = 0x2F030000
+
+    [[patch.be32]]
+        address = 0x820F0CF8
+        value = 0x4831F6A9
+
+    [[patch.be32]]
+        address = 0x820F0CFC
+        value = 0x2F030000
+
+    [[patch.be32]]
+        address = 0x82103604
+        value = 0x4830CD9D
+
+    [[patch.be32]]
+        address = 0x82103608
+        value = 0x2F030000
+
+[[patch]]
+    name = "Remove Blur in Classic Graphics"
+    desc = "Can still be enabled as 'Vaseline-o-vision' cheat."
+    author = "illusion, emoose"
+    is_enabled = false
+    builds = ["goldeneye_007"]
+
+    [[patch.be32]]
+        address = 0x82188E70
+        value = 0x60000000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+    builds = ["goldeneye_007"]
+
+    [[patch.be8]]
+        address = 0x82426063
+        value = 0x10
+
+    [[patch.be32]]
+        address = 0x8238F7FC
+        value = 0x38A00010
+
+    [[patch.be32]]
+        address = 0x823A5188
+        value = 0x38A00010
+
+    [[patch.be32]]
+        address = 0x823A59E8
+        value = 0x38A00010
+
+[[patch]]
+    name = "Debug Menu"
+    desc = "Press LB to open menu."
+    author = "N/A"
+    is_enabled = false
+    builds = ["goldeneye_007"]
+
+    [[patch.be8]]
+        address = 0x82189F2B
+        value = 0x0
+
+[[patch]]
+    name = "No Reload"
+    author = "illusion"
+    is_enabled = false
+    builds = ["goldeneye_007"]
+
+    [[patch.be8]]
+        address = 0x83063323
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x821379D7
+        value = 0x1
+
+    [[patch.be32]]
+        address = 0x820AB8CC
+        value = 0x60000000

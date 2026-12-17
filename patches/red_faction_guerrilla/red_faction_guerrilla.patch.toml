@@ -1,0 +1,100 @@
+title_name = "Red Faction: Guerrilla"
+title_ids = ["5451080D"]
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+
+[builds]
+stock = { hash = "C3F2BB0FB90BCA4F" } # default.xex
+
+[symbols]
+data_8209a9f0 = { pattern = "39 08 ?? ??  54 A7 F0 BE  80 CB ?? ??  38 84 ?? ??  83 EB ?? ??  3B C0 00 01  7C DD 33 78  54 C6 B7 FE", ea = true }  # 8209A9E8
+code_82723dd0 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  39 81 FF 90  ?? ?? ?? ??  94 21 FD 30  83 6D ?? ??  3B 40 08 28  7C 79 1B 78  7C 98 23 78" }  # 82723DD0
+code_827250e8 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  39 81 FF 90  ?? ?? ?? ??  94 21 FE D0  83 8D ?? ??  3B 60 08 28  7C 7E 1B 78  7C 93 23 78" }  # 827250E8
+
+[[patch]]
+    name = "16x anisotropic filtering"
+    desc = "Ground and walls seen at an angle are sharper."
+    author = "xenios-jp"
+    is_enabled = true
+
+    [[patch.be32]]
+        address = "data_8209a9f0+0x8"
+        value = 0x00000005
+        expect = 0x00000002
+
+    [[patch.be32]]
+        address = "data_8209a9f0+0xc"
+        value = 0x00000005
+        expect = 0x00000002
+
+    [[patch.be32]]
+        address = "data_8209a9f0+0x10"
+        value = 0x00000005
+        expect = 0x00000003
+
+    [[patch.be32]]
+        address = "data_8209a9f0+0x14"
+        value = 0x00000005
+        expect = 0x00000003
+
+    [[patch.be32]]
+        address = "data_8209a9f0+0x18"
+        value = 0x00000005
+        expect = 0x00000003
+
+    [[patch.be32]]
+        address = "data_8209a9f0+0x1c"
+        value = 0x00000005
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_8209a9f0+0x20"
+        value = 0x00000005
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_8209a9f0+0x24"
+        value = 0x00000005
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_8209a9f0+0x28"
+        value = 0x00000005
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_8209a9f0+0x2c"
+        value = 0x00000005
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_8209a9f0+0x30"
+        value = 0x00000005
+        expect = 0x00000004
+
+[[patch]]
+    name = "No motion blur"
+    desc = "The picture stays sharp when the camera moves fast or you are hit."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_82723dd0"
+        expect = "mflr r12"
+        code = '''
+                blr
+        '''
+
+[[patch]]
+    name = "No depth of field"
+    desc = "Far and near things stay sharp, also while aiming."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_827250e8"
+        expect = "mflr r12"
+        code = '''
+                blr
+        '''

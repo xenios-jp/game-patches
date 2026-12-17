@@ -1,0 +1,46 @@
+title_name = "Homefront"
+title_ids = ["54510846"]
+
+[builds]
+tu4 = { hash = "B43F7D808FD433EF" }
+stock = { hash = "D75C3C58EF304ACC" }
+
+#media_id = "3CD18BAF" # Disc (USA, Europe): https://redump.info/disc/48620
+
+[symbols]
+s1 = { tu4 = 0x82429E87, stock = 0x82409E87 }
+s2 = { tu4 = 0x82F4A9B5, stock = 0x82F2654D }
+s3 = { tu4 = 0x82CB3E47, stock = 0x82C922AF }
+s4 = { tu4 = 0x82EB4AC8, stock = 0x82E92B78 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x0
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38A00010

@@ -1,0 +1,30 @@
+title_name = "DreamWorks Shrek the Third"
+title_ids = ["415607E8"]
+
+[builds]
+europe = { hashes = ["3BDFD6669451C813", "C3C21E8231E6A752"] }
+usa = { hash = "7F8E480F9B69FB7B" }
+
+#media_id = [
+#    "1E6F69FA", # Disc (Europe) (Fr,Nl): https://redump.info/disc/131186
+#    "7ACD823A", # Disc (Europe) (It): https://redump.info/disc/66608
+#    "72F3F6C6" # Disc (Europe) (De,Es): https://redump.info/disc/66429
+#]
+
+[symbols]
+s1 = { europe = 0x8224E0C0, usa = 0x827351B0 }
+s2 = { europe = 0x82351728, usa = 0x82350690 }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "Enables 60 FPS and fixes the FPS cap."
+    author = "Pixelplix93"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = { europe = 0x48000030, usa = 0x38A00000 }
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x39000001

@@ -1,0 +1,26 @@
+title_name = "NeverDead"
+title_ids = ["4B4E081F"]
+
+[builds]
+tu1 = { hash = "4D28CB8CF1F0AD44" }
+stock = { hash = "7035420BCA2F7D21" }
+
+#media_id = "5D5CA48B" # Disc (USA, Europe): https://redump.info/disc/59927
+
+[symbols]
+s1 = { tu1 = 0x826BC31B, stock = 0x826B79D3 }
+s2 = { tu1 = 0x824DB7F8, stock = 0x824DAE70 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000

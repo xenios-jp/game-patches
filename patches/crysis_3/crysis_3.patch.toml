@@ -1,0 +1,36 @@
+title_name = "Crysis 3"
+title_ids = ["4541098E"]
+
+[builds]
+tu3 = { hash = "F6B549D7091155F6" }
+stock = { hash = "66A70FE14B99E819" }
+
+#media_id = "23955AA4" # Disc (USA, Europe): https://redump.info/disc/52966
+
+[symbols]
+s1 = { tu3 = 0x836E62D3, stock = 0x836C5923 }
+s2 = { tu3 = 0x82E105D0, stock = 0x82E01B10 }
+s3 = { tu3 = 0x820BF8A6, stock = 0x820BF2FA }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x60000000

@@ -1,0 +1,508 @@
+title_name = "Saints Row 2 (TU3)"
+title_ids = ["545107FC"]
+
+[builds]
+tu3 = { hash = "9B9E734BA6BDCCD9" }
+stock = { hash = "581D207BBF22F59E" }
+
+#media_id = [
+#    "43400270",
+#    "4E854E4B", Disc (USA, Europe): https://redump.info/disc/14038
+#]
+
+[symbols]
+s1 = { tu3 = 0x82097243, stock = 0x8208D993 }
+s2 = { tu3 = 0x820984BB, stock = 0x8208EB93 }
+s3 = { tu3 = 0x82097240, stock = 0x8208D990 }
+s4 = { tu3 = 0x820984B8, stock = 0x8208EB90 }
+s5 = { tu3 = 0x821D4F9C, stock = 0x821D393C }
+s6 = { tu3 = 0x82A3CFE8, stock = 0x82A3B3E8 }
+s7 = { tu3 = 0x82A3CFEC, stock = 0x82A3B3EC }
+s8 = { tu3 = 0x82A3CFF0, stock = 0x82A3B3F0 }
+s9 = { tu3 = 0x8221CE3C, stock = 0x8221B654 }
+s10 = { tu3 = 0x8221CDC0, stock = 0x8221B5D8 }
+s11 = { tu3 = 0x8205393C, stock = 0x8205366C }
+s12 = { tu3 = 0x8221AC4C, stock = 0x82219464 }
+s13 = { tu3 = 0x823DF920, stock = 0x823E2988 }
+s14 = { tu3 = 0x8221ABF4, stock = 0x8221946C }
+s15 = { tu3 = 0x823DF928, stock = 0x823E2994 }
+s16 = { tu3 = 0x8221AC54, stock = 0x8221940C }
+s17 = { tu3 = 0x823DF92C, stock = 0x823E2990 }
+s18 = { tu3 = 0x821E28C0, stock = 0x821E1248 }
+s19 = { tu3 = 0x82053F74, stock = 0x82053CA4 }
+s20 = { tu3 = 0x837DAC74, stock = 0x83783454 }
+s21 = { tu3 = 0x82B76C7C, stock = 0x82B76B30 }
+s22 = { tu3 = 0x82B76C80, stock = 0x82B76B34 }
+s23 = { tu3 = 0x820539A8, stock = 0x820536D8 }
+s24 = { tu3 = 0x82461C90, stock = 0x82464290 }
+s25 = { tu3 = 0x8208027C, stock = 0x82078580 }
+s26 = { tu3 = 0x82B77070, stock = 0x82B76F24 }
+s27 = { tu3 = 0x821D4B10, stock = 0x821D34B0 }
+s28 = { tu3 = 0x821D4D00, stock = 0x821D36A0 }
+s29 = { tu3 = 0x829384D0, stock = 0x82937960 }
+s30 = { tu3 = 0x82A3CF70, stock = 0x82A3B170 }
+s31 = { tu3 = 0x82A3CF74, stock = 0x82A3B174 }
+s32 = { tu3 = 0x82A3CF78, stock = 0x82A3B178 }
+s33 = { tu3 = 0x82A3CF7C, stock = 0x82A3B17C }
+s34 = { tu3 = 0x82A3CF80, stock = 0x82A3B180 }
+
+[[patch]]
+    name = "PS3 Button Prompts"
+    desc = "Swaps out the platform strings to load the PS3 localization (has hardcoded button prompts) and to fool Lua to display PS3 buttons (has hardcoded buttons too)."
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x0
+
+    [[patch.be8]]
+        address = "s2"
+        value = 0x0
+
+    [[patch.string]]
+        address = "s3"
+        value = "PS3"
+
+    [[patch.string]]
+        address = "s4"
+        value = "PS3"
+
+[[patch]]
+    name = "Motion Blur Strength Fix"
+    desc = "Corrects the motion blur strength so that it is consistent regardless of your framerate."
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = { tu3 = 0x4886804C, stock = 0x48867AAC }
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x3EC082B6
+
+    [[patch.be32]]
+        address = "s7"
+        value = { tu3 = 0xC0362370, stock = 0xC0362330 }
+
+    [[patch.be32]]
+        address = "s8"
+        value = { tu3 = 0x4B797FB0, stock = 0x4B798550 }
+
+[[patch]]
+    name = "Force 720p"
+    desc = "Makes the game run at 720p instead of the default 640p."
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s9"
+        value = 0x38E00500
+
+    [[patch.be32]]
+        address = "s10"
+        value = 0x3BE002D0
+
+[[patch]]
+    name = "Disable HDR"
+    desc = "Turns HDR off and edits the brightness, saturation and contrast to make up for that."
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s11"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s12"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s13"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s14"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s15"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s16"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s17"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s18"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s19"
+        value = 0x60000000
+
+    [[patch.f32]]
+        address = "s20"
+        value = 0.3
+
+    [[patch.f32]]
+        address = "s21"
+        value = 1.62
+
+    [[patch.f32]]
+        address = "s22"
+        value = 0.8
+
+[[patch]]
+    name = "Disable Sky Reflections"
+    author = "Tervel"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x82230790
+        value = 0x4E800020
+
+[[patch]]
+    name = "Disable Bleach Filter"
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s23"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Cutscene Letterbox"
+    author = "Tervel, jason098"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s24"
+        value = 0x4E800020
+
+[[patch]]
+    name = "Disable Vignette"
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s25"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Sharpening"
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.f32]]
+        address = "s26"
+        value = 0.0
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Tervel"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s27"
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = "s28"
+        value = 0x4E800020
+
+[[patch]]
+    name = "60 FPS"
+    author = "illusion"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s29"
+        value = { tu3 = 0x48104AA0, stock = 0x48103810 }
+
+    [[patch.be32]]
+        address = "s30"
+        value = { tu3 = 0x3D403C88, stock = 0x39403C88 }
+
+    [[patch.be32]]
+        address = "s31"
+        value = 0x614A8889
+
+    [[patch.be32]]
+        address = "s32"
+        value = 0x91580004
+
+    [[patch.be32]]
+        address = "s33"
+        value = 0xC1B80004
+
+    [[patch.be32]]
+        address = "s34"
+        value = { tu3 = 0x4BEFB554, stock = 0x4BEFC7E4 }
+
+[[patch]]
+    name = "Havok physics FPS fix"
+    desc = "Fixes Cutscene Objects desyncing and doors teleporting on high fps, at the cost of framerates and worse bike physics."
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x8221CEAC
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x82938568
+        value = 0x48104A1C
+
+    [[patch.be32]]
+        address = 0x82A3CF84
+        value = 0xD017236C
+
+    [[patch.be32]]
+        address = 0x82A3CF88
+        value = 0x3C608200
+
+    [[patch.be32]]
+        address = 0x82A3CF8C
+        value = 0xC0C32388
+
+    [[patch.be32]]
+        address = 0x82A3CF90
+        value = 0xECE03024
+
+    [[patch.be32]]
+        address = 0x82A3CF94
+        value = 0x3C60837E
+
+    [[patch.be32]]
+        address = 0x82A3CF98
+        value = 0x3B83C2E1
+
+    [[patch.be32]]
+        address = 0x82A3CF9C
+        value = 0xD0FCF33F
+
+    [[patch.be32]]
+        address = 0x82A3CFA0
+        value = 0x4BEFB5CC
+
+[[patch]]
+    name = "Aspect Ratio"
+    desc = "To get proper Aspect Ratio FOV = Default * (Width/Height) / (16/9)"
+    author = "Tervel"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be8]]
+        address = 0x82B7A01C
+        value = 0x1
+
+    [[patch.f32]]
+        address = 0x820B80D0
+        value = 2.38888888889
+
+    [[patch.f32]]
+        address = 0x82B68A4C
+        value = 1.77774119
+
+    [[patch.f32]]
+        address = 0x820B80B4
+        value = 75.200706
+
+[[patch]]
+    name = "Aspect Ratio"
+    desc = "See note about aspect ratio patches in the README. FOV Multiplier required otherwise Vert- default are for 21:9/43:18"
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x8290806C
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x83717C50
+        value = 0x4018E393
+
+    [[patch.be32]]
+        address = 0x820ABA44
+        value = 0x4018E393
+
+[[patch]]
+    name = "FOV Multiplier"
+    desc = "Multiplies FOV. Default is 1.33333, crosshair will be misaligned unless changed manually."
+    author = "Clippy95, Tervel"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.f32]]
+        address = 0x82B68A4C
+        value = 1.77774119
+
+    [[patch.f32]]
+        address = 0x820B80B4
+        value = 75.200706
+
+[[patch]]
+    name = "FOV Multiplier"
+    desc = "Multiplies FOV. Default is 1.33333."
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.f32]]
+        address = 0x82B689FC
+        value = 1.82
+
+[[patch]]
+    name = "Skip Intros"
+    author = "Tervel"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x8244B7E0
+        value = 0x3BC00003
+
+    [[patch.be32]]
+        address = 0x82397EA0
+        value = 0x82398010
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Tervel, Clippy95"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x8290CFE0
+        value = 0x38A00010
+
+[[patch]]
+    name = "Better Drive By Cam"
+    author = "Clippy95"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x821A1F74
+        value = 0x60000000
+
+[[patch]]
+    name = "Better Movement Behaviour"
+    desc = "Stops several animation events from running, closer to SR1's movement."
+    author = "Uzis, Clippy95"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x82086590
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x820865BC
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x820865C8
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x82086270
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x8208627C
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x82086240
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x82086260
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x82086250
+        value = 0x60000000
+
+[[patch]]
+    name = "Ugly Mode"
+    desc = "Huge performance boost at the cost of worse visuals."
+    author = "Tervel"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be8]]
+        address = 0x837DAC89
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x82B62E3F
+        value = 0x0
+
+    [[patch.be32]]
+        address = 0x82229A00
+        value = 0x60000000
+
+    [[patch.f32]]
+        address = 0x82B76CA0
+        value = 400.0
+
+[[patch]]
+    name = "Disable Weapon Glow"
+    author = "Tervel"
+    is_enabled = false
+    builds = ["tu3"]
+
+    [[patch.be32]]
+        address = 0x820A41C0
+        value = 0x60000000
+
+[[patch]]
+    name = "Nobody Can Die"
+    author = "Serenity"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x82647EAC
+        value = 0x7C000215
+
+[[patch]]
+    name = "Infinite Money"
+    author = "Serenity"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x82644BD4
+        value = 0x48000008
+
+    [[patch.be32]]
+        address = 0x82644BE4
+        value = 0x38600000
+
+    [[patch.be32]]
+        address = 0x82644BE8
+        value = 0x806B00AC
+
+    [[patch.be32]]
+        address = 0x82644BEC
+        value = 0x806B00AC
+
+    [[patch.be32]]
+        address = 0x82644BF0
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = 0x82644C04
+        value = 0x409A0015

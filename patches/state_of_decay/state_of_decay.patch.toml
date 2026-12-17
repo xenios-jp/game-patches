@@ -1,0 +1,58 @@
+title_name = "State of Decay"
+title_ids = ["584111E8"]
+
+[builds]
+tu5 = { hash = "EE3D121EE9877C9E" }
+tu7 = { hash = "87C9561D4440AB73" }
+stock = { hash = "DE77FE6490F9E7F5" }
+
+#media_id = "6F32E742" # XBLA: 575B340E3A01D77D7C71736AC3B63886D02F23D958
+
+[symbols]
+s1 = { tu5 = 0x837A65CB, tu7 = 0x837A5A53, stock = 0x8376F0D3 }
+s2 = { tu5 = 0x830D3578, tu7 = 0x830D4748, stock = 0x830D1400 }
+s3 = { tu5 = 0x8313A1BC, tu7 = 0x8313B7B4, stock = 0x8313A5CC }
+s4 = { tu5 = 0x83139C24, tu7 = 0x8313B21C, stock = 0x8313A034 }
+s5 = { tu5 = 0x831394CC, tu7 = 0x8313AAC4, stock = 0x831398DC }
+s6 = { tu5 = 0x820F273C, tu7 = 0x820F27BC, stock = 0x820F4C2C }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable conditional rendering"
+    desc = "Prevents flickering. Not required on occlusion_query = fake."
+    author = "illusion"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x39200000
+
+[[patch]]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x60000000

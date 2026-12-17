@@ -1,0 +1,67 @@
+title_name = "Fable Anniversary"
+title_ids = ["4D530A87"]
+
+[builds]
+tu5 = { hash = "D5207ABB2DC04430" }
+stock = { hash = "6E1372DAA51E685F" }
+
+#media_id = [
+#    "07522886", # XBLA
+#    "27BEFD97", # Disc (Europe):      https://redump.info/disc/59058
+#    "315B4575", # Disc (USA, Europe): https://redump.info/disc/54527
+#    "5AA7D606", # XBLA
+#    "765C2FDB", # XBLA
+#]
+
+[symbols]
+s1 = { tu5 = 0x826F3154, stock = 0x826F348C }
+s2 = { tu5 = 0x82BBF1E4, stock = 0x82BBE34C }
+s3 = { tu5 = 0x8267F944, stock = 0x8267F6F4 }
+s4 = { tu5 = 0x83FA5B44, stock = 0x83FA59C4 }
+s5 = { tu5 = 0x83FA5B58, stock = 0x83FA59D8 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "illusion"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x823E303F
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Depth of Field"
+    desc = "Affects color grading. Dramatically changes the overall look of the game."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39600000
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s4"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x1

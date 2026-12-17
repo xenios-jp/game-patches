@@ -1,0 +1,52 @@
+title_name = "Gun"
+title_ids = ["415607D3"]
+
+#media_id = "6526336C" # Disc (Germany): https://redump.info/disc/61848
+
+#media_id = "4ADEB2FA" # Disc (USA, Europe) (En,Fr,Es,It): https://redump.info/disc/11821
+
+#media_id = "00000000"
+
+[builds]
+germany = { hash = "AA0CCC7214BB72B5" } # default.xex
+usa_europe = { hash = "EC8F15EFC3F68E18" } # default.xex
+
+[[patch]]
+    builds = ["germany"]
+    name = "60 FPS"
+    desc = "Enables 60 FPS with VSync and corrects in-game cutscene timing."
+    author = "Pixelplix93"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x821b23c8
+        value = 0x39600001
+
+    [[patch.be32]]
+        address = 0x8212abb0
+        value = 0xc36b3b64
+
+[[patch]]
+    builds = ["usa_europe"]
+    name = "60 FPS"
+    desc = "Enables 60 FPS with VSync and corrects in-game cutscene timing."
+    author = "Pixelplix93"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x821b2108
+        value = 0x39600001
+
+    [[patch.be32]]
+        address = 0x8212a738
+        value = 0xc36b3b5c
+
+[[patch]]
+    builds = ["usa_europe"]
+    name = "Enable Cheats Menu"
+    author = "Zeddikins"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x821e04fb
+        value = 0x00

@@ -1,0 +1,69 @@
+title_name = "Deadfall Adventures"
+title_ids = ["354807D5"]
+
+[builds]
+tu1 = { hash = "F9BDA57D6CAA0565" }
+stock = { hash = "088C950FC9389B09" }
+
+#media_id = "3252C22A" # Disc (World): https://redump.info/disc/72640
+
+[symbols]
+s1 = { tu1 = 0x82A0E897, stock = 0x82A0D7EF }
+s2 = { tu1 = 0x82509850, stock = 0x82508FC8 }
+s3 = { tu1 = 0x828369F0, stock = 0x828359B0 }
+s4 = { tu1 = 0x823E91A8, stock = 0x823E8800 }
+s5 = { tu1 = 0x8294F5DC, stock = 0x8294E564 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x837EA970
+        value = 0x1
+
+    [[patch.be8]]
+        address = 0x837EA984
+        value = 0x1

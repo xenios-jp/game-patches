@@ -1,0 +1,57 @@
+title_name = "Fairytale Fights"
+title_ids = ["504307D1"]
+
+[builds]
+tu1 = { hash = "5419665E57AA444B" }
+stock = { hash = "8748DD0E9327790A" }
+
+#media_id = "245AF362" # Disc (USA, Europe): https://redump.info/disc/13448
+
+[symbols]
+s1 = { tu1 = 0x828E151F, stock = 0x828DCE5F }
+s2 = { tu1 = 0x82491FFC, stock = 0x82493154 }
+s3 = { tu1 = 0x82EA3F3F, stock = 0x82EA3B03 }
+s4 = { tu1 = 0x8278437C, stock = 0x82785D6C }
+s5 = { tu1 = 0x827E55BC, stock = 0x827E725C }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Black Shading Fix"
+    desc = "Disables MSAA"
+    author = "HouseofTudor, Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x4
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39400000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x38A00010

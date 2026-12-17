@@ -1,0 +1,402 @@
+title_name = "NHL Legacy Edition"
+title_ids = ["454109EC"]
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+
+[builds]
+stock = { hash = "38EB05543CF3ADD2" } # default.xex
+
+[symbols]
+data_82312aec = { pattern = "38 E1 01 00  C0 0A ?? ??  39 41 00 F0  38 C1 01 10  D0 01 01 20", at = 4, ea = true }  # 82312AEC
+data_823a6ab8 = { pattern = "39 08 ?? ??  54 A7 F0 BE  80 CB ?? ??  38 84 ?? ??  83 EB ?? ??  3B C0 00 01  7C DD 33 78  54 C6 B7 FE", ea = true }  # 823A6AB0
+code_826fc4f8 = { pattern = "39 61 00 80  80 7E ?? ??  39 41 00 90  13 E0 D0 C7  39 21 00 A0  13 C0 C8 C7  39 01 00 B0", at = -4 }  # 826FC4F8
+code_827e5754 = { pattern = "83 C1 00 50  7F BE E2 14  2B 1D 08 00  40 99 ?? ??  3D 60 ?? ??  80 6B", at = 8 }  # 827E5754
+code_827f1028 = { pattern = "39 60 00 02  ?? ?? ?? ??  39 60 00 01  81 5F ?? ??  55 6B 40 2E  80 9F ?? ??  55 4A 4E 7E  81 3F ?? ??  7D 4B 5B 78  7F 04 48 40  7D 7E EB 78" }  # 827F1028
+code_828a7338 = { pattern = "39 60 03 C0  41 9A ?? ??  39 60 05 00  91 7F ?? ??  3B 80 02 D0  81 61 00 50  3B 40 00 01  81 41 00 54  89 3F ?? ??  93 9F", at = 16 }  # 828A7338
+code_8360fea0 = { pattern = "39 4A ?? ??  99 7F ?? ??  39 00 05 00  99 7F ?? ??  38 80 02 D0  99 7F", at = 8 }  # 8360FEA0
+code_83630c70 = { pattern = "7D 88 02 A6  91 81 FF F8  94 21 FF 60  38 61 00 60  ?? ?? ?? ??  81 61 00 78  2B 0B 00 03  40 9A ?? ??  81 61 00 6C  2F 0B 00 00  41 9A ?? ??  3D 60 ?? ??  C0 2B ?? ??  ?? ?? ?? ??  3D 60 ?? ??  81 6B ?? ??  80 6B ?? ??  2B 03 00 00  41 9A ?? ??  81 63 ?? ??  81 6B ?? ??  7D 69 03 A6  4E 80 04 21  28 03 00 00  41 82 ?? ??  E9 63 ?? ??  F9 61 00 50  E9 43 ?? ??  C8 01 00 50  F9 41 00 50  C9 A1 00 50  FD A0 6E 9C  FC 00 06 9C  FD A0 68 18  FC 00 00 18  EC 2D 00 24" }  # 83630C70
+code_8365db18 = { pattern = "80 6B ?? ??  ?? ?? ?? ??  39 60 05 00  39 40 02 D0  91 63 ?? ??  7F C4 F3 78  91 43 ?? ??  81 7F ?? ??  80 6B ?? ??  ?? ?? ?? ??  38 21 00 70  81 81 FF F8  7D 88 03 A6  EB C1 FF E8  EB E1 FF F0  4E 80 00 20  7D 88 02 A6  91 81 FF F8  94 21 FF A0  7C C4 33 78  80 63 ?? ??  ?? ?? ?? ??  38 60 00 01  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 7F 1B 78  7C 9E 23 78  2B 04 00 00  41 9A ?? ??  39 64", at = 8 }  # 8365DB18
+code_83677a44 = { pattern = "38 A0 ?? ??  80 7F ?? ??  38 80 ?? ??  ?? ?? ?? ??  80 7F ?? ??  80 9E ?? ??  ?? ?? ?? ??  80 7F ?? ??  80 9E ?? ??  ?? ?? ?? ??  80 7F" }  # 83677A44
+code_8367cb5c = { pattern = "98 C3 ?? ??  D0 03 ?? ??  39 40 05 00  C0 08 ?? ??  38 A0 02 D0  C1 A7", at = 8 }  # 8367CB5C
+cave_8398e540 = { pattern = "00 46 48 98  00 46 48 C8  00 46 49 70  00 46 40 30", at = 32 }  # 8398E540
+code_82724ff0 = { pattern = "00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  83 E3 ?? ??  39 64 ?? ??  38 A0 00 01  38 C0 00 10  39 44 ?? ??  38 E0 00 20  83 DF ?? ??  39 24 ?? ??  98 BF", at = 4 }  # 82724FF0
+data_83d22e20 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ??  39 40 00 00  2B 03 00 00  4C 9A 00 20  81 2B ?? ??  81 04 ?? ??  7F 09 40 40  40 9A ?? ??  81 24 ?? ??  81 0B ?? ??  7F 08 48 40  40 9A ?? ??  81 2B ?? ??  81 04", at = 12, ea = true }  # 83D22E20
+data_83d22e20_3 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ??  39 40 00 00  2B 03 00 00  4C 9A 00 20  81 2B ?? ??  81 04 ?? ??  7F 09 40 40  40 9A ?? ??  81 24 ?? ??  81 0B ?? ??  7F 08 48 40  40 9A ?? ??  81 2B ?? ??  81 04", at = 12, ea = true }  # 83D22E20
+data_83d22e20_5 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ??  39 40 00 00  2B 03 00 00  4C 9A 00 20  81 2B ?? ??  81 04 ?? ??  7F 09 40 40  40 9A ?? ??  81 24 ?? ??  81 0B ?? ??  7F 08 48 40  40 9A ?? ??  81 2B ?? ??  81 04", at = 12, ea = true }  # 83D22E20
+data_83d22e20_7 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ??  39 40 00 00  2B 03 00 00  4C 9A 00 20  81 2B ?? ??  81 04 ?? ??  7F 09 40 40  40 9A ?? ??  81 24 ?? ??  81 0B ?? ??  7F 08 48 40  40 9A ?? ??  81 2B ?? ??  81 04", at = 12, ea = true }  # 83D22E20
+data_83d22e20_9 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ??  39 40 00 00  2B 03 00 00  4C 9A 00 20  81 2B ?? ??  81 04 ?? ??  7F 09 40 40  40 9A ?? ??  81 24 ?? ??  81 0B ?? ??  7F 08 48 40  40 9A ?? ??  81 2B ?? ??  81 04", at = 12, ea = true }  # 83D22E20
+
+[[patch]]
+    name = "Fill Screen"
+    desc = "Fits the view, HUD and menus to the screen's shape, wider, narrower or upright, and follows it live. Turns on by itself."
+    author = "xenios-jp"
+    is_enabled = false
+    aspect_auto = true
+    aspect_min = 0.45
+    edram = "extended"
+    metalfx = true
+
+    # The frame's width / height for the game's cameras: normally asked from the display surface (or fixed 16:9 in one video mode)
+    [[patch.f32]]
+        address = "cave_8398e540"
+        value = 1.7777778
+        expect = 0x00000000
+        aspect = "ratio"
+    # was the start of the function
+    [[patch.asm]]
+        at = "code_83630c70"
+        expect = "mflr r12"
+        code = '''
+                lis     r11, ha(cave_8398e540)    # lis 11,{ha:r}
+        '''
+    [[patch.asm]]
+        at = "code_83630c70+0x4"
+        expect = "stw r12, -8(r1)"
+        code = '''
+                lfs     f1, lo(cave_8398e540)(r11)  # lfs 1,{lo:r}(11)
+        '''
+    [[patch.asm]]
+        at = "code_83630c70+0x8"
+        expect = "stwu r1, -0xa0(r1)"
+        code = '''
+                blr
+        '''
+    # First aspect of the camera service
+    [[patch.f32]]
+        address = "data_82312aec"
+        value = 1.7777778
+        expect = 0x3FE38E39
+        aspect_hi = 2.0
+        aspect = "ratio"
+    # HUD and menus are drawn by a camera of their own: on a wide screen it takes in more at the sides, on a narrow one more above and below,
+    # so the 16:9 canvas stays whole, in shape and in the middle
+    [[patch.f32]]
+        address = "cave_8398e540+0x4"
+        value = 1.0
+        expect = 0x00000000
+        aspect_lo = 1.7777778
+        aspect = "inverse"
+    [[patch.f32]]
+        address = "cave_8398e540+0x8"
+        value = 1.0
+        expect = 0x00000000
+        aspect_hi = 1.7777778
+        aspect = "scale"
+    [[patch.asm]]
+        at = "cave_8398e540+0x10"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_8398e540+0x4)      # lis 11,{ha:ux}
+                lfs     f0, lo(cave_8398e540+0x4)(r11)  # lfs 0,{lo:ux}(11)
+                lfs     f13, 0(r4)
+                fmuls   f13, f13, f0
+                stfs    f13, 0(r4)
+                lfs     f0, lo(cave_8398e540+0x8)(r11)  # lfs 0,{lo:uy}(11)
+                lfs     f13, 0x14(r4)
+                fmuls   f13, f13, f0
+                stfs    f13, 0x14(r4)
+                b       code_82724ff0                   # b @0x82724FF0
+        '''
+    # was bl 0x82724FF0 (set projection)
+    [[patch.asm]]
+        at = "code_826fc4f8"
+        expect = "bl code_826fc4f8+0x28af8"
+        code = '''
+                bl      cave_8398e540+0x10        # bl @ui
+        '''
+    # The size of the picture, for the shape the screen has at the start: wider than 16:9 it gets wider, narrower it keeps its number of
+    # pixels. Needs 40 MB of EDRAM. One pair of numbers; the game works out the rest, EDRAM too. Only its table of
+    # the pieces a picture is drawn in (83D22E20: whole, two halves) has to follow.
+    [[patch.f32]]
+        address = "cave_8398e540+0x40"
+        value = 1.0
+        expect = 0x00000000
+        aspect_hi = 1.7777778
+        aspect = "scale"
+        aspect_at = "start"
+        edram = "extended"
+    [[patch.f32]]
+        address = "cave_8398e540+0x44"
+        value = 1.0
+        expect = 0x00000000
+        aspect_lo = 1.7777778
+        aspect = "scale"
+        aspect_at = "start"
+        edram = "extended"
+    [[patch.f32]]
+        address = "cave_8398e540+0x48"
+        value = 1.4
+        expect = 0x00000000
+        edram = "extended"
+        value_medium = 1.2
+        value_original = 1.0
+    # with 40 MB of EDRAM all of it is also drawn larger by the number above (the picture sizes High, Medium, Original)
+    [[patch.f32]]
+        address = "cave_8398e540+0x4c"
+        value = 1280.0
+        expect = 0x00000000
+        edram = "extended"
+    [[patch.f32]]
+        address = "cave_8398e540+0x50"
+        value = 720.0
+        expect = 0x00000000
+        edram = "extended"
+    [[patch.asm]]
+        at = "cave_8398e540+0x54"
+        edram = "extended"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(cave_8398e540+0x40)       # lis 12,{ha:kn}
+                lfs     f13, lo(cave_8398e540+0x40)(r12)  # lfs 13,{lo:kn}(12)
+                fsqrts  f13, f13
+                lfs     f12, lo(cave_8398e540+0x44)(r12)  # lfs 12,{lo:kw}(12)
+                fmuls   f12, f12, f13
+                lfs     f10, -0x1a78(r12)                 # lfs 10,{lo:size_k}(12)
+                lfs     f11, -0x1a74(r12)                 # lfs 11,{lo:sz_w}(12)
+                fmuls   f11, f11, f10
+                fmuls   f11, f11, f12
+                fctiwz  f11, f11
+                stfd    f11, -0x10(r1)                    # stfd 11,-16(1)
+                lwz     r11, -0xc(r1)                     # lwz 11,-12(1)
+                addi    r11, r11, 0x20                    # addi 11,11,32
+                rlwinm  r11, r11, 0, 0, 0x19              # rlwinm 11,11,0,0,25
+                lfs     f11, -0x1a70(r12)                 # lfs 11,{lo:sz_h}(12)
+                fmuls   f11, f11, f10
+                fdivs   f11, f11, f13
+                fctiwz  f11, f11
+                stfd    f11, -0x10(r1)                    # stfd 11,-16(1)
+                lwz     r28, -0xc(r1)                     # lwz 28,-12(1)
+                addi    r28, r28, 8
+                rlwinm  r28, r28, 0, 0, 0x1b              # rlwinm 28,28,0,0,27
+                stw     r11, 0x24(r31)
+                lis     r10, ha(data_83d22e20)            # lis 10,-31790
+                addi    r10, r10, lo(data_83d22e20)       # addi 10,10,0x2E20
+                srwi    r9, r11, 1
+                stw     r11, 0(r10)
+                stw     r28, 4(r10)
+                stw     r11, 0x1c(r10)
+                stw     r28, 0x20(r10)
+                stw     r11, 0x104(r10)
+                stw     r9, 0x120(r10)
+                stw     r28, 0x124(r10)
+                stw     r9, 0x128(r10)
+                stw     r11, 0x130(r10)
+                stw     r28, 0x134(r10)
+                blr
+        '''
+    # was li r28,720
+    [[patch.asm]]
+        at = "code_828a7338"
+        edram = "extended"
+        expect = "li r28, 0x2d0"
+        code = '''
+                bl      cave_8398e540+0x54        # bl @sz
+        '''
+    # The scene and its effects have 1280 x 720 of their own in four places: they take the size above from that table
+    [[patch.asm]]
+        at = "cave_8398e540+0x1c0"
+        edram = "extended"
+        code = '''
+                lis     r9, 0x83d2                # lis 9,-31790
+        '''
+    [[patch.asm]]
+        at = "cave_8398e540+0x1c4"
+        edram = "extended"
+        expect = "zeros"
+        code = '''
+                lwz     r11, lo(data_83d22e20)(r9)        # lwz 11,0x2E20(9)
+                lwz     r10, lo(data_83d22e20_3+0x4)(r9)  # lwz 10,0x2E24(9)
+                blr
+        '''
+    [[patch.asm]]
+        at = "cave_8398e540+0x1d0"
+        edram = "extended"
+        code = '''
+                lis     r9, 0x83d2                # lis 9,-31790
+        '''
+    [[patch.asm]]
+        at = "cave_8398e540+0x1d4"
+        edram = "extended"
+        expect = "zeros"
+        code = '''
+                lwz     r4, lo(data_83d22e20)(r9)        # lwz 4,0x2E20(9)
+                lwz     r5, lo(data_83d22e20_5+0x4)(r9)  # lwz 5,0x2E24(9)
+                blr
+        '''
+    [[patch.asm]]
+        at = "cave_8398e540+0x1e0"
+        edram = "extended"
+        code = '''
+                lis     r5, 0x83d2                # lis 5,-31790
+        '''
+    [[patch.asm]]
+        at = "cave_8398e540+0x1e4"
+        edram = "extended"
+        expect = "zeros"
+        code = '''
+                lwz     r10, lo(data_83d22e20)(r5)       # lwz 10,0x2E20(5)
+                lwz     r5, lo(data_83d22e20_7+0x4)(r5)  # lwz 5,0x2E24(5)
+                b       code_8367cb5c+0x4                # b @back
+        '''
+    [[patch.asm]]
+        at = "cave_8398e540+0x1f0"
+        edram = "extended"
+        code = '''
+                lis     r4, 0x83d2                # lis 4,-31790
+        '''
+    [[patch.asm]]
+        at = "cave_8398e540+0x1f4"
+        edram = "extended"
+        expect = "zeros"
+        code = '''
+                lwz     r8, lo(data_83d22e20)(r4)        # lwz 8,0x2E20(4)
+                lwz     r4, lo(data_83d22e20_9+0x4)(r4)  # lwz 4,0x2E24(4)
+                blr
+        '''
+    # scene
+    [[patch.asm]]
+        at = "code_8365db18"
+        edram = "extended"
+        expect = "li r11, 0x500"
+        code = '''
+                bl      cave_8398e540+0x1c0       # bl @wa
+        '''
+    [[patch.asm]]
+        at = "code_8365db18+0x4"
+        edram = "extended"
+        expect = "li r10, 0x2d0"
+        code = '''
+                nop
+        '''
+    # effects
+    [[patch.asm]]
+        at = "code_83677a44"
+        edram = "extended"
+        expect = "li r5, 0x2d0"
+        code = '''
+                bl      cave_8398e540+0x1d0       # bl @wb
+        '''
+    [[patch.asm]]
+        at = "code_83677a44+0x8"
+        edram = "extended"
+        expect = "li r4, 0x500"
+        code = '''
+                nop
+        '''
+    # a view's first size
+    [[patch.asm]]
+        at = "code_8367cb5c"
+        edram = "extended"
+        expect = "li r10, 0x500"
+        code = '''
+                b       cave_8398e540+0x1e0       # b @wc
+        '''
+    [[patch.asm]]
+        at = "code_8367cb5c+0x8"
+        edram = "extended"
+        expect = "li r5, 0x2d0"
+        code = '''
+                nop
+        '''
+    # renderer
+    [[patch.asm]]
+        at = "code_8360fea0"
+        edram = "extended"
+        expect = "li r8, 0x500"
+        code = '''
+                bl      cave_8398e540+0x1f0       # bl @wd
+        '''
+    [[patch.asm]]
+        at = "code_8360fea0+0x8"
+        edram = "extended"
+        expect = "li r4, 0x2d0"
+        code = '''
+                nop
+        '''
+    # The graphics library lets pictures lie in the first 4096 pieces of EDRAM, not 2048 (found by the msother session)
+    [[patch.asm]]
+        at = "code_827e5754"
+        edram = "extended"
+        expect = "cmplwi cr6, r29, 0x800"
+        code = '''
+                cmplwi  cr6, r29, 0x1000
+        '''
+
+[[patch]]
+    name = "Uncapped frame rate"
+    desc = "Removes the frame rate limit: every picture is shown as soon as it is ready."
+    author = "xenios-jp"
+    is_enabled = true
+    refresh_cap = false
+    # The graphics library: no wait for the screen, whatever interval the game asks for
+    # was 2
+    [[patch.asm]]
+        at = "code_827f1028"
+        expect = "li r11, 2"
+        code = '''
+                li      r11, 0
+        '''
+    # was 1
+    [[patch.asm]]
+        at = "code_827f1028+0x8"
+        expect = "li r11, 1"
+        code = '''
+                li      r11, 0
+        '''
+
+[scene]
+    camera = 12
+    camera_columns = true
+    near = 0.1
+
+[[patch]]
+    name = "16x anisotropic filtering"
+    replaces = ["16x Anisotropic Filtering"]
+    desc = "Sharper ground and walls seen at a slant. Only where the game already uses anisotropic filtering."
+    author = "xenios-jp"
+    is_enabled = true
+    [[patch.be32]]
+        address = "data_823a6ab8+0x8"
+        value = 0x00000005  # was 2
+        expect = 0x00000002
+    [[patch.be32]]
+        address = "data_823a6ab8+0xc"
+        value = 0x00000005  # was 2
+        expect = 0x00000002
+    [[patch.be32]]
+        address = "data_823a6ab8+0x10"
+        value = 0x00000005  # was 3
+        expect = 0x00000003
+    [[patch.be32]]
+        address = "data_823a6ab8+0x14"
+        value = 0x00000005  # was 3
+        expect = 0x00000003
+    [[patch.be32]]
+        address = "data_823a6ab8+0x18"
+        value = 0x00000005  # was 3
+        expect = 0x00000003
+    [[patch.be32]]
+        address = "data_823a6ab8+0x1c"
+        value = 0x00000005  # was 4
+        expect = 0x00000004
+    [[patch.be32]]
+        address = "data_823a6ab8+0x20"
+        value = 0x00000005  # was 4
+        expect = 0x00000004
+    [[patch.be32]]
+        address = "data_823a6ab8+0x24"
+        value = 0x00000005  # was 4
+        expect = 0x00000004
+    [[patch.be32]]
+        address = "data_823a6ab8+0x28"
+        value = 0x00000005  # was 4
+        expect = 0x00000004
+    [[patch.be32]]
+        address = "data_823a6ab8+0x2c"
+        value = 0x00000005  # was 4
+        expect = 0x00000004
+    [[patch.be32]]
+        address = "data_823a6ab8+0x30"
+        value = 0x00000005  # was 4
+        expect = 0x00000004

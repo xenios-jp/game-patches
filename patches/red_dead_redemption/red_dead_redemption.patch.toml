@@ -1,0 +1,972 @@
+title_name = "Red Dead Redemption"
+title_ids = ["5454082B"]
+
+#media_id = "5B48AF70" # Disc (USA, Europe): https://redump.info/disc/21650
+
+[builds]
+goty_disc_1 = { hash = "C46F07B398560962" }
+goty_disc_2 = { hash = "EAE1A29200C7C15C" }
+original_ntsc = { hash = "94A999EAFF6AB07B" }
+original_ntsc_tu9 = { hash = "1A284CDE0A9F0CF8" }
+
+#media_id = "3EE87B76" # Disc (USA, Europe): https://redump.info/disc/58711
+# The entries after ours come from Xenia Canary's game-patches (github.com/xenia-canary/game-patches), unchanged.
+
+undead_nightmare_platinum_hits = { hash = "17A27E1218741DDD" } # default.xex
+
+[symbols]
+s1 = { goty_disc_1 = 0x827E8DBC, goty_disc_2 = 0x827E8724, original_ntsc_tu9 = 0x827BA164 }
+s2 = { goty_disc_1 = 0x82770DBC, goty_disc_2 = 0x8277035C, original_ntsc = 0x82754BC4, original_ntsc_tu9 = 0x8274267C }
+s3 = { goty_disc_1 = 0x82770D08, goty_disc_2 = 0x827702A8, original_ntsc = 0x82754B10, original_ntsc_tu9 = 0x827425C8 }
+s4 = { goty_disc_1 = 0x82770D40, original_ntsc = 0x82754B48, original_ntsc_tu9 = 0x82742600 }
+s5 = { goty_disc_2 = 0x82782B4C, original_ntsc = 0x82766BAC, original_ntsc_tu9 = 0x82754C14 }
+s6 = { goty_disc_1 = 0x8276CEC8, goty_disc_2 = 0x8276C3F0, original_ntsc = 0x82750D18, original_ntsc_tu9 = 0x8273E758 }
+s7 = { goty_disc_1 = 0x822EE494, goty_disc_2 = 0x822EE5E4, original_ntsc_tu9 = 0x822EDE84 }
+s8 = { goty_disc_1 = 0x82927B40, goty_disc_2 = 0x82927830, original_ntsc = 0x82902070, original_ntsc_tu9 = 0x828F9220 }
+s9 = { goty_disc_1 = 0x827D809C, goty_disc_2 = 0x827D78CC, original_ntsc = 0x827B63FC, original_ntsc_tu9 = 0x827A93BC }
+s10 = { goty_disc_2 = 0x8278EF28, original_ntsc_tu9 = 0x82760C20 }
+s11 = { goty_disc_2 = 0x8278F0C8, original_ntsc_tu9 = 0x82760DC0 }
+s12 = { goty_disc_1 = 0x82300AD0, goty_disc_2 = 0x82300BD0, original_ntsc = 0x822FEF88, original_ntsc_tu9 = 0x82300438 }
+s13 = { goty_disc_1 = 0x8242011C, goty_disc_2 = 0x824200FC, original_ntsc = 0x8241A53C, original_ntsc_tu9 = 0x8241F0E0 }
+s14 = { goty_disc_1 = 0x823DF33C, goty_disc_2 = 0x823DF164, original_ntsc = 0x823DF854, original_ntsc_tu9 = 0x823DE36C }
+s15 = { goty_disc_1 = 0x82C77738, goty_disc_2 = 0x82C76038, original_ntsc_tu9 = 0x82C48710 }
+s16 = { goty_disc_1 = 0x82C7773C, goty_disc_2 = 0x82C7603C, original_ntsc_tu9 = 0x82C48714 }
+s17 = { goty_disc_1 = 0x825B8544, goty_disc_2 = 0x825B88AC, original_ntsc_tu9 = 0x825B5AA4 }
+s18 = { goty_disc_1 = 0x825B503C, goty_disc_2 = 0x825B53A4, original_ntsc_tu9 = 0x825B2594 }
+s19 = { goty_disc_1 = 0x825B9DD4, goty_disc_2 = 0x825BA13C, original_ntsc_tu9 = 0x825B7334 }
+s20 = { goty_disc_1 = 0x825B9DD8, goty_disc_2 = 0x825BA140, original_ntsc_tu9 = 0x825B7338 }
+s21 = { goty_disc_2 = 0x82C4CF0F, original_ntsc = 0x82C23347, original_ntsc_tu9 = 0x82C1F5BF }
+s22 = { goty_disc_2 = 0x823C655C, original_ntsc = 0x823C53F4, original_ntsc_tu9 = 0x823C5784 }
+s23 = { goty_disc_2 = 0x822B5EE0, original_ntsc = 0x822B4B30, original_ntsc_tu9 = 0x822B55F8 }
+s24 = { goty_disc_2 = 0x82000D80, original_ntsc = 0x82000D70, original_ntsc_tu9 = 0x82000D90 }
+data_82000d7c = { pattern = "FC 00 F0 2E  ED A0 F8 28  FC 0D 07 EE  D0 0A ?? ??  41 9A ?? ??  3D 60 ?? ??  C1 8B", at = 24, ea = true }  # 82000D7C
+code_822c9974 = { pattern = "C0 0B ?? ??  EC 2D 00 32  ?? ?? ?? ??  FD 80 08 18  1B E0 07 74  39 7F ?? ??  C1 7F ?? ??  39 40 00 10  C1 5F", at = 12 }  # 822C9974
+code_822e8230 = { pattern = "7F CB 1A 14  41 80 ?? ??  7F DD F0 50  7F 89 03 A6  7F C3 F3 78  4E 80 04 21  37 FF FF FF  40 80 ?? ??  38 21 00 80  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6", at = 44 }  # 822E8230
+code_823da260 = { pattern = "81 7D ?? ??  55 69 07 BC  3D 00 ?? ??  3D 40 ?? ??  61 1B 6C 00  3F C0 ?? ??  3F 00", at = 16 }  # 823DA260
+code_8241e6b4 = { pattern = "C3 E9 ?? ??  98 D3 ?? ??  D0 13 ?? ??  D3 F3 ?? ??  81 68 ?? ??  2B 0B 00 00  41 9A ?? ??  91 D3 ?? ??  7E 63 9B 78", at = 24 }  # 8241E6B4
+code_82770d80 = { pattern = "93 EB ?? ??  89 7D ?? ??  3D 00 ?? ??  3C E0 ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  39 40 32 00  ?? ?? ?? ??  39 60 04 00" }  # 82770D80
+code_827717a0 = { pattern = "93 A1 00 54  3C A0 ?? ??  38 8B ?? ??  39 40 00 00  39 20 00 00  39 00 00 01  38 E0 ?? ??  38 C0 ?? ??  60 A5 D0 00", at = 4 }  # 827717A0
+code_8281c0f0 = { pattern = "7D 6A 59 10  99 7F ?? ??  99 7F ?? ??  ?? ?? ?? ??  C0 1F ?? ??  C1 BF ?? ??  38 80 01 00" }  # 8281C0F0
+code_82a9f7ac = { pattern = "93 9E ?? ??  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  38 60 ?? ??  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  ?? ?? ?? ??  90 7E ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  93 9E ?? ??  7F 83 E3 78  ?? ?? ?? ??  ?? ?? ?? ??  93 9E ?? ??  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  38 60", at = 20 }  # 82A9F7AC
+code_82c4dcdc = { pattern = "55 6B 83 DE  55 2A 05 3E  2F 18 FF FF  7D 6B 53 78", at = 4 }  # 82C4DCDC
+code_82c4dd80 = { pattern = "51 0B 25 B6  55 2A 05 3E  55 6B 81 9E  7D 6B 53 78", at = 4 }  # 82C4DD80
+code_82c4dfec = { pattern = "83 C1 00 50  38 81 00 50  7F C3 F3 78  ?? ?? ?? ??  2C 03 00 00  40 82 ?? ??  3C 80 ?? ??  7F E3 FB 78  ?? ?? ?? ??  ?? ?? ?? ??  80 61 00 50  7D 63 F2 14  2B 0B 08 00", at = 48 }  # 82C4DFEC
+code_82c4e04c = { pattern = "81 4B ?? ??  2F 0A 00 00  40 9A ?? ??  39 40 00 01  91 4B ?? ??  81 7F ?? ??  55 6B 03 FE  91 7F ?? ??  ?? ?? ?? ??  81 7F ?? ??  51 63 00 26  90 7F", at = 40 }  # 82C4E04C
+cave_82f66800 = { pattern = "7D 29 42 14  9B CB ?? ??  98 6B ?? ??  98 AB ?? ??  98 8B ?? ??  99 2B ?? ??  38 21 01 90", at = 1040 }  # 82F66800
+data_82fbf2bc = { pattern = "91 01 00 A8  D3 E1 00 A4  91 41 00 70  ?? ?? ?? ??  54 66 06 3E  2B 06 00 00  41 9A ?? ??  3D 60 ?? ??  83 AB", at = 32, ea = true }  # 82FBF2BC
+data_82000d90 = { pattern = "C0 0B ?? ??  ED 8D 00 32  D1 83 ?? ??  C1 64 ?? ??  D1 63 ?? ??  C1 44 ?? ??  D1 43 ?? ??  C0 0A ?? ??  C1 24", ea = true }  # 82000D90
+code_822e8234 = { pattern = "7F CB 1A 14  41 80 ?? ??  7F DD F0 50  7F 89 03 A6  7F C3 F3 78  4E 80 04 21  37 FF FF FF  40 80 ?? ??  38 21 00 80  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6", at = 48 }  # 822E8234
+code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2  4E 80 00 20  38 63 ?? ??  ?? ?? ?? ??  7D 88 02 A6", at = 28 }  # 8230D9A8
+
+
+[scene]
+    camera = 4             # vertex constant of the world to screen matrix
+    camera_columns = true
+    near = 0.1
+    cut_distance = 5
+
+[[patch]]
+    name = "Fill Screen"
+    desc = "Fills screens of any shape, such as iPhones and iPads, upright too. The world shows more; the HUD, menus and movies keep their shape. Turns on by itself."
+    author = "xenios-jp"
+    is_enabled = false
+    aspect_auto = true
+    aspect_max = 2.4
+    aspect_min = 0.45
+    edram = "extended"
+    metalfx = true
+    builds = ["goty_disc_1"]
+
+    [[patch.asm]]
+        at = "cave_82f66800+0x40"
+        expect = "zeros"
+        code = '''
+                frsp    f12, f1
+                lis     r11, ha(data_82000d7c)
+                lfs     f0, lo(data_82000d7c)(r11)
+                fcmpu   cr6, f31, f0
+                bne     cr6, l1
+                lis     r11, ha(cave_82f66800)
+                lfs     f0, lo(cave_82f66800)(r11)
+                fmuls   f12, f12, f0
+        l1:     blr
+        '''
+
+    [[patch.asm]]
+        at = "code_822c9974"
+        expect = "frsp f12, f1"
+        code = '''
+                bl      cave_82f66800+0x40
+        '''
+
+    [[patch.asm]]
+        at = "cave_82f66800+0x70"
+        expect = "zeros"
+        code = '''
+                mflr    r12
+                cmplwi  cr6, r3, 0
+                beq     cr6, l3
+                lbz     r11, 0x330(r3)
+                cmplwi  cr6, r11, 0
+                bne     cr6, l3
+                lwz     r11, 0x2c0(r3)
+                lwz     r10, 0x2c4(r3)
+                or      r11, r11, r10
+                lwz     r10, 0x2c8(r3)
+                lwz     r9, 0x2cc(r3)
+                cmpwi   cr6, r11, 0
+                bne     cr6, l3
+                cmpw    cr6, r10, r9
+                bne     cr6, l3
+                lis     r11, 0x3f80
+                cmpw    cr6, r10, r11
+                bne     cr6, l3
+                stwu    r1, -0x90(r1)
+                stw     r12, 0x50(r1)
+                stw     r3, 0x54(r1)
+                stw     r4, 0x58(r1)
+                lis     r11, ha(cave_82f66800+0xc)
+                lfs     f13, lo(cave_82f66800+0xc)(r11)
+                lfs     f12, lo(cave_82f66800+0x18)(r11)
+                lwz     r10, 0x2f0(r3)
+                extsw   r10, r10
+                std     r10, 0x60(r1)
+                lfd     f0, 0x60(r1)
+                fcfid   f0, f0
+                frsp    f0, f0
+                lfs     f10, 0x320(r3)
+                lfs     f9, 0x324(r3)
+                fcmpu   cr6, f10, f9
+                bgt     cr6, l2
+                fadds   f9, f9, f10
+                fsubs   f9, f9, f0
+                fabs    f9, f9
+                fcmpu   cr6, f9, f12
+                bgt     cr6, l2
+                lfs     f8, 0x6810(r11)
+                fmuls   f8, f8, f0
+                fsubs   f8, f8, f0
+                fmuls   f8, f8, f13
+                fneg    f1, f8
+                fadds   f2, f0, f8
+                lwz     r10, 0x2f4(r3)
+                extsw   r10, r10
+                std     r10, 0x60(r1)
+                lfd     f0, 0x60(r1)
+                fcfid   f0, f0
+                frsp    f0, f0
+                lfs     f10, 0x328(r3)
+                lfs     f9, 0x32c(r3)
+                fcmpu   cr6, f10, f9
+                bgt     cr6, l2
+                fadds   f9, f9, f10
+                fsubs   f9, f9, f0
+                fabs    f9, f9
+                fcmpu   cr6, f9, f12
+                bgt     cr6, l2
+                lfs     f8, 0x6814(r11)
+                fmuls   f8, f8, f0
+                fsubs   f8, f8, f0
+                fmuls   f8, f8, f13
+                fneg    f4, f8
+                fadds   f3, f0, f8
+                lfs     f10, 0x320(r3)
+                fcmpu   cr6, f10, f1
+                bne     cr6, l1
+                lfs     f10, 0x328(r3)
+                fcmpu   cr6, f10, f4
+                beq     cr6, l2
+        l1:     lfs     f5, 0x300(r3)
+                lfs     f6, 0x304(r3)
+                bl      code_8230d9a8
+        l2:     lwz     r12, 0x50(r1)
+                lwz     r3, 0x54(r1)
+                lwz     r4, 0x58(r1)
+                addi    r1, r1, 0x90
+                mtlr    r12
+        l3:     b       code_822e8234
+        '''
+
+    [[patch.asm]]
+        at = "code_822e8230"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82f66800+0x70
+        '''
+
+    [[patch.be32]]
+        edram = "extended"
+        value_medium = 1440
+        value_original = 1280
+        address = "data_82fbf2bc"
+        value = 0x640
+        expect = 0x00000001
+
+    [[patch.be32]]
+        edram = "extended"
+        value_medium = 1024
+        value_original = 720
+        address = "data_82fbf2bc+0x4"
+        value = 0x460
+        expect = 0x00000001
+
+    [[patch.asm]]
+        at = "code_82c4dfec"
+        edram = "extended"
+        expect = "cmplwi cr6, r11, 0x800"
+        code = '''
+                cmplwi  cr6, r11, 0x1800
+        '''
+
+    [[patch.asm]]
+        at = "code_82c4e04c"
+        edram = "extended"
+        expect = "rlwimi r3, r11, 0, 0, 0x13"
+        code = '''
+                rlwimi  r3, r11, 0, 0, 0x12
+        '''
+
+    [[patch.asm]]
+        at = "code_82c4dcdc"
+        edram = "extended"
+        expect = "clrlwi r10, r9, 0x14"
+        code = '''
+                clrlwi  r10, r9, 0x13
+        '''
+
+    [[patch.asm]]
+        at = "code_82c4dd80"
+        edram = "extended"
+        expect = "clrlwi r10, r9, 0x14"
+        code = '''
+                clrlwi  r10, r9, 0x13
+        '''
+
+    [[patch.asm]]
+        at = "code_823da260"
+        edram = "extended"
+        expect = "ori r27, r8, 0x6c00"
+        code = '''
+                ori     r27, r8, 0xec00
+        '''
+
+    [[patch.be32]]
+        edram = "extended"
+        value_medium = 1017119005
+        value_original = 1017118972
+        address = "code_827717a0"
+        value = 0x3CA00130
+        expect = 0x3CA000FC
+
+    [[patch.be32]]
+        edram = "extended"
+        value_medium = 1621446656
+        value_original = 1621479424
+        address = "code_827717a0+0x1c"
+        value = 0x60A5B000
+        expect = 0x60A5D000
+
+    [[patch.f32]]
+        aspect = "ratio"
+        aspect_side = "fit"
+        address = "data_82000d7c"
+        value = 1.7777778
+        expect = 0x3FE38E39
+
+    [[patch.f32]]
+        aspect = "inverse"
+        aspect_hi = 1.25
+        aspect_side = "fit"
+        address = "cave_82f66800"
+        value = 0.703125
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "inverse"
+        aspect_lo = 1.7777778
+        aspect_side = "fit"
+        address = "cave_82f66800+0x4"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "scale"
+        aspect_hi = 1.7777778
+        aspect_side = "fit"
+        address = "cave_82f66800+0x8"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_82f66800+0xc"
+        value = 0.5
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "scale"
+        aspect_lo = 1.7777778
+        aspect_side = "fit"
+        address = "cave_82f66800+0x10"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "inverse"
+        aspect_hi = 1.7777778
+        aspect_side = "fit"
+        address = "cave_82f66800+0x14"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_82f66800+0x18"
+        value = 0.5
+        expect = 0x00000000
+
+[[patch]]
+    name = "No MSAA"
+    desc = "Draws without 2x MSAA: less GPU work, rougher edges."
+    author = "xenios-jp"
+    is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.asm]]
+        at = "code_82770d80"
+        expect = "stw r31, 4(r11)"
+        code = '''
+                stw     r8, 4(r11)
+        '''
+
+[[patch]]
+    name = "No cloud shadows"
+    desc = "Turns the shadows of clouds off."
+    author = "xenios-jp"
+    is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.asm]]
+        at = "code_82a9f7ac"
+        expect = "bne cr6, code_82a9f7ac+0x34"
+        code = '''
+                b       code_82a9f7ac+0x34
+        '''
+
+[[patch]]
+    name = "No water reflections"
+    desc = "Water no longer mirrors the world: less GPU work near water."
+    author = "xenios-jp"
+    is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.asm]]
+        at = "code_8281c0f0"
+        expect = "subfe r11, r10, r11"
+        code = '''
+                li      r11, 1
+        '''
+
+[[patch]]
+    name = "Uncapped frame rate"
+    desc = "Lifts the limit of 30 frames a second. The game keeps its normal speed: its clock follows the real time of each frame."
+    author = "xenios-jp"
+    is_enabled = false
+    refresh_cap = false
+    builds = ["goty_disc_1"]
+
+    [[patch.asm]]
+        at = "code_8241e6b4"
+        expect = "beq cr6, code_8241e6b4+0x8"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "code_8241e6b4+0x28"
+        expect = "lfs f13, 0xc24(r10)"
+        code = '''
+                lfs     f13, lo(data_82000d90)(r10)
+        '''
+
+[[patch]]
+    name = "Disable Depth of Field & Motion Blur"
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc_tu9"]
+
+    [[patch.be16]]
+        address = "s1"
+        value = 0x4800
+
+[[patch]]
+    name = "Disable Depth of Field & Motion Blur"
+    author = "illusion"
+    is_enabled = false
+    builds = ["original_ntsc"]
+
+    [[patch.be16]]
+        address = 0x827C697C
+        value = 0x4800
+
+[[patch]]
+    name = "16x anisotropic filtering"
+    desc = "Sharper ground and walls at a distance."
+    author = "boma"
+    is_enabled = true
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = 0x822B5E10
+        value = 0x38A00010
+
+[[patch]]
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
+    name = "360p Mode"
+    desc = "Internally renders the game at 360p and upscales to 720p. Certain objects and terrain will exhibit irregular pop-in."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x39600001
+
+[[patch]]
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
+    name = "480p Mode"
+    desc = "Internally renders the game at 480p and upscales to 720p."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400001
+
+[[patch]]
+    name = "540p Mode, 4x MSAA"
+    desc = "Internally renders the game at 540p, upscales to 720p and increases multisample anti-aliasing from 2x to 4x."
+    author = "cornishlardon, boma"
+    is_enabled = false
+    builds = ["goty_disc_1", "original_ntsc", "original_ntsc_tu9"]
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x38E00001
+
+[[patch]]
+    name = "540p Mode, 4x MSAA"
+    desc = "Internally renders the game at 540p, upscales to 720p and increases multisample anti-aliasing from 2x to 4x."
+    author = "carnishlardon, boma"
+    is_enabled = false
+    builds = ["goty_disc_2"]
+
+    [[patch.be32]]
+        address = 0x827702E0
+        value = 0x38E00001
+
+[[patch]]
+    name = "Disable Sun Flare"
+    desc = "This prevents the sun flare effect, which clips through buildings and props, from rendering. May also partially remedy flashing and image exposure issues that arise when upscaling."
+    author = "emoose"
+    is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.be16]]
+        address = 0x827833B4
+        value = 0x4800
+
+[[patch]]
+    name = "Disable Sun Flare"
+    desc = "This prevents the sun flare effect, which clips through buildings and props, from rendering. May also partially remedy flashing and image exposure issues that arise when upscaling."
+    author = "emoose, boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
+
+    [[patch.be16]]
+        address = "s5"
+        value = 0x4800
+
+[[patch]]
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
+    name = "No Trees - Performance Mode"
+    desc = "Prevents trees and all other foliage from rendering. Provides a substantial performance boost."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x39600001
+
+[[patch]]
+    name = "Skip Grass Occlusion"
+    desc = "Gets rid of grass."
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc_tu9"]
+
+    [[patch.be16]]
+        address = "s7"
+        value = 0x4800
+
+[[patch]]
+    name = "Skip Grass Occlusion"
+    desc = "Gets rid of grass."
+    author = "illusion"
+    is_enabled = false
+    builds = ["original_ntsc"]
+
+    [[patch.be16]]
+        address = 0x822ECC9C
+        value = 0x4800
+
+[[patch]]
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
+    name = "Disable Shadows"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s8"
+        value = 0x60000000
+
+[[patch]]
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
+    name = "Higher Quality Post Processing"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s9"
+        value = 0x39600001
+
+[[patch]]
+    name = "Skip Intro"
+    desc = "Skips legal and intro videos."
+    author = "illusion"
+    is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = 0x8278F6B0
+        value = 0x480001A0
+
+    [[patch.be32]]
+        address = 0x8278F850
+        value = 0x3B600001
+
+[[patch]]
+    name = "Skip Intro"
+    desc = "Skips legal and intro videos."
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc_tu9"]
+
+    [[patch.be32]]
+        address = "s10"
+        value = 0x480001A0
+
+    [[patch.be32]]
+        address = "s11"
+        value = 0x3B600001
+
+[[patch]]
+    name = "Skip Intro"
+    desc = "Skips legal and intro videos."
+    author = "illusion"
+    is_enabled = false
+    builds = ["original_ntsc"]
+
+    [[patch.be32]]
+        address = 0x82770958
+        value = 0x480001A0
+
+    [[patch.be32]]
+        address = 0x82770AF8
+        value = 0x3B600001
+
+    [[patch.be32]]
+        address = 0x82770AFC
+        value = 0x9B7F000D
+
+[[patch]]
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
+    name = "Alternative Script Timing & Asset Garbage Collection"
+    desc = "May provide a small performance boost for CPU-limited systems."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s12"
+        value = 0x39600001
+
+    [[patch.be32]]
+        address = "s13"
+        value = 0x39600001
+
+[[patch]]
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
+    name = "Use Separate Audio Heap"
+    desc = "Changes audio component heap memory. Will lower the quality of realtime audio post-processing but may provide a small performance boost for CPU-limited systems."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s14"
+        value = 0x39600001
+
+[[patch]]
+    name = "Infinite Horse Stamina"
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc_tu9"]
+
+    [[patch.be32]]
+        address = "s15"
+        value = 0x3C003F80
+
+    [[patch.be32]]
+        address = "s16"
+        value = 0x9007000C
+
+[[patch]]
+    name = "Infinite Horse Stamina"
+    author = "illusion"
+    is_enabled = false
+    builds = ["original_ntsc"]
+
+    [[patch.be32]]
+        address = 0x82C4C430
+        value = 0x3C003F80
+
+    [[patch.be32]]
+        address = 0x82C4C434
+        value = 0x9007000C
+
+[[patch]]
+    name = "Bottomless Clip / Infinite Gun Magazine Size"
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc_tu9"]
+
+    [[patch.be32]]
+        address = "s17"
+        value = 0x48000008
+
+    [[patch.be32]]
+        address = "s18"
+        value = 0x48000018
+
+[[patch]]
+    name = "Bottomless Clip / Infinite Gun Magazine Size"
+    author = "illusion"
+    is_enabled = false
+    builds = ["original_ntsc"]
+
+    [[patch.be32]]
+        address = 0x825A7F1C
+        value = 0x48000008
+
+    [[patch.be32]]
+        address = 0x825A4AF4
+        value = 0x48000018
+
+[[patch]]
+    name = "Infinite Ammo"
+    desc = "100 in reserved magazine."
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc_tu9"]
+
+    [[patch.be32]]
+        address = "s19"
+        value = 0x3C0042C8
+
+    [[patch.be32]]
+        address = "s20"
+        value = 0x900A0000
+
+[[patch]]
+    name = "Infinite Ammo"
+    desc = "100 in reserved magazine."
+    author = "illusion"
+    is_enabled = false
+    builds = ["original_ntsc"]
+
+    [[patch.be32]]
+        address = 0x825AB37C
+        value = 0x3C0042C8
+
+    [[patch.be32]]
+        address = 0x825AB380
+        value = 0x900A0000
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "Increases vsync target to 60 FPS. Framerates higher than 64 FPS are unlocked. See note about framerate patches in the README. Due to aggressive double buffering, keeping vsync enabled will result in common drops to 30 FPS whenever there are performance dips."
+    author = "boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
+
+    [[patch.be8]]
+        address = "s21"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s22"
+        value = 0x48000048
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
+
+    [[patch.be32]]
+        address = "s23"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Aspect Ratio"
+    desc = "See note about aspect ratio patches in the README."
+    author = "boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
+
+    [[patch.be32]]
+        address = "s24"
+        value = 0x4018E38E
+
+[[patch]]
+    name = "Use Cheats Without Losing Autosave"
+    desc = "Autosave will be disabled for the rest of your play session after activating a cheat but will function normally upon reopening the game."
+    author = "boma"
+    is_enabled = false
+    builds = ["original_ntsc"]
+
+    [[patch.be32]]
+        address = 0x82419ED8
+        value = 0x60000000
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Unlock FPS"
+    desc = "Increases vsync target to 60 FPS. Framerates higher than 64 FPS are unlocked. See note about framerate patches in the README. Due to aggressive double buffering, keeping vsync enabled will result in common drops to 30 FPS whenever there are performance dips."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x823c6604
+        value = 0x48000048
+    [[patch.be8]]
+        address = 0x82c4b75f
+        value = 0x01
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Disable Depth of Field & Motion Blur"
+    author = "illusion, boma"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = 0x827e6f2c
+        value = 0x4800
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x822b5eb0
+        value = 0x38a00010
+    [[patch.be32]]
+        address = 0x822b5ec0
+        value = 0x38a00010
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "360p Mode"
+    desc = "Internally renders the game at 360p and upscales to 720p. Certain objects and terrain will exhibit irregular pop-in."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8276f1dc
+        value = 0x39600001
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "480p Mode"
+    desc = "Internally renders the game at 480p and upscales to 720p."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8276f128
+        value = 0x39400001
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "540p Mode, 4x MSAA"
+    desc = "Internally renders the game at 540p, upscales to 720p and increases multisample anti-aliasing from 2x to 4x."
+    author = "carnishlardon, boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8276f160
+        value = 0x38e00001
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Disable Sun Flare"
+    desc = "This prevents the sun flare effect, which clips through buildings and props, from rendering. May also partially remedy flashing and image exposure issues that arise when upscaling."
+    author = "emoose, boma"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = 0x82781814
+        value = 0x4800
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "No Trees - Performance Mode"
+    desc = "Prevents trees and all other foliage from rendering. Provides a substantial performance boost."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8276b1f0
+        value = 0x39600001
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Skip Grass Occlusion"
+    desc = "Gets rid of grass."
+    author = "illusion, boma"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = 0x822ee7c4
+        value = 0x4800
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Disable Shadows"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82925c08
+        value = 0x60000000
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "High Resolution Post-Processing Effects"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x827d612c
+        value = 0x39600001
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Skip Intro"
+    desc = "Skips legal and intro videos."
+    author = "illusion, boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8278dc50
+        value = 0x480001a0 # b 0x8278ddf0
+    [[patch.be32]]
+        address = 0x8278ddf0
+        value = 0x3b600001 # li r27,0x1
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Alternative Script Timing & Asset Garbage Collection"
+    desc = "May provide a small performance boost for CPU-limited systems."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82300da0
+        value = 0x39600001
+    [[patch.be32]]
+        address = 0x824200b0
+        value = 0x39600001
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Use Separate Audio Heap"
+    desc = "Changes audio component heap memory. Will lower the quality of realtime audio post-processing but may provide a small performance boost for CPU-limited systems."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x823df1f4
+        value = 0x39600001
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Aspect Ratio"
+    desc = "See note about aspect ratio patches in the README."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82000d74
+        value = 0x4018e38e
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Infinite Horse Stamina"
+    author = "illusion, boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82c74900
+        value = 0x3c003f80
+    [[patch.be32]]
+        address = 0x82c74904
+        value = 0x9007000c
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Bottomless Clip / Infinite Gun Magazine Size"
+    author = "illusion, boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x825b780c
+        value = 0x48000008 # Skip fsub
+    [[patch.be32]]
+        address = 0x825b4304
+        value = 0x48000018 # Skip ammo manipulation check
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Infinite Ammo"
+    desc = "100 in reserved magazine."
+    author = "illusion, boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x825b909c
+        value = 0x3c0042c8 # Ammo amount in 2 bytes float. Default is 100. It will reset to 100 after some idle time.
+    [[patch.be32]]
+        address = 0x825b90a0
+        value = 0x900a0000
+
+[[patch]]
+    builds = ["undead_nightmare_platinum_hits"]
+    name = "Infinite Deadeye Meter"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82220c20
+        value = 0x3d608200
+    [[patch.be32]]
+        address = 0x82220c24
+        value = 0xc00d0c10

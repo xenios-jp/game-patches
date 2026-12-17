@@ -1,0 +1,21 @@
+title_name = "Carrier Command: Gaea Mission"
+title_ids = ["4D4B07D6", "545A07D5"]
+
+[builds]
+europe = { hash = "D934234ED6CF93F5" }
+usa = { hash = "D822B29869E591F0" }
+
+#media_id = "758D9246" # Disc (Europe): https://redump.info/disc/50528
+
+[symbols]
+s1 = { europe = 0x8221201C, usa = 0x82211F54 }
+
+[[patch]]
+    name = "Disable God Rays"
+    desc = "Reduces extreme bloom when looking at the sun. Also removes sun flare effect."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000

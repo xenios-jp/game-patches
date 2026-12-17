@@ -1,0 +1,106 @@
+title_name = "Crackdown"
+title_ids = ["4D5307DC"]
+
+[builds]
+tu0 = { hash = "D086E9E42A44EB2C" }
+tu2 = { hash = "2A9BE95315738F6D" }
+
+#media_id = "596F9615" # Disc (World): https://redump.info/disc/11830
+
+[symbols]
+s1 = { tu0 = 0x82BAA3AD, tu2 = 0x82C3ABB4 }
+s2 = { tu0 = 0x82DE4F14, tu2 = 0x82E7BC18 }
+s3 = { tu0 = 0x82DE4D1A, tu2 = 0x82E7BA2C }
+s4 = { tu0 = 0x82DE25A9, tu2 = 0x82E79A00 }
+s5 = { tu0 = 0x82DE4D1A, tu2 = 0x82E7BA2C }
+s6 = { tu0 = 0x82DE4F14, tu2 = 0x82E7BC18 }
+s7 = { tu0 = 0x82DE25A9, tu2 = 0x82E79A00 }
+s8 = { tu0 = 0x82BAA3AA, tu2 = 0x82C3ABB1 }
+s9 = { tu0 = 0x82DE25B3, tu2 = 0x82C3ABCC }
+
+[[patch]]
+    name = "Global Lights Rendering"
+    desc = "Disable rendering of lights to fix lights through walls. During reticle target calibration red lights will not render."
+    author = "Adrian"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x0
+
+[[patch]]
+    name = "On-screen FPS counter"
+    author = "Adrian"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s2"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x0
+
+    [[patch.be8]]
+        address = "s4"
+        value = 0x1
+
+[[patch]]
+    name = "Show CPU/GPU performance graphs"
+    desc = "This will show FPS and Performance Graphs."
+    author = "Adrian"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s6"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s7"
+        value = 0x1
+
+[[patch]]
+    name = "Light Bloom"
+    desc = "Toggle fullbright, may improve performance."
+    author = "Adrian"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s8"
+        value = 0x1
+
+[[patch]]
+    name = "Shadows"
+    desc = "May improve performance."
+    author = "Adrian"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s9"
+        value = 0x0
+
+[[patch]]
+    name = "Helicam / Fly around the map"
+    desc = "Teleport your character. Cheat Engine address: 1836C615B."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be8]]
+        address = 0x836C615B
+        value = 0x1
+
+[[patch]]
+    name = "Helicam / Fly around the map"
+    desc = "Teleport your character. Cheat Engine address: 182E79A06."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu2"]
+
+    [[patch.be8]]
+        address = 0x82E79A06
+        value = 0x1

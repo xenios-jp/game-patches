@@ -1,0 +1,28 @@
+title_name = "Viva Piñata: Trouble in Paradise (TU1)"
+title_ids = ["4D53085F"]
+
+[builds]
+tu1 = { hash = "69A34EC1CCA0649D" }
+stock = { hash = "7D4BD4B28C945178" }
+
+#media_id = "76A44A5D" # Disc (US, Australia): https://redump.info/disc/67404
+
+[[patch]]
+    name = "60 FPS"
+    author = "Margen67, ICUP321"
+    is_enabled = false
+    builds = ["tu1"]
+
+    [[patch.be8]]
+        address = 0x8229B7EF
+        value = 0x1
+
+[[patch]]
+    name = "60 FPS"
+    author = "Margen67"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = 0x8229B71F
+        value = 0x1

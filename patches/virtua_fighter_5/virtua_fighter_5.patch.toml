@@ -1,0 +1,310 @@
+title_name = "Virtua Fighter 5"
+title_ids = ["534507EE"]
+
+# One function builds the game's views each frame: the 3D camera and two in screen pixels for menus, HUD and text, and
+# reads each back with the same call. The patch scales what is read back for the shape of the screen.
+
+[builds]
+stock = { hash = "F38DF701B1E681D2" } # default.xex
+
+[scene]
+    camera = 36
+    camera_columns = true
+    near = 0.2
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+[symbols]
+code_8214f448 = { pattern = "39 60 00 10  ?? ?? ?? ??  81 61 00 68  39 4B ?? ??  39 60 00 00  7D 4A 00 34  99 7F ?? ??  99 7F ?? ??  55 4B DF FE" }  # 8214F448
+code_82196878 = { pattern = "61 7C 84 E4  7F 83 E3 78  ?? ?? ?? ??  E9 7F ?? ??  F9 7F ?? ??  E9 7F ?? ??  F9 7F ?? ??  E9 7F ?? ??  F9 7F", at = 8 }  # 82196878
+code_82196d30 = { pattern = "83 A1 00 90  2F 1D 00 11  40 9A ?? ??  C0 1F ?? ??  EC 00 05 F2", at = -4 }  # 82196D30
+code_82196f6c = { pattern = "C0 1F ?? ??  C1 A1 00 70  3D 60 ?? ??  ED A0 03 72  C8 0B ?? ??  FC 0D 00 32", at = -4 }  # 82196F6C
+code_822bb06c = { pattern = "81 79 ?? ??  55 6B 07 BC  2B 0B 00 00  41 9A ?? ??  81 79 ?? ??  2B 0B 00 00  41 9A ?? ??  38 A1 00 50  38 81 00 80  7F 23 CB 78  ?? ?? ?? ??  7C 75 1B 78", at = -4 }  # 822BB06C
+code_822c2ce0 = { pattern = "7D 6B 3B 78  7C 87 23 78  55 6B 40 2E  7D 69 33 78  ?? ?? ?? ??  7D 88 02 A6", at = 20 }  # 822C2CE0
+code_822c2e18 = { pattern = "CB C1 FF D0  CB E1 FF D8  ?? ?? ?? ??  7D 88 02 A6  ?? ?? ?? ??  39 81 FF D8  ?? ?? ?? ??  94 21 FF 40  7C 7F 1B 78  ?? ?? ?? ??  54 6B 06 3E  2B 0B 00 00  40 9A ?? ??  3D 60", at = 12 }  # 822C2E18
+code_822ccb3c = { pattern = "2F 03 00 09  41 9A ?? ??  39 63 ?? ??  2B 0B 00 05  41 99 ?? ??  38 80 00 13", at = 20 }  # 822CCB3C
+code_8234d0d4 = { pattern = "91 6A ?? ??  ?? ?? ?? ??  54 E9 06 F6  2B 09 00 00  41 9A ?? ??  39 20 00 02  91 2A ?? ??  54 E9 06 B4", at = 20 }  # 8234D0D4
+code_8235769c = { pattern = "39 6B ?? ??  55 4A 00 36  7F C8 F3 78  55 4A 06 F2  7F E7 FB 78" }  # 8235769C
+code_82364a44 = { pattern = "54 AA F0 BE  1D 6B 00 18  88 88 ?? ??  7D 6B 1A 14  54 84 10 3E  7C C6 4C 36  81 2B ?? ??  7C 84 38 2E  55 27 AF FE" }  # 82364A44
+code_82364ce0 = { pattern = "79 08 00 20  78 C6 FF E6  7D 47 50 2E  51 49 C9 0C", at = 8 }  # 82364CE0
+code_8236870c = { pattern = "80 61 00 50  7D 63 F2 14  2B 0B 08 00  40 99 ?? ??  7F C4 F3 78  ?? ?? ?? ??  ?? ?? ?? ??  81 7F ?? ??  2F 1D 00 00  65 6B 80 00", at = 8 }  # 8236870C
+cave_82635b00 = { pattern = "10 21 60 C3  10 01 01 EB  7C 00 55 0E  7D A0 5D 0E", at = 36 }  # 82635B00
+code_822b9c90 = { pattern = "C0 01 00 64  EC 00 03 72  D0 1F ?? ??  83 FF ?? ??  2B 1F 00 00  40 9A ?? ??  38 21 00 A0  CB E1 FF D0  ?? ?? ?? ??  7D 88 02 A6", at = 36 }  # 822B9C90
+code_822c2ce4 = { pattern = "55 6B 40 2E  7D 69 33 78  ?? ?? ?? ??  7D 88 02 A6  ?? ?? ?? ??  DB C1 FF D0  DB E1 FF D8", at = 16 }  # 822C2CE4
+code_82350d48 = { pattern = "3D 60 ?? ??  7C 85 23 78  39 6B ?? ??  7C 64 1B 78  3D 6B 00 06  38 6B ?? ??  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  91 81 FF F8  94 21 FF A0  7C 89 23 78" }  # 82350D48
+
+# NOT VERIFIED YET
+[[patch]]
+    name = "Fill Screen"
+    desc = "Fills any screen shape, menus and HUD keep their shape. Turns on by itself."
+    author = "xenios-jp"
+    is_enabled = false
+    aspect_auto = true
+    aspect_min = 0.45
+    edram = "extended"
+    metalfx = true
+
+    [[patch.f32]]
+        address = "cave_82635b00"
+        value = 1.0  # SX
+        expect = 0x00000000
+        aspect = "inverse"
+        aspect_lo = 1.7777778
+
+    [[patch.f32]]
+        address = "cave_82635b00+0x4"
+        value = 1.0  # SY
+        expect = 0x00000000
+        aspect = "scale"
+        aspect_hi = 1.7777778
+
+    [[patch.f32]]
+        address = "cave_82635b00+0x8"
+        value = 1.0  # KX
+        expect = 0x00000000
+        aspect = "scale"
+        aspect_lo = 1.7777778
+
+    [[patch.f32]]
+        address = "cave_82635b00+0xc"
+        value = 1.0  # KY
+        expect = 0x00000000
+        aspect = "inverse"
+        aspect_hi = 1.7777778
+
+    [[patch.f32]]
+        address = "cave_82635b00+0x10"
+        value = 1270.0  # C1270
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_82635b00+0x14"
+        value = 710.0  # C710
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_82635b00+0x18"
+        value = 640.0  # C640
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_82635b00+0x1c"
+        value = 360.0  # C360
+        expect = 0x00000000
+
+    [[patch.asm]]
+        at = "cave_82635b00+0x20"
+        expect = "zeros"
+        code = '''
+                mflr    r12                              # reads a view back and scales its x and y
+                stw     r12, -8(r1)
+                stwu    r1, -0x70(r1)
+                stw     r4, 0x50(r1)
+                bl      code_82350d48
+                lwz     r4, 0x50(r1)
+                lis     r11, ha(cave_82635b00)
+                lfs     f13, lo(cave_82635b00)(r11)
+                lfs     f12, lo(cave_82635b00+0x4)(r11)
+                li      r10, 4
+                mtctr   r10
+        l1:     lfs     f0, 0(r4)
+                fmuls   f0, f0, f13
+                stfs    f0, 0(r4)
+                lfs     f0, 0x10(r4)
+                fmuls   f0, f0, f12
+                stfs    f0, 0x10(r4)
+                addi    r4, r4, 4
+                bdnz    l1
+                addi    r1, r1, 0x70
+                lwz     r12, -8(r1)
+                mtlr    r12
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "code_82196878"
+        expect = "bl code_82196878+0x1ba4d0"
+        code = '''
+                bl      cave_82635b00+0x20        # screen pixels, was bl 82350D48
+        '''
+
+    [[patch.asm]]
+        at = "code_82196d30"
+        expect = "bl code_82196d30+0x1ba018"
+        code = '''
+                bl      cave_82635b00+0x20        # screen pixels, depth kept, was bl 82350D48
+        '''
+
+    [[patch.asm]]
+        at = "code_82196f6c"
+        expect = "bl code_82196f6c+0x1b9ddc"
+        code = '''
+                bl      cave_82635b00+0x20        # 3D camera, was bl 82350D48
+        '''
+
+    [[patch.asm]]
+        at = "cave_82635b00+0x7c"
+        expect = "zeros"
+        code = '''
+                mflr    r12                               # a sprite that covers the canvas (backgrounds, fades) is enlarged evenly until it covers the screen
+                stw     r12, -8(r1)
+                stwu    r1, -0x70(r1)
+                stw     r4, 0x50(r1)
+                bl      code_822b9c90
+                lwz     r4, 0x50(r1)
+                lis     r11, ha(cave_82635b00+0x10)
+                lfs     f0, 0(r4)
+                lfs     f13, 0x18(r4)
+                fsubs   f0, f0, f13
+                fabs    f0, f0
+                lfs     f13, lo(cave_82635b00+0x10)(r11)
+                fcmpu   cr0, f0, f13
+                blt     l2
+                lfs     f0, 4(r4)
+                lfs     f13, 0x1c(r4)
+                fsubs   f0, f0, f13
+                fabs    f0, f0
+                lfs     f13, 0x5b14(r11)
+                fcmpu   cr0, f0, f13
+                blt     l2
+                lfs     f13, 0x5b08(r11)
+                lfs     f0, 0x5b0c(r11)
+                fmuls   f13, f13, f0
+                lfs     f12, 0x5b18(r11)
+                lfs     f11, 0x5b1c(r11)
+                li      r10, 4
+                mtctr   r10
+        l1:     lfs     f0, 0(r4)
+                fsubs   f0, f0, f12
+                fmadds  f0, f0, f13, f12
+                stfs    f0, 0(r4)
+                lfs     f0, 4(r4)
+                fsubs   f0, f0, f11
+                fmadds  f0, f0, f13, f11
+                stfs    f0, 4(r4)
+                addi    r4, r4, 0xc
+                bdnz    l1
+        l2:     addi    r1, r1, 0x70
+                lwz     r12, -8(r1)
+                mtlr    r12
+                blr
+                lis     r11, ha(cave_82635b00)            # cutscene bars: only on a 16:9 screen
+                lfs     f0, lo(cave_82635b00)(r11)
+                lfs     f13, lo(cave_82635b00+0x4)(r11)
+                fcmpu   cr0, f0, f13
+                bnelr
+                mflr    r12
+                b       code_822c2ce4
+        '''
+
+    [[patch.asm]]
+        at = "code_822c2ce0"
+        expect = "mflr r12"
+        code = '''
+                b       cave_82635b00+0x124       # cutscene bars, was mflr r12
+        '''
+
+    [[patch.asm]]
+        at = "code_822c2e18"
+        expect = "mflr r12"
+        code = '''
+                blr                               # black masks around the 16:9 canvas, off screen at 16:9
+        '''
+
+    [[patch.asm]]
+        at = "code_822bb06c"
+        expect = "bl code_822bb06c-0x13dc"
+        code = '''
+                bl      cave_82635b00+0x7c        # was bl 822B9C90
+        '''
+
+    [[patch.be32]]
+        address = "code_8214f448"
+        value = 0x39600011  # screen mode (was 16)
+        expect = 0x39600010
+        edram = "extended"
+        value_medium = 0x39600010
+        value_original = 0x39600010
+
+    [[patch.be32]]
+        address = "code_822ccb3c"
+        value = 0x38800014  # mode of the 3D picture (was 19)
+        expect = 0x38800013
+        edram = "extended"
+        value_medium = 0x38800014
+        value_original = 0x38800013
+
+    [[patch.be32]]
+        address = "code_8235769c"
+        value = 0x39600780  # device width
+        expect = 0x396B0400
+        edram = "extended"
+        value_medium = 0x39600500
+        value_original = 0x396b0400
+
+    [[patch.be32]]
+        address = "code_8235769c+0x18"
+        value = 0x39600438  # device height
+        expect = 0x396A0300
+        edram = "extended"
+        value_medium = 0x396002d0
+        value_original = 0x396a0300
+
+    [[patch.be32]]
+        address = "code_8236870c"
+        value = 0x2b0b1000  # EDRAM limit 4096 tiles (was 2048)
+        expect = 0x2B0B0800
+        edram = "extended"
+        value_medium = 0x2b0b1000
+        value_original = 0x2b0b0800
+
+[[patch]]
+    name = "16x anisotropic filtering"
+    replaces = ["16x Anisotropic Filtering"]
+    desc = "Surfaces seen at a slant stay sharp. Set in the game's own Direct3D code."
+    author = "xenios-jp"
+    is_enabled = true
+
+    [[patch.asm]]
+        at = "cave_82635b00+0x160"
+        expect = "zeros"
+        code = '''
+                addi    r10, r5, 3
+                srwi    r10, r10, 2
+                b       code_82364a44+0x4
+        '''
+
+    [[patch.asm]]
+        at = "code_82364a44"
+        expect = "srwi r10, r5, 2"
+        code = '''
+                b       cave_82635b00+0x160
+        '''
+
+    [[patch.asm]]
+        at = "code_82364a44+0x1c"
+        expect = "lwzx r4, r4, r7"
+        code = '''
+                li      r4, 5
+        '''
+
+    [[patch.asm]]
+        at = "code_82364ce0"
+        expect = "lwzx r10, r7, r10"
+        code = '''
+                li      r10, 5
+        '''
+
+[[patch]]
+    name = "No MSAA"
+    replaces = ["MSAA off"]
+    desc = "No 4x edge smoothing in the 3D view. Faster on older devices, harder edges."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_8234d0d4"
+        expect = "li r9, 2"
+        code = '''
+                li      r9, 0
+        '''

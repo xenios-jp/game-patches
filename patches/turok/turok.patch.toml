@@ -1,0 +1,61 @@
+title_name = "Turok"
+title_ids = ["425607D3"]
+
+[builds]
+tu2 = { hash = "1FB4E3210AB7A7A9" }
+stock = { hash = "C01C5BA21C8272D2" }
+
+#media_id = "3926BB9B" # Disc (USA, Europe): https://redump.info/disc/13439
+
+[symbols]
+s1 = { tu2 = 0x827FFF77, stock = 0x827FFD5F }
+s2 = { tu2 = 0x830282B4, stock = 0x83027C04 }
+s3 = { tu2 = 0x828A2BBF, stock = 0x828A29AF }
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Increases vsync target to 60FPS."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+[[patch]]
+    name = "Show FPS"
+    desc = "White = current frame time, Red = average frame time."
+    author = "Adrian"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x834893A4
+        value = 0x1
+
+[[patch]]
+    name = "Show Location"
+    author = "Adrian"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x834893AC
+        value = 0x1
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma, Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x0

@@ -1,0 +1,83 @@
+title_name = "Murdered: Soul Suspect"
+title_ids = ["5351081E"]
+
+[builds]
+tu1 = { hash = "ACAB43DD6B5B0E62" }
+stock = { hash = "B2682D54AB44B0F7" }
+
+#media_id = "796B07CA" # Disc (USA, Europe): https://redump.info/disc/59676
+
+[symbols]
+s1 = { tu1 = 0x82BD383F, stock = 0x82BD382F }
+s2 = { tu1 = 0x825EB880, stock = 0x825EB7B8 }
+s3 = { tu1 = 0x824088EC, stock = 0x82408984 }
+s4 = { tu1 = 0x82919438, stock = 0x82919388 }
+s5 = { tu1 = 0x824D27D8, stock = 0x824D2850 }
+s6 = { tu1 = 0x82A84834, stock = 0x82A84824 }
+s7 = { tu1 = 0x84CF366C, stock = 0x84CF3664 }
+s8 = { tu1 = 0x84CF3680, stock = 0x84CF3678 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Ghost Glow Fix"
+    desc = "Eliminates distant objects being visible through ghost glow on occlusion_query = fake or fast. Prevents ghost glow flickering on occlusion_query = strict."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    desc = "Also disables big flare in Julia encounters, changing overall look of this scene. Not required on occlusion_query = strict."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x39600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s6"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s7"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s8"
+        value = 0x1

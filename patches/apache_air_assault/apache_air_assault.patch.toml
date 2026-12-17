@@ -1,0 +1,36 @@
+title_name = "Apache: Air Assault"
+title_ids = ["4156088B"]
+
+[builds]
+tu1 = { hash = "0A0A010AD6160E10" }
+stock = { hash = "FF58690C63F21B40" }
+
+#media_id = "089FC7A8" # Disc (USA): https://redump.info/disc/51087
+
+[symbols]
+s1 = { tu1 = 0x82589CFF, stock = 0x82589BA7 }
+s2 = { tu1 = 0x82589CF0, stock = 0x82589B98 }
+s3 = { tu1 = 0x8228D8AF, stock = 0x8228D7CF }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "Doesn't matter if Xenia vsync is enabled or not."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x0
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s3"
+        value = 0x0

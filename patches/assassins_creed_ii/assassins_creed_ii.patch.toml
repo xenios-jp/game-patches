@@ -1,0 +1,500 @@
+title_name = "Assassin's Creed II (GOTY)"
+title_ids = ["5553083B"]
+
+[builds]
+goty = { hash = "8B80FF41FE0EF8F0" }
+stock = { hash = "BB814EE60DB35527" }
+
+# Scimitar engine: the camera update hands the projection builders a rectangle of the view (0,0,1,1 for the whole
+# screen). For cameras that cover the screen the patch hands them a wider or taller one.
+
+[scene]
+camera = 0
+place = 8
+near = 0.1
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+[symbols]
+data_820059e8 = { pattern = "39 08 ?? ??  54 A7 F0 BE  80 CB ?? ??  38 84 ?? ??  83 EB ?? ??  3B C0 00 01  7C DD 33 78  54 C6 B7 FE", ea = true }  # 820059E0
+code_8237bfe4 = { pattern = "D0 E1 00 54  13 80 48 C7  13 CB 29 C7  13 8B 31 C7  13 E0 59 C7  89 63", at = 20 }  # 8237BFE4
+code_8238f37c = { pattern = "3D 4B 02 10  7D 3D 50 10  7D 1D 01 94  7C E8 E8 50" }  # 8238F37C
+code_82395eb0 = { pattern = "39 3F ?? ??  FC 20 00 90  7F 48 D3 78  7F C3 F3 78  ?? ?? ?? ??  ?? ?? ?? ??  C0 7F ?? ??  FF 0C 68 00", at = 8 }  # 82395EB0
+code_823e7e3c = { pattern = "83 C1 00 50  7F BE E2 14  2B 1D 08 00  40 99 ?? ??  3D 60 ?? ??  80 6B", at = 8 }  # 823E7E3C
+code_823e7f94 = { pattern = "39 41 00 54  39 20 02 D0  3B 80 FF FF  2F 19 00 03", at = 4 }  # 823E7F94
+code_82406afc = { pattern = "7C A4 48 38  ?? ?? ?? ??  3D 60 ?? ??  3C 80 ?? ??  3B EB ?? ??  39 60 05 00  39 40 02 D0", at = 20 }  # 82406AFC
+code_8248b840 = { pattern = "81 4B ?? ??  91 5E ?? ??  81 7F ?? ??  39 6B ?? ??  91 7F ?? ??  81 2B ?? ??  91 3E ?? ??  81 7F ?? ??  39 6B ?? ??  91 7F ?? ??  81 0B ?? ??  91 1E ?? ??  81 7F ?? ??  39 6B ?? ??  91 7F ?? ??  80 EB ?? ??  90 FE ?? ??  81 7F ?? ??  39 6B ?? ??  91 7F ?? ??  80 CB ?? ??  90 DE ?? ??  81 7F ?? ??  39 6B ?? ??  91 7F ?? ??  80 AB ?? ??  90 BE ?? ??  81 7F ?? ??  39 6B ?? ??  91 7F ?? ??  80 8B ?? ??  90 9E ?? ??  81 7F ?? ??  39 6B ?? ??  91 7F ?? ??  88 6B" }  # 8248B840
+code_8248db3c = { pattern = "91 43 ?? ??  99 63 ?? ??  99 43 ?? ??  D1 43 ?? ??  99 63 ?? ??  99 63 ?? ??  99 63 ?? ??  99 63" }  # 8248DB3C
+code_82490cb0 = { pattern = "3B 20 FF FF  38 C0 00 04  38 A0 00 00  81 6A ?? ??  7F 24 CB 78  81 49 ?? ??  3C 60 ?? ??  91 7F", at = 24 }  # 82490CB0
+code_824956bc = { pattern = "61 69 00 02  7F 0A 48 00  40 9A ?? ??  3F C0 ?? ??  63 DE 01 86  39 61 00 74  39 40 02 D0", at = 24 }  # 824956BC
+code_82496e40 = { pattern = "2B 03 08 00  41 98 ?? ??  38 60 00 00  38 21 01 40  ?? ?? ?? ??  81 7C ?? ??  55 6A 00 02  2B 0A 00 00  41 9A" }  # 82496E40
+code_82496f60 = { pattern = "7D 4B 39 D6  7D 6A B3 96  7F AB EA 14  2B 1D 08 00", at = 12 }  # 82496F60
+code_824971f8 = { pattern = "63 5A 01 BF  39 61 00 54  83 C1 00 7C  39 40 02 D0", at = 12 }  # 824971F8
+code_824d0890 = { pattern = "3C C0 ?? ??  7C 7F 1B 78  39 00 00 00  38 E0 00 01  55 44 F8 7E  55 25 F8 7E  60 C6 01 86  7D 63 5B 78  ?? ?? ?? ??  90 7F", at = 124 }  # 824D0890
+code_82e91c30 = { pattern = "C1 A1 00 8C  38 E0 00 14  D1 A1 00 A0  38 C1 00 60  D0 01 00 AC  38 A0 ?? ??  38 80 ?? ??  80 7F", at = 32 }  # 82E91C30
+cave_832a2000 = { pattern = "99 4B ?? ??  7D 29 42 14  9B CB ?? ??  98 6B ?? ??  98 AB ?? ??  98 8B ?? ??  99 2B ?? ??  38 21 01 90", at = 300 }  # 832A2000
+code_82369600 = { pattern = "39 40 00 07  63 DE 00 0E  ?? ?? ?? ??  39 40 00 01  7F 3E CB 78  51 4B 07 3E  7F E3 FB 78  91 7A ?? ??  ?? ?? ?? ??  7F C3 F3 78  38 21 00 90  ?? ?? ?? ??  7D 88 02 A6", at = 48 }  # 82369600
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README. UI animation acceleration occurs above 60 FPS."
+    author = "boma"
+    is_enabled = false
+    builds = ["goty"]
+
+    [[patch.be32]]
+        address = 0x823DE290
+        value = 0x39600003
+
+[[patch]]
+    name = "Fill Screen"
+    desc = "Fits the picture, menus and films to the screen's shape, wider, narrower or upright, and follows it when the device is turned or the window resized. The HUD, menus and films keep their shape in the middle. With 40 MB of EDRAM the scene is drawn in one piece."
+    author = "xenios-jp"
+    is_enabled = true
+    aspect_auto = true
+    aspect_min = 0.45
+    edram = "extended"
+    metalfx = true
+
+    [[patch.asm]]
+        at = "cave_832a2000+0x40"
+        expect = "zeros"
+        code = '''
+                mr      r8, r26
+                lis     r11, ha(cave_832a2000+0x10)
+                lfs     f5, 8(r8)
+                lfs     f6, lo(cave_832a2000+0x10)(r11)
+                fcmpu   cr0, f5, f6
+                bnelr
+                lfs     f6, 0x2014(r11)
+                fsubs   f5, f4, f6
+                fabs    f5, f5
+                lfs     f6, 0x2018(r11)
+                fcmpu   cr0, f5, f6
+                bgtlr
+                addi    r8, r11, 0x2000
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "code_82395eb0"
+        expect = "mr r8, r26"
+        code = '''
+                bl      cave_832a2000+0x40
+        '''
+
+    [[patch.asm]]
+        at = "code_82395eb0+0x40"
+        expect = "mr r8, r26"
+        code = '''
+                bl      cave_832a2000+0x40
+        '''
+
+    [[patch.asm]]
+        at = "cave_832a2000+0x80"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_832a2000+0x10)
+                lfs     f12, lo(cave_832a2000+0x10)(r11)
+                fmr     f13, f12
+                lwz     r10, 0x70(r3)
+                cmplwi  cr6, r10, 0x500
+                blt     cr6, l1
+                lwz     r10, 0x74(r3)
+                cmplwi  cr6, r10, 0x2d0
+                blt     cr6, l1
+                lfs     f12, 0x201c(r11)
+                lfs     f13, 0x2020(r11)
+        l1:     lfs     f0, 0x80(r3)
+                fmuls   f0, f0, f12
+                stfs    f0, 0x60(r1)
+                lfs     f0, 0x84(r3)
+                fmuls   f0, f0, f13
+                stfs    f0, 0x64(r1)
+                lwz     r11, 0x88(r3)
+                stw     r11, 0x68(r1)
+                lwz     r11, 0x8c(r3)
+                stw     r11, 0x6c(r1)
+                lfs     f0, 0x90(r3)
+                fmuls   f0, f0, f12
+                stfs    f0, 0x70(r1)
+                lfs     f0, 0x94(r3)
+                fmuls   f0, f0, f13
+                stfs    f0, 0x74(r1)
+                lwz     r11, 0x98(r3)
+                stw     r11, 0x78(r1)
+                lwz     r11, 0x9c(r3)
+                stw     r11, 0x7c(r1)
+                lfs     f0, 0xa0(r3)
+                fmuls   f0, f0, f12
+                stfs    f0, 0x80(r1)
+                lfs     f0, 0xa4(r3)
+                fmuls   f0, f0, f13
+                stfs    f0, 0x84(r1)
+                lwz     r11, 0xa8(r3)
+                stw     r11, 0x88(r1)
+                lwz     r11, 0xac(r3)
+                stw     r11, 0x8c(r1)
+                lfs     f0, 0xb0(r3)
+                fmuls   f0, f0, f12
+                stfs    f0, 0x90(r1)
+                lfs     f0, 0xb4(r3)
+                fmuls   f0, f0, f13
+                stfs    f0, 0x94(r1)
+                lwz     r11, 0xb8(r3)
+                stw     r11, 0x98(r1)
+                lwz     r11, 0xbc(r3)
+                stw     r11, 0x9c(r1)
+                lbz     r11, 0xdc(r3)
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "code_8237bfe4"
+        expect = "lbz r11, 0xdc(r3)"
+        code = '''
+                bl      cave_832a2000+0x80
+        '''
+
+    [[patch.asm]]
+        at = "code_8237bfe4+0x10"
+        expect = "addi r4, r3, 0x80"
+        code = '''
+                addi    r4, r1, 0x60
+        '''
+
+    [[patch.asm]]
+        at = "code_8237bfe4+0x24"
+        expect = "addi r5, r3, 0x80"
+        code = '''
+                addi    r5, r1, 0x60
+        '''
+
+    [[patch.asm]]
+        at = "cave_832a2000+0x3c0"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_832a2000+0x3a4)
+                lfs     f12, 0x14(r6)
+                lfs     f13, lo(cave_832a2000+0x3a4)(r11)
+                fcmpu   cr0, f12, f13
+                blt     l1
+                lfs     f11, 0x2c(r6)
+                lfs     f13, 0x23a8(r11)
+                fcmpu   cr0, f11, f13
+                blt     l1
+                lfs     f13, 0x23a0(r11)
+                fmuls   f12, f12, f13
+                fmuls   f11, f11, f13
+                lfs     f10, 0x201c(r11)
+                lfs     f9, 0x2020(r11)
+                lfs     f0, 0(r6)
+                fsubs   f0, f0, f12
+                fmadds  f0, f0, f10, f12
+                stfs    f0, 0(r6)
+                lfs     f0, 4(r6)
+                fsubs   f0, f0, f11
+                fmadds  f0, f0, f9, f11
+                stfs    f0, 4(r6)
+                lfs     f0, 0x14(r6)
+                fsubs   f0, f0, f12
+                fmadds  f0, f0, f10, f12
+                stfs    f0, 0x14(r6)
+                lfs     f0, 0x18(r6)
+                fsubs   f0, f0, f11
+                fmadds  f0, f0, f9, f11
+                stfs    f0, 0x18(r6)
+                lfs     f0, 0x28(r6)
+                fsubs   f0, f0, f12
+                fmadds  f0, f0, f10, f12
+                stfs    f0, 0x28(r6)
+                lfs     f0, 0x2c(r6)
+                fsubs   f0, f0, f11
+                fmadds  f0, f0, f9, f11
+                stfs    f0, 0x2c(r6)
+                lfs     f0, 0x3c(r6)
+                fsubs   f0, f0, f12
+                fmadds  f0, f0, f10, f12
+                stfs    f0, 0x3c(r6)
+                lfs     f0, 0x40(r6)
+                fsubs   f0, f0, f11
+                fmadds  f0, f0, f9, f11
+                stfs    f0, 0x40(r6)
+        l1:     b       code_82369600
+        '''
+
+    [[patch.asm]]
+        at = "code_82e91c30"
+        expect = "bl code_82e91c30-0xb28630"
+        code = '''
+                bl      cave_832a2000+0x3c0
+        '''
+
+    [[patch.asm]]
+        at = "code_82496e40"
+        edram = "extended"
+        expect = "cmplwi cr6, r3, 0x800"
+        code = '''
+                cmplwi  cr6, r3, 0x1000
+        '''
+
+    [[patch.asm]]
+        at = "code_82496f60"
+        edram = "extended"
+        expect = "cmplwi cr6, r29, 0x800"
+        code = '''
+                cmplwi  cr6, r29, 0x1000
+        '''
+
+    [[patch.asm]]
+        at = "code_823e7e3c"
+        edram = "extended"
+        expect = "cmplwi cr6, r29, 0x800"
+        code = '''
+                cmplwi  cr6, r29, 0x1800
+        '''
+
+    [[patch.asm]]
+        at = "code_823e7f94"
+        edram = "extended"
+        expect = "li r9, 0x2d0"
+        code = '''
+                li      r9, 0x800
+        '''
+
+    [[patch.asm]]
+        at = "code_824956bc"
+        edram = "extended"
+        expect = "li r10, 0x2d0"
+        code = '''
+                li      r10, 0x800
+        '''
+
+    [[patch.asm]]
+        at = "code_824971f8"
+        edram = "extended"
+        expect = "li r10, 0x2d0"
+        code = '''
+                li      r10, 0x800
+        '''
+
+    [[patch.be32]]
+        edram = "extended"
+        value_original = 2437087328
+        address = "code_8248db3c"
+        value = 0x91630060
+        expect = 0x91430060
+
+    [[patch.be32]]
+        edram = "extended"
+        value_medium = 1012925184
+        value_original = 1012924944
+        address = "code_82490cb0"
+        value = 0x3C600410
+        expect = 0x3C600210
+
+    [[patch.be32]]
+        edram = "extended"
+        value_medium = 1028326144
+        value_original = 1028325904
+        address = "code_8238f37c"
+        value = 0x3D4B0410
+        expect = 0x3D4B0210
+
+    [[patch.be32]]
+        edram = "extended"
+        value_medium = 962594288
+        value_original = 962594048
+        address = "code_82406afc"
+        value = 0x396006E0
+        expect = 0x39600500
+
+    [[patch.be32]]
+        edram = "extended"
+        value_medium = 960496480
+        value_original = 960496336
+        address = "code_82406afc+0x4"
+        value = 0x394003F0
+        expect = 0x394002D0
+
+    [[patch.f32]]
+        aspect = "scale"
+        aspect_add = 0.5
+        aspect_lo = 1.7777778
+        address = "cave_832a2000"
+        value = -0.5
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "inverse"
+        aspect_add = 0.5
+        aspect_hi = 1.7777778
+        address = "cave_832a2000+0x4"
+        value = -0.5
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "scale"
+        aspect_lo = 1.7777778
+        address = "cave_832a2000+0x8"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "inverse"
+        aspect_hi = 1.7777778
+        address = "cave_832a2000+0xc"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_832a2000+0x10"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_832a2000+0x14"
+        value = 1.7777778
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_832a2000+0x18"
+        value = 0.02
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "inverse"
+        aspect_lo = 1.7777778
+        address = "cave_832a2000+0x1c"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        aspect = "scale"
+        aspect_hi = 1.7777778
+        address = "cave_832a2000+0x20"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_832a2000+0x3a0"
+        value = 0.5
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_832a2000+0x3a4"
+        value = 1280.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_832a2000+0x3a8"
+        value = 720.0
+        expect = 0x00000000
+
+[[patch]]
+    name = "16x anisotropic filtering"
+    desc = "Sharper floors, roads and walls seen at an angle. The console version uses a lower level."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "data_820059e8+0x8"
+        value = 0x5
+        expect = 0x00000002
+
+    [[patch.be32]]
+        address = "data_820059e8+0xc"
+        value = 0x5
+        expect = 0x00000002
+
+    [[patch.be32]]
+        address = "data_820059e8+0x10"
+        value = 0x5
+        expect = 0x00000003
+
+    [[patch.be32]]
+        address = "data_820059e8+0x14"
+        value = 0x5
+        expect = 0x00000003
+
+    [[patch.be32]]
+        address = "data_820059e8+0x18"
+        value = 0x5
+        expect = 0x00000003
+
+    [[patch.be32]]
+        address = "data_820059e8+0x1c"
+        value = 0x5
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_820059e8+0x20"
+        value = 0x5
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_820059e8+0x24"
+        value = 0x5
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_820059e8+0x28"
+        value = 0x5
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_820059e8+0x2c"
+        value = 0x5
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_820059e8+0x30"
+        value = 0x5
+        expect = 0x00000004
+
+[[patch]]
+    name = "No motion blur"
+    desc = "Turns the game's own motion blur off: the picture stays sharp while the view turns."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_824d0890"
+        expect = "lbz r10, 0(r11)"
+        code = '''
+                li      r10, 0
+        '''
+
+[[patch]]
+    name = "No depth of field"
+    desc = "Turns the game's own depth of field off: near and far things stay sharp."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_8248b840"
+        expect = "lwz r10, 0(r11)"
+        code = '''
+                lis     r10, 0xce6e
+        '''
+
+    [[patch.asm]]
+        at = "code_8248b840+0x3c"
+        expect = "lwz r7, 0(r11)"
+        code = '''
+                lis     r7, 0x4e6e
+        '''
+
+[[patch]]
+    name = "Uncapped frame rate"
+    desc = "Draws as many pictures a second as the device can. The console version stops at 30."
+    author = "xenios-jp"
+    is_enabled = false
+    refresh_cap = false
+
+    [[patch.asm]]
+        at = "code_82406afc+0x28"
+        expect = "li r7, 2"
+        code = '''
+                lis     r7, 0x8000
+        '''

@@ -1,0 +1,21 @@
+title_name = "WOTB: Commando 3"
+title_ids = ["584108AB"]
+
+[builds]
+tu2 = { hash = "16716F8770D92EBA" }
+stock = { hash = "A9868429574A164A" }
+
+#media_id = "230A82D4" # XBLA: B572E6B6CC1AF0CE3AD934261BB778E843CE516258
+
+[symbols]
+s1 = { tu2 = 0x82043896, stock = 0x82043886 }
+
+[[patch]]
+    name = "1920x1080 Resolution"
+    desc = "Original resolution is 1280x720."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s1"
+        value = 0x438

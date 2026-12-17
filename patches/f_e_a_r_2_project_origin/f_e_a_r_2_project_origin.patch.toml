@@ -1,0 +1,26 @@
+title_name = "F.E.A.R. 2: Project Origin"
+title_ids = ["575207D3"]
+
+[builds]
+tu3 = { hash = "842EE0B627CB3E91" }
+stock = { hash = "B59664B425CE8FD3" }
+
+#media_id = "47FF209F" # Disc (USA, Korea): https://redump.info/disc/16110
+
+[symbols]
+s1 = { tu3 = 0x823E6E6B, stock = 0x823E5C33 }
+s2 = { tu3 = 0x8242493C, stock = 0x82423714 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000

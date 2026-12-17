@@ -1,0 +1,171 @@
+title_name = "LEGO Batman: The Videogame"
+title_ids = ["575207D7"]
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+
+[builds]
+lego_batman = { hash = "E322D9E9F2C87551" } # default.xex
+
+[symbols]
+data_82029868 = { pattern = "39 08 ?? ??  54 A7 F0 BE  80 CB ?? ??  38 84 ?? ??  83 EB ?? ??  3B C0 00 01  7C DD 33 78  54 C6 B7 FE", ea = true }  # 82029860
+code_822e873c = { pattern = "7C 09 03 A6  4E 80 04 20  82 2E ?? ??  82 2E ?? ??  82 2E ?? ??  82 2E ?? ??  82 2E ?? ??  82 2E ?? ??  3C 80 ?? ??  ?? ?? ?? ??  38 80 00 01", at = 40 }  # 822E873C
+code_8233870c = { pattern = "ED 8D 03 32  C0 1F ?? ??  FF 00 60 00  40 98 ?? ??  FC 00 68 90  D0 1F", at = 12 }  # 8233870C
+code_8237a888 = { pattern = "7F E4 FB 78  38 60 ?? ??  ?? ?? ?? ??  90 7E ?? ??  38 BF ?? ??  38 9F ?? ??  38 60 ?? ??  ?? ?? ?? ??  90 7E ?? ??  38 BF ?? ??  38 9F ?? ??  38 60 ?? ??  ?? ?? ?? ??  90 7E ?? ??  38 BF ?? ??  38 9F", at = 56 }  # 8237A888
+data_829044f8 = { pattern = "3B 40 00 01  3F 60 ?? ??  3F C0 ?? ??  3F 80 ?? ??  3B AA ?? ??  3B EB ?? ??  80 7C", at = 24, ea = true }  # 829044F8
+code_82338718 = { pattern = "ED 8D 03 32  C0 1F ?? ??  FF 00 60 00  40 98 ?? ??  FC 00 68 90  D0 1F ?? ??  3D 60", at = 24 }  # 82338718
+
+[[patch]]
+    name = "Uncapped frame rate"
+    desc = "Play goes past 60 frames a second. Cutscenes stay at 30, their step is fixed."
+    author = "xenios-jp"
+    is_enabled = false
+    refresh_cap = false
+
+    [[patch.asm]]
+        at = "code_822e873c"
+        expect = "li r4, 1"
+        code = '''
+                lis     r4, 0x8000
+        '''
+
+    [[patch.asm]]
+        at = "code_8233870c"
+        expect = "bge cr6, code_8233870c+0xc"
+        code = '''
+                b       code_82338718
+        '''
+
+[[patch]]
+    name = "Start-up hang fix"
+    desc = "Keeps the game from freezing on a black screen at start."
+    author = "xenios-jp"
+    is_enabled = true
+
+    [[patch.be32]]
+        address = "data_829044f8"
+        value = 0x00000001
+        expect = 0x00000000
+
+[[patch]]
+    name = "16x anisotropic filtering"
+    desc = "Ground and walls seen at an angle are sharper."
+    author = "xenios-jp"
+    is_enabled = true
+
+    [[patch.be32]]
+        address = "data_82029868+0x8"
+        value = 0x00000005
+        expect = 0x00000002
+
+    [[patch.be32]]
+        address = "data_82029868+0xc"
+        value = 0x00000005
+        expect = 0x00000002
+
+    [[patch.be32]]
+        address = "data_82029868+0x10"
+        value = 0x00000005
+        expect = 0x00000003
+
+    [[patch.be32]]
+        address = "data_82029868+0x14"
+        value = 0x00000005
+        expect = 0x00000003
+
+    [[patch.be32]]
+        address = "data_82029868+0x18"
+        value = 0x00000005
+        expect = 0x00000003
+
+    [[patch.be32]]
+        address = "data_82029868+0x1c"
+        value = 0x00000005
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_82029868+0x20"
+        value = 0x00000005
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_82029868+0x24"
+        value = 0x00000005
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_82029868+0x28"
+        value = 0x00000005
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_82029868+0x2c"
+        value = 0x00000005
+        expect = 0x00000004
+
+    [[patch.be32]]
+        address = "data_82029868+0x30"
+        value = 0x00000005
+        expect = 0x00000004
+
+[[patch]]
+    name = "No depth of field"
+    desc = "The background stays sharp. Cutscenes also show more of the sets."
+    author = "xenios-jp"
+    is_enabled = false
+
+    [[patch.asm]]
+        at = "code_8237a888"
+        expect = "addi r5, r31, 0x4e90"
+        code = '''
+                addi    r5, r31, 0x4720
+        '''
+
+    [[patch.asm]]
+        at = "code_8237a888+0x4"
+        expect = "addi r4, r31, 0x4b78"
+        code = '''
+                addi    r4, r31, 0x4448
+        '''
+
+    [[patch.asm]]
+        at = "code_8237a888+0x28"
+        expect = "addi r5, r31, 0x4e90"
+        code = '''
+                addi    r5, r31, 0x4720
+        '''
+
+    [[patch.asm]]
+        at = "code_8237a888+0x2c"
+        expect = "addi r4, r31, 0x5448"
+        code = '''
+                addi    r4, r31, 0x5848
+        '''
+
+    [[patch.asm]]
+        at = "code_8237a888+0x64"
+        expect = "addi r5, r31, 0x5150"
+        code = '''
+                addi    r5, r31, 0x4938
+        '''
+
+    [[patch.asm]]
+        at = "code_8237a888+0x68"
+        expect = "addi r4, r31, 0x4b78"
+        code = '''
+                addi    r4, r31, 0x4448
+        '''
+
+    [[patch.asm]]
+        at = "code_8237a888+0x8c"
+        expect = "addi r5, r31, 0x5150"
+        code = '''
+                addi    r5, r31, 0x4938
+        '''
+
+    [[patch.asm]]
+        at = "code_8237a888+0x90"
+        expect = "addi r4, r31, 0x5448"
+        code = '''
+                addi    r4, r31, 0x5848
+        '''

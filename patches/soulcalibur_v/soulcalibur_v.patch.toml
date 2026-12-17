@@ -1,0 +1,21 @@
+title_name = "SOULCALIBUR V"
+title_ids = ["4E4D083D"]
+
+[builds]
+tu0 = { hash = "C42992AED094B83E" }
+tu1 = { hash = "22FA243E64C97C2E" }
+
+#media_id = "165FAD4F" # Disc (World): https://redump.info/disc/43237
+
+[symbols]
+s1 = { tu0 = 0x8216E5FC, tu1 = 0x8216E63C }
+
+[[patch]]
+    name = "Reduce input lag"
+    desc = "Reduce the delay of your button presses by 2 frames in all offline modes. This works by completely disabling the forced 'Practice with Frame Delay' system listed in Training."
+    author = "WAZAAAAA"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x39000000

@@ -1,0 +1,24 @@
+title_name = "Dante's Inferno"
+title_ids = ["454108CF"]
+
+[builds]
+tu2 = { hash = "C81DD5288EA71831" }
+stock = { hash = "5C20AFE8455FEE7D" }
+
+#media_id = [
+#    "27C36C6C", # Disc (Europe): https://redump.info/disc/12655
+#    "49028C6A"  # Disc (USA):    https://redump.info/disc/13282
+#]
+
+[symbols]
+s1 = { tu2 = 0x823718E3, stock = 0x821A671B }
+
+[[patch]]
+    name = "60 FPS Cutscenes"
+    desc = "Disables vsync modifier for real time cutscenes, making them run at the same interval as gameplay."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x0

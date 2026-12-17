@@ -1,0 +1,23 @@
+title_name = "Farming Simulator"
+title_ids = ["464507DC"]
+
+[builds]
+tu1 = { hash = "4AF9D6FA7F42E667" }
+stock = { hash = "9D0793B97E548C5B" }
+
+#media_id = [
+#    "2D336B87", # Disc (Europe): https://redump.info/disc/70102
+#    "374462A6"  # Disc (USA):    https://redump.info/disc/39337
+#]
+
+[symbols]
+s1 = { tu1 = 0x821082C8, stock = 0x82108314 }
+
+[[patch]]
+    name = "60 FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s1"
+        value = 0x60000000

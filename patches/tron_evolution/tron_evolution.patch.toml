@@ -1,0 +1,71 @@
+title_name = "Tron: Evolution"
+title_ids = ["425607ED"]
+
+[builds]
+tu1 = { hash = "91B424CA633016BD" }
+stock = { hash = "1E096524EB5AEF06" }
+
+#media_id = "4BB00DF7" # Disc (USA, Europe): https://redump.info/disc/18770
+
+[symbols]
+s1 = { tu1 = 0x82BE2537, stock = 0x82BE1E1F }
+s2 = { tu1 = 0x82585DD0, stock = 0x825875B0 }
+s3 = { tu1 = 0x8291401C, stock = 0x829146CC }
+s4 = { tu1 = 0x82874674, stock = 0x82874FF4 }
+s5 = { tu1 = 0x82A087E4, stock = 0x82A094B4 }
+s6 = { tu1 = 0x83658F5C, stock = 0x83658E9C }
+s7 = { tu1 = 0x83658F64, stock = 0x83658EA4 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Radial Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s4"
+        value = 0x39600000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s5"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show Frametime"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s6"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s7"
+        value = 0x1

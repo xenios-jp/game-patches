@@ -1,0 +1,52 @@
+title_name = "Game of Thrones"
+title_ids = ["415407DE", "464507DB"]
+
+[builds]
+usa = { hash = "662C828F701E4EAB" }
+europe_1 = { hash = "71BAB07512F9B7AC" }
+europe_2 = { hash = "6E363B823DEE3928" }
+
+#media_id = "16AD03C5" # Disc (USA): https://redump.info/disc/55875
+
+[symbols]
+s1 = { usa = 0x82A391C3, europe_1 = 0x82A39243, europe_2 = 0x82A3928B }
+s2 = { usa = 0x8251B6C0, europe_1 = 0x8251AD18, europe_2 = 0x8251B6C0 }
+s3 = { usa = 0x8295911C, europe_1 = 0x82959494, europe_2 = 0x82959DEC }
+s4 = { usa = 0x8314E910, europe_1 = 0x8314E950, europe_2 = 0x8314E950 }
+s5 = { usa = 0x8314E91C, europe_1 = 0x8314E95C, europe_2 = 0x8314E95C }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s4"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x1

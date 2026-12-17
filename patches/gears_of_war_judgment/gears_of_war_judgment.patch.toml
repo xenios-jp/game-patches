@@ -1,0 +1,441 @@
+title_name = "Gears of War: Judgment"
+title_ids = ["4D530A26"]
+
+[builds]
+tu4 = { hash = "013148141A27D4C7" }
+stock = { hash = "8429D0AE190C10DB" }
+
+#media_id = [
+#    "0308370F", # XBLA: ja-JP pt-BR
+#    "250B2C78", # Disc (Europe):      https://redump.info/disc/65904
+#    "3528321A", # Disc (USA, Europe): https://redump.info/disc/57311
+#    "4AF734C4", # Disc (Japan):       https://redump.info/disc/69679
+#    "40589F37", # XBLA: en-GB en-IE ru-RU
+#    "52ABEBAF", # XBLA: de-AT de-CH de-DE fr-CH fr-FR
+#    "6DCAF3C2", # XBLA: da-DK en-AU en-CA en-HK en-IN en-NZ en-SG en-US en-ZA es-AR es-CL es-CO es-MX fi-FI fr-BE fr-CA ko-KR nb-NO nl-BE nl-NL pl-PL pt-PT
+#    "72681C24", # XBLA: es-ES it-IT
+#]
+
+[symbols]
+s1 = { tu4 = 0x82BDF113, stock = 0x82BDC65B }
+s2 = { tu4 = 0x8255E220, stock = 0x8255DE08 }
+s3 = { tu4 = 0x8299B564, stock = 0x82999954 }
+s4 = { tu4 = 0x827E50EC, stock = 0x827E4774 }
+s5 = { tu4 = 0x8236AEFF, stock = 0x8236AB07 }
+s6 = { tu4 = 0x8236AF3F, stock = 0x8236AB47 }
+s7 = { tu4 = 0x8243FFB0, stock = 0x824408A8 }
+s8 = { tu4 = 0x82428E94, stock = 0x824297FC }
+s9 = { tu4 = 0x8242AC30, stock = 0x8242B598 }
+s10 = { tu4 = 0x82441EB0, stock = 0x824427A8 }
+s11 = { tu4 = 0x827CCC84, stock = 0x827CBD8C }
+s12 = { tu4 = 0x824D7C58, stock = 0x824D79A8 }
+s13 = { tu4 = 0x825B747C, stock = 0x825B70DC }
+s14 = { tu4 = 0x825B7478, stock = 0x825B70D8 }
+s15 = { tu4 = 0x8243CF5C, stock = 0x8243D854 }
+s16 = { tu4 = 0x82DBE807, stock = 0x82DBBBAF }
+s17 = { tu4 = 0x83544E20, stock = 0x835349D8 }
+s18 = { tu4 = 0x83544E34, stock = 0x835349EC }
+s19 = { tu4 = 0x82992692, stock = 0x82990AEA }
+s20 = { tu4 = 0x826404F8, stock = 0x826400EC }
+s21 = { tu4 = 0x82902D18, stock = 0x82901AE8 }
+s22 = { tu4 = 0x82902D74, stock = 0x82901B44 }
+s23 = { tu4 = 0x82362DB0, stock = 0x82362F58 }
+s24 = { tu4 = 0x82362DB4, stock = 0x82362F5C }
+s25 = { tu4 = 0x82362DB8, stock = 0x82362F60 }
+s26 = { tu4 = 0x82362DBC, stock = 0x82362F64 }
+s27 = { tu4 = 0x82362DC0, stock = 0x82362F68 }
+s28 = { tu4 = 0x82362DC4, stock = 0x82362F6C }
+s29 = { tu4 = 0x82362DC8, stock = 0x82362F70 }
+s30 = { tu4 = 0x82362DCC, stock = 0x82362F74 }
+s31 = { tu4 = 0x82082C30, stock = 0x82082C50 }
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "illusion, boma"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s1"
+        value = 0x1
+
+    [[patch.be32]]
+        address = "s2"
+        value = 0x60000000
+
+[[patch]]
+    name = "Occlusion Query Fix"
+    desc = "Force occlusion testing against full-resolution depth, reducing geometry popping that sometimes occurs when using strict occlusion queries."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x827DE330
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = 0x827E2540
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["tu4"]
+
+    [[patch.be32]]
+        address = 0x8288EB50
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "illusion"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x8288E120
+        value = 0x39400000
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s3"
+        value = 0x38A00010
+
+[[patch]]
+    name = "Disable All Post-Processing"
+    desc = "Dramatically changes the overall look of the game. Try using Disable Motion Blur, Disable FXAA and Resolution Scaling Fix instead if this patch makes the game look too flat."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s4"
+        value = 0x4800
+
+[[patch]]
+    name = "Resolution Scaling Fix"
+    desc = "Use alongside Disable FXAA. Patches post-processing effects to be upscaling-friendly."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s5"
+        value = 0x0
+
+    [[patch.be8]]
+        address = "s6"
+        value = 0x0
+
+[[patch]]
+    name = "Disable FXAA"
+    desc = "A clearer image at the expense of slightly more aliasing."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s7"
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable Ambient Occlusion"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s8"
+        value = 0x39400000
+
+    [[patch.be32]]
+        address = "s9"
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s10"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s11"
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable Depth of Field"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s12"
+        value = 0x39600000
+
+    [[patch.be32]]
+        address = "s13"
+        value = 0x39600000
+
+[[patch]]
+    name = "Disable Bloom"
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s14"
+        value = 0x39400000
+
+[[patch]]
+    name = "Disable Film Grain"
+    desc = "Disables the film grain post-process effect. Does not impact performance."
+    author = "boma"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = "s15"
+        value = 0xC01F0000
+
+[[patch]]
+    name = "Disable Coalesced hash check"
+    desc = "Allows for Coalesced modifications."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s16"
+        value = 0x0
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = "s17"
+        value = 0x1
+
+    [[patch.be8]]
+        address = "s18"
+        value = 0x1
+
+[[patch]]
+    name = "21:9 Aspect Ratio Ultrawide Patch"
+    desc = "Must set present_letterbox = FALSE in the xenia canary config. Must download Ultrawide Support Patch zip (found on xenia-game-settings Github Gears Judgment wiki page) to prevent UI artifacts when alerts pop up. Expands gameplay and cutscene rendering to true 21:9 ultrawide, updates the FOV axis constraint for proper framing, and adds pillarboxing for pre-rendered videos. Because the game now renders at 1280x550, certain elements may appear more aliased."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu4"]
+
+    [[patch.be16]]
+        address = 0x82992666
+        value = 0x226
+
+    [[patch.be16]]
+        address = 0x82640514
+        value = 0x4800
+
+    [[patch.be32]]
+        address = 0x82369E30
+        value = 0x4800000C
+
+    [[patch.be32]]
+        address = 0x827F1DD4
+        value = 0x3BC002D0
+
+    [[patch.be32]]
+        address = 0x82CBA684
+        value = 0x38800001
+
+    [[patch.be32]]
+        address = 0x82640588
+        value = 0x4BFDC300
+
+    [[patch.be32]]
+        address = 0x8261C888
+        value = 0x3D808261
+
+    [[patch.be32]]
+        address = 0x8261C88C
+        value = 0x618CC898
+
+    [[patch.be32]]
+        address = 0x8261C890
+        value = 0xC00C0000
+
+    [[patch.be32]]
+        address = 0x8261C894
+        value = 0x48023CF8
+
+    [[patch.f32]]
+        address = 0x8261C898
+        value = 0.010975
+
+    [[patch.f32]]
+        address = 0x82082C30
+        value = 2.3273
+
+    [[patch.f32]]
+        address = 0x82083350
+        value = 2.3273
+
+[[patch]]
+    name = "Steam Deck / 16:10 Aspect Ratio Support"
+    desc = "Must set present_letterbox = FALSE in the xenia canary config. Designed for Steam Deck and modern gaming laptop displays. Expands gameplay and cutscene rendering to true 16:10, updates the FOV axis constraint for proper framing, and adds pillarboxing for pre-rendered videos."
+    author = "TudorHorse, boma"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = "s19"
+        value = 0x480
+
+    [[patch.be16]]
+        address = "s20"
+        value = 0x4800
+
+    [[patch.be32]]
+        address = "s21"
+        value = 0x60000000
+
+    [[patch.be32]]
+        address = "s22"
+        value = { tu4 = 0x4BA6003C, stock = 0x4BA61414 }
+
+    [[patch.be32]]
+        address = "s23"
+        value = 0xECC94024
+
+    [[patch.be32]]
+        address = "s24"
+        value = 0xEC2701B2
+
+    [[patch.be32]]
+        address = "s25"
+        value = 0x3D603F66
+
+    [[patch.be32]]
+        address = "s26"
+        value = 0x616B6666
+
+    [[patch.be32]]
+        address = "s27"
+        value = 0x91610058
+
+    [[patch.be32]]
+        address = "s28"
+        value = 0xC0010058
+
+    [[patch.be32]]
+        address = "s29"
+        value = 0xEC210032
+
+    [[patch.be32]]
+        address = "s30"
+        value = { tu4 = 0x4859FFAC, stock = 0x4859EBD4 }
+
+    [[patch.f32]]
+        address = "s31"
+        value = 1.6
+
+[[patch]]
+    name = "1920x1080 Resolution"
+    desc = "Requires extended edram_tile_count. Don't combine with any aspect ratio patches."
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = 0x82990ABC
+        value = 0x39600438
+
+    [[patch.be32]]
+        address = 0x82990AFC
+        value = 0x38C00438
+
+    [[patch.be32]]
+        address = 0x82BD8784
+        value = 0x2B1D1000
+
+    [[patch.be32]]
+        address = 0x82D2DFBC
+        value = 0x3BE00001
+
+    [[patch.be32]]
+        address = 0x82B7651C
+        value = 0x2F0B0780
+
+    [[patch.be32]]
+        address = 0x82B76530
+        value = 0x2F0B0780
+
+    [[patch.be32]]
+        address = 0x8243D804
+        value = 0x39400006
+
+    [[patch.be64]]
+        address = 0x8349D0EC
+        value = 0x78000000438
+
+    [[patch.be64]]
+        address = 0x82990ACC
+        value = 0x38A007804800001C
+
+[[patch]]
+    name = "21:9 Ultrawide Aspect Ratio Patch"
+    desc = "Must set present_letterbox = FALSE in the xenia canary config. Must download Ultrawide Support Patch zip (found on xenia-game-settings Github Gears Judgment wiki page) and Disable Coalesced Hash Check patch to prevent UI artifacts when alerts pop up. Expands gameplay and cutscene rendering to true 21:9 ultrawide, updates the FOV axis constraint for proper framing, and adds pillarboxing for pre-rendered videos. Because the game now renders at 1280x550, certain elements may appear more aliased."
+    author = "boma"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be16]]
+        address = 0x82990ABE
+        value = 0x226
+
+    [[patch.be16]]
+        address = 0x826400EC
+        value = 0x4800
+
+    [[patch.be32]]
+        address = 0x82369A80
+        value = 0x4800000C
+
+    [[patch.be32]]
+        address = 0x827F0ECC
+        value = 0x3BC002D0
+
+    [[patch.be32]]
+        address = 0x82CB7DBC
+        value = 0x38800001
+
+    [[patch.be32]]
+        address = 0x82640160
+        value = 0x4BFDC2F8
+
+    [[patch.be32]]
+        address = 0x8261C458
+        value = 0x3D808261
+
+    [[patch.be32]]
+        address = 0x8261C45C
+        value = 0x618CC468
+
+    [[patch.be32]]
+        address = 0x8261C460
+        value = 0xC00C0000
+
+    [[patch.be32]]
+        address = 0x8261C464
+        value = 0x48023D00
+
+    [[patch.f32]]
+        address = 0x8261C468
+        value = 0.010975
+
+    [[patch.f32]]
+        address = 0x82083370
+        value = 2.3273
+
+    [[patch.f32]]
+        address = 0x82082C50
+        value = 2.3273
