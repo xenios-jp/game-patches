@@ -215,8 +215,6 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
     author = "xenios-jp"
     is_enabled = false
     aspect_auto = true
-    aspect_max = 2.4
-    aspect_min = 0.45
     edram = "extended"
     metalfx = true
     size_request = "cave_8294f000+0x318"
