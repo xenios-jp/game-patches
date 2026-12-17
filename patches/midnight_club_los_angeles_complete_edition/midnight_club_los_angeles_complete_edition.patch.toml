@@ -18,6 +18,7 @@ stock = { hash = "B9BE89200A856E37" }
 s1 = { complete_edition = 0x8230C87C }
 code_826cd258 = { pattern = "80 69 00 14  4B ?? ?? ??  90 7F 0D 48", at = 4 }  # 826CD258
 code_823a6758 = { pattern = "39 4B 09 98  81 6A 00 04  2B 0B 00 00", at = 4 }  # 823A6758
+code_823d1858 = { pattern = "81 4B 01 A4  81 2B 01 A0  80 CB 01 80  48", at = 8 }  # 823D1858
 code_823ccffc = { pattern = "7C 99 23 78  81 7F 00 C4  2B 0B 00 00  41 9A ?? ??  89 7F 00 DA", at = 12 }  # 823CCFFC
 code_82131294 = { pattern = "81 7F ?? ??  90 7C ?? ??  55 6A 07 7A  3D 20 ?? ??  3E C0 ?? ??  61 3E B1 00", at = 20 }  # 82131294
 code_8217a178 = { pattern = "81 63 ?? ??  3B C0 00 00  81 43 ?? ??  55 6B A3 3E  55 5F A3 3E  2B 0B 00 00  41 9A ?? ??  55 7D 60 26  7F A3 EB 78", at = 36 }  # 8217A178
@@ -356,7 +357,7 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
         at = "code_8217e450"
         expect = "mflr r12"
         code = '''
-                b       cave_827c3600+0x2ca8
+                b       cave_827c3600+0xca8
         '''
 
     [[patch.asm]]
@@ -742,8 +743,39 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
         value = 0x460
         expect = 0x00000000
 
+    # MSAA with the picture size: none at High and Medium (the bigger picture already smooths edges; the Mac GPU time per
+    # frame went from 8.8 to 7.1 ms at High), the game's own at Original.
+    [[patch.be32]]
+        edram = "extended"
+        value_medium = 0
+        value_original = 1
+        address = "cave_8294f000+0x334"
+        value = 0
+        expect = 0x00000000
+
+    # Targets made again later get the game's own sample count, so Original still has it after High or Medium.
     [[patch.asm]]
-        at = "cave_827c3600+0x2a00"
+        at = "cave_827c3600+0x900"
+        expect = "zeros"
+        code = '''
+                lis     r6, ha(cave_8294f000+0x338)
+                lwz     r6, lo(cave_8294f000+0x338)(r6)
+                cmplwi  cr6, r6, 0
+                bnelr   cr6
+                lwz     r6, 0x180(r11)
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "code_823d1858"
+        expect = "lwz r6, 0x180(r11)"
+        code = '''
+                bl      cave_827c3600+0x900  # the sample count of new render targets (was lwz r6, 0x180(r11))
+        '''
+    # The picture size and MSAA change while the game runs (compiled C: every picture-sized target is made at the High size and
+    # follows the size and sample count asked for in place, after each shown frame).
+    [[patch.asm]]
+        at = "cave_827c3600+0xa00"
         expect = "zeros"
         code = '''
                 stwu    r1, -0x200(r1)
@@ -888,7 +920,7 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 std     r29, 0x198(r1)
                 std     r30, 0x1a0(r1)
                 std     r31, 0x1a8(r1)
-                bl      l31
+                bl      l33
                 ld      r2, 0x110(r1)
                 ld      r3, 0x118(r1)
                 ld      r14, 0x120(r1)
@@ -923,7 +955,7 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 lwz     r0, 0x2b0(r3)
                 cmplw   r12, r0
                 bne     l2
-                lwz     r12, 0x4280(r11)
+                lwz     r12, lo(data_827d427c+0x4)(r11)
                 lwz     r0, 0x2b4(r3)
                 cmplw   r12, r0
                 bne     l2
@@ -954,7 +986,7 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 std     r29, 0x198(r1)
                 std     r30, 0x1a0(r1)
                 std     r31, 0x1a8(r1)
-                bl      l21
+                bl      l23
                 ld      r2, 0x110(r1)
                 ld      r3, 0x118(r1)
                 ld      r14, 0x120(r1)
@@ -983,19 +1015,19 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 addi    r1, r1, 0x200
                 b       cave_827c3600+0x90
                 lis     r11, ha(cave_8294ece8+0x328)
-                lwz     r11, lo(cave_8294ece8_2+0x328)(r11)
+                lwz     r11, lo(cave_8294ece8+0x328)(r11)
                 mulli   r11, r11, 0x4d2b
                 xor     r4, r4, r11
                 mflr    r12
                 b       code_823e3d68+0x4
-                lis     r11, ha(cave_8294ece8_3+0x328)
-                lwz     r11, lo(cave_8294ece8_4+0x328)(r11)
+                lis     r11, ha(cave_8294ece8+0x328)
+                lwz     r11, lo(cave_8294ece8+0x328)(r11)
                 mulli   r11, r11, 0x4d2b
                 xor     r4, r4, r11
                 lis     r11, 0x8289
                 b       code_823e3470+0x4
-        l3:     lis     r6, ha(cave_8294ece8_5+0x328)
-                lwz     r6, lo(cave_8294ece8_6+0x328)(r6)
+        l3:     lis     r6, ha(cave_8294ece8+0x328)
+                lwz     r6, lo(cave_8294ece8+0x328)(r6)
                 cmplwi  r6, 0
                 beq     l7
                 andis.  r6, r3, 0xc000
@@ -1004,9 +1036,9 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 xoris   r3, r3, 0x5072
                 cmplwi  r3, 0x6564
                 beq     l7
-        l4:     lis     r3, ha(cave_8294ece8_7-0x7cd8)
+        l4:     lis     r3, ha(cave_8294ece8+0x328-0x8000)
                 li      r8, 6
-                ori     r3, r3, lo(cave_8294ece8_8+0x328)
+                ori     r3, r3, lo(cave_8294ece8+0x328)
                 lwz     r6, 0(r3)
                 lwz     r7, 4(r3)
                 li      r3, 0
@@ -1033,21 +1065,21 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 stwu    r1, -0x10(r1)
                 andis.  r7, r4, 0xc000
                 stw     r0, 0x14(r1)
-                lis     r7, ha(cave_8294ece8_9-0x7cd8)
-                ori     r7, r7, lo(cave_8294ece8_10+0x328)
+                lis     r7, ha(cave_8294ece8+0x328-0x8000)
+                ori     r7, r7, lo(cave_8294ece8+0x328)
                 stw     r30, 8(r1)
                 lwz     r8, 8(r7)
-                beq     l18
+                beq     l19
                 cmplwi  r8, 0
                 lis     r9, 0x3fff
                 ori     r10, r9, 0xffff
                 beq     l12
-                addi    r11, r7, 0xe8
+                addi    r11, r7, 0xe4
                 li      r12, 0
                 li      r30, 0
                 mr      r9, r8
                 mtctr   r8
-        l9:     lwzu    r0, 8(r11)
+        l9:     lwzu    r0, 0xc(r11)
                 cmplw   r0, r4
                 beq     l10
                 lwz     r0, 0(r11)
@@ -1064,145 +1096,162 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 lwz     r3, 0(r3)
                 xoris   r3, r3, 0x5072
                 cmplwi  r3, 0x6564
-                beq     l18
+                beq     l19
         l14:    li      r3, 6
-                li      r10, 0x640
+                li      r11, 0x640
                 mtctr   r3
                 li      r3, 0
-                li      r11, 0x460
-        l15:    srw     r12, r10, r3
-                srw     r0, r11, r3
-                xor     r12, r5, r12
-                xor     r0, r6, r0
-                or.     r12, r12, r0
+                li      r12, 0x460
+        l15:    srw     r0, r11, r3
+                srw     r30, r12, r3
+                xor     r0, r5, r0
+                xor     r30, r6, r30
+                or.     r0, r0, r30
                 beq     l16
                 addi    r3, r3, 1
                 bdnz    l15
-                b       l18
+                b       l19
         l16:    cmpwi   r3, 6
-                beq     l18
+                beq     l19
                 cmpwi   r9, 0xf0
-                beq     l18
-                cmplw   r9, r8
-                slwi    r5, r9, 3
-                add     r5, r7, r5
-                stw     r4, 0xf0(r5)
-                stw     r3, 0xf4(r5)
-                bne     l17
+                beq     l19
+                mulli   r5, r9, 0xc
+                add     r6, r7, r5
+                stwu    r4, 0xf0(r6)
+                li      r5, 0
+                stw     r3, 4(r6)
+                lwz     r11, 0x44(r4)
+                cmplw   r11, r10
+                ble     l17
+                lwz     r5, 0x18(r11)
+                rlwinm  r5, r5, 0x10, 0x1e, 0x1f
+        l17:    cmplw   r9, r8
+                stw     r5, 8(r6)
+                bne     l18
                 addi    r5, r8, 1
                 stw     r5, 8(r7)
-        l17:    lwz     r5, 0(r7)
+        l18:    lwz     r5, 0(r7)
                 cmplwi  r5, 0
-                beq     l18
+                beq     l19
                 lwz     r5, 0(r7)
-                lwz     r7, 4(r7)
-                srw     r6, r5, r3
-                srw     r5, r7, r3
+                lwz     r8, 4(r7)
+                srw     r7, r5, r3
+                lwz     r6, 8(r6)
+                srw     r5, r8, r3
                 mr      r3, r4
-                mr      r4, r6
-                bl      l19
-        l18:    lwz     r30, 8(r1)
+                mr      r4, r7
+                bl      l20
+        l19:    lwz     r30, 8(r1)
                 lwz     r0, 0x14(r1)
                 addi    r1, r1, 0x10
                 mtlr    r0
                 blr
-        l19:    mflr    r0
+        l20:    mflr    r0
                 stwu    r1, -0x20(r1)
                 stw     r0, 0x24(r1)
-                stw     r29, 0x14(r1)
-                mr      r29, r3
+                stw     r27, 0xc(r1)
+                mr      r27, r3
                 andis.  r3, r3, 0xc000
                 stw     r28, 0x10(r1)
+                stw     r29, 0x14(r1)
                 stw     r30, 0x18(r1)
-                beq     l20
-                lwz     r3, 0(r29)
+                beq     l22
+                lwz     r3, 0(r27)
                 xoris   r3, r3, 0x8200
                 cmplwi  r3, 0xa8d4
-                bne     l20
-                sth     r4, 0x38(r29)
+                bne     l22
+                sth     r4, 0x38(r27)
+                mr      r29, r6
                 mr      r30, r5
                 mr      r28, r4
-                sth     r5, 0x3a(r29)
-                lwz     r3, 0x50(r29)
-                bl      l47
-                lwz     r3, 0x44(r29)
-                mr      r4, r28
+                sth     r5, 0x3a(r27)
+                lwz     r3, 0x50(r27)
+                bl      l61
+                lis     r4, ha(cave_8294ece8+0x33c)
+                lwz     r3, 0x44(r27)
+                li      r6, 0
+                lwz     r4, lo(cave_8294ece8+0x33c)(r4)
+                cmplwi  r4, 2
+                beq     l21
+                mr      r6, r29
+        l21:    mr      r4, r28
                 mr      r5, r30
-                bl      l48
-        l20:    lwz     r30, 0x18(r1)
+                bl      l62
+        l22:    lwz     r30, 0x18(r1)
                 lwz     r29, 0x14(r1)
                 lwz     r28, 0x10(r1)
+                lwz     r27, 0xc(r1)
                 lwz     r0, 0x24(r1)
                 addi    r1, r1, 0x20
                 mtlr    r0
                 blr
-        l21:    mflr    r0
+        l23:    mflr    r0
                 stwu    r1, -0x40(r1)
                 stw     r0, 0x44(r1)
                 stw     r29, 0x34(r1)
                 stw     r30, 0x38(r1)
                 mr      r30, r3
-                lis     r3, ha(cave_8294ece8_11+0x328)
-                lwz     r4, lo(cave_8294ece8_12+0x328)(r3)
-                lis     r3, ha(cave_8294ece8_13-0x7cd8)
-                ori     r3, r3, lo(cave_8294ece8_14+0x328)
+                lis     r3, ha(cave_8294ece8+0x328)
+                lwz     r4, lo(cave_8294ece8+0x328)(r3)
+                lis     r3, ha(cave_8294ece8+0x328-0x8000)
+                ori     r3, r3, lo(cave_8294ece8+0x328)
                 cmplwi  r4, 0
                 lwz     r3, 4(r3)
-                beq     l28
+                beq     l30
                 lis     r5, ha(data_827d427c)
                 lwz     r5, lo(data_827d427c)(r5)
                 cmplw   r5, r4
-                bne     l28
+                bne     l30
                 lis     r5, ha(data_827d427c-0x8000)
                 ori     r5, r5, lo(data_827d427c)
                 lwz     r5, 4(r5)
                 cmplw   r5, r3
-                bne     l28
-                lis     r5, ha(cave_827c3600+0x35e0)
+                bne     l30
+                lis     r5, ha(cave_827c3600+0x177c)
                 li      r29, 0
-                addi    r5, r5, lo(cave_827c3600+0x35e0)
+                addi    r5, r5, lo(cave_827c3600+0x177c)
                 li      r6, 3
                 addi    r5, r5, -4
-        l22:    lhzu    r7, 4(r5)
+        l24:    lhzu    r7, 4(r5)
                 lwz     r8, 0x2b0(r30)
                 cmplw   r8, r7
-                bne     l24
+                bne     l26
                 lwz     r7, 0x2b4(r30)
                 lhz     r8, 2(r5)
                 cmplw   r7, r8
                 li      r7, 1
-                beq     l23
+                beq     l25
                 mr      r7, r29
-        l23:    mr      r29, r7
-        l24:    addi    r6, r6, -1
+        l25:    mr      r29, r7
+        l26:    addi    r6, r6, -1
                 cmplwi  r6, 0
-                bne     l22
+                bne     l24
                 lbz     r5, 0x2f0(r30)
                 cmplwi  r5, 0
-                bne     l27
+                bne     l29
                 lfs     f1, 0x2e0(r30)
                 li      r5, 3
-                lis     r6, ha(cave_827c3600+0x35d8)
-                lis     r8, ha(cave_827c3600+0x35d4)
+                lis     r6, ha(cave_827c3600+0x1774)
+                lis     r8, ha(cave_827c3600+0x1770)
                 lis     r7, 0x4330
                 lfs     f2, 0x2e4(r30)
                 lfs     f3, 0x2e8(r30)
                 fadds   f2, f1, f2
                 lfs     f4, 0x2ec(r30)
                 mtctr   r5
-                lis     r5, ha(cave_827c3600+0x35e0)
-                addi    r5, r5, lo(cave_827c3600+0x35e0)
-                lfs     f0, lo(cave_827c3600+0x35d8)(r6)
+                lis     r5, ha(cave_827c3600+0x177c)
+                addi    r5, r5, lo(cave_827c3600+0x177c)
+                lfs     f0, lo(cave_827c3600+0x1774)(r6)
                 fadds   f3, f3, f4
                 addi    r5, r5, -4
-                lfs     f4, lo(cave_827c3600+0x35d4)(r8)
+                lfs     f4, lo(cave_827c3600+0x1770)(r8)
                 li      r6, 0
-        l25:    lhzu    r9, 4(r5)
+        l27:    lhzu    r9, 4(r5)
                 lhz     r8, 2(r5)
                 xor     r10, r4, r9
                 xor     r11, r3, r8
                 or.     r10, r10, r11
-                beq     l26
+                beq     l28
                 stw     r9, 0x2c(r1)
                 stw     r7, 0x28(r1)
                 lfd     f1, 0x28(r1)
@@ -1211,7 +1260,7 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 fsubs   f5, f2, f1
                 fabs    f5, f5
                 fcmpu   cr0, f5, f4
-                bge     l26
+                bge     l28
                 stw     r8, 0x24(r1)
                 stw     r7, 0x20(r1)
                 lfd     f5, 0x20(r1)
@@ -1220,37 +1269,37 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 fsubs   f6, f3, f5
                 fabs    f6, f6
                 fcmpu   cr0, f6, f4
-                blt     l29
-        l26:    addi    r6, r6, 1
-                bdnz    l25
-        l27:    cmplwi  r29, 0
-                beq     l28
+                blt     l31
+        l28:    addi    r6, r6, 1
+                bdnz    l27
+        l29:    cmplwi  r29, 0
+                beq     l30
                 lis     r3, ha(code_8217dc70-0x8000)
                 ori     r3, r3, lo(code_8217dc70)
                 mtctr   r3
                 mr      r3, r30
                 bctrl
-        l28:    lwz     r30, 0x38(r1)
+        l30:    lwz     r30, 0x38(r1)
                 lwz     r29, 0x34(r1)
                 lwz     r0, 0x44(r1)
                 addi    r1, r1, 0x40
                 mtlr    r0
                 blr
-        l29:    cmplwi  r6, 2
-                bne     l30
+        l31:    cmplwi  r6, 2
+                bne     l32
                 lwz     r5, 0x2b0(r30)
                 cmplw   r5, r9
-                bne     l27
+                bne     l29
                 lwz     r5, 0x2b4(r30)
                 cmplw   r5, r8
-                bne     l27
-        l30:    lis     r5, 0x4330
+                bne     l29
+        l32:    lis     r5, 0x4330
                 xoris   r4, r4, 0x8000
                 stw     r5, 0x10(r1)
                 xoris   r3, r3, 0x8000
                 stw     r4, 0x14(r1)
-                lis     r4, ha(cave_827c3600+0x35d0)
-                lfs     f0, lo(cave_827c3600+0x35d0)(r4)
+                lis     r4, ha(cave_827c3600+0x176c)
+                lfs     f0, lo(cave_827c3600+0x176c)(r4)
                 lfd     f2, 0x10(r1)
                 stw     r5, 0x18(r1)
                 fsub    f2, f2, f0
@@ -1277,144 +1326,225 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 fmuls   f4, f0, f6
                 lfs     f6, 0x2c4(r30)
                 bctrl
-                b       l27
-        l31:    mflr    r0
-                stwu    r1, -0x40(r1)
-                lis     r3, ha(cave_8294ece8_15-0x7cd8)
-                stw     r0, 0x44(r1)
-                ori     r3, r3, lo(cave_8294ece8_16+0x328)
-                stw     r23, 0x1c(r1)
-                stw     r24, 0x20(r1)
-                stw     r25, 0x24(r1)
-                stw     r26, 0x28(r1)
-                stw     r27, 0x2c(r1)
-                stw     r28, 0x30(r1)
-                stw     r29, 0x34(r1)
-                stw     r30, 0x38(r1)
-                lwz     r4, -0x10(r3)
-                cmplwi  r4, 0
-                beq     l33
-                li      r5, 0
-                stw     r5, -0x10(r3)
-                lwz     r5, 0(r4)
-                cmplwi  r5, 0
-                beq     l33
-                addi    r4, r4, 8
-                mtctr   r5
-        l32:    lwz     r5, 0(r4)
-                lwz     r6, -4(r4)
-                addi    r4, r4, 8
-                stw     r5, 0(r6)
-                bdnz    l32
-        l33:    lwz     r29, -8(r3)
-                li      r5, -0x640
-                addi    r4, r29, -0x641
-                lwz     r30, -4(r3)
-                cmplw   r4, r5
-                li      r5, -0x460
-                addi    r4, r30, -0x461
-                blt     l46
-                cmplw   r4, r5
-                blt     l46
+                b       l29
+        l33:    mflr    r0
+                stwu    r1, -0x50(r1)
+                lis     r3, 0x8294
+                stw     r0, 0x54(r1)
+                stw     r20, 0x20(r1)
+                stw     r21, 0x24(r1)
+                stw     r22, 0x28(r1)
+                stw     r23, 0x2c(r1)
+                stw     r24, 0x30(r1)
+                stw     r25, 0x34(r1)
+                stw     r26, 0x38(r1)
+                stw     r27, 0x3c(r1)
+                stw     r28, 0x40(r1)
+                ori     r28, r3, 0xf010
+                stw     r29, 0x44(r1)
+                stw     r30, 0x48(r1)
+                lwz     r3, -0x10(r28)
+                lwz     r4, 0x30(r28)
+                cmplwi  r3, 0
+                rlwinm  r4, r4, 1, 0x1e, 0x1e
+                stw     r4, 0x30(r28)
+                beq     l35
+                li      r4, 0
+                stw     r4, -0x10(r28)
                 lwz     r4, 0(r3)
-                cmplw   r29, r4
-                bne     l34
-                lwz     r4, 4(r3)
-                cmplw   r30, r4
-                beq     l46
-        l34:    lwz     r4, 0(r3)
                 cmplwi  r4, 0
                 beq     l35
-                lwz     r28, 0(r3)
-                b       l36
-        l35:    li      r28, 0x640
-        l36:    lwz     r4, 0(r3)
+                addi    r3, r3, 8
+                mtctr   r4
+        l34:    lwz     r4, 0(r3)
+                lwz     r5, -4(r3)
+                addi    r3, r3, 8
+                stw     r4, 0(r5)
+                bdnz    l34
+        l35:    lis     r3, ha(data_82880904)
+                lwz     r29, -8(r28)
+                lwz     r30, -4(r28)
+                lwz     r3, lo(data_82880904)(r3)
+                lwz     r4, 0xc(r28)
+                cmpwi   cr1, r4, 0
+                li      r4, 2
+                beq     cr1, l36
+                li      r4, 1
+        l36:    lwz     r5, 0x10(r28)
+                andis.  r6, r3, 0xc000
+                cmpwi   cr5, r5, 0
+                crandc  0x14, 0x16, 2
+                bge     cr5, l37
+                lwz     r5, 0x180(r3)
+                cmplwi  cr5, r5, 0
+                beq     cr5, l37
+                lwz     r5, 0x180(r3)
+                stw     r5, 0x10(r28)
+        l37:    addi    r5, r29, -0x641
+                li      r6, -0x640
+                cmplw   cr5, r5, r6
+                addi    r5, r30, -0x461
+                li      r6, -0x460
+                blt     cr5, l60
+                cmplw   cr5, r5, r6
+                blt     cr5, l60
+                lwz     r5, 0(r28)
+                cmplw   cr5, r29, r5
+                bne     cr5, l38
+                lwz     r5, 4(r28)
+                cmplw   cr5, r30, r5
+                bne     cr5, l38
+                lwz     r5, 0x14(r28)
+                cmplw   cr5, r4, r5
+                beq     cr5, l60
+        l38:    lwz     r5, 0(r28)
+                cmplwi  cr5, r5, 0
+                beq     cr5, l39
+                lwz     r27, 0(r28)
+                b       l40
+        l39:    li      r27, 0x640
+        l40:    lwz     r5, 0(r28)
+                crnor   0x14, 2, 2
+                cmplwi  cr6, r5, 0
+                beq     cr6, l41
+                lwz     r26, 4(r28)
+                b       l42
+        l41:    li      r26, 0x460
+        l42:    lis     r5, 0x3fff
+                stw     r29, 0(r28)
+                stw     r30, 4(r28)
+                stw     r4, 0x14(r28)
+                bge     cr5, l45
+                lwz     r4, 0x10(r28)
                 cmplwi  r4, 0
-                beq     l37
-                lwz     r27, 4(r3)
-                b       l38
-        l37:    li      r27, 0x460
-        l38:    stw     r29, 0(r3)
-                lis     r4, 0x3fff
-                ori     r26, r4, 0xffff
-                stw     r30, 4(r3)
-                lwz     r25, 8(r3)
-                cmplwi  r25, 0
-                beq     l42
-                addi    r24, r3, 0xe8
-                li      r23, 0
-        l39:    lwzu    r3, 8(r24)
-                cmplw   r3, r26
-                lwz     r5, 4(r24)
-                ble     l40
+                beq     l45
+                beq     cr1, l43
+                lwz     r4, 0x10(r28)
+                b       l44
+        l43:    li      r4, 1
+        l44:    stw     r4, 0x180(r3)
+        l45:    lwz     r24, 8(r28)
+                ori     r25, r5, 0xffff
+                cmplwi  r24, 0
+                beq     l49
+                addi    r23, r28, 0xe4
+                li      r22, 0
+        l46:    lwzu    r3, 0xc(r23)
+                cmplw   r3, r25
+                lwz     r5, 4(r23)
+                ble     l47
                 lwz     r4, 0(r3)
                 xoris   r4, r4, 0x8200
                 cmplwi  r4, 0xa8d4
-                bne     l40
-                srw     r4, r28, r5
+                bne     l47
+                srw     r4, r27, r5
                 lwz     r6, 0x38(r3)
-                srw     r7, r27, r5
+                srw     r7, r26, r5
                 slwi    r4, r4, 16
                 or      r4, r4, r7
                 cmplw   r6, r4
-                bne     l40
+                bne     l47
+                lwz     r6, 8(r23)
                 srw     r4, r29, r5
                 srw     r5, r30, r5
-                bl      l19
-                b       l41
-        l40:    stw     r23, 0(r24)
-        l41:    addi    r25, r25, -1
-                cmplwi  r25, 0
-                bgt     l39
-        l42:    lis     r3, ha(data_82839490-0x8000)
-                ori     r25, r3, lo(data_82839490)
-                lwz     r3, 0xb20(r25)
-                cmplw   r3, r26
-                ble     l44
-                addi    r24, r3, 0x3c
-                li      r23, 4
-        l43:    lwz     r3, 0(r24)
+                bl      l20
+                b       l48
+        l47:    stw     r22, 0(r23)
+        l48:    addi    r24, r24, -1
+                cmplwi  r24, 0
+                bgt     l46
+        l49:    lis     r3, ha(data_82839490-0x8000)
+                lis     r23, 0x8288
+                ori     r24, r3, lo(data_82839490)
+                lwz     r3, 0xb20(r24)
+                cmplw   r3, r25
+                ble     l53
+                addi    r22, r3, 0x3c
+                addi    r21, r28, 0x20
+                li      r20, 4
+        l50:    lwz     r3, 0(r22)
+                lwz     r4, 0(r21)
+                cmplw   cr1, r3, r25
+                andi.   r4, r4, 4
+                crand   0x14, 2, 5
+                bge     cr5, l52
+                lwz     r4, 0x44(r3)
+                li      r5, 4
+                cmplw   r4, r25
+                ble     l51
+                lwz     r4, 0x18(r4)
+                rlwinm  r4, r4, 0x10, 0x1e, 0x1f
+                addi    r5, r4, 4
+        l51:    stw     r5, 0(r21)
+        l52:    lwz     r4, 0(r21)
+                mr      r5, r30
+                clrlwi  r6, r4, 0x1e
+                mr      r4, r29
+                bl      l20
+                addi    r20, r20, -1
+                addi    r21, r21, 4
+                cmplwi  r20, 0
+                addi    r22, r22, 4
+                bgt     l50
+        l53:    lwz     r3, 0x15c(r24)
                 mr      r4, r29
                 mr      r5, r30
-                bl      l19
-                addi    r23, r23, -1
-                addi    r24, r24, 4
-                cmplwi  r23, 0
-                bgt     l43
-        l44:    lwz     r3, 0x15c(r25)
+                ori     r23, r23, 0x904
+                bl      l61
+                lwz     r3, 0x160(r24)
                 mr      r4, r29
                 mr      r5, r30
-                bl      l47
-                lwz     r3, 0x160(r25)
-                mr      r4, r29
+                bl      l61
+                addi    r4, r28, 0x18
+                li      r22, 2
+                creqv   0x14, 0x14, 0x14
+                addi    r21, r24, 0x10c
+                addi    r20, r28, 0x1c
+        l54:    mr      r3, r24
+                blt     cr5, l55
+                mr      r3, r21
+        l55:    lwz     r3, 0(r3)
+                lwz     r5, 0(r4)
+                andi.   r5, r5, 4
+                bne     l57
+                cmplw   r3, r25
+                li      r5, 4
+                ble     l56
+                lwz     r5, 0x18(r3)
+                rlwinm  r5, r5, 0x10, 0x1e, 0x1f
+                addi    r5, r5, 4
+        l56:    stw     r5, 0(r4)
+        l57:    lwz     r5, 0x14(r28)
+                li      r6, 0
+                cmplwi  r5, 2
+                beq     l58
+                lwz     r4, 0(r4)
+                clrlwi  r6, r4, 0x1e
+        l58:    mr      r4, r29
                 mr      r5, r30
-                bl      l47
-                lwz     r3, 0(r25)
-                mr      r4, r29
-                mr      r5, r30
-                bl      l48
-                lwz     r3, 0x10c(r25)
-                mr      r4, r29
-                mr      r5, r30
-                bl      l48
-                lis     r3, ha(data_82880904)
-                lwz     r3, lo(data_82880904)(r3)
-                cmplw   r3, r26
-                ble     l45
+                bl      l62
+                addi    r22, r22, -1
+                crxor   0x14, 0x14, 0x14
+                mr      r4, r20
+                cmplwi  r22, 0
+                bgt     l54
+                lwz     r3, 0(r23)
+                cmplw   r3, r25
+                ble     l59
                 lwz     r4, 0x1a0(r3)
-                cmplw   r4, r28
-                bne     l45
-                lwz     r4, 0x1a4(r3)
                 cmplw   r4, r27
-                bne     l45
+                bne     l59
+                lwz     r4, 0x1a4(r3)
+                cmplw   r4, r26
+                bne     l59
                 stw     r29, 0x1a0(r3)
                 stw     r30, 0x1a4(r3)
-        l45:    lis     r3, ha(data_827d427c)
+        l59:    lis     r3, ha(data_827d427c)
                 lis     r4, ha(data_82860cf0)
                 stw     r29, lo(data_827d427c)(r3)
-                lis     r3, ha(cave_827c3600+0x35d8)
-                lis     r5, ha(cave_827c3600+0x35dc)
-                lfs     f0, lo(cave_827c3600+0x35d8)(r3)
+                lis     r3, ha(cave_827c3600+0x1774)
+                lis     r5, ha(cave_827c3600+0x1778)
+                lfs     f0, lo(cave_827c3600+0x1774)(r3)
                 lis     r3, ha(data_827d427c-0x8000)
                 ori     r3, r3, lo(data_827d427c)
                 stw     r30, 4(r3)
@@ -1425,34 +1555,37 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 stw     r29, 0x18(r3)
                 stw     r30, lo(data_82860cf0)(r4)
                 lis     r4, 0x4330
-                stw     r29, 0xc(r1)
-                stw     r4, 8(r1)
-                lfd     f1, 8(r1)
-                lfs     f2, lo(cave_827c3600+0x35dc)(r5)
+                stw     r29, 0x14(r1)
+                stw     r4, 0x10(r1)
+                lfd     f1, 0x10(r1)
+                lfs     f2, lo(cave_827c3600+0x1778)(r5)
                 fsub    f1, f1, f0
                 frsp    f1, f1
                 fdivs   f1, f2, f1
                 stfs    f1, 0x14(r3)
-                stw     r30, 0x14(r1)
-                stw     r4, 0x10(r1)
-                lfd     f1, 0x10(r1)
+                stw     r30, 0x1c(r1)
+                stw     r4, 0x18(r1)
+                lfd     f1, 0x18(r1)
                 fsub    f0, f1, f0
                 frsp    f0, f0
                 fdivs   f0, f2, f0
                 stfs    f0, 0x1c(r3)
-        l46:    lwz     r30, 0x38(r1)
-                lwz     r29, 0x34(r1)
-                lwz     r28, 0x30(r1)
-                lwz     r27, 0x2c(r1)
-                lwz     r26, 0x28(r1)
-                lwz     r25, 0x24(r1)
-                lwz     r24, 0x20(r1)
-                lwz     r23, 0x1c(r1)
-                lwz     r0, 0x44(r1)
-                addi    r1, r1, 0x40
+        l60:    lwz     r30, 0x48(r1)
+                lwz     r29, 0x44(r1)
+                lwz     r28, 0x40(r1)
+                lwz     r27, 0x3c(r1)
+                lwz     r26, 0x38(r1)
+                lwz     r25, 0x34(r1)
+                lwz     r24, 0x30(r1)
+                lwz     r23, 0x2c(r1)
+                lwz     r22, 0x28(r1)
+                lwz     r21, 0x24(r1)
+                lwz     r20, 0x20(r1)
+                lwz     r0, 0x54(r1)
+                addi    r1, r1, 0x50
                 mtlr    r0
                 blr
-        l47:    andis.  r6, r3, 0xc000
+        l61:    andis.  r6, r3, 0xc000
                 beqlr
                 lwz     r6, 0x1c(r3)
                 slwi    r7, r4, 17
@@ -1470,27 +1603,29 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 or      r4, r4, r6
                 stw     r4, 0x24(r3)
                 blr
-        l48:    andis.  r6, r3, 0xc000
+        l62:    andis.  r7, r3, 0xc000
                 beqlr
-                lwz     r6, 0x18(r3)
-                rlwinm  r7, r6, 0x10, 0x1e, 0x1f
-                cmplwi  r7, 2
-                li      r7, 0x28
-                beq     l49
-                li      r7, 0x50
-        l49:    beq     l50
-                addi    r8, r4, 0x1f
-                rlwinm  r8, r8, 0, 0x12, 0x1a
-                b       l51
-        l50:    addi    r8, r4, 0xf
-                rlwinm  r8, r8, 0, 0x12, 0x1b
-        l51:    add     r9, r4, r7
-                rlwinm  r6, r6, 0, 0xe, 0x11
-                addi    r9, r9, -1
-                rlwimi  r6, r8, 0x12, 0, 0xd
-                divwu   r9, r9, r7
-                mullw   r7, r9, r7
-                or      r6, r6, r7
+                cmplwi  r6, 2
+                lwz     r7, 0x18(r3)
+                li      r8, 0x28
+                beq     l63
+                li      r8, 0x50
+        l63:    beq     l64
+                addi    r9, r4, 0x1f
+                rlwinm  r9, r9, 0, 0x12, 0x1a
+                b       l65
+        l64:    addi    r9, r4, 0xf
+                rlwinm  r9, r9, 0, 0x12, 0x1b
+        l65:    add     r10, r4, r8
+                slwi    r9, r9, 18
+                addi    r10, r10, -1
+                slwi    r6, r6, 16
+                divwu   r10, r10, r8
+                rlwinm  r7, r7, 0, 0x10, 0x11
+                or      r6, r9, r6
+                mullw   r8, r10, r8
+                rlwimi  r7, r6, 0, 0x12, 0xf
+                or      r6, r7, r8
                 stw     r6, 0x18(r3)
                 slwi    r4, r4, 18
                 lwz     r6, 0x24(r3)
@@ -1502,76 +1637,48 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 rlwimi  r5, r4, 0, 0, 0x1c
                 stw     r5, 0x24(r3)
                 blr
+                .long   0x59800004
+                .long   0x3f000000
+                .long   0x59800000
+                .long   0x3f800000
+                .long   0x06400460
+                .long   0x05a00400
+                .long   0x050002d0
         '''
-
-    [[patch.be32]]
-        address = "cave_827c3600+0x35d0"
-        value = 0x59800004
-        expect = 0x00000000
-
-    [[patch.be32]]
-        address = "cave_827c3600+0x35d4"
-        value = 0x3F000000
-        expect = 0x00000000
-
-    [[patch.be32]]
-        address = "cave_827c3600+0x35d8"
-        value = 0x59800000
-        expect = 0x00000000
-
-    [[patch.be32]]
-        address = "cave_827c3600+0x35dc"
-        value = 0x3F800000
-        expect = 0x00000000
-
-    [[patch.be32]]
-        address = "cave_827c3600+0x35e0"
-        value = 0x6400460
-        expect = 0x00000000
-
-    [[patch.be32]]
-        address = "cave_827c3600+0x35e4"
-        value = 0x5A00400
-        expect = 0x00000000
-
-    [[patch.be32]]
-        address = "cave_827c3600+0x35e8"
-        value = 0x50002D0
-        expect = 0x00000000
 
     [[patch.asm]]
         at = "code_82187e14"
         expect = "mr r9, r26"
         code = '''
-                b       cave_827c3600+0x2a00
+                b       cave_827c3600+0xa00
         '''
 
     [[patch.asm]]
         at = "code_82187e14+0x1c"
         expect = "mr r31, r3"
         code = '''
-                b       cave_827c3600+0x2af0
+                b       cave_827c3600+0xaf0
         '''
 
     [[patch.asm]]
         at = "code_823e3d68"
         expect = "mflr r12"
         code = '''
-                b       cave_827c3600+0x2db0
+                b       cave_827c3600+0xdb0
         '''
 
     [[patch.asm]]
         at = "code_823e3470"
         expect = "lis r11, 0x8289"
         code = '''
-                b       cave_827c3600+0x2dc8
+                b       cave_827c3600+0xdc8
         '''
 
     [[patch.asm]]
         at = "code_8217da10"
         expect = "lis r9, 0x8284"
         code = '''
-                b       cave_827c3600+0x2bd4
+                b       cave_827c3600+0xbd4
         '''
 
     [[patch.asm]]
