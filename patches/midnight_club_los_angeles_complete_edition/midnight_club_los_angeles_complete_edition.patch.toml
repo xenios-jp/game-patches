@@ -2060,17 +2060,3 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
         address = 0x823A6758
         value = 0x39600001
 
-[[patch]]
-    name = "Garage unlocker"
-    desc = "Allows purchasing any vehicle whether it is locked or not. This also applies to the vehicle parts, but does not unlock the body parts."
-    author = "LukeGoule"
-    is_enabled = false
-    builds = ["stock"]
-
-    [[patch.be32]]
-        address = 0x826BCDC4
-        value = 0x38600001
-
-    [[patch.be32]]
-        address = 0x826B94F8
-        value = 0x39600001
