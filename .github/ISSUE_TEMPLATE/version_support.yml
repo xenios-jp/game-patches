@@ -1,0 +1,46 @@
+name: Version support
+description: A patch says "Not for your version of the game". Ask for it to support your copy.
+title: "Version support: "
+labels: ["version support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        XeniOS fills this in when you tap **Ask for Support** on a game's Patches screen.
+        It sends only what is below: no account, device or file names.
+  - type: input
+    id: title_name
+    attributes:
+      label: Game
+    validations:
+      required: true
+  - type: input
+    id: title_id
+    attributes:
+      label: Title ID
+      description: Eight hex digits, as shown under the game's name.
+    validations:
+      required: true
+  - type: input
+    id: module_hash
+    attributes:
+      label: Module hash
+      description: The "Game version" row on the Patches screen; its Copy button copies it.
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Version
+      description: The build's name if the patch file knows it, else "unknown".
+  - type: textarea
+    id: patches
+    attributes:
+      label: Patches that didn't apply
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Where the copy came from (disc, title update number), if you know.
