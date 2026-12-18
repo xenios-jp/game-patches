@@ -4,17 +4,19 @@
 #define HI_W 1600            // the High size: what every picture-sized target is made with (the Fill Screen patch's size entries)
 #define HI_H 896
 typedef unsigned int u32; typedef unsigned short u16;
+#define A(s) ((u32)(s))
 #define W(a) (*(volatile u32*)(a))
 #define H(a) (*(volatile u16*)(a))
 #define F(a) (*(volatile float*)(a))
-#define REQ 0x83CD8000u     // the app's size_request
-#define WANT 0x83CD8008u    // width, height asked for (the app writes them; 0 with 10 MB of EDRAM)
-#define CUR 0x83CD8010u     // width, height in use, 0 before the first frame
-#define COUNT 0x83CD8018u
-#define TABLE ((volatile u32*)0x83CD8100u)  // object, what part of the picture it is
-#define WORLD 0x83CD801Cu    // set when the world is drawn (hook_world)
+#define REQ (A(cave_83cd7804) + 0x7fc)     // the app's size_request
+#define WANT (A(cave_83cd7804) + 0x804)    // width, height asked for (the app writes them; 0 with 10 MB of EDRAM)
+#define CUR (A(cave_83cd7804) + 0x80c)     // width, height in use, 0 before the first frame
+#define COUNT (A(cave_83cd7804) + 0x814)
+#define TABLE ((volatile u32*)(A(cave_83cd7804) + 0x8fc))  // object, what part of the picture it is
+#define WORLD (A(cave_83cd7804) + 0x818)    // set when the world is drawn (hook_world)
+extern char cave_83cd7804[], code_836b1b90[], data_8200917c[], data_8383bbd4[], data_83897228[], data_838975e4[], data_8389e0b0[], data_83954e60[], data_8395503c[], data_839550b8[], data_8395624c[], data_839585d0[], data_83958c54[], data_83958d5c[], data_83b9d298[], data_83bfb148[], data_83bfb3ec[], data_83bfb580[], data_83bfbc5c[], data_83bfbe8c[], data_83bfd6d4[];
 #define MAXN 240
-#define VTABLE 0x8200917Cu
+#define VTABLE A(data_8200917c)
 #define OK(p) ((p) >= 0x40000000u)
 #define NONE 7
 
@@ -68,7 +70,7 @@ static u32 place(u32 x, u32 y, u32 w, u32 l) {  // a pixel's place in a tiled pi
 }
 static void lights(u32 w, u32 h) {  // the light tiles' rectangles: one for each 16x16 pixels, with the place of its pixel in the picture the lights are sorted in
   u32 x, y, p, tw = (w + 15) / 16, th = (h + 15) / 16;
-  u32 v = W(0x83958D5Cu);
+  u32 v = W(A(data_83958d5c));
   if (!OK(v) || !OK(v = W(v + 8))) return;
   for (y = 0; y < th; y++)
     for (x = 0; x < tw; x++, v += 24) {
@@ -79,7 +81,7 @@ static void lights(u32 w, u32 h) {  // the light tiles' rectangles: one for each
     }
 }
 static void depths(u32 w, u32 h) {  // the small picture the nearest depth is read from, and the places of its pixels
-  u32 o = W(0x83958D6Cu), x, y, n = 0;
+  u32 o = W(A(data_83958d5c) + 0x10), x, y, n = 0;
   if (!OK(o)) return;
   w = (w + 15) / 16; h = (h + 15) / 16;
   F(o + 8) = (float)(int)w; F(o + 12) = (float)(int)h;
@@ -101,8 +103,8 @@ void frame_end(void) {
   if (!world) return;                    // the pause menu shows a kept picture of the last frame, whose size can't change under it: once the world is drawn again
   if (!w || !h || w > HI_W || h > HI_H || (w == W(CUR) && h == W(CUR + 4))) return;
   u32 pw = W(CUR) ? W(CUR) : HI_W, ph = W(CUR) ? W(CUR + 4) : HI_H;
-  if (W(0x83BFD6D4u) != pw || W(0x83BFD6D8u) != ph) return;   // a target's size while one is in use: at the next frame
-  ((void (*)(u32))0x836B1B90u)(W(0x83BFB3ECu));   // the GPU finishes the last frame first (Direct3D's own wait): it still reads the two tables below
+  if (W(A(data_83bfd6d4)) != pw || W(A(data_83bfd6d4) + 0x4) != ph) return;   // a target's size while one is in use: at the next frame
+  ((void (*)(u32))A(code_836b1b90))(W(A(data_83bfb3ec)));   // the GPU finishes the last frame first (Direct3D's own wait): it still reads the two tables below
   W(CUR) = w; W(CUR + 4) = h;
   volatile u32* t = TABLE;
   for (i = W(COUNT); i; i--, t += 2) {
@@ -110,18 +112,18 @@ void frame_end(void) {
     if (OK(o) && W(o) == VTABLE && W(o + 64) == size(k, pw, ph)) target(o, size(k, w, h));
     else t[0] = 0;                       // gone since, its memory is something else's now
   }
-  u32 f = W(0x83BFBE8Cu);               // the factory's own targets: the device's buffers
+  u32 f = W(A(data_83bfbe8c));               // the factory's own targets: the device's buffers
   if (OK(f)) for (i = 60; i <= 84; i += 4) target(W(f + i), w << 16 | h);
-  for (i = 0x83BFBC5Cu; i <= 0x83BFBC64u; i += 4) texture(W(i), w, h);
-  surface(W(0x83BFB3F0u), w, h); surface(W(0x83BFB580u), w, h);
-  if (W(0x83958C54u)) { W(0x83958C54u) = w; W(0x83958C58u) = h; }   // the G-buffer's size, as it was asked for
+  for (i = A(data_83bfbc5c); i <= (A(data_83bfbc5c) + 0x8); i += 4) texture(W(i), w, h);
+  surface(W(A(data_83bfb3ec) + 0x4), w, h); surface(W(A(data_83bfb580)), w, h);
+  if (W(A(data_83958c54))) { W(A(data_83958c54)) = w; W(A(data_83958c54) + 0x4) = h; }   // the G-buffer's size, as it was asked for
   lights(w, h); depths(w, h);
-  W(0x83BFD6D4u) = w; W(0x83BFD6D8u) = h; W(0x8383BBD4u) = w; W(0x8383BBD8u) = h;
-  W(0x83954E60u) = w; W(0x839585D0u) = h; W(0x83954E64u) = w; W(0x8395624Cu) = h; W(0x839550B8u) = w; W(0x8395503Cu) = h;
-  W(0x83BFB148u) = w; W(0x83BFB14Cu) = h; W(0x83B9D2DCu) = w; W(0x83B9D298u) = h;
-  F(0x83897228u) = (float)(int)w; F(0x8389722Cu) = (float)(int)h;   // the screen movies (radar, menus): the size they take their area from,
-  if (OK(W(0x838975E4u)))
-    for (i = 0; i < H(0x838975E8u) && i < 50; i++) H(W(0x838975E4u) + 432 * i + 2) = 0x0101;   // which each sets again when it's marked as moved
-  W(0x8389E0B0u) &= ~3u;                 // the radar's 1 / size, worked out again at its next use
-  F(0x83B9D2D8u) = 1.0f / (float)(int)w; F(0x83B9D2E4u) = 1.0f / (float)(int)h;
+  W(A(data_83bfd6d4)) = w; W(A(data_83bfd6d4) + 0x4) = h; W(A(data_8383bbd4)) = w; W(A(data_8383bbd4) + 0x4) = h;
+  W(A(data_83954e60)) = w; W(A(data_839585d0)) = h; W(A(data_83954e60) + 0x4) = w; W(A(data_8395624c)) = h; W(A(data_839550b8)) = w; W(A(data_8395503c)) = h;
+  W(A(data_83bfb148)) = w; W(A(data_83bfb148) + 0x4) = h; W(A(data_83b9d298) + 0x44) = w; W(A(data_83b9d298)) = h;
+  F(A(data_83897228)) = (float)(int)w; F(A(data_83897228) + 0x4) = (float)(int)h;   // the screen movies (radar, menus): the size they take their area from,
+  if (OK(W(A(data_838975e4))))
+    for (i = 0; i < H(A(data_838975e4) + 0x4) && i < 50; i++) H(W(A(data_838975e4)) + 432 * i + 2) = 0x0101;   // which each sets again when it's marked as moved
+  W(A(data_8389e0b0)) &= ~3u;                 // the radar's 1 / size, worked out again at its next use
+  F(A(data_83b9d298) + 0x40) = 1.0f / (float)(int)w; F(A(data_83b9d298) + 0x4c) = 1.0f / (float)(int)h;
 }

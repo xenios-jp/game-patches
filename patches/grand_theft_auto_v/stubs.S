@@ -52,8 +52,8 @@ hook_frame:    // 8251DBF8 (was addi r1,r1,0x80): the frame has just been shown
   addi 1,1,0x80
   b frame_back
 hook_world:    // 824ABDA8 (was lis r11,0x8396): the world's G-buffer is about to be drawn
-  lis 12,0x83CE
+  lis 12,(cave_83cd7804+0x818)@ha
   li 11,1
-  stw 11,-0x7FE4(12)
+  stw 11,(cave_83cd7804+0x818)@l(12)
   lis 11,-0x7C6A
   b world_back

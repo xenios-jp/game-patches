@@ -12,13 +12,81 @@ disc = { hash = "C290B43AEEFA5166" } # default.xex, Disc 2 (Play), no title upda
 tu10 = { hash = "3707521B52D05952" } # default.xex, TU10 Byrom Spoofed
 tu26 = { hash = "9CA9BEC3E4E5039A" } # default.xex
 tu27 = { hash = "A5A9398D2D412519" } # default.xex
+disc_b = { hash = "7DBD47C181973142" } # default.xex, media ID 2B0A17FF
 
-# Where the live size code (patches/grand_theft_auto_v/stubs.S) goes back to after each hook
 [symbols]
-grow_back = { disc = 0x8323F668 }
-record_back = { disc = 0x8323F684 }
-frame_back = { disc = 0x8251DBFC }
-world_back = { disc = 0x824ABDAC }
+# Where the patches below write, found by pattern in the game's code: the same on the disc
+# build and the disc_b build.
+data_82000ec8 = { pattern = "99 43 ?? ??  99 4B ?? ??  C0 09 ?? ??  D0 03 ?? ??  4E 80 00 20  3D 20 ?? ??  99 43 ?? ??  99 4B ?? ??  C0 09 ?? ??  D0 03", at = 8, ea = true }  # 82000EC8
+data_82000fe0 = { pattern = "99 43 ?? ??  99 4B ?? ??  C0 09 ?? ??  D0 03 ?? ??  4E 80 00 20  3D 20 ?? ??  99 43 ?? ??  99 4B ?? ??  C0 09 ?? ??  D0 03", at = 32, ea = true }  # 82000FE0
+data_8200917c = { pattern = "61 5E FF FF  39 20 00 03  9B BF ?? ??  39 0B ?? ??  B3 DF ?? ??  91 3F", at = 12, ea = true }  # 8200917C
+data_82043cec = { pattern = "38 A7 ?? ??  3B CA ?? ??  93 C6 ?? ??  93 C5 ?? ??  81 4B ?? ??  2B 0A 00 00  40 9A ?? ??  3D 40 ?? ??  39 4A ?? ??  91 4B ?? ??  3D 60 ?? ??  39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  40 9A ?? ??  3D 40 ?? ??  39 4A ?? ??  91 4B ?? ??  ?? ?? ?? ??  54 6B 06 3E  2B 0B 00 00  40 9A ?? ??  38 60 ?? ??  ?? ?? ?? ??  38 60", at = 64, ea = true }  # 82043CEC
+code_822453ec = { pattern = "4D 9A 00 20  3D 00 ?? ??  88 CB ?? ??  39 40 00 00  38 E8 ?? ??  91 43 ?? ??  2B 06 00 00  91 43 ?? ??  81 28 ?? ??  91 23 ?? ??  81 27" }  # 822453EC
+code_822b2344 = { pattern = "C3 63 ?? ??  83 83 ?? ??  38 A0 00 34  83 63 ?? ??  38 63 ?? ??  83 5F ?? ??  91 5F", at = 28 }  # 822B2344
+code_823088f8 = { pattern = "41 9A ?? ??  7D 1C FA 14  81 58 ?? ??  81 78 ?? ??  81 38 ?? ??  80 88 ?? ??  7D 6B 21 D6" }  # 823088F8
+code_8233d124 = { pattern = "C0 0B ?? ??  EC 2D 00 32  ?? ?? ?? ??  FD 80 08 18  39 40 00 01  D1 9F ?? ??  7F E3 FB 78  99 5F ?? ??  ED 6C 07 F2  D1 7F", at = 12 }  # 8233D124
+code_82370b3c = { pattern = "55 6B 83 DE  55 2A 05 3E  2F 18 FF FF  7D 6B 53 78", at = 4 }  # 82370B3C
+code_82370be0 = { pattern = "51 0B 25 B6  55 2A 05 3E  55 6B 81 9E  7D 6B 53 78", at = 4 }  # 82370BE0
+code_824abda8 = { pattern = "3F E0 ?? ??  3D 60 ?? ??  3F C0 ?? ??  3B AB ?? ??  39 20 00 00  80 7F ?? ??  39 00 00 01  80 AB ?? ??  38 E0 00 00  38 80 00 00  80 DE ?? ??  81 43 ?? ??  81 6A ?? ??  7D 69 03 A6  4E 80 04 21  80 7F", at = 4 }  # 824ABDA8
+code_824bc46c = { pattern = "FC C0 46 5E  D8 C1 00 50  83 61 00 54  FC A0 38 1E" }  # 824BC46C
+code_824bc520 = { pattern = "FD 00 5E 5E  D9 01 00 50  80 A1 00 54  FC E0 50 1E" }  # 824BC520
+code_824bc584 = { pattern = "FC 60 2E 5E  D8 61 00 50  81 61 00 54  FC 40 20 1E  D8 41 00 50" }  # 824BC584
+code_824bc5d8 = { pattern = "FD 00 56 5E  D9 01 00 50  81 41 00 54  FC E0 48 1E  D8 E1 00 50" }  # 824BC5D8
+code_824bc65c = { pattern = "EC EB 07 32  FC C0 3E 5E  D8 C1 00 50  81 21 00 54", at = 4 }  # 824BC65C
+code_824bc754 = { pattern = "FD 00 66 5E  D9 01 00 50  81 21 00 54  FC C0 50 1E" }  # 824BC754
+code_8251dbf8 = { pattern = "7D 4B 38 96  55 49 0F FE  7D 4A 4A 14  55 49 08 3C  7C CA 4A 14  7D 66 58 50  91 7E ?? ??  38 21 00 80", at = 28 }  # 8251DBF8
+code_825319c8 = { pattern = "38 A0 ?? ??  ?? ?? ?? ??  57 CB 06 3E  2B 0B 00 00  41 9A ?? ??  39 60 00 00  99 7F ?? ??  57 AB 06 3E  2B 0B 00 00  41 9A ?? ??  39 60 00 01  D3 FF ?? ??  99 7F ?? ??  38 21 00 80  CB E1 FF D8  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  94 21 FF A0  38 63 ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20  7D 88 02 A6  91 81 FF F8  94 21 FF A0  ?? ?? ?? ??  3D 60 ?? ??  39 6B ?? ??  89 4B ?? ??  2B 0A 00 00  41 9A ?? ??  89 4B ?? ??  2B 0A 00 00  41 9A ?? ??  81 6B", at = 8 }  # 825319C8
+code_82584e48 = { pattern = "3B C3 ?? ??  7E A3 AB 78  ?? ?? ?? ??  54 6B 06 3E  2B 0B 00 00  41 9A ?? ??  C0 1E ?? ??  2B 14 00 00  EC 1F 00 24  41 9A ?? ??  C1 B4 ?? ??  ED 8D 00 32  D1 94 ?? ??  C1 BD ?? ??  ED 8D 00 32  D1 9D", at = -4 }  # 82584E48
+code_82587130 = { pattern = "2F 1B 00 07  41 9A ?? ??  2F 1B 00 08  41 9A ?? ??  2F 1B 00 09  41 9A ?? ??  38 E0 00 00  38 C0 00 00  7F 85 E3 78  7F A4 EB 78  38 60 ?? ??  ?? ?? ?? ??  7E 24 8B 78", at = 44 }  # 82587130
+code_8258c380 = { pattern = "D1 61 00 64  ED 4B 68 2A  D1 41 00 7C  D1 41 00 6C  41 9A", at = 20 }  # 8258C380
+code_825bd33c = { pattern = "80 6B ?? ??  ?? ?? ?? ??  3D 40 ?? ??  80 6A ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  FC 20 60 90  ?? ?? ?? ??  FC 20 50 90  ?? ?? ?? ??  FC 20 58 90" }  # 825BD33C
+code_825bd82c = { pattern = "80 6B ?? ??  ?? ?? ?? ??  3D 40 ?? ??  80 6A ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  C0 21 00 54  ?? ?? ?? ??  C0 21 00 58  ?? ?? ?? ??  C0 21 00 5C" }  # 825BD82C
+code_825c6c5c = { pattern = "81 67 ?? ??  7D 66 07 B4  F8 C1 00 D0  C8 01 00 D0  FC 20 06 9C" }  # 825C6C5C
+code_825ef738 = { pattern = "80 6B ?? ??  ?? ?? ?? ??  3D 40 ?? ??  80 6A ?? ??  ?? ?? ?? ??  3D 20 ?? ??  C8 09 ?? ??  FC 20 00 90  ?? ?? ?? ??  3D 00 ?? ??  C9 A8 ?? ??  FC 20 68 90" }  # 825EF738
+code_828fc720 = { pattern = "3D 40 ?? ??  60 E6 00 C0  61 49 DC 00  3B A0 00 20  98 C1 00 5F" }  # 828FC720
+code_828fc76c = { pattern = "3C A0 ?? ??  B3 A1 00 94  38 80 00 0E  61 49 00 C0  90 A1 00 90" }  # 828FC76C
+code_828fc7b0 = { pattern = "3D 00 ?? ??  B3 A1 00 6C  38 E0 00 07  61 1F 80 00  61 6A 00 C0" }  # 828FC7B0
+code_828fca2c = { pattern = "3D 20 ?? ??  39 00 00 06  B3 A1 00 84  60 CB 00 C0  91 21 00 80" }  # 828FCA2C
+code_829895ac = { pattern = "38 60 ?? ??  ?? ?? ?? ??  39 40 01 00  39 60 00 00  7D 49 03 A6  3D 40 ?? ??  39 2A ?? ??  39 41 02 50  7D 0B 4A 2E  38 E1 04 50" }  # 829895AC
+code_830db4a8 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 70  81 63 ?? ??  7C 7F 1B 78  2B 0B 00 00  41 9A ?? ??  ?? ?? ?? ??  81 5F ?? ??  3F C0 ?? ??  81 3F ?? ??  3D 60 ?? ??  81 0A ?? ??  80 7E ?? ??  55 1D 10 3A  80 AB" }  # 830DB4A8
+code_83159280 = { pattern = "40 9A ?? ??  3D 60 ?? ??  81 6B ?? ??  2B 0B 00 00  41 9A ?? ??  3D 40 ?? ??  39 20 00 30  61 48 B5 30  7C EB 40 2E  54 E6 40 2E  7C A6 4B 92" }  # 83159280
+code_831592fc = { pattern = "80 9C ?? ??  ?? ?? ?? ??  7F 1D 20 40  41 9A ?? ??  ?? ?? ?? ??  7F 1D 20 40  40 9A ?? ??  39 60 00 01  99 78 ?? ??  81 7F", at = 36 }  # 831592FC
+code_8323f664 = { pattern = "89 0B ?? ??  99 01 00 80  99 21 00 88  38 60 ?? ??  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  39 21 00 50  7F 48 D3 78", at = 28 }  # 8323F664
+code_836233c0 = { pattern = "F8 61 FF F8  54 66 07 7E  7C 00 22 2C  28 06 00 00" }  # 836233C0
+code_836af630 = { pattern = "7D 63 22 14  89 6B ?? ??  55 63 F7 FE  4E 80 00 20  39 64 ?? ??  1D 6B 00 18", at = 16 }  # 836AF630
+code_836b1294 = { pattern = "83 C1 00 50  38 81 00 50  7F C3 F3 78  ?? ?? ?? ??  2C 03 00 00  40 82 ?? ??  3C 80 ?? ??  7F E3 FB 78  ?? ?? ?? ??  ?? ?? ?? ??  80 61 00 50  7D 63 F2 14  2B 0B 08 00", at = 48 }  # 836B1294
+code_836b12f4 = { pattern = "81 4B ?? ??  2F 0A 00 00  40 9A ?? ??  39 40 00 01  91 4B ?? ??  81 7F ?? ??  55 6B 03 FE  91 7F ?? ??  ?? ?? ?? ??  81 7F ?? ??  51 63 00 26  90 7F", at = 40 }  # 836B12F4
+code_836b1b90 = { pattern = "3D 40 ?? ??  95 63 ?? ??  39 60 0D 04  39 20 00 00  95 43 ?? ??  95 63 ?? ??  95 23 ?? ??  90 7F ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  00 00 00 00  7D 88 02 A6", at = 56 }  # 836B1B90
+code_836c0f80 = { pattern = "50 C4 80 1E  38 C1 00 AC  90 E1 00 5C  51 79 80 1E" }  # 836C0F80
+cave_837687f8 = { pattern = "40 98 ?? ??  ?? ?? ?? ??  7F A3 EB 78  ?? ?? ?? ??  2B 03 00 00  40 9A ?? ??  7D 6C 42 E6  55 6A 00 3E  7D 3E 50 50  7F 09 F8 40  40 98 ?? ??  38 60 ?? ??  ?? ?? ?? ??  7F A3 EB 78  ?? ?? ?? ??  2B 03 00 00  41 9A", at = 864 }  # 837687F8
+data_83788e00 = { pattern = "DB A1 FF D0  DB C1 FF D8  DB E1 FF E0  94 21 FF 80  3D 60 ?? ??  3B EB ?? ??  89 7F ?? ??  2B 0B 00 00  40 9A ?? ??  89 7F ?? ??  2B 0B 00 00  40 9A ?? ??  80 7F", at = 20, ea = true }  # 83788E00
+data_837c231c = { pattern = "FD 80 0E 9C  FD A0 06 9C  FD 40 60 18  FD 60 68 18  EC 0A 58 24  D0 06", at = 20, ea = true }  # 837C231C
+data_837ca13c = { pattern = "81 48 ?? ??  2F 0A 00 00  40 99 ?? ??  7D 6C 42 E6  55 69 00 3E  2B 09 00 00  41 9A ?? ??  3F E0", ea = true }  # 837CA13C
+data_8383bbd4 = { pattern = "88 CB ?? ??  39 40 00 00  38 E8 ?? ??  91 43 ?? ??  2B 06 00 00  91 43 ?? ??  81 28 ?? ??  91 23 ?? ??  81 27 ?? ??  91 23", at = 8, ea = true }  # 8383BBD4
+data_83897228 = { pattern = "7D 6B E2 14  38 E8 ?? ??  7C AA E2 14  C0 08 ?? ??  54 C4 18 38", at = 4, ea = true }  # 83897228
+data_838975e4 = { pattern = "3B 8B ?? ??  A1 3C ?? ??  7D 2B 4B 78  2F 09 00 00  40 99 ?? ??  3D 40 ?? ??  3B C0 00 00  3B AA ?? ??  81 5C ?? ??  7D 5E 52 14  89 0A ?? ??  2B 08 00 00  41 9A ?? ??  2F 1F 00 00  41 98 ?? ??  7F 1F 58 00  40 98 ?? ??  2F 1F 00 32", ea = true }  # 838975E4
+data_8389e0b0 = { pattern = "81 6A ?? ??  55 68 07 FE  2B 08 00 00  40 9A ?? ??  61 6B 00 01  ED 62 D0 24  ED 82 D8 24  D1 69", ea = true }  # 8389E0B0
+data_83954e60 = { pattern = "80 CA ?? ??  ?? ?? ?? ??  7C 6B 1B 78  ?? ?? ?? ??  7F 4B D3 78  81 4B ?? ??  39 20 05 2B  38 80 00 00  51 2A 60 26  38 60 ?? ??  91 4B ?? ??  ?? ?? ?? ??  3B E0 00 01  2B 03 00 00  41 9A ?? ??  3D 60 ?? ??  9B E3", ea = true }  # 83954E60
+data_8395503c = { pattern = "81 7D ?? ??  81 5C ?? ??  7D 66 07 B4  7D 43 07 B4  F8 C1 00 50", ea = true }  # 8395503C
+data_839550b8 = { pattern = "81 7D ?? ??  81 5C ?? ??  7D 66 07 B4  7D 43 07 B4  F8 C1 00 50", at = 4, ea = true }  # 839550B8
+data_8395624c = { pattern = "FD 40 6E 9C  81 48 ?? ??  FC A0 50 18  81 66 ?? ??  FD 60 66 9C  7D 46 07 B4", at = 4, ea = true }  # 8395624C
+data_839585d0 = { pattern = "80 EB ?? ??  80 CA ?? ??  ?? ?? ?? ??  7C 6B 1B 78  ?? ?? ?? ??  7F 4B D3 78  81 4B ?? ??  39 20 05 2B  38 80 00 00  51 2A 60 26  38 60 ?? ??  91 4B ?? ??  ?? ?? ?? ??  3B E0 00 01  2B 03 00 00  41 9A ?? ??  3D 60", ea = true }  # 839585D0
+data_83958c54 = { pattern = "3F E0 ?? ??  3D 40 ?? ??  81 7F ?? ??  80 AA ?? ??  7D 0B 23 96  55 09 06 FE", at = 12, ea = true }  # 83958C54
+data_83958d5c = { pattern = "80 8A ?? ??  A0 C4 ?? ??  ?? ?? ?? ??  3D 20 ?? ??  38 A0 00 00  38 60 ?? ??  80 89 ?? ??  A0 C4 ?? ??  ?? ?? ?? ??  3D 00 ?? ??  3D 60 ?? ??  38 E8 ?? ??  39 6B", ea = true }  # 83958D5C
+data_83b9d298 = { pattern = "91 1F ?? ??  90 BE ?? ??  ED A0 50 24  D1 BA ?? ??  EC 00 48 24  D0 1B", at = 4, ea = true }  # 83B9D298
+data_83bfb148 = { pattern = "3B DF ?? ??  39 20 00 00  38 E0 00 01  38 C0 00 01  80 7F ?? ??  38 A0 ?? ??  81 1E ?? ??  80 9E ?? ??  ?? ?? ?? ??  3F A0 ?? ??  81 1E ?? ??  7C 6B 1B 78  80 9E ?? ??  39 40 00 03  80 7F", ea = true }  # 83BFB148
+data_83bfb3ec = { pattern = "40 82 ?? ??  38 21 00 80  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  3F C0 ?? ??  7C 9F 23 78  54 64 06 3E  80 7E ?? ??  ?? ?? ?? ??  57 E4 06 3E  80 7E", at = 44, ea = true }  # 83BFB3EC
+data_83bfb580 = { pattern = "80 8B ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  3D 40 ?? ??  39 60 00 07  3D 00 ?? ??  3C E0 ?? ??  3C C0 ?? ??  99 6A", ea = true }  # 83BFB580
+data_83bfbc5c = { pattern = "93 8A ?? ??  7F 8A E3 78  7F 89 E3 78  93 87 ?? ??  3F 40 ?? ??  93 86 ?? ??  7F 9D E3 78  2F 08 00 00  3B 6B ?? ??  40 99 ?? ??  80 7E", at = 32, ea = true }  # 83BFBC5C
+data_83bfbe8c = { pattern = "41 9A ?? ??  3D 60 ?? ??  80 6B ?? ??  ?? ?? ?? ??  3D 40 ?? ??  80 6A ?? ??  ?? ?? ?? ??  3F 60 ?? ??  81 7E ?? ??  39 20 00 00  39 00 00 01  38 E0 00 00  38 C0 00 00  80 7B ?? ??  38 80 00 00  80 AB", at = 52, ea = true }  # 83BFBE8C
+data_83bfd6d4 = { pattern = "81 2D ?? ??  38 C0 00 EC  3D 60 ?? ??  3D 40 ?? ??  39 0B ?? ??  38 EA ?? ??  7D 66 48 2E", at = 16, ea = true }  # 83BFD6D4
+data_83c5d0d0 = { pattern = "ED 1E 68 28  78 8A 00 20  3B E5 ?? ??  ED 5F D0 24  3C C0", at = 8, ea = true }  # 83C5D0D0
+cave_83cd7804 = { pattern = "2B 0A 00 0E  41 99 ?? ??  38 A0 ?? ??  ?? ?? ?? ??  7C 20 04 AC  ?? ?? ?? ??  3D 40 ?? ??  81 4A", at = 28, ea = true }  # 83CD7804
+# Where the live size code (patches/grand_theft_auto_v/stubs.S) goes back to after each hook
+grow_back = { pattern = "89 0B ?? ??  99 01 00 80  99 21 00 88  38 60 ?? ??  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  39 21 00 50  7F 48 D3 78", at = 32 }
+record_back = { pattern = "89 0B ?? ??  99 01 00 80  99 21 00 88  38 60 ?? ??  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  39 21 00 50  7F 48 D3 78", at = 60 }
+frame_back = { pattern = "7D 4B 38 96  55 49 0F FE  7D 4A 4A 14  55 49 08 3C  7C CA 4A 14  7D 66 58 50  91 7E ?? ??  38 21 00 80", at = 32 }
+world_back = { pattern = "3F E0 ?? ??  3D 60 ?? ??  3F C0 ?? ??  3B AB ?? ??  39 20 00 00  80 7F ?? ??  39 00 00 01  80 AB ?? ??  38 E0 00 00  38 80 00 00  80 DE ?? ??  81 43 ?? ??  81 6A ?? ??  7D 69 03 A6  4E 80 04 21  80 7F", at = 8 }
 
 # The live size code of Fill Screen, compiled from patches/grand_theft_auto_v/ (xenios/compiled.py)
 [code]
@@ -531,18 +599,18 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
     edram = "extended"
     code = "live"
     metalfx = true
-    size_request = 0x83cd8000
+    size_request = "cave_83cd7804+0x7fc"
     desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. With the larger EDRAM the game draws 1600x896 instead of 1280x720. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["disc"]
+    builds = ["disc", "disc_b"]
     aspect_auto = true
     aspect_min = 0.45
     aspect_max = 2.4
 
     # The game's own wide screen ratio: cameras and the HUD's layout
     [[patch.f32]]
-        address = 0x82000ec8
+        address = "data_82000ec8"
         value = 1.7777778
         aspect_side = "fit"
         aspect = "ratio"
@@ -550,62 +618,62 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
 
     # Narrower than 1.25 the world shows more above and below instead of less at the sides
     [[patch.f32]]
-        address = 0x83768800
+        address = "cave_837687f8+0x8"
         value = 0.703125  # tan(fov / 2) x this
         aspect_side = "fit"
         aspect = "inverse"
         aspect_hi = 1.25
         expect = 0x00000000
     [[patch.asm]]
-        at = 0x83768810
+        at = "cave_837687f8+0x18"
         expect = "zeros"
         code = '''
                 frsp    f12, f1                   # cameras of the screen's ratio only
-                lis     r11, 0x8200
-                lfs     f0, 0xec8(r11)
+                lis     r11, ha(data_82000ec8)
+                lfs     f0, lo(data_82000ec8)(r11)
                 fcmpu   cr6, f31, f0
                 bne     cr6, l1
-                lis     r11, 0x8377
-                lfs     f0, -0x7800(r11)
+                lis     r11, ha(cave_837687f8+0x8)
+                lfs     f0, lo(cave_837687f8+0x8)(r11)
                 fmuls   f12, f12, f0
         l1:     blr
         '''
     [[patch.asm]]
-        at = 0x8233d124
+        at = "code_8233d124"
         expect = "frsp f12, f1"
         code = '''
-                bl      0x83768810
+                bl      cave_837687f8+0x18
         '''
 
     # Screen movies (loading art, HUD) take the live shape at every draw, not only when they load
     [[patch.asm]]
-        at = 0x823088f8
-        expect = "beq cr6, 0x82308A98"
+        at = "code_823088f8"
+        expect = "beq cr6, code_823088f8+0x1a0"
         code = '''
                 nop
         '''
 
     # Screen movies (HUD, menus, radar) get the centred 16:9 part of their area, with square pixels, so none is stretched
     [[patch.f32]]
-        address = 0x83768804
+        address = "cave_837687f8+0xc"
         value = 1.0
         expect = 0x00000000
     [[patch.f32]]
-        address = 0x83768808
+        address = "cave_837687f8+0x10"
         value = 0.5
         expect = 0x00000000
     [[patch.asm]]
-        at = 0x83768840
+        at = "cave_837687f8+0x48"
         expect = "zeros"
         code = '''
                 mflr    r12
                 stwu    r1, -0x60(r1)
                 stw     r12, 0x40(r1)
-                bl      0x836233C0
+                bl      code_836233c0
                 lfs     f13, 0x6c(r31)
-                lis     r11, 0x8377
-                lfs     f12, -0x77fc(r11)
-                lfs     f7, -0x77f8(r11)
+                lis     r11, ha(cave_837687f8+0xc)
+                lfs     f12, lo(cave_837687f8+0xc)(r11)
+                lfs     f7, lo(cave_837687f8+0x10)(r11)
                 fmr     f6, f12
                 fmr     f5, f12
                 mr      r9, r31
@@ -647,8 +715,8 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
         l2:     fdivs   f11, f12, f13
         l3:     mr      r8, r9
                 mr      r9, r31
-                lis     r11, 0x8379
-                lfs     f0, -0x71e0(r11)
+                lis     r11, ha(data_83788e00+0x20)
+                lfs     f0, lo(data_83788e00+0x20)(r11)
                 fcmpu   cr6, f0, f7
                 bgt     cr6, l4
                 lwz     r10, 0x40(r9)
@@ -663,7 +731,7 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
                 lfd     f9, 0x48(r1)
                 fcfid   f9, f9
                 frsp    f9, f9
-                lfs     f0, -0x71e0(r11)
+                lfs     f0, lo(data_83788e00+0x20)(r11)
                 fmuls   f10, f10, f0
                 fsubs   f10, f10, f9
                 fabs    f10, f10
@@ -681,7 +749,7 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
                 lfd     f9, 0x48(r1)
                 fcfid   f9, f9
                 frsp    f9, f9
-                lfs     f0, -0x71dc(r11)
+                lfs     f0, lo(data_83788e00+0x24)(r11)
                 fmuls   f10, f10, f0
                 fsubs   f10, f10, f9
                 fabs    f10, f10
@@ -733,83 +801,114 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
                 blr
         '''
     [[patch.asm]]
-        at = 0x822b2344
-        expect = "bl 0x836233C0"
+        at = "code_822b2344"
         code = '''
-                bl      0x83768840
+                bl      cave_837687f8+0x48
         '''
+    [[patch.expect_hash]]
+        at = "code_822b2344"
+        size = 4
+        sha256 = ["6185f35d15ff35f0139246f4590b09eeb89cc9a253bb9277b228ac2ac664a0c9", "18e22300beffa05e020932ddbe880f98b3de54af2c111640937ff1d699a29bdc"]
 
     # Menu movies lay themselves out in 1280x720 units whatever the picture's size
     [[patch.asm]]
-        at = 0x825c6c5c
-        expect = "lwz r11, 0x4e60(r7)"
+        at = "code_825c6c5c"
         code = '''
                 li      r11, 0x500                # li r11,1280
         '''
+    [[patch.expect_hash]]
+        at = "code_825c6c5c"
+        size = 4
+        sha256 = ["e38253c506c676b45eca9e3cfceb5c920c5b8970d2046d5e31b5a4eccefb8768", "9a1aae782a02be229d3afa6c92b60efa21b8ccbe01c52ef6e3e3352b0941bfa2"]
     [[patch.asm]]
-        at = 0x825c6c7c
-        expect = "lwz r11, -0x7a30(r5)"
+        at = "code_825c6c5c+0x20"
         code = '''
                 li      r11, 0x2d0                # li r11,720
         '''
+    [[patch.expect_hash]]
+        at = "code_825c6c5c+0x20"
+        size = 4
+        sha256 = ["7c66f67b23a75b92dcbc5f4629e8ff33c05190b0f19a9e318723f73af1435251", "c85c92d59ca71f8fc2d2ce35cdcb5f368a5d50f61bf8454afaa7a510a0147023"]
     [[patch.asm]]
-        at = 0x825bd33c
-        expect = "lwz r3, 0x4e60(r11)"
+        at = "code_825bd33c"
         code = '''
                 li      r3, 0x500                 # li r3,1280
         '''
+    [[patch.expect_hash]]
+        at = "code_825bd33c"
+        size = 4
+        sha256 = ["9d87fb7e431666995a143957a7e4f5444d8d5d06c345fddd42f4bc788c06f08f", "8d17aee1c14f8df991c899ff18e80c79928d06c53cdd86d172866de7bf4fc9ea"]
     [[patch.asm]]
-        at = 0x825bd348
-        expect = "lwz r3, -0x7a30(r10)"
+        at = "code_825bd33c+0xc"
         code = '''
                 li      r3, 0x2d0                 # li r3,720
         '''
+    [[patch.expect_hash]]
+        at = "code_825bd33c+0xc"
+        size = 4
+        sha256 = ["37e43a93d2737bcf687fbb4e05fabe04378bf23c6178278561468d4fe92e88dc", "244c75aa5fb5a7ec3d23c4a22b7775ff98a1409c07ca09a39e60c3f15bd5267e"]
     [[patch.asm]]
-        at = 0x825bd82c
-        expect = "lwz r3, 0x4e60(r11)"
+        at = "code_825bd82c"
         code = '''
                 li      r3, 0x500                 # li r3,1280
         '''
+    [[patch.expect_hash]]
+        at = "code_825bd82c"
+        size = 4
+        sha256 = ["9d87fb7e431666995a143957a7e4f5444d8d5d06c345fddd42f4bc788c06f08f", "8d17aee1c14f8df991c899ff18e80c79928d06c53cdd86d172866de7bf4fc9ea"]
     [[patch.asm]]
-        at = 0x825bd838
-        expect = "lwz r3, -0x7a30(r10)"
+        at = "code_825bd82c+0xc"
         code = '''
                 li      r3, 0x2d0                 # li r3,720
         '''
+    [[patch.expect_hash]]
+        at = "code_825bd82c+0xc"
+        size = 4
+        sha256 = ["37e43a93d2737bcf687fbb4e05fabe04378bf23c6178278561468d4fe92e88dc", "244c75aa5fb5a7ec3d23c4a22b7775ff98a1409c07ca09a39e60c3f15bd5267e"]
     [[patch.asm]]
-        at = 0x825ef738
-        expect = "lwz r3, 0x4e60(r11)"
+        at = "code_825ef738"
         code = '''
                 li      r3, 0x500                 # li r3,1280
         '''
+    [[patch.expect_hash]]
+        at = "code_825ef738"
+        size = 4
+        sha256 = ["9d87fb7e431666995a143957a7e4f5444d8d5d06c345fddd42f4bc788c06f08f", "8d17aee1c14f8df991c899ff18e80c79928d06c53cdd86d172866de7bf4fc9ea"]
     [[patch.asm]]
-        at = 0x825ef744
-        expect = "lwz r3, -0x7a30(r10)"
+        at = "code_825ef738+0xc"
         code = '''
                 li      r3, 0x2d0                 # li r3,720
         '''
+    [[patch.expect_hash]]
+        at = "code_825ef738+0xc"
+        size = 4
+        sha256 = ["37e43a93d2737bcf687fbb4e05fabe04378bf23c6178278561468d4fe92e88dc", "244c75aa5fb5a7ec3d23c4a22b7775ff98a1409c07ca09a39e60c3f15bd5267e"]
 
     # The HUD's layout is made for 16:9 once, as the game loads it. The places above fit it to the shape at hand: the launch shape in it too would narrow the radar and the messages twice
     [[patch.asm]]
-        at = 0x83768c00
+        at = "cave_837687f8+0x408"
         expect = "zeros"
         code = '''
-                lis     r3, 0x8377
-                addi    r3, r3, -0x7808
+                lis     r3, ha(cave_837687f8)
+                addi    r3, r3, lo(cave_837687f8)
                 blr
         '''
     [[patch.be32]]
-        address = 0x82584e48
+        address = "code_82584e48"
         value = 0x491e3db9  # messages: ratio 16:9
-        expect = 0x4BCC0589
+        bl = "cave_837687f8+0x408"
+    [[patch.expect_hash]]
+        at = "code_82584e48"
+        size = 4
+        sha256 = ["b754ca76eb74fa48ddc67ab77bdc9bf91536e057f8db3ea01746adc8b6e68b12", "033c3eb0a9925faa719af8b727e6a1d9a4217b75ac73ebc897777477f84c6135"]
     [[patch.asm]]
-        at = 0x83768ca0
+        at = "cave_837687f8+0x4a8"
         expect = "zeros"
         code = '''
-                lis     r11, 0x8200
-                lfs     f0, 0xfe0(r11)
-                lis     r12, 0x8377
-                lfs     f13, -0x77f4(r12)
+                lis     r11, ha(data_82000fe0)
+                lfs     f0, lo(data_82000fe0)(r11)
+                lis     r12, ha(cave_837687f8+0x14)
+                lfs     f13, lo(cave_837687f8+0x14)(r12)
                 fdivs   f0, f0, f13
                 lfs     f12, 0(r4)
                 fmuls   f12, f12, f0
@@ -820,20 +919,24 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
                 blr
         '''
     [[patch.be32]]
-        address = 0x82587130
+        address = "code_82587130"
         value = 0x491e1b71  # radar: 4:3 / 16:9
-        expect = 0x4BFF4949
+        bl = "cave_837687f8+0x4a8"
+    [[patch.expect_hash]]
+        at = "code_82587130"
+        size = 4
+        sha256 = ["0ad3ad87775560ddb04fb7601680bdb1b1048d17160df99b806bae9124b5b15e", "65ec7b64a3f2baee50b62e0ce02aa9b303783ade206adb9e452ae9ea85008d94"]
 
     # The logos at the start: the centred 16:9 part of the screen
     [[patch.asm]]
-        at = 0x83768c10
+        at = "cave_837687f8+0x418"
         expect = "zeros"
         code = '''
-                lis     r12, 0x8377
-                lfs     f0, -0x77f8(r12)
-                lfs     f13, -0x77f4(r12)
-                lis     r11, 0x8200
-                lfs     f12, 0xec8(r11)
+                lis     r12, ha(cave_837687f8+0x10)
+                lfs     f0, lo(cave_837687f8+0x10)(r12)
+                lfs     f13, lo(cave_837687f8+0x14)(r12)
+                lis     r11, ha(data_82000ec8)
+                lfs     f12, lo(data_82000ec8)(r11)
                 fcmpu   cr6, f12, f13
                 beq     cr6, l2
                 bgt     cr6, l1
@@ -863,32 +966,35 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
                 stfs    f11, 0x78(r1)
                 stfs    f10, 0x60(r1)
                 stfs    f10, 0x68(r1)
-        l2:     b       0x830DB4A8
+        l2:     b       code_830db4a8
         '''
     [[patch.asm]]
-        at = 0x8258c380
-        expect = "bl 0x830DB4A8"
+        at = "code_8258c380"
         code = '''
-                bl      0x83768C10
+                bl      cave_837687f8+0x418
         '''
+    [[patch.expect_hash]]
+        at = "code_8258c380"
+        size = 4
+        sha256 = ["99da2e0100dad1693d6cb0f4415b36d4b72bd3d001e7b3e959265fccd5bd0778", "54a8e1664728b8f15ff3fb44f0b3d53e676964670a1e626748a3557e14a148e2"]
 
     # The radar: the game copies its place for the drawing side once a frame (83788E00: position +18, size +20, clipping position +28, size +30). The copy moves into the centred 16:9 part, so map, plate, markers and the radar's movies agree. Not for a map as wide as the screen (pause menu)
     [[patch.f32]]
-        address = 0x8376880c
+        address = "cave_837687f8+0x14"
         value = 1.7777778
         expect = 0x00000000
     [[patch.asm]]
-        at = 0x83768a60
+        at = "cave_837687f8+0x268"
         expect = "zeros"
         code = '''
                 lfs     f5, 0x20(r31)
-                lis     r12, 0x8377
-                lfs     f7, -0x77f8(r12)
+                lis     r12, ha(cave_837687f8+0x10)
+                lfs     f7, lo(cave_837687f8+0x10)(r12)
                 fcmpu   cr6, f5, f7
                 bgt     cr6, l3
-                lfs     f6, -0x77f4(r12)
-                lis     r12, 0x8200
-                lfs     f5, 0xec8(r12)
+                lfs     f6, lo(cave_837687f8+0x14)(r12)
+                lis     r12, ha(data_82000ec8)
+                lfs     f5, lo(data_82000ec8)(r12)
                 fcmpu   cr6, f5, f6
                 beq     cr6, l3
                 bgt     cr6, l1
@@ -917,21 +1023,21 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
                 blr
         '''
     [[patch.asm]]
-        at = 0x825319c8
+        at = "code_825319c8"
         expect = "clrlwi r11, r30, 0x18"
         code = '''
-                bl      0x83768A60
+                bl      cave_837687f8+0x268
         '''
 
     # The screen's record (ratio, size) is worked out at every use, not only after the game's own video settings change: cameras, radar and pause menu follow the live shape
     [[patch.asm]]
-        at = 0x822453ec
+        at = "code_822453ec"
         expect = "beqlr cr6"
         code = '''
                 nop
         '''
     [[patch.f32]]
-        address = 0x837c231c
+        address = "data_837c231c"
         value = 1.7777778  # the copy made once at start
         aspect_side = "fit"
         aspect = "ratio"
@@ -939,94 +1045,94 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
 
     # With 40 MB of EDRAM the game draws 1600x896 instead of 1280x720. The G-buffer is drawn in two halves as in the stock game, which follow the size by themselves. A width has to be a multiple of 80, an EDRAM tile: the depth the game puts back misses a strip near the right edge otherwise
     [[patch.be32]]
-        address = 0x8383bbd4
+        address = "data_8383bbd4"
         value = 0x00000640  # width
         edram = "extended"
         expect = 0x00000500
     [[patch.be32]]
-        address = 0x8383bbd8
+        address = "data_8383bbd4+0x4"
         value = 0x00000380  # height
         edram = "extended"
         expect = 0x000002D0
     [[patch.asm]]
-        at = 0x82043cf0
+        at = "data_82043cec+0x4"
         edram = "extended"
         expect = "addic r9, r18, 0x3830"
         code = '''
                 addic   r9, r22, 0x3030           # text: the device's width
         '''
     [[patch.asm]]
-        at = 0x82043cec
+        at = "data_82043cec"
         edram = "extended"
         expect = "addic. r25, r18, 0x3000"
         code = '''
                 addi    r1, r25, 0x3600           # text: its height
         '''
     [[patch.asm]]
-        at = 0x828fc7b0
+        at = "code_828fc7b0"
         edram = "extended"
         expect = "lis r8, 0x39"
         code = '''
                 lis     r8, 0x57                  # bytes of each full-size memory pool
         '''
     [[patch.asm]]
-        at = 0x828fc7bc
+        at = "code_828fc7b0+0xc"
         edram = "extended"
         expect = "ori r31, r8, 0x8000"
         code = '''
                 ori     r31, r8, 0x8000
         '''
     [[patch.asm]]
-        at = 0x828fca2c
+        at = "code_828fca2c"
         edram = "extended"
         expect = "lis r9, 0x73"
         code = '''
                 lis     r9, 0xaf                  # the pool of two pictures
         '''
     [[patch.asm]]
-        at = 0x828fc720
+        at = "code_828fc720"
         edram = "extended"
         expect = "lis r10, 0x1a"
         code = '''
                 lis     r10, 0x2a                 # the pools of the half-size pictures, which the light tiles are sorted in, grow alike
         '''
     [[patch.asm]]
-        at = 0x828fc728
+        at = "code_828fc720+0x8"
         edram = "extended"
         expect = "ori r9, r10, 0xdc00"
         code = '''
                 ori     r9, r10, 0
         '''
     [[patch.asm]]
-        at = 0x828fc76c
+        at = "code_828fc76c"
         edram = "extended"
         expect = "lis r5, 0x32"
         code = '''
                 lis     r5, 0x4e
         '''
     [[patch.asm]]
-        at = 0x836b1294
+        at = "code_836b1294"
         edram = "extended"
         expect = "cmplwi cr6, r11, 0x800"
         code = '''
                 cmplwi  cr6, r11, 0x1800          # Direct3D's EDRAM allocator may use all 6144 tiles of its map
         '''
     [[patch.asm]]
-        at = 0x836b12f4
+        at = "code_836b12f4"
         edram = "extended"
         expect = "rlwimi r3, r11, 0, 0, 0x13"
         code = '''
                 rlwimi  r3, r11, 0, 0, 0x12       # 13 bits of an EDRAM base
         '''
     [[patch.asm]]
-        at = 0x82370b3c
+        at = "code_82370b3c"
         edram = "extended"
         expect = "clrlwi r10, r9, 0x14"
         code = '''
                 clrlwi  r10, r9, 0x13             # 13 bits here too
         '''
     [[patch.asm]]
-        at = 0x82370be0
+        at = "code_82370be0"
         edram = "extended"
         expect = "clrlwi r10, r9, 0x14"
         code = '''
@@ -1035,46 +1141,46 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
     # The picture's size changes while the game runs. Everything is made for the High size. After each shown frame the code below compares the size in use with the size wanted, which the app
     # keeps current through size_request, and fits every picture-sized target to it in place, with the rectangles the lights are sorted in and the places the nearest depth is read from. The GPU finishes the last frame first. While the pause menu shows its kept picture of the world the change waits
     [[patch.be32]]
-        address = 0x83cd8008
+        address = "cave_83cd7804+0x804"
         value = 0x00000640  # width wanted
         edram = "extended"
         value_medium = 1360
         value_original = 1280
         expect = 0x00000000
     [[patch.be32]]
-        address = 0x83cd800c
+        address = "cave_83cd7804+0x808"
         value = 0x00000380  # height wanted
         edram = "extended"
         value_medium = 768
         value_original = 720
         expect = 0x00000000
     [[patch.asm]]
-        at = 0x836c0f80
+        at = "code_836c0f80"
         edram = "extended"
         expect = "rlwimi r4, r6, 0x10, 0, 0xf"
         code = '''
                 li      r4, 0                     # li r4, 0: the video scaler shows the whole front buffer, not its size at the start
         '''
     [[patch.asm]]
-        at = 0x8323f664
+        at = "code_8323f664"
         expect = "addi r9, r1, 0x50"
         code = '''
                 b       hook_grow                 # a new picture-sized target gets the memory of the High size
         '''
     [[patch.asm]]
-        at = 0x8323f680
+        at = "code_8323f664+0x1c"
         expect = "mr r31, r3"
         code = '''
                 b       hook_record               # the new target is kept in a list
         '''
     [[patch.asm]]
-        at = 0x824abda8
+        at = "code_824abda8"
         expect = "lis r11, 0x8396"
         code = '''
                 b       hook_world                # the world is drawn in this frame
         '''
     [[patch.asm]]
-        at = 0x8251dbf8
+        at = "code_8251dbf8"
         expect = "addi r1, r1, 0x80"
         code = '''
                 b       hook_frame                # after a frame was shown
@@ -1085,22 +1191,22 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
     desc = "Sharper ground and walls at a distance. The game asks for 16x wherever it uses anisotropic filtering."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["disc"]
+    builds = ["disc", "disc_b"]
 
     [[patch.asm]]
-        at = 0x836af630
+        at = "code_836af630"
         expect = "addi r11, r4, 0x30"
         code = '''
-                b       0x83768B40
+                b       cave_837687f8+0x348
         '''
 
     [[patch.asm]]
-        at = 0x83768b40
+        at = "cave_837687f8+0x348"
         expect = "zeros"
         code = '''
                 li      r5, 0x10
                 addi    r11, r4, 0x30
-                b       0x836AF634
+                b       code_836af630+0x4
         '''
 
 [[patch]]
@@ -1108,16 +1214,16 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
     desc = "No frame rate limit, for screens above 60 Hz. The game keeps its speed, and loads in about half the time."
     author = "xenios-jp"
     is_enabled = true
-    builds = ["disc"]
+    builds = ["disc", "disc_b"]
     refresh_cap = false
 
     [[patch.be32]]
-        address = 0x837ca13c
+        address = "data_837ca13c"
         value = 0x00000000
         expect = 0x00000002
 
     [[patch.asm]]
-        at = 0x829895ac
+        at = "code_829895ac"
         expect = "li r3, 2"
         code = '''
                 li      r3, 0
@@ -1125,241 +1231,241 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
 
     # The sound update waits up to a second for the next 16 ms of sound, which holds the game at 62.5 frames a second. This is the game's own way on once that wait has timed out
     [[patch.asm]]
-        at = 0x83159280
-        expect = "bne cr6, 0x831592FC"
+        at = "code_83159280"
+        expect = "bne cr6, code_83159280+0x7c"
         code = '''
-                b       0x831592FC
+                b       code_831592fc
         '''
 
     # The game's clocks count whole milliseconds and drop the rest at every frame: 6% slow at 120 frames a second. The rest is kept for the next frame, in a number of each clock the game never uses
     [[patch.asm]]
-        at = 0x83768e00
+        at = "cave_837687f8+0x608"
         expect = "zeros"
         code = '''
                 stfd    f0, -8(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2ee0(r12)
+                lis     r12, ha(data_83c5d0d0+0x50)
+                lfs     f0, lo(data_83c5d0d0+0x50)(r12)
                 fsubs   f0, f8, f0
                 fctidz  f6, f0
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
                 stfd    f1, -0x10(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2ee0(r12)
+                lis     r12, ha(data_83c5d0d0+0x50)
+                lfs     f0, lo(data_83c5d0d0+0x50)(r12)
                 fadds   f0, f0, f7
                 fctidz  f1, f0
                 fcfid   f1, f1
                 fsubs   f1, f0, f1
-                stfs    f1, -0x2ee0(r12)
+                stfs    f1, lo(data_83c5d0d0+0x50)(r12)
                 fctiwz  f5, f0
                 lfd     f1, -0x10(r1)
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2e6c(r12)
+                lis     r12, ha(data_83c5d0d0+0xc4)
+                lfs     f0, lo(data_83c5d0d0+0xc4)(r12)
                 fsubs   f0, f11, f0
                 fctidz  f8, f0
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
                 stfd    f1, -0x10(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2e6c(r12)
+                lis     r12, ha(data_83c5d0d0+0xc4)
+                lfs     f0, lo(data_83c5d0d0+0xc4)(r12)
                 fadds   f0, f0, f10
                 fctidz  f1, f0
                 fcfid   f1, f1
                 fsubs   f1, f0, f1
-                stfs    f1, -0x2e6c(r12)
+                stfs    f1, lo(data_83c5d0d0+0xc4)(r12)
                 fctiwz  f7, f0
                 lfd     f1, -0x10(r1)
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2efc(r12)
+                lis     r12, ha(data_83c5d0d0+0x34)
+                lfs     f0, lo(data_83c5d0d0+0x34)(r12)
                 fsubs   f0, f5, f0
                 fctidz  f3, f0
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
                 stfd    f1, -0x10(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2efc(r12)
+                lis     r12, ha(data_83c5d0d0+0x34)
+                lfs     f0, lo(data_83c5d0d0+0x34)(r12)
                 fadds   f0, f0, f4
                 fctidz  f1, f0
                 fcfid   f1, f1
                 fsubs   f1, f0, f1
-                stfs    f1, -0x2efc(r12)
+                stfs    f1, lo(data_83c5d0d0+0x34)(r12)
                 fctiwz  f2, f0
                 lfd     f1, -0x10(r1)
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2ea8(r12)
+                lis     r12, ha(data_83c5d0d0+0x88)
+                lfs     f0, lo(data_83c5d0d0+0x88)(r12)
                 fsubs   f0, f10, f0
                 fctidz  f8, f0
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
                 stfd    f1, -0x10(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2ea8(r12)
+                lis     r12, ha(data_83c5d0d0+0x88)
+                lfs     f0, lo(data_83c5d0d0+0x88)(r12)
                 fadds   f0, f0, f9
                 fctidz  f1, f0
                 fcfid   f1, f1
                 fsubs   f1, f0, f1
-                stfs    f1, -0x2ea8(r12)
+                stfs    f1, lo(data_83c5d0d0+0x88)(r12)
                 fctiwz  f7, f0
                 lfd     f1, -0x10(r1)
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2e4c(r12)
+                lis     r12, ha(data_83c5d0d0+0xe4)
+                lfs     f0, lo(data_83c5d0d0+0xe4)(r12)
                 fsubs   f0, f7, f0
                 fctidz  f6, f0
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
                 stfd    f1, -0x10(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2e4c(r12)
+                lis     r12, ha(data_83c5d0d0+0xe4)
+                lfs     f0, lo(data_83c5d0d0+0xe4)(r12)
                 fadds   f0, f0, f8
                 fctidz  f1, f0
                 fcfid   f1, f1
                 fsubs   f1, f0, f1
-                stfs    f1, -0x2e4c(r12)
+                stfs    f1, lo(data_83c5d0d0+0xe4)(r12)
                 fctiwz  f7, f0
                 lfd     f1, -0x10(r1)
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2ec4(r12)
+                lis     r12, ha(data_83c5d0d0+0x6c)
+                lfs     f0, lo(data_83c5d0d0+0x6c)(r12)
                 fsubs   f0, f12, f0
                 fctidz  f8, f0
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
                 stfd    f1, -0x10(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2ec4(r12)
+                lis     r12, ha(data_83c5d0d0+0x6c)
+                lfs     f0, lo(data_83c5d0d0+0x6c)(r12)
                 fadds   f0, f0, f10
                 fctidz  f1, f0
                 fcfid   f1, f1
                 fsubs   f1, f0, f1
-                stfs    f1, -0x2ec4(r12)
+                stfs    f1, lo(data_83c5d0d0+0x6c)(r12)
                 fctiwz  f6, f0
                 lfd     f1, -0x10(r1)
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2f18(r12)
+                lis     r12, ha(data_83c5d0d0+0x18)
+                lfs     f0, lo(data_83c5d0d0+0x18)(r12)
                 fsubs   f0, f9, f0
                 fctidz  f5, f0
                 lfd     f0, -8(r1)
                 blr
                 stfd    f0, -8(r1)
                 stfd    f1, -0x10(r1)
-                lis     r12, 0x83c6
-                lfs     f0, -0x2f18(r12)
+                lis     r12, ha(data_83c5d0d0+0x18)
+                lfs     f0, lo(data_83c5d0d0+0x18)(r12)
                 fadds   f0, f0, f7
                 fctidz  f1, f0
                 fcfid   f1, f1
                 fsubs   f1, f0, f1
-                stfs    f1, -0x2f18(r12)
+                stfs    f1, lo(data_83c5d0d0+0x18)(r12)
                 fctiwz  f4, f0
                 lfd     f1, -0x10(r1)
                 lfd     f0, -8(r1)
                 blr
         '''
     [[patch.asm]]
-        at = 0x824bc46c
+        at = "code_824bc46c"
         expect = "fctidz f6, f8"
         code = '''
-                bl      0x83768E00
+                bl      cave_837687f8+0x608
         '''
     [[patch.asm]]
-        at = 0x824bc478
+        at = "code_824bc46c+0xc"
         expect = "fctiwz f5, f7"
         code = '''
-                bl      0x83768E1C
+                bl      cave_837687f8+0x624
         '''
     [[patch.asm]]
-        at = 0x824bc520
+        at = "code_824bc520"
         expect = "fctidz f8, f11"
         code = '''
-                bl      0x83768E50
+                bl      cave_837687f8+0x658
         '''
     [[patch.asm]]
-        at = 0x824bc52c
+        at = "code_824bc520+0xc"
         expect = "fctiwz f7, f10"
         code = '''
-                bl      0x83768E6C
+                bl      cave_837687f8+0x674
         '''
     [[patch.asm]]
-        at = 0x824bc584
+        at = "code_824bc584"
         expect = "fctidz f3, f5"
         code = '''
-                bl      0x83768EA0
+                bl      cave_837687f8+0x6a8
         '''
     [[patch.asm]]
-        at = 0x824bc590
+        at = "code_824bc584+0xc"
         expect = "fctiwz f2, f4"
         code = '''
-                bl      0x83768EBC
+                bl      cave_837687f8+0x6c4
         '''
     [[patch.asm]]
-        at = 0x824bc5d8
+        at = "code_824bc5d8"
         expect = "fctidz f8, f10"
         code = '''
-                bl      0x83768EF0
+                bl      cave_837687f8+0x6f8
         '''
     [[patch.asm]]
-        at = 0x824bc5e4
+        at = "code_824bc5d8+0xc"
         expect = "fctiwz f7, f9"
         code = '''
-                bl      0x83768F0C
+                bl      cave_837687f8+0x714
         '''
     [[patch.asm]]
-        at = 0x824bc65c
+        at = "code_824bc65c"
         expect = "fctidz f6, f7"
         code = '''
-                bl      0x83768F40
+                bl      cave_837687f8+0x748
         '''
     [[patch.asm]]
-        at = 0x824bc68c
+        at = "code_824bc65c+0x30"
         expect = "fctiwz f7, f8"
         code = '''
-                bl      0x83768F5C
+                bl      cave_837687f8+0x764
         '''
     [[patch.asm]]
-        at = 0x824bc754
+        at = "code_824bc754"
         expect = "fctidz f8, f12"
         code = '''
-                bl      0x83768F90
+                bl      cave_837687f8+0x798
         '''
     [[patch.asm]]
-        at = 0x824bc760
+        at = "code_824bc754+0xc"
         expect = "fctiwz f6, f10"
         code = '''
-                bl      0x83768FAC
+                bl      cave_837687f8+0x7b4
         '''
     [[patch.asm]]
-        at = 0x824bc774
+        at = "code_824bc754+0x20"
         expect = "fctidz f5, f9"
         code = '''
-                bl      0x83768FE0
+                bl      cave_837687f8+0x7e8
         '''
     [[patch.asm]]
-        at = 0x824bc790
+        at = "code_824bc754+0x3c"
         expect = "fctiwz f4, f7"
         code = '''
-                bl      0x83768FFC
+                bl      cave_837687f8+0x804
         '''
 
 [[patch]]
@@ -1367,5 +1473,5 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
     desc = "On a screen that can show brighter than white: lamps, the sun, flashes and explosions as bright as the game makes them. The HUD and the rest of the picture stay as they are."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["disc"]
+    builds = ["disc", "disc_b"]
     effect = "hdr"
