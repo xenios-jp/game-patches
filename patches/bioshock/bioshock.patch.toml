@@ -72,6 +72,7 @@ data_82b33c1c = { pattern = "7C 7E 1B 78  81 7F ?? ??  55 6A 07 FE  2B 0A 00 00 
     desc = "Fits the view to the screen's shape, wider, narrower or upright, and follows it when the screen changes. HUD, menus and videos keep their shape in the middle of the screen. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
+    builds = ["stock"]
     aspect_auto = true
     edram = "extended"
     metalfx = true
@@ -616,6 +617,7 @@ data_82b33c1c = { pattern = "7C 7E 1B 78  81 7F ?? ??  55 6A 07 FE  2B 0A 00 00 
     [[patch.be32]]
         address = "cave_82a52000+0x698"
         value = 0x3d8082b3  # is this movie the HUD?
+        expect = 0x00000000
     [[patch.asm]]
         at = "cave_82a52000+0x69c"
         expect = "zeros"
