@@ -20,8 +20,8 @@ stock = { hash = "D26ABDDDED840999" }
     cut_distance = 5.0
 
 [symbols]
-s1 = { tu2 = 0x82BAD958, stock = 0x82BA6810 }
-s2 = { tu2 = 0x82FC1F28, stock = 0x82FB9BE0 }
+s1 = { tu2 = 0x82BAD958 }
+s2 = { tu2 = 0x82FC1F28 }
 data_820285b8 = { pattern = "C0 0B ?? ??  ?? ?? ?? ??  3D 60 ?? ??  C0 0B ?? ??  D0 1F ?? ??  38 21 00 80  81 81 FF F8  7D 88 03 A6  EB C1 FF E8  EB E1 FF F0  4E 80 00 20  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  DB E1 FF C8  94 21 FF 30  7C 7D 1B 78  7C 9F 23 78  81 7D ?? ??  2B 0B 00 00  41 9A ?? ??  3B DD ?? ??  38 61 00 70  7F C4 F3 78  ?? ?? ?? ??  81 7F ?? ??  81 5F ?? ??  2B 0B 00 00  91 61 00 5C  91 41 00 58  41 9A ?? ??  39 6B ?? ??  7D 20 00 A6  7D A1 01 64  7D 40 58 28  39 4A ?? ??  7D 40 59 2D  7D 21 01 64  40 82 ?? ??  81 61 00 58  2B 0B 00 00  40 9A ?? ??  3D 60 ?? ??  38 C0 00 00  38 8B", ea = true }  # 820285B8
 data_8203ef08 = { pattern = "39 2A ?? ??  39 60 00 00  91 3F ?? ??  39 5F ?? ??  91 7F ?? ??  3B 19 ?? ??  81 59 ?? ??  91 5F ?? ??  81 59 ?? ??  2B 0A 00 00  91 5F ?? ??  41 9A ?? ??  39 4A ?? ??  7D 00 00 A6  7D A1 01 64  7D 20 50 28", ea = true }  # 8203EEF4
 data_820cc288 = { pattern = "39 08 ?? ??  54 A7 F0 BE  80 CB ?? ??  38 84 ?? ??  83 EB ?? ??  3B C0 00 01  7C DD 33 78  54 C6 B7 FE", ea = true }  # 820CC288
@@ -83,6 +83,12 @@ cave_8344d004_5 = { pattern = "91 6A ?? ??  81 23 ?? ??  80 84 ?? ??  81 09 ?? ?
 cave_8344d004_6 = { pattern = "91 6A ?? ??  81 23 ?? ??  80 84 ?? ??  81 09 ?? ??  7D 09 03 A6  4E 80 04 20  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  7C 7E 1B 78  7C 9D 23 78  3B FE ?? ??  38 60 00 00  81 7E ?? ??  2B 0B 00 00  41 9A ?? ??  7D 63 5B 78  ?? ?? ?? ??  2F 03 00 00  41 98 ?? ??  39 60 00 00  91 7F ?? ??  2B 1D 00 00  41 9A ?? ??  81 7E ?? ??  7F E4 FB 78  93 A1 00 50  38 61 00 50  91 61 00 54  ?? ?? ?? ??  38 21 00 80  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  94 21 FF A0  3D 40 ?? ??  7C 6B 1B 78  39 4A", ea = true }  # 8344D004
 cave_8344d004_7 = { pattern = "91 6A ?? ??  81 23 ?? ??  80 84 ?? ??  81 09 ?? ??  7D 09 03 A6  4E 80 04 20  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  7C 7E 1B 78  7C 9D 23 78  3B FE ?? ??  38 60 00 00  81 7E ?? ??  2B 0B 00 00  41 9A ?? ??  7D 63 5B 78  ?? ?? ?? ??  2F 03 00 00  41 98 ?? ??  39 60 00 00  91 7F ?? ??  2B 1D 00 00  41 9A ?? ??  81 7E ?? ??  7F E4 FB 78  93 A1 00 50  38 61 00 50  91 61 00 54  ?? ?? ?? ??  38 21 00 80  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  94 21 FF A0  3D 40 ?? ??  7C 6B 1B 78  39 4A", ea = true }  # 8344D004
 cave_8344d004_8 = { pattern = "91 6A ?? ??  81 23 ?? ??  80 84 ?? ??  81 09 ?? ??  7D 09 03 A6  4E 80 04 20  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  7C 7E 1B 78  7C 9D 23 78  3B FE ?? ??  38 60 00 00  81 7E ?? ??  2B 0B 00 00  41 9A ?? ??  7D 63 5B 78  ?? ?? ?? ??  2F 03 00 00  41 98 ?? ??  39 60 00 00  91 7F ?? ??  2B 1D 00 00  41 9A ?? ??  81 7E ?? ??  7F E4 FB 78  93 A1 00 50  38 61 00 50  91 61 00 54  ?? ?? ?? ??  38 21 00 80  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  94 21 FF A0  3D 40 ?? ??  7C 6B 1B 78  39 4A", ea = true }  # 8344D004
+code_82ba902a = { pattern = "38 81 00 64  38 6B ?? ??  93 AB ?? ??  ?? ?? ?? ??  2B 1E 00 00  41 9A ?? ??  7F C3 F3 78  ?? ?? ?? ??  38 A0 ?? ??  38 80 ?? ??  7F 83 E3 78  ?? ?? ?? ??  38 80 ?? ??  7F 83 E3 78  ?? ?? ?? ??  38 21 00 90  ?? ?? ?? ??  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 70  7C 7E 1B 78  ?? ?? ?? ??  3D 60 ?? ??  3B 7E ?? ??  39 6B ?? ??  7F 63 DB 78  91 7E ?? ??  ?? ?? ?? ??  3D 60", at = 36 }  # 82BA9028
+code_82bab178 = { pattern = "81 7F ?? ??  3D 40 ?? ??  55 69 07 BD  3A CA ?? ??  40 82 ?? ??  61 6B 00 02  3D 40 ?? ??  91 7F ?? ??  7E C3 B3 78  38 8A" }  # 82BAB178
+code_82bab224 = { pattern = "81 7F ?? ??  3D 40 ?? ??  55 69 06 F7  3B 0A ?? ??  40 82 ?? ??  61 6B 00 10  3D 40 ?? ??  91 7F ?? ??  7F 03 C3 78  38 8A", at = 40 }  # 82BAB224
+data_8327b450 = { pattern = "39 6B ?? ??  7D 20 00 A6  7D A1 01 64  7D 40 58 28  39 4A ?? ??  7D 40 59 2D  7D 21 01 64  40 82 ?? ??  4E 80 00 20  3D 60 ?? ??  39 6B ?? ??  13 E0 58 C7  13 E0 19 C7  4E 80 00 20  00 00 00 00  3D 60 ?? ??  39 6B ?? ??  13 E0 58 C7  13 E0 19 C7  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 7E 1B 78  39 60 00 00  38 60 ?? ??  7C 9F 23 78  91 7E ?? ??  ?? ?? ?? ??  28 03 00 00  41 82 ?? ??  3D 60 ?? ??  93 E3 ?? ??  39 40 00 01  39 2B", at = 40, ea = true }  # 8327B450
+code_82ba6810 = { pattern = "3D 60 ?? ??  89 6B ?? ??  28 0B 00 00  41 82 ?? ??  89 7E ?? ??  28 0B 00 00  41 82 ?? ??  38 A0 ?? ??  80 7F", at = 16 }
+code_82fb9be0 = { pattern = "C9 81 00 B8  FD 60 6E 9C  3C A0 ?? ??  FD 40 66 9C  C3 A5 ?? ??  FD 20 58 18  55 09 10 3A  39 C0 00 00  91 4F", at = 16 }
 
 [[patch]]
     name = "60 FPS"
@@ -133,22 +139,38 @@ cave_8344d004_8 = { pattern = "91 6A ?? ??  81 23 ?? ??  80 84 ?? ??  81 09 ?? ?
     builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x8327B450
+        address = "data_8327b450"
         value = 0x3F800000
+        expect = 0x3F99999A
 
     [[patch.be32]]
-        address = 0x8327B454
+        address = "data_8327b450+0x4"
         value = 0x3F800000
+        expect = 0x3F95C28F
 
     [[patch.be32]]
-        address = 0x8327B458
+        address = "data_8327b450+0x8"
         value = 0x3F800000
+        expect = 0x3F7AE148
 
 [[patch]]
     name = "Disable Shadow Maps"
     desc = "Disables all dynamic shadows cast. Strongly improves performance at the expense of visual fidelity."
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82ba6810"
+        value = 0x39600000
+        expect = 0x897E00A0
+
+[[patch]]
+    name = "Disable Shadow Maps"
+    desc = "Disables all dynamic shadows cast. Strongly improves performance at the expense of visual fidelity."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu2"]
 
     [[patch.be32]]
         address = "s1"
@@ -173,6 +195,19 @@ cave_8344d004_8 = { pattern = "91 6A ?? ??  81 23 ?? ??  80 84 ?? ??  81 09 ?? ?
     desc = "Does not disable gaussian blur, certain camera-based and per-object blur will still be rendered."
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82fb9be0"
+        value = 0x60000000
+        expect = 0xC3A508A8
+
+[[patch]]
+    name = "Disable Radial Blur"
+    desc = "Does not disable gaussian blur, certain camera-based and per-object blur will still be rendered."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu2"]
 
     [[patch.be32]]
         address = "s2"
@@ -965,11 +1000,13 @@ cave_8344d004_8 = { pattern = "91 6A ?? ??  81 23 ?? ??  80 84 ?? ??  81 09 ?? ?
                 bl      cave_83248ea0+0x6580
         '''
 
-    [[patch.be32]]
+    [[patch.asm]]
+        at = "cave_83248ea0+0x394"
         edram = "extended"
-        address = "cave_83248ea0+0x394"
-        value = 0x480063DC
-        expect = 0x00000000
+        expect = "zeros"
+        code = '''
+                b       cave_83248ea0+0x6770
+        '''
 
     [[patch.asm]]
         at = "cave_83248ea0+0x6770"
@@ -1095,11 +1132,13 @@ cave_8344d004_8 = { pattern = "91 6A ?? ??  81 23 ?? ??  80 84 ?? ??  81 09 ?? ?
                 li      r11, 0x800
         '''
 
-    [[patch.be32]]
+    [[patch.asm]]
+        at = "cave_83248ea0+0xbc"
         edram = "extended"
-        address = "cave_83248ea0+0xbc"
-        value = 0x480067A4
-        expect = 0x00000000
+        expect = "zeros"
+        code = '''
+                b       cave_83248ea0+0x6860
+        '''
 
     [[patch.asm]]
         at = "cave_83248ea0+0x6860"
@@ -1117,11 +1156,13 @@ cave_8344d004_8 = { pattern = "91 6A ?? ??  81 23 ?? ??  80 84 ?? ??  81 09 ?? ?
                 b       cave_83248ea0+0xc0
         '''
 
-    [[patch.be32]]
+    [[patch.asm]]
+        at = "cave_83248ea0+0xe4"
         edram = "extended"
-        address = "cave_83248ea0+0xe4"
-        value = 0x480067BC
-        expect = 0x00000000
+        expect = "zeros"
+        code = '''
+                b       cave_83248ea0+0x68a0
+        '''
 
     [[patch.asm]]
         at = "cave_83248ea0+0x68a0"
@@ -1339,25 +1380,26 @@ cave_8344d004_8 = { pattern = "91 6A ?? ??  81 23 ?? ??  80 84 ?? ??  81 09 ?? ?
     desc = "Original resolution is 880x720."
     author = "slashiee, ICUP321"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be16]]
-        address = 0x82BA902A
+        address = "code_82ba902a+0x2"
         value = 0x500
+        expect = 0x0370
 
 [[patch]]
     name = "No depth of field"
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82BAB224
+        address = "code_82bab224"
         value = 0x60000000
+        expect = 0x4824E30D
 
     [[patch.be32]]
-        address = 0x82BAB178
+        address = "code_82bab178"
         value = 0x39600000
+        expect = 0x817FED60
 
 [[patch]]
     name = "16x anisotropic filtering"
@@ -1365,7 +1407,6 @@ cave_8344d004_8 = { pattern = "91 6A ?? ??  81 23 ?? ??  80 84 ?? ??  81 09 ?? ?
     desc = "Sharper ground and walls seen at a low angle: the game asks for 16x anisotropic filtering on its material textures."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "code_82b9b1fc"
