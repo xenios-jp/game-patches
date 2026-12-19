@@ -37,6 +37,10 @@ code_83022038 = { pattern = "90 7F ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6 
 cave_83793f20 = { pattern = "00 61 3D 08  00 61 3C B8  00 61 75 E8  00 71 94 80", at = 36 }  # 83793F20
 data_82007840 = { pattern = "38 C9 ?? ??  38 A8 ?? ??  93 DF ?? ??  90 DF ?? ??  38 60 00 25  90 BF ?? ??  81 67", ea = true }  # 82007840
 data_8200f2d0 = { pattern = "38 E8 ?? ??  7C CA 48 2E  90 E3 ?? ??  93 C3 ?? ??  93 83 ?? ??  90 C3 ?? ??  ?? ?? ?? ??  3B A0 00 00  38 80 ?? ??  7F E3 FB 78  ?? ?? ?? ??  7C 6B 1B 78  3D 40 ?? ??  38 80 D8 F0  38 AA ?? ??  7F E3 FB 78  93 AB ?? ??  ?? ?? ?? ??  38 80 ?? ??  7F E3 FB 78  ?? ?? ?? ??  38 60 00 01  38 21 00 80  ?? ?? ?? ??  00 00 00 00  3D 60 ?? ??  38 6B", ea = true }  # 8200F2D0
+code_82f9159c = { pattern = "40 5A ?? ??  40 5A ?? ??  40 5A ?? ??  40 5A ?? ??  40 9A ?? ??  39 60 05 00  39 40 02 D0" }  # 82F9159C
+code_82f915ec_2 = { pattern = "39 60 04 60  39 40 02 48  91 67 ?? ??  91 48 ?? ??  4E 80 00 20  39 60 04 60" }  # 82F915EC
+data_8200f1e8 = { pattern = "93 BF ?? ??  39 2A ?? ??  9B 9F ?? ??  91 3F ?? ??  ?? ?? ?? ??  3B E0 00 00  38 80 ?? ??  7F C3 F3 78  ?? ?? ?? ??  7C 6B 1B 78  3D 40 ?? ??  38 80 D8 F0  38 AA ?? ??  7F C3 F3 78  93 EB ?? ??  ?? ?? ?? ??  38 80 ?? ??  7F C3 F3 78  ?? ?? ?? ??  38 60 00 01  38 21 00 80  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 70  38 A0 00 00  38 80 ?? ??  7C 7F 1B 78  3B A0 00 00  ?? ?? ?? ??  7C 7C 1B 78  7F E3 FB 78  38 80 ?? ??  ?? ?? ?? ??  7C 7B 1B 78  38 80 ?? ??  7F E3 FB 78  ?? ?? ?? ??  80 63 ?? ??  81 63 ?? ??  81 4B ?? ??  7D 49 03 A6  4E 80 04 21  81 23 ?? ??  38 C0 00 01  38 A0 00 00  38 80 00 24", at = 4, ea = true }  # 8200F1E8
+code_8288f1c8 = { pattern = "FF C0 18 90  FF A0 20 90  C8 0B ?? ??  FC 21 00 32  ?? ?? ?? ??  FC 01 07 B2", at = 4 }  # 8288F1C8
 
 [[patch]]
     name = "60 FPS"
@@ -195,6 +199,7 @@ data_8200f2d0 = { pattern = "38 E8 ?? ??  7C CA 48 2E  90 E3 ?? ??  93 C3 ?? ?? 
     [[patch.be32]]
         address = "code_8288f1a0+0x3c"
         value = 0xC0ABF1F0
+        lo = "data_8200f1e8+0x8"
         expect = 0x1BE00774
 
     [[patch.asm]]
@@ -469,6 +474,7 @@ data_8200f2d0 = { pattern = "38 E8 ?? ??  7C CA 48 2E  90 E3 ?? ??  93 C3 ?? ?? 
     [[patch.be32]]
         address = "code_8288f1a0+0xe8"
         value = 0x4BFFFF40
+        b = "code_8288f1c8"
         expect = 0x173ED025
 
     [[patch.asm]]
@@ -835,26 +841,27 @@ data_8200f2d0 = { pattern = "38 E8 ?? ??  7C CA 48 2E  90 E3 ?? ??  93 C3 ?? ?? 
     desc = "Original resolution is 1120x584."
     author = "Margen67"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82F9159C
+        address = "code_82f9159c"
         value = 0x405A0014
+        expect = 0x405A0050
 
 [[patch]]
     name = "960x540 resolution"
     desc = "Original resolution is 1120x584."
     author = "Margen67"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82F915EC
+        address = "code_82f915ec_2"
         value = 0x396003C0
+        expect = 0x39600460
 
     [[patch.be32]]
-        address = 0x82F915F0
+        address = "code_82f915ec_2+0x4"
         value = 0x3940021C
+        expect = 0x39400248
 
 [[patch]]
     name = "16x anisotropic filtering"
