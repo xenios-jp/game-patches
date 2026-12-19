@@ -4,13 +4,13 @@ title_ids = ["45410912"]
 # For upscaling over time: where the game keeps its camera. The gun and hands have a projection of their own.
 
 [builds]
-client_360_dll = { hash = "8868CE6566FCC21C", module = "client_360.dll" }
+client_360_dll = { hash = "8868CE6566FCC21C", module = "portal2/bin/client_360.dll" }
 default_xex = { hash = "8BFB4013E09FE372" } # default.xex
-engine_360_dll = { hash = "C0B5D1C2166F7F71", module = "engine_360.dll" }
-materialsystem_360_dll = { hash = "2BFBDB9706C090DA", module = "materialsystem_360.dll" }
-shaderapidx9_360_dll = { hash = "67A54EE33810C8D3", module = "shaderapidx9_360.dll" }
-tier0_360_dll = { hash = "0F32210B7E848985", module = "tier0_360.dll" }
-vguimatsurface_360_dll = { hash = "123A34B13253A398", module = "vguimatsurface_360.dll" }
+engine_360_dll = { hash = "C0B5D1C2166F7F71", module = "bin/engine_360.dll" }
+materialsystem_360_dll = { hash = "2BFBDB9706C090DA", module = "bin/materialsystem_360.dll" }
+shaderapidx9_360_dll = { hash = "67A54EE33810C8D3", module = "bin/shaderapidx9_360.dll" }
+tier0_360_dll = { hash = "0F32210B7E848985", module = "bin/tier0_360.dll" }
+vguimatsurface_360_dll = { hash = "123A34B13253A398", module = "bin/vguimatsurface_360.dll" }
 
 [symbols]
 code_82010000 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 90  7C 7F 1B 78  7C BE 2B 78" }  # 82010000
@@ -605,10 +605,10 @@ cut_distance = 200
     author = "xenios-jp"
     is_enabled = false
     [[patch.asm]]
-        at = 0x88cb1920
+        at = "code_88cb16f0+0x230"
         expect = "addi r5, r11, 0x6534"
         code = '''
-                addi    r5, r11, 0x433            # mat_motion_blur_enabled = 0 (was 1)
+                addi    r5, r11, lo(data_886304a0-0x6d)  # mat_motion_blur_enabled = 0 (was 1)
         '''
 
 [[patch]]
@@ -650,10 +650,10 @@ cut_distance = 200
     author = "xenios-jp"
     is_enabled = false
     [[patch.asm]]
-        at = 0x88cb1b18
+        at = "code_88cb16f0+0x428"
         expect = "addi r5, r11, 0x6534"
         code = '''
-                addi    r5, r11, 0x433            # mat_dof_enabled = 0 (was 1)
+                addi    r5, r11, lo(data_886304a0-0x6d)  # mat_dof_enabled = 0 (was 1)
         '''
 
 [[patch]]
