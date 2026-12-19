@@ -14,17 +14,41 @@ stock = { hash = "6E1372DAA51E685F" }
 #]
 
 [symbols]
-s1 = { tu5 = 0x826F3154, stock = 0x826F348C }
-s2 = { tu5 = 0x82BBF1E4, stock = 0x82BBE34C }
-s3 = { tu5 = 0x8267F944, stock = 0x8267F6F4 }
-s4 = { tu5 = 0x83FA5B44, stock = 0x83FA59C4 }
-s5 = { tu5 = 0x83FA5B58, stock = 0x83FA59D8 }
+s1 = { tu5 = 0x826F3154 }
+s2 = { tu5 = 0x82BBF1E4 }
+s3 = { tu5 = 0x8267F944 }
+s4 = { tu5 = 0x83FA5B44 }
+s5 = { tu5 = 0x83FA5B58 }
+code_823e303f = { pattern = "31 6B FF FF  7D 6B 59 10  7D 6B 50 38  ?? ?? ?? ??  39 60 00 02  ?? ?? ?? ??  39 60 00 01  81 5F ?? ??  55 6B 40 2E", at = 19 }
+code_826f348c = { pattern = "C0 2A ?? ??  81 69 ?? ??  2B 0B 00 00  4D 9A 00 20  C0 23 ?? ??  4E 80 00 20  00 00 00 00  3D 60 ?? ??  38 6B", at = 16 }
+code_82bbe34c = { pattern = "3D 60 ?? ??  7F BF EB 78  3F C0 ?? ??  3B 8B ?? ??  80 BC ?? ??  2F 05 00 01  40 98 ?? ??  38 A0 00 01", at = 16 }
+code_8267f6f4 = { pattern = "91 81 FF F8  94 21 FF A0  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  41 9A ?? ??  ?? ?? ?? ??  2B 03 00 00", at = 16 }
+data_83fa59c4 = { pattern = "3D 20 ?? ??  3D 00 ?? ??  38 60 00 00  81 69 ?? ??  81 48 ?? ??  69 6B 00 01  69 4A 00 01  91 69 ?? ??  91 48", at = 16, ea = true }
+data_83fa59d8 = { pattern = "3D 20 ?? ??  3D 00 ?? ??  39 40 00 00  38 60 00 01  81 69 ?? ??  91 48 ?? ??  69 6B 00 01  91 69 ?? ??  38 21 02 50", at = 16, ea = true }
 
 [[patch]]
     name = "Unlock FPS"
     desc = "See note about framerate patches in the README."
     author = "illusion"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "code_823e303f"
+        value = 0x01
+        expect = 0x02
+
+    [[patch.be32]]
+        address = "code_826f348c"
+        value = 0x60000000
+        expect = 0xC02304DC
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "illusion"
+    is_enabled = false
+    builds = ["tu5"]
 
     [[patch.be8]]
         address = 0x823E303F
@@ -38,6 +62,18 @@ s5 = { tu5 = 0x83FA5B58, stock = 0x83FA59D8 }
     name = "16x Anisotropic Filtering"
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82bbe34c"
+        value = 0x38A00010
+        expect = 0x80BC03DC
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+    builds = ["tu5"]
 
     [[patch.be32]]
         address = "s2"
@@ -48,6 +84,19 @@ s5 = { tu5 = 0x83FA5B58, stock = 0x83FA59D8 }
     desc = "Affects color grading. Dramatically changes the overall look of the game."
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_8267f6f4"
+        value = 0x39600000
+        expect = 0x816A003C
+
+[[patch]]
+    name = "Disable Depth of Field"
+    desc = "Affects color grading. Dramatically changes the overall look of the game."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu5"]
 
     [[patch.be32]]
         address = "s3"
@@ -57,6 +106,23 @@ s5 = { tu5 = 0x83FA5B58, stock = 0x83FA59D8 }
     name = "Show FPS"
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "data_83fa59c4"
+        value = 0x01
+        expect = 0x00
+
+    [[patch.be8]]
+        address = "data_83fa59d8"
+        value = 0x01
+        expect = 0x00
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu5"]
 
     [[patch.be8]]
         address = "s4"
