@@ -26,7 +26,7 @@ s2 = { stock = 0x828554C8, id53518810 = 0x8285FD20 }
 
 [[patch]]
     name = "Debug Mode"
-    desc = "        Use controller 2 to open and navigate menus. Fonts will be black. Requires custom font built for the xenon version.\n        Can be found in ../data/ffxiii-fonts\n        (https://github.com/xenia-canary/game-patches/tree/main/data/FFXIII-font/)\n        Font goes into path below:\n        82247cf0 addi param_1=>s_sys/debug/...   = \"sys/debug/DebugFontTextureDDS\"\n        From fdsa, has font build scripts but I couldn't get them working in the xenon version.\n        TODO(illusion): Find a place to make cave to write custom playmode from stw at 82251fa4\n        I think only the first line is needed.\n        bne on 8225205c allows the menu to be opened.\n        nop should boot into debug playmode.\n        lVar5 = FUN_82253798(lVar5,\"alpha\");\n        (iVar1 + 0x2e4) = 2;\n        lVar5 = FUN_82253798(lVar5,\"beta\");\n        (iVar1 + 0x2e4) = 3;\n        lVar5 = FUN_82253798(lVar5,\"tgs\");\n        (iVar1 + 0x2e4) = 4;\n        lVar5 = FUN_82253798(lVar5,\"e3\");\n        (iVar1 + 0x2e4) = 5;\n        lVar5 = FUN_82253798(lVar5,\"debug\");\n        (iVar1 + 0x2e4) = 0;\n        lVar5 = FUN_82253798(lVar5,\"release\");\n        (iVar1 + 0x2e4) = 1; // default\n    "
+    desc = "Use controller 2 to open and navigate the debug menus. Text appears black without a custom Xbox 360 debug font. Install the font at sys/debug/DebugFontTextureDDS."
     author = "fdsa, illusion"
     is_enabled = false
     builds = ["stock"]
