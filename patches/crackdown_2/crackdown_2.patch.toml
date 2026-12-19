@@ -154,7 +154,7 @@ s25 = { tu0 = 0x836C66F8, tu5 = 0x83801164 }
 
 [[patch]]
     name = "Helicam / Fly around the map"
-    desc = "Teleport your character. Cheat Engine address: 1836C615B"
+    desc = "Teleport your character."
     author = "Adrian"
     is_enabled = false
     builds = ["tu0"]
@@ -165,7 +165,7 @@ s25 = { tu0 = 0x836C66F8, tu5 = 0x83801164 }
 
 [[patch]]
     name = "Helicam / Fly around the map"
-    desc = "Teleport your character. Cheat Engine address: 183800B00"
+    desc = "Teleport your character."
     author = "Adrian"
     is_enabled = false
     builds = ["tu5"]
