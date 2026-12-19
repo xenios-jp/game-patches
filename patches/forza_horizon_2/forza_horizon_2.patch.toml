@@ -9,8 +9,13 @@ stock = { hash = "64E28BBC49532373" }
 #media_id = "00000000"
 
 [symbols]
-s1 = { tu2 = 0x82F0483C, stock = 0x82F04494 }
-s2 = { tu2 = 0x824526F8, stock = 0x82452608 }
+s1 = { tu2 = 0x82F0483C }
+s2 = { tu2 = 0x824526F8 }
+code_8248baec = { pattern = "55 6B 07 FE  ?? ?? ?? ??  89 63 ?? ??  28 0B 00 00  41 82 ?? ??  3D 60 ?? ??  89 6B ?? ??  28 0B 00 00  40 82 ?? ??  81 7F ?? ??  2B 0B 00 01  39 60 00 00  40 99 ?? ??  39 60 00 01  55 6B 06 3E  55 6B 06 3F  41 82 ?? ??  3D 60 ?? ??  80 6B ?? ??  ?? ?? ?? ??  39 60 00 00  91 7F ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 90  7C 7F 1B 78  7C 9E 23 78  7C BD 2B 78  ?? ?? ?? ??  81 63 ?? ??  38 80 00 03  81 6B", at = 64 }  # 8248BAEC
+code_82b713a8 = { pattern = "81 7F ?? ??  57 DD C7 3E  39 4A ?? ??  57 DB 06 3E  7C 79 1B 78  91 5F ?? ??  57 DE 00 26", at = 4 }  # 82B713A8
+data_83660004 = { pattern = "00 00 01 21  00 00 00 00  00 50 90 34  00 00 14 50  00 00 B1 FD  00 00 14 9B  00 3D F8 00  00 00 24 29" }  # 83660004
+code_82f04494 = { pattern = "99 63 ?? ??  D0 03 ?? ??  39 00 01 F4  D1 23 ?? ??  D1 03 ?? ??  D0 E3 ?? ??  D1 43 ?? ??  D0 C3 ?? ??  57 BE 00 3E", at = 16 }
+code_82452608 = { pattern = "38 A1 01 00  38 80 ?? ??  7F E3 FB 78  ?? ?? ?? ??  89 7E ?? ??  28 0B 00 00  40 82 ?? ??  3D 60 ?? ??  80 AB", at = 16 }
 
 [[patch]]
     name = "Force insecure=true parameter"
@@ -27,7 +32,18 @@ s2 = { tu2 = 0x824526F8, stock = 0x82452608 }
     name = "Disable Motion Blur"
     author = "Mutantovich"
     is_enabled = false
-    builds = ["tu2", "stock"]
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82f04494"
+        value = 0x60000000
+        expect = 0xD1030050
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Mutantovich"
+    is_enabled = false
+    builds = ["tu2"]
 
     [[patch.be32]]
         address = "s1"
@@ -37,7 +53,18 @@ s2 = { tu2 = 0x824526F8, stock = 0x82452608 }
     name = "Disable Shadows"
     author = "illusion, Sowa_95"
     is_enabled = false
-    builds = ["tu2", "stock"]
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82452608"
+        value = 0x39600000
+        expect = 0x897E0FA2
+
+[[patch]]
+    name = "Disable Shadows"
+    author = "illusion, Sowa_95"
+    is_enabled = false
+    builds = ["tu2"]
 
     [[patch.be32]]
         address = "s2"
@@ -62,20 +89,22 @@ s2 = { tu2 = 0x824526F8, stock = 0x82452608 }
     builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x83660004
+        address = "data_83660004"
         value = 0x60000000
+        expect = 0x00000121
 
 [[patch]]
     name = "60 FPS"
     desc = "Game logic is frame rate independent; tested at normal speed in races."
     author = "tecmax0ne"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82B713A8
+        address = "code_82b713a8"
         value = 0x3BA00001
+        expect = 0x57DDC73E
 
     [[patch.be32]]
-        address = 0x8248BAEC
+        address = "code_8248baec"
         value = 0x60000000
+        expect = 0x41820018
