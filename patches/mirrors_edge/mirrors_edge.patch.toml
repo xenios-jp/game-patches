@@ -1443,7 +1443,6 @@ data_8310ccd0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     author = "illusion, boma, xenios-jp"
     is_enabled = true
     refresh_cap = false
-    builds = ["japan"]
 
     [[patch.be32]]
         address = "code_8254fabc"
@@ -1461,7 +1460,6 @@ data_8310ccd0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     desc = "Draws the scene once without MSAA instead of twice with 2x MSAA. Less GPU work, rougher edges."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["japan"]
 
     [[patch.be32]]
         address = "data_83091fe0"
@@ -1505,7 +1503,6 @@ data_8310ccd0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     desc = "Turns off the blur the game adds when the camera or objects move."
     author = "boma, xenios-jp"
     is_enabled = false
-    builds = ["japan"]
 
     [[patch.be32]]
         address = "code_82702488"
@@ -1516,7 +1513,6 @@ data_8310ccd0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     name = "No lens flares"
     author = "boma, xenios-jp"
     is_enabled = false
-    builds = ["japan"]
 
     [[patch.be32]]
         address = "code_826cf47c"
@@ -1528,7 +1524,6 @@ data_8310ccd0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     desc = "Sharper ground and wall textures at a distance."
     author = "boma, xenios-jp"
     is_enabled = true
-    builds = ["japan"]
 
     [[patch.be32]]
         address = "code_8239cbb4"
