@@ -1,0 +1,417 @@
+title_name = "Resident Evil Revelations"
+title_ids = ["43430833"]
+
+[builds]
+stock = { hash = "ADE9590DE9F292C9" }
+
+[scene]
+    camera = [7, 6, 4, 8, 21]  # vertex constants of the world to screen matrix
+    camera_columns = true  # kept by columns
+    near = 16              # its near plane
+    cut_distance = 500
+
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+[symbols]
+code_822e3e8c = { pattern = "81 63 ?? ??  3D 40 ?? ??  7C 83 23 78  C1 AB ?? ??  C0 0A ?? ??  C0 8B ?? ??  EC 6D 00 32  C0 4B ?? ??  C0 2B", at = 4 }  # 822E3E8C
+code_822ebcd4 = { pattern = "C1 AB ?? ??  FF 00 68 00  40 99 ?? ??  FC 00 68 90  3D 60 ?? ??  81 5F ?? ??  7F C3 F3 78  C1 AB ?? ??  C0 8A ?? ??  EC 60 03 72  C0 4A ?? ??  C0 2A", at = 16 }  # 822EBCD4
+code_822febbc = { pattern = "81 4B ?? ??  7D 49 03 A6  4E 80 04 21  ?? ?? ?? ??  3D 60 ?? ??  C1 BF ?? ??  7F C3 F3 78  C0 9F ?? ??  C0 5F ?? ??  C0 3F ?? ??  C0 0B ?? ??  EC 6D 00 32", at = 16 }  # 822FEBBC
+code_82301300 = { pattern = "C0 84 ?? ??  7C 7F 1B 78  C0 64 ?? ??  C0 44 ?? ??  C0 24 ?? ??  ?? ?? ?? ??  7F E3 FB 78  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 60  7C 7E 1B 78  7C 9D 23 78  ?? ?? ?? ??  3D 60 ?? ??  93 C1 00 58  3D 40 ?? ??  3B E0 00 00  61 49 00 06  39 0B", at = 8 }  # 82301300
+code_824d7ba4 = { pattern = "2B 13 00 00  41 9A ?? ??  3D 60 ?? ??  C0 9F ?? ??  38 61 01 60  FC 40 F0 90", at = 8 }  # 824D7BA4
+code_828580bc = { pattern = "2B 0B 00 80  41 98 ?? ??  83 9F ?? ??  39 60 00 80  91 7F ?? ??  2B 1C 00 00  41 9A ?? ??  38 A0 ?? ??  38 81 00 A0", at = 28 }  # 828580BC
+code_829b82c4 = { pattern = "FD 60 06 9C  FD 80 6E 9C  FD 20 58 18  FD 40 60 18  EF EA 48 24  D3 FE", at = 20 }  # 829B82C4
+code_82a0023c = { pattern = "C1 AB ?? ??  FF 00 68 00  40 99 ?? ??  FC 00 68 90  3D 60 ?? ??  C0 5F ?? ??  7F C3 F3 78  C0 3F ?? ??  C0 9F ?? ??  C1 AB ?? ??  EC 60 03 72  ?? ?? ?? ??  81 5F", at = 16 }  # 82A0023C
+code_82a3e830 = { pattern = "11 A9 6A EE  10 0A 68 2E  10 00 41 C3  38 DF ?? ??  38 A1 00 50  38 81 00 60  7F 63 DB 78  ?? ?? ?? ??  7F 63 DB 78  38 21 00 A0  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  3D 60 ?? ??  C1 A4", at = 64 }  # 82A3E830
+code_82b47f3c = { pattern = "39 60 02 80  39 40 01 E0  91 7F ?? ??  91 5F ?? ??  93 7F ?? ??  3D 60", at = 20 }  # 82B47F3C
+code_82b84080 = { pattern = "EC 66 07 B2  D0 61 00 64  EC E9 07 78  D0 E1 00 68" }  # 82B84080
+cave_83348fa0 = { pattern = "91 6A ?? ??  4E 80 00 20  44 00 00 42  4E 80 00 20  60 00 00 00  60 00 00 00  44 00 00 42  4E 80 00 20  60 00 00 00  60 00 00 00  44 00 00 42  4E 80 00 20  60 00 00 00  60 00 00 00  44 00 00 42", at = 4516 }  # 83348FA0
+code_829b82c8 = { pattern = "81 61 00 5C  2B 0B 00 00  40 9A ?? ??  39 60 FF E0  13 FF C8 C7  39 40 FF F0  13 FF 59 C7" }  # 829B82C8
+code_82b47f40 = { pattern = "9B 7F ?? ??  3B C0 00 00  61 6A 3E E4  57 49 06 30  93 DF ?? ??  3A 9F ?? ??  93 DF" }  # 82B47F40
+code_82b840a0 = { pattern = "EC A9 07 F2  D0 A1 00 60  EC 86 07 3A  D0 81 00 6C  81 43", at = 16 }  # 82B840A0
+data_83444dac = { pattern = "81 7E ?? ??  83 EB ?? ??  57 EB 07 BC  31 4B FF FF  7F AA 59 10  ?? ?? ?? ??  7F 83 E3 78  ?? ?? ?? ??  3D 20 ?? ??  57 AB 06 3E", ea = true }  # 83444DAC
+
+[[patch]]
+    name = "Fill Screen"
+    desc = "Fits the camera, menus and HUD to the screen as its shape changes. With 40 MB of EDRAM, High targets 1.25 million pixels and Medium targets 921,600. Original keeps 1280x720. Restart after changing picture size."
+    author = "xenios-jp"
+    is_enabled = false
+    edram = "extended"
+    aspect_auto = false
+    metalfx = true
+    aspect_min = 0.45
+    aspect_max = 2.4
+
+    # The shape of the screen, kept current by the patcher (k = shape / 16:9).
+    [[patch.f32]]
+        address = "cave_83348fa0"
+        value = 1.0  # k
+        expect = 0x00000000
+        aspect = "scale"
+        aspect_side = "fit"
+    [[patch.f32]]
+        address = "cave_83348fa0+0x4"
+        value = 1.0  # 2D width: 1/k on a wider screen
+        expect = 0x00000000
+        aspect = "inverse"
+        aspect_side = "fit"
+        aspect_lo = 1.7777778
+    [[patch.f32]]
+        address = "cave_83348fa0+0x8"
+        value = 1.0  # 2D height: k on a narrower screen
+        expect = 0x00000000
+        aspect = "scale"
+        aspect_side = "fit"
+        aspect_hi = 1.7777778
+    [[patch.f32]]
+        address = "cave_83348fa0+0xc"
+        value = 0.005235988  # degrees to radians, with a taller view on a narrow screen
+        expect = 0x00000000
+        aspect = "inverse"
+        aspect_side = "fit"
+        aspect_add = 0.012217304
+        aspect_hi = 1.7777778
+
+    # 3D view: every camera takes width / height from its viewport each frame; times k.
+    # camera aspect x k
+    [[patch.asm]]
+        at = "cave_83348fa0+0x10"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_83348fa0)
+                lfs     f9, lo(cave_83348fa0)(r11)
+                fmuls   f31, f31, f9
+                stfs    f31, 0x38(r30)
+                b       code_829b82c8
+        '''
+    [[patch.asm]]
+        at = "code_829b82c4"
+        expect = "stfs f31, 0x38(r30)"
+        code = '''
+                b       cave_83348fa0+0x10
+        '''
+
+    # Field of view in the projection.
+    [[patch.asm]]
+        at = "code_822e3e8c"
+        expect = "lis r10, 0x8200"
+        code = '''
+                lis     r10, ha(cave_83348fa0+0xc)  # the play camera
+        '''
+    [[patch.asm]]
+        at = "code_822e3e8c+0xc"
+        expect = "lfs f0, 0x52c0(r10)"
+        code = '''
+                lfs     f0, lo(cave_83348fa0+0xc)(r10)
+        '''
+    [[patch.f32]]
+        address = "cave_83348fa0+0x1e0"
+        value = 0.3  # the same widening for the camera that keeps its angle in radians
+        expect = 0x00000000
+        aspect = "inverse"
+        aspect_side = "fit"
+        aspect_add = 0.7
+        aspect_hi = 1.7777778
+    [[patch.asm]]
+        at = "cave_83348fa0+0x1e4"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(cave_83348fa0+0x1e0)
+                lfs     f0, lo(cave_83348fa0+0x1e0)(r11)
+                lfs     f3, 0x3c(r4)
+                fmuls   f3, f3, f0
+                b       code_82301300+0x4
+        '''
+    [[patch.asm]]
+        at = "code_82301300"
+        expect = "lfs f3, 0x3c(r4)"
+        code = '''
+                b       cave_83348fa0+0x1e4
+        '''
+    [[patch.asm]]
+        at = "code_82a3e830"
+        expect = "lis r11, 0x8200"
+        code = '''
+                lis     r11, ha(cave_83348fa0+0xc)
+        '''
+    [[patch.asm]]
+        at = "code_82a3e830+0x18"
+        expect = "lfs f0, 0x52c0(r11)"
+        code = '''
+                lfs     f0, lo(cave_83348fa0+0xc)(r11)
+        '''
+    [[patch.asm]]
+        at = "code_822febbc"
+        expect = "lis r11, 0x8200"
+        code = '''
+                lis     r11, ha(cave_83348fa0+0xc)
+        '''
+    [[patch.asm]]
+        at = "code_822febbc+0x18"
+        expect = "lfs f0, 0x52c0(r11)"
+        code = '''
+                lfs     f0, lo(cave_83348fa0+0xc)(r11)
+        '''
+    [[patch.asm]]
+        at = "code_82a0023c"
+        expect = "lis r11, 0x8200"
+        code = '''
+                lis     r11, ha(cave_83348fa0+0xc)
+        '''
+    [[patch.asm]]
+        at = "code_82a0023c+0x14"
+        expect = "lfs f13, 0x52c0(r11)"
+        code = '''
+                lfs     f13, lo(cave_83348fa0+0xc)(r11)
+        '''
+    [[patch.asm]]
+        at = "code_822ebcd4"
+        expect = "lis r11, 0x8200"
+        code = '''
+                lis     r11, ha(cave_83348fa0+0xc)
+        '''
+    [[patch.asm]]
+        at = "code_822ebcd4+0xc"
+        expect = "lfs f13, 0x52c0(r11)"
+        code = '''
+                lfs     f13, lo(cave_83348fa0+0xc)(r11)
+        '''
+    [[patch.asm]]
+        at = "code_824d7ba4"
+        expect = "lis r11, 0x8200"
+        code = '''
+                lis     r11, ha(cave_83348fa0+0xc)
+        '''
+    [[patch.asm]]
+        at = "code_824d7ba4+0x14"
+        expect = "lfs f0, 0x52c0(r11)"
+        code = '''
+                lfs     f0, lo(cave_83348fa0+0xc)(r11)
+        '''
+
+    # HUD, menus and text: the 2D screen matrix, fitted around the middle.
+    # 2D matrix x fit
+    [[patch.asm]]
+        at = "cave_83348fa0+0x24"
+        expect = "zeros"
+        code = '''
+                lis     r9, ha(cave_83348fa0+0x4)
+                lfs     f0, lo(cave_83348fa0+0x4)(r9)
+                lfs     f12, lo(cave_83348fa0+0x8)(r9)
+                fmuls   f5, f5, f0
+                stfs    f5, 0x60(r1)
+                fmuls   f3, f3, f12
+                stfs    f3, 0x64(r1)
+                fmuls   f7, f7, f0
+                stfs    f7, 0x68(r1)
+                fmuls   f4, f4, f12
+                stfs    f4, 0x6c(r1)
+                b       code_82b840a0
+        '''
+    [[patch.asm]]
+        at = "code_82b84080+0x1c"
+        expect = "stfs f4, 0x6c(r1)"
+        code = '''
+                b       cave_83348fa0+0x24
+        '''
+
+    # Movies and full-screen pictures: their rectangle on the screen gets the same fit, so they keep their shape.
+    [[patch.f32]]
+        address = "cave_83348fa0+0x54"
+        value = 0.5
+        expect = 0x00000000
+    # fitted around its middle
+    [[patch.asm]]
+        at = "cave_83348fa0+0x58"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(cave_83348fa0+0x54)
+                lfs     f10, lo(cave_83348fa0+0x54)(r12)
+                lis     r12, ha(cave_83348fa0+0x4)
+                lfs     f11, lo(cave_83348fa0+0x4)(r12)
+                lfs     f12, 0xc0(r1)
+                fnmsubs f11, f12, f11, f12
+                fmuls   f11, f11, f10
+                fsubs   f12, f12, f11
+                stfs    f11, 0xa0(r1)
+                stfs    f11, 0xe0(r1)
+                stfs    f12, 0xc0(r1)
+                stfs    f12, 0x100(r1)
+                lis     r12, ha(cave_83348fa0+0x8)
+                lfs     f11, lo(cave_83348fa0+0x8)(r12)
+                lfs     f12, 0xe4(r1)
+                fnmsubs f11, f12, f11, f12
+                fmuls   f11, f11, f10
+                fsubs   f12, f12, f11
+                stfs    f11, 0xa4(r1)
+                stfs    f11, 0xc4(r1)
+                stfs    f12, 0xe4(r1)
+                stfs    f12, 0x104(r1)
+                li      r5, 0x80
+                b       code_828580bc+0x4
+        '''
+    [[patch.asm]]
+        at = "code_828580bc"
+        expect = "li r5, 0x80"
+        code = '''
+                b       cave_83348fa0+0x58
+        '''
+    # --- picture size (work/size.py) ---
+    # With 40 MB of EDRAM the picture is drawn at the shape the screen has at the start, with a third more pixels than 1280 x 720.
+    [[patch.f32]]
+        address = "cave_83348fa0+0x260"
+        value = 1.7777778  # the shape
+        expect = 0x00000000
+        aspect = "ratio"
+        aspect_side = "fit"
+        aspect_at = 'start'
+    [[patch.f32]]
+        address = "cave_83348fa0+0x264"
+        value = 1250000.0  # pixels to draw
+        expect = 0x00000000
+        value_medium = 921600.0  # as many pixels as the console draws
+        value_original = 0.0  # 1280 x 720
+        edram = "extended"
+    [[patch.f32]]
+        address = "cave_83348fa0+0x264"
+        value = 0.0  # 10 MB: stays 1280 x 720
+        expect = 0x00000000
+        edram = "standard"
+    [[patch.f32]]
+        address = "cave_83348fa0+0x268"
+        value = 0.02
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_83348fa0+0x26c"
+        value = 1.7777778  # 16:9
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_83348fa0+0x270"
+        value = 1.0  # 16:9 / the shape of the picture (set below)
+        expect = 0x00000000
+        aspect = "scale"
+        aspect_side = "fit"
+        aspect_lo = 1.7777778
+        aspect_hi = 1.7777778
+        aspect_at = 'start'
+    [[patch.f32]]
+        address = "cave_83348fa0+0x274"
+        value = 1.0  # picture width / 1280 (set below)
+        expect = 0x00000000
+        aspect = "scale"
+        aspect_side = "fit"
+        aspect_lo = 1.7777778
+        aspect_hi = 1.7777778
+        aspect_at = 'start'
+    [[patch.f32]]
+        address = "cave_83348fa0+0x278"
+        value = 1.0  # picture height / 720 (set below)
+        expect = 0x00000000
+        aspect = "scale"
+        aspect_side = "fit"
+        aspect_lo = 1.7777778
+        aspect_hi = 1.7777778
+        aspect_at = 'start'
+    [[patch.f32]]
+        address = "cave_83348fa0+0x27c"
+        value = 0.00078125
+        expect = 0x00000000
+    [[patch.f32]]
+        address = "cave_83348fa0+0x280"
+        value = 0.001388888888888889
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_83348fa0+0x288"
+        value = 0x00000500  # 2D layout: width
+        expect = 0x00000000
+    [[patch.be32]]
+        address = "cave_83348fa0+0x28c"
+        value = 0x000002d0  # height
+        expect = 0x00000000
+    # size of the picture
+    [[patch.asm]]
+        at = "cave_83348fa0+0x290"
+        expect = "zeros"
+        code = '''
+                lis     r10, ha(cave_83348fa0+0x260)
+                lfs     f10, lo(cave_83348fa0+0x260)(r10)
+                lfs     f11, lo(cave_83348fa0+0x264)(r10)
+                lfs     f12, lo(cave_83348fa0+0x268)(r10)
+                fcmpu   cr6, f11, f12
+                blt     cr6, l1
+                lfs     f9, lo(cave_83348fa0+0x26c)(r10)
+                fsubs   f9, f10, f9
+                fabs    f9, f9
+                fcmpu   cr6, f9, f12
+                blt     cr6, l1
+                fmuls   f11, f11, f10
+                fsqrts  f11, f11
+                fctiwz  f9, f11
+                stfd    f9, 0xc0(r31)
+                lwz     r12, 0xc4(r31)
+                fdivs   f11, f11, f10
+                fctiwz  f9, f11
+                stfd    f9, 0xc0(r31)
+                lwz     r11, 0xc4(r31)
+                addi    r12, r12, 0x10
+                rlwinm  r12, r12, 0, 0, 0x1a
+                addi    r11, r11, 0x10
+                rlwinm  r11, r11, 0, 0, 0x1a
+                std     r12, 0xc0(r31)
+                lfd     f10, 0xc0(r31)
+                fcfid   f10, f10
+                frsp    f10, f10
+                std     r11, 0xc0(r31)
+                lfd     f11, 0xc0(r31)
+                fcfid   f11, f11
+                frsp    f11, f11
+                stw     r12, 0xc0(r31)
+                stw     r11, 0xc4(r31)
+                lfs     f9, lo(cave_83348fa0+0x26c)(r10)
+                fmuls   f9, f9, f11
+                fdivs   f9, f9, f10
+                stfs    f9, lo(cave_83348fa0+0x270)(r10)
+                lfs     f9, lo(cave_83348fa0+0x27c)(r10)
+                fmuls   f9, f9, f10
+                stfs    f9, lo(cave_83348fa0+0x274)(r10)
+                lfs     f9, lo(cave_83348fa0+0x280)(r10)
+                fmuls   f9, f9, f11
+                stfs    f9, lo(cave_83348fa0+0x278)(r10)
+        l1:     lis     r11, 0x43
+                b       code_82b47f40
+        '''
+    [[patch.asm]]
+        at = "code_82b47f3c"
+        expect = "lis r11, 0x43"
+        code = '''
+                b       cave_83348fa0+0x290
+        '''
+
+    # HUD, menus and text are laid out in pixels of a 1280 x 720 picture: scaled to the size of this one (other targets keep their own).
+    # 2D scale x picture / 1280 x 720
+    [[patch.asm]]
+        at = "cave_83348fa0+0x348"
+        expect = "zeros"
+        code = '''
+                lis     r4, ha(data_83444dac)
+                lwz     r4, lo(data_83444dac)(r4)
+                lwz     r5, 0xc0(r4)
+                cmpw    cr6, r9, r5
+                bne     cr6, l1
+                lwz     r5, 0xc4(r4)
+                cmpw    cr6, r10, r5
+                bne     cr6, l1
+                lis     r4, ha(cave_83348fa0+0x274)
+                lfs     f13, lo(cave_83348fa0+0x274)(r4)
+                fmuls   f9, f9, f13
+                lfs     f13, lo(cave_83348fa0+0x278)(r4)
+                fmuls   f6, f6, f13
+        l1:     fmuls   f3, f6, f30
+                b       code_82b84080+0x4
+        '''
+    [[patch.asm]]
+        at = "code_82b84080"
+        expect = "fmuls f3, f6, f30"
+        code = '''
+                b       cave_83348fa0+0x348
+        '''
+    # --- end of picture size ---
