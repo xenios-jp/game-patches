@@ -8,29 +8,31 @@ tu1 = { hash = "DBC44902DBD3BCD8" }
 #media_id = "566C10D3" # Disc (World): https://redump.info/disc/16109
 
 [symbols]
-s1 = { stock = 0x82245464, tu1 = 0x822453B4 }
+lens_flare_branch = { pattern = "57 CB 06 3E  2B 0B 00 00  41 9A ?? ??  C0 16 ?? ??  FF 01 00 00  40 99 ?? ??  A1 7B 00 02  38 A1 00 58", at = 20 }
+data_82047c38 = { pattern = "C1 8B ?? ??  ?? ?? ?? ??  3D 60 ?? ??  C1 8B ?? ??  7F A8 07 34  7F C9 07 34  F9 01 00 50", ea = true }  # 82047C38
+code_8213d85f = { pattern = "54 EB 20 36  3C A0 ?? ??  7D 6B 52 14  3D 40 ?? ??  90 A1 00 58  91 61 00 54  3D 60 ?? ??  3E 00 ?? ??  38 CB ?? ??  3D 60", at = 4 }  # 8213D85C
 
 [[patch]]
     name = "Aspect Ratio"
     desc = "Makes FMVs stretch vertically. See note about aspect ratio patches in the README."
     author = "Margen67"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82047C38
+        address = "data_82047c38"
         value = 0x4018E38E
+        expect = 0x3FE38E39
 
 [[patch]]
     name = "Super Speed"
     desc = "Makes player run super fast."
     author = "Serenity"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be8]]
-        address = 0x8213D85F
+        address = "code_8213d85f+0x3"
         value = 0x20
+        expect = 0xBF
 
 [[patch]]
     name = "Disable Lens Flares"
@@ -38,5 +40,6 @@ s1 = { stock = 0x82245464, tu1 = 0x822453B4 }
     is_enabled = false
 
     [[patch.be16]]
-        address = "s1"
+        address = "lens_flare_branch"
+        expect = 0x4099
         value = 0x4800
