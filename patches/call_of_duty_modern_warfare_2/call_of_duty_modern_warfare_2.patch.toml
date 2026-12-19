@@ -11,16 +11,41 @@ tu6 = { hash = "A3FFB7C11B688FE5" }
 #media_id = "2C8C0267" # Disc (USA, Europe): https://redump.info/disc/11809
 
 [symbols]
-s1 = { tu0 = 0x8238E61E, tu9 = 0x8238E68E, tu0_2 = 0x823C2D3E, tu9_2 = 0x8234C6A6 }
-s2 = { tu0 = 0x8238E622, tu9 = 0x8238E692, tu0_2 = 0x823C2D42, tu9_2 = 0x8234C6AA }
-s3 = { tu0 = 0x8238E636, tu9 = 0x8238E6A6, tu0_2 = 0x823C2D56, tu9_2 = 0x8234C6BE }
+s1 = { tu9 = 0x8238E68E, tu9_2 = 0x8234C6A6 }
+s2 = { tu9 = 0x8238E692, tu9_2 = 0x8234C6AA }
+s3 = { tu9 = 0x8238E6A6, tu9_2 = 0x8234C6BE }
+code_8238e61e = { pattern = "99 1F ?? ??  7C C7 59 10  98 DF ?? ??  41 9A ?? ??  39 60 04 00  39 40 02 58  39 20 05 00  91 7F ?? ??  39 00 02 D0", at = 18 }
+code_8238e622 = { pattern = "7C C7 59 10  98 DF ?? ??  41 9A ?? ??  39 60 04 00  39 40 02 58  39 20 05 00  91 7F ?? ??  39 00 02 D0  91 5F", at = 18 }
+code_8238e636 = { pattern = "39 20 05 00  91 7F ?? ??  39 00 02 D0  91 5F ?? ??  38 E0 00 02  91 3F ?? ??  91 1F ?? ??  90 FF ?? ??  38 21 00 90", at = 18 }
 
 [[patch]]
     name = "Native 1280x720 resolution"
     desc = "Reduces flickering on upscaled resolutions x2 and x3"
     author = "mo"
     is_enabled = false
-    builds = ["tu0", "tu9", "tu0_2", "tu9_2"]
+    builds = ["tu0", "tu0_2"]
+
+    [[patch.be16]]
+        address = "code_8238e61e"
+        value = 0x0500
+        expect = 0x0400
+
+    [[patch.be16]]
+        address = "code_8238e622"
+        value = 0x02D0
+        expect = 0x0258
+
+    [[patch.be16]]
+        address = "code_8238e636"
+        value = 0x0000
+        expect = 0x0002
+
+[[patch]]
+    name = "Native 1280x720 resolution"
+    desc = "Reduces flickering on upscaled resolutions x2 and x3"
+    author = "mo"
+    is_enabled = false
+    builds = ["tu9", "tu9_2"]
 
     [[patch.be16]]
         address = "s1"
