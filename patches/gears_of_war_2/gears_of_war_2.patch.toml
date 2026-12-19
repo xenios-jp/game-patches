@@ -16,42 +16,50 @@ japan = { hash = "E16F67527BD62DBD" }
     cut_distance = 300
 
 [symbols]
+ao_path = { pattern = "39 4A ?? ??  42 00 ?? ??  81 7B ?? ??  2B 0B 00 00  41 9A ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ??  81 4A", at = 16 }
+ao_view = { pattern = "40 9A ?? ??  81 50 ?? ??  2F 0A 00 00  40 9A ?? ??  81 51 ?? ??  2B 0A 00 00  40 9A ?? ??  2B 0B 00 00  41 9A", at = 16 }
+ao_pass = { pattern = "41 9A ?? ??  2B 19 00 01  40 9A ?? ??  3D 60 ?? ??  81 6B ?? ??  2B 0B 00 00  40 9A ?? ??  2B 1E 00 00  3B E0 00 01", at = 16 }
+ao_enabled = { pattern = "91 1F ?? ??  38 21 00 90  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  38 C0 00 00  38 A0", at = 16 }
+ao_skip = { pattern = "80 7F ?? ??  91 7F ?? ??  38 21 00 90  ?? ?? ?? ??  7D 88 02 A6  ?? ?? ?? ??  39 81 FF 68  ?? ?? ?? ??  94 21 FD F0", at = 16 }
+shadow_loop = { pattern = "40 9A ?? ??  2B 03 00 00  41 9A ?? ??  81 7C ?? ??  7E DF B3 78  3A D6 ?? ??  50 6B D1 4A  92 C1 00 54  7F 16 20 00", at = 16 }
+shadow_size_a = { pattern = "82 FA ?? ??  81 73 ?? ??  2F 0B 00 00  41 99 ?? ??  81 7A ?? ??  3D 40 ?? ??  81 38 ?? ??  3B 20 00 00  3B A0 00 00", at = 16 }
+shadow_size_b = { pattern = "82 B9 ?? ??  81 7E ?? ??  2F 0B 00 00  41 99 ?? ??  81 79 ?? ??  81 5C ?? ??  3A C0 00 00  3B 60 00 00  3A E0 00 00", at = 16 }
 aniso = { pattern = "3B CB ?? ?? 80 BE ?? ?? 2F 05 00 01 40 98 ?? ?? 38 A0 00 01 ?? ?? ?? ?? 2F 05 00 10 41 98", at = 4 } # Unreal Engine 3; the same place in Gears of War 3 and Silent Hill Downpour
 s1 = { tu6 = 0x829A6F53, japan = 0x82996543 }
 s2 = { tu6 = 0x824A2FA4, japan = 0x824A584C }
-s3 = { tu6 = 0x828165FC, stock = 0x82806A44 }
-s4 = { tu6 = 0x828166CA, stock = 0x82806B12 }
-s5 = { tu6 = 0x8253239C, stock = 0x8252D608 }
-s6 = { tu6 = 0x82734734, stock = 0x8272E00C }
-s7 = { tu6 = 0x8273667C, stock = 0x8272FF54 }
-s8 = { tu6 = 0x828170FC, stock = 0x82807594 }
-s9 = { tu6 = 0x82817104, stock = 0x8280759C }
-s10 = { tu6 = 0x82731908, stock = 0x8272B1F8 }
-s11 = { tu6 = 0x8273C920, stock = 0x827360C0 }
-s12 = { tu6 = 0x827E2ABC, stock = 0x827DBFBC }
-s13 = { tu6 = 0x827E2AC0, stock = 0x827DBFC0 }
-s14 = { tu6 = 0x827E2AC4, stock = 0x827DBFC4 }
-s15 = { tu6 = 0x827E2AC8, stock = 0x827DBFC8 }
-s16 = { tu6 = 0x827E2ACC, stock = 0x827DBFCC }
-s17 = { tu6 = 0x827E2AD0, stock = 0x827DBFD0 }
-s18 = { tu6 = 0x827E2AD4, stock = 0x827DBFD4 }
-s19 = { tu6 = 0x82748038, stock = 0x82741300 }
-s20 = { tu6 = 0x827485BC, stock = 0x82741884 }
+s3 = { tu6 = 0x828165FC }
+s4 = { tu6 = 0x828166CA }
+s5 = { tu6 = 0x8253239C }
+s6 = { tu6 = 0x82734734 }
+s7 = { tu6 = 0x8273667C }
+s8 = { tu6 = 0x828170FC }
+s9 = { tu6 = 0x82817104 }
+s10 = { tu6 = 0x82731908 }
+s11 = { tu6 = 0x8273C920 }
+s12 = { tu6 = 0x827E2ABC }
+s13 = { tu6 = 0x827E2AC0 }
+s14 = { tu6 = 0x827E2AC4 }
+s15 = { tu6 = 0x827E2AC8 }
+s16 = { tu6 = 0x827E2ACC }
+s17 = { tu6 = 0x827E2AD0 }
+s18 = { tu6 = 0x827E2AD4 }
+s19 = { tu6 = 0x82748038 }
+s20 = { tu6 = 0x827485BC }
 s21 = { tu6 = 0x8281E3B4, japan = 0x82813254 }
-s22 = { tu6 = 0x8281D0E4, stock = 0x8280D534 }
-s23 = { tu6 = 0x8281D978, stock = 0x8280DDC8 }
-s24 = { tu6 = 0x8281D97C, stock = 0x8280DDCC }
+s22 = { tu6 = 0x8281D0E4 }
+s23 = { tu6 = 0x8281D978 }
+s24 = { tu6 = 0x8281D97C }
 s25 = { tu6 = 0x827BE894, japan = 0x827BA0E4 }
-s26 = { tu6 = 0x8272FDAC, stock = 0x827296BC }
-s27 = { tu6 = 0x8272FDF0, stock = 0x82729700 }
-s28 = { tu6 = 0x822E3910, stock = 0x823E1720 }
-s29 = { tu6 = 0x82422768, stock = 0x824ECEEC }
-s30 = { tu6 = 0x824F2234, stock = 0x824ED06C }
-s31 = { tu6 = 0x824F2374, stock = 0x824ED0B0 }
+s26 = { tu6 = 0x8272FDAC }
+s27 = { tu6 = 0x8272FDF0 }
+s28 = { tu6 = 0x822E3910 }
+s29 = { tu6 = 0x82422768 }
+s30 = { tu6 = 0x824F2234 }
+s31 = { tu6 = 0x824F2374 }
 s32 = { tu6 = 0x82AC3387, stock = 0x82AA8907 }
 s33 = { tu6 = 0x828089C0, stock = 0x827F9148 }
-s34 = { tu6 = 0x831457B8, stock = 0x83123468 }
-s35 = { tu6 = 0x831457C0, stock = 0x83123470 }
+s34 = { tu6 = 0x831457B8 }
+s35 = { tu6 = 0x831457C0 }
 data_8209404c = { pattern = "3A 80 00 00  3B 6B ?? ??  39 60 00 01  FA 89 ?? ??  3D 00 ?? ??  FA 89 ?? ??  3D 20 ?? ??  91 6A", at = 4, ea = true }  # 82094010
 code_82360ec8 = { pattern = "C0 3E ?? ??  38 7D ?? ??  ?? ?? ?? ??  38 C0 00 00  7F A5 EB 78  38 FC ?? ??  7F E4 FB 78  38 7D ?? ??  ?? ?? ?? ??  38 61 00 80  83 5C ?? ??  ?? ?? ?? ??  A1 5D ?? ??  81 7D ?? ??  80 C3", at = 240 }  # 82360EC8
 code_823618a0 = { pattern = "FC 20 E8 90  7F A4 EB 78  38 7D ?? ??  ?? ?? ?? ??  38 C0 00 00  7F A5 EB 78  38 FC ?? ??  7F E4 FB 78  38 7D ?? ??  ?? ?? ?? ??  38 61 00 80  83 5C ?? ??  ?? ?? ?? ??  A1 5D ?? ??  81 7D", at = 244 }  # 823618A0
@@ -111,6 +119,23 @@ data_83105d44 = { pattern = "91 68 ?? ??  81 4A ?? ??  7F 09 50 40  40 9A ?? ?? 
 data_83105d48 = { pattern = "91 66 ?? ??  ?? ?? ?? ??  38 80 ?? ??  80 7C ?? ??  ?? ?? ?? ??  81 5C ?? ??  3C A0 ?? ??  7D 5D 53 78  39 80 00 01  3D 60 ?? ??  79 8C 1F E6  81 25", ea = true }  # 83105D48
 data_83105d4c = { pattern = "80 8B ?? ??  ?? ?? ?? ??  38 81 00 A0  38 7F ?? ??  ?? ?? ?? ??  38 61 00 A0  ?? ?? ?? ??  81 5F ?? ??  80 9F ?? ??  39 20 00 02  7F 28 CB 78", ea = true }  # 83105D4C
 data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50  3D 60 ?? ??  3A 80 00 00  3B 6B ?? ??  39 60 00 01  FA 89 ?? ??  3D 00 ?? ??  FA 89", ea = true }  # 8313FDB0
+code_8236004c = { pattern = "55 6A 00 84  2B 0A 00 00  41 9A ?? ??  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  81 6B ?? ??  2B 0B 00 00  40 9A ?? ??  3D 60 ?? ??  81 6B ?? ??  2F 0B 00 00  40 9A ?? ??  38 60 ?? ??  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  7F E5 FB 78  7F C4 F3 78  ?? ?? ?? ??  ?? ?? ?? ??  38 60", at = 20 }  # 8236004C
+code_824ecef8 = { pattern = "38 21 01 50  CB E1 FF 80  ?? ?? ?? ??  00 00 00 00  3D 40 ?? ??  7C 6B 1B 78  39 4A ?? ??  81 2A ?? ??  2B 09 00 00  40 9A ?? ??  81 4A", at = 40 }  # 824ECEF8
+code_824ed078 = { pattern = "2B 2B 00 00  81 63 ?? ??  41 9A ?? ??  55 6B 0F FE  ?? ?? ?? ??  55 6B 17 FE  2B 0B 00 00  41 9A ?? ??  81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  81 6A", at = 44 }  # 824ED078
+code_826f9d18 = { pattern = "39 4B ?? ??  81 6A ?? ??  ?? ?? ?? ??  2B 1F 00 00  41 9A ?? ??  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  38 60 00 01  40 9A ?? ??  38 60 00 00  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  3D 60 ?? ??  7C 7F 1B 78  38 80 00 21  7F E5 FB 78  80 6B ?? ??  81 43 ?? ??  81 2A", at = 4 }  # 826F9D18
+code_827b817c = { pattern = "C1 8B ?? ??  D1 9F ?? ??  C1 6B ?? ??  D1 7F ?? ??  40 9A ?? ??  65 4B 40 00  91 7F ?? ??  3D 60 ?? ??  39 6B ?? ??  81 4B", at = 36 }  # 827B817C
+code_82806a44 = { pattern = "3D 40 ?? ??  91 67 ?? ??  3D 20 ?? ??  61 4A 40 00  91 66 ?? ??  61 29 40 00  3C 60 ?? ??  91 45 ?? ??  3D 00", at = 16 }
+code_8280d534 = { pattern = "38 A9 ?? ??  38 88 ?? ??  38 C1 00 50  ?? ?? ?? ??  80 81 00 50  7F E3 FB 78  54 8B A0 16  38 A0 ?? ??  39 6B", at = 16 }
+code_8280ddc8 = { pattern = "7F C3 F3 78  38 21 00 70  ?? ?? ?? ??  3D 40 ?? ??  7C 6B 1B 78  39 2A ?? ??  38 60 00 01  81 09", at = 12 }
+code_8280ddcc = { pattern = "7F C3 F3 78  38 21 00 70  ?? ?? ?? ??  3D 40 ?? ??  7C 6B 1B 78  39 2A ?? ??  38 60 00 01  81 09 ?? ??  91 0B", at = 16 }
+code_827296bc = { pattern = "EC 9C F8 28  EC 7D 28 24  D0 61 00 50  E8 A1 00 50  FC 44 E7 EE  EC 22 06 F2  ?? ?? ?? ??  7F E6 FB 78  EC 3C F8 28", at = 16 }
+code_82729700 = { pattern = "ED 5D 60 24  D1 41 00 54  E8 A1 00 50  EC 2B 06 F2  ?? ?? ?? ??  38 21 00 B0  39 81 FF E0", at = 16 }
+code_823e1720 = { pattern = "7D 29 03 A6  4E 80 04 20  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  41 9A ?? ??  81 64 ?? ??  E9 6B", at = 16 }
+code_824eceec = { pattern = "00 00 00 00  3D 40 ?? ??  7C 6B 1B 78  39 4A ?? ??  81 2A ?? ??  2B 09 00 00  40 9A ?? ??  81 4A ?? ??  2B 0A 00 00", at = 16 }
+code_824ed06c = { pattern = "55 6B 17 FE  2B 0B 00 00  41 9A ?? ??  81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  81 6A ?? ??  38 60 00 01", at = 12 }
+code_824ed0b0 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  40 9A ?? ??  81 6B ?? ??  2B 0B 00 00  41 9A ?? ??  ?? ?? ?? ??  2B 03 00 00", at = 16 }
+data_83123468 = { pattern = "80 C1 01 EC  3C A0 ?? ??  F8 E1 00 C0  C0 06 ?? ??  81 65 ?? ??  2B 0B 00 00  C9 A1 00 C0  FD 80 6E 9C  FD 60 60 18", at = 16, ea = true }
+data_83123470 = { pattern = "FD 4A 00 32  3D 60 ?? ??  FC CB 00 32  FC A9 00 32  81 6B ?? ??  FC E4 03 32  FC 83 03 32  2B 0B 00 00  FC 62 03 32", at = 16, ea = true }
 
 [[patch]]
     name = "Unlock FPS"
@@ -132,7 +157,19 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     desc = "Effectively turns off MSAA, solving the dynamic lighting artifacts caused by MSAA resolve imperfections. Use in tandem with either Ambient Occlusion or Upscaling Fix patches to prevent nearly all other artifacts."
     author = "illusion, boma"
     is_enabled = false
-    builds = ["tu6", "stock"]
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82806a44"
+        value = 0x39600000
+        expect = 0x91662EA4
+
+[[patch]]
+    name = "Black Shading Fix"
+    desc = "Effectively turns off MSAA, solving the dynamic lighting artifacts caused by MSAA resolve imperfections. Use in tandem with either Ambient Occlusion or Upscaling Fix patches to prevent nearly all other artifacts."
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be32]]
         address = "s3"
@@ -154,7 +191,48 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     desc = "Mitigates most post-processing ghosting, shimmer, and checkerboard artifacts caused by resolution upscaling. With this patch, Disable Ambient Occlusion and Disable Depth of Field are no longer required when upscaling. For best results, do not use 3×3 scaling."
     author = "boma"
     is_enabled = false
-    builds = ["tu6", "stock"]
+    builds = ["stock"]
+
+    # Keep the height selected by the renderer. Forcing 704 lines splits the picture.
+    [[patch.asm]]
+        at = "ao_path"
+        expect = "beq cr6, ao_path+0x94"
+        code = '''
+                b       ao_path+0x94
+        '''
+
+    [[patch.be32]]
+        address = "ao_view"
+        expect = 0x81513CD0
+        value = 0x39400001
+
+    [[patch.be32]]
+        address = "ao_pass"
+        expect = 0x816B3CD0
+        value = 0x39600001
+
+    # Return before the prologue changes the stack pointer or link register.
+    [[patch.be32]]
+        address = "ao_enabled"
+        expect = 0x7D8802A6
+        value = 0x38600001
+
+    [[patch.be32]]
+        address = "ao_enabled+0x4"
+        expect = 0x4828BB4D
+        value = 0x4E800020
+
+    [[patch.be32]]
+        address = "ao_skip"
+        expect = 0x7D8802A6
+        value = 0x4E800020
+
+[[patch]]
+    name = "Ambient Occlusion - Option A: Upscaling Fix"
+    desc = "Mitigates most post-processing ghosting, shimmer, and checkerboard artifacts caused by resolution upscaling. With this patch, Disable Ambient Occlusion and Disable Depth of Field are no longer required when upscaling. For best results, do not use 3×3 scaling."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be16]]
         address = "s4"
@@ -203,8 +281,9 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x826F9D18
+        address = "code_826f9d18"
         value = 0x39600000
+        expect = 0x816A0034
 
 [[patch]]
     name = "Disable Motion Blur"
@@ -233,7 +312,43 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     desc = "Recommended for most people who want a moderate FPS boost without major visual loss. Some cutscenes and specific situations may be missing shadows, but the change is generally mild. The largest performance gains are typically with NVIDIA GPUs. Use in tandem with the Ambient Occlusion Upscaling Fix for best results."
     author = "boma"
     is_enabled = false
-    builds = ["tu6", "stock"]
+    builds = ["stock"]
+
+    [[patch.asm]]
+        at = "shadow_loop"
+        expect = "mr r31, r22"
+        code = '''
+                b       cave_82f5da00+0x2300
+        '''
+
+    [[patch.asm]]
+        at = "cave_82f5da00+0x2300"
+        expect = "zeros"
+        code = '''
+                mr      r31, r22
+                cmpwi   cr6, r22, 12
+                blt     cr6, done
+                li      r31, 11
+                li      r22, 11
+        done:   b       shadow_loop+0x4
+        '''
+
+    [[patch.be32]]
+        address = "shadow_size_a"
+        expect = 0x817A0230
+        value = 0x39600190
+
+    [[patch.be32]]
+        address = "shadow_size_b"
+        expect = 0x81790230
+        value = 0x39600190
+
+[[patch]]
+    name = "Performance Patch: Optimized Settings (Smart Shadow Cuts)"
+    desc = "Recommended for most people who want a moderate FPS boost without major visual loss. Some cutscenes and specific situations may be missing shadows, but the change is generally mild. The largest performance gains are typically with NVIDIA GPUs. Use in tandem with the Ambient Occlusion Upscaling Fix for best results."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be32]]
         address = "s11"
@@ -290,7 +405,29 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     desc = "Minimizes the texture pop-in common in heavy scenes, especially when using custom resolution scaling, allowing textures to stream in sooner and maintain higher visual detail during gameplay."
     author = "boma"
     is_enabled = false
-    builds = ["tu6", "stock"]
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_8280d534"
+        value = 0x388000C4
+        expect = 0x80810050
+
+    [[patch.be32]]
+        address = "code_8280ddc8"
+        value = 0x38600000
+        expect = 0x3D408314
+
+    [[patch.be32]]
+        address = "code_8280ddcc"
+        value = 0x4E800020
+        expect = 0x7C6B1B78
+
+[[patch]]
+    name = "Texture Streaming Fix"
+    desc = "Minimizes the texture pop-in common in heavy scenes, especially when using custom resolution scaling, allowing textures to stream in sooner and maintain higher visual detail during gameplay."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be32]]
         address = "s22"
@@ -319,7 +456,24 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     desc = "Recommended when using upscaling. Disables gaussian blur which reduces ghosting caused by blur sampling/resolves at higher internal resolutions."
     author = "boma"
     is_enabled = false
-    builds = ["tu6", "stock"]
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_827296bc"
+        value = 0xEC210828
+        expect = 0xFC44E7EE
+
+    [[patch.be32]]
+        address = "code_82729700"
+        value = 0xEC210828
+        expect = 0x4BFFFAF9
+
+[[patch]]
+    name = "Depth of Field, Option A - Disable Gaussian Blur (Upscaling Fix)"
+    desc = "Recommended when using upscaling. Disables gaussian blur which reduces ghosting caused by blur sampling/resolves at higher internal resolutions."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be32]]
         address = "s26"
@@ -334,7 +488,34 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     desc = "Disables the Uber postprocess shader pipeline. Produces a completely sharp image at all distances but also removes most post-processing effects, including tonemapping and color grading. Use Option A if you do not like the results of this patch."
     author = "boma"
     is_enabled = false
-    builds = ["tu6", "stock"]
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_823e1720"
+        value = 0x39600000
+        expect = 0x816A0030
+
+    [[patch.be32]]
+        address = "code_824eceec"
+        value = 0x39200000
+        expect = 0x812A0030
+
+    [[patch.be32]]
+        address = "code_824ed06c"
+        value = 0x39600000
+        expect = 0x816A0030
+
+    [[patch.be32]]
+        address = "code_824ed0b0"
+        value = 0x39600000
+        expect = 0x816B0030
+
+[[patch]]
+    name = "Depth of Field, Option B - Disable Entire DoF Pipeline"
+    desc = "Disables the Uber postprocess shader pipeline. Produces a completely sharp image at all distances but also removes most post-processing effects, including tonemapping and color grading. Use Option A if you do not like the results of this patch."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be32]]
         address = "s28"
@@ -389,7 +570,23 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     name = "Show FPS"
     author = "Sowa_95"
     is_enabled = false
-    builds = ["tu6", "stock"]
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "data_83123468"
+        value = 0x01
+        expect = 0x00
+
+    [[patch.be8]]
+        address = "data_83123470"
+        value = 0x01
+        expect = 0x00
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be8]]
         address = "s34"
@@ -2211,11 +2408,11 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     desc = "Solves most ghosting and artifacting caused by quickly panning cameras."
     author = "illusion"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x8236004C
+        address = "code_8236004c"
         value = 0x39600000
+        expect = 0x816A002C
 
 [[patch]]
     name = "16x anisotropic filtering"
@@ -2226,34 +2423,37 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     [[patch.be32]]
         address = "aniso"
         value = 0x38A00010
+        expect = 0x80BE0198
 
 [[patch]]
     name = "No lens flares"
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x827B817C
+        address = "code_827b817c"
         value = 0x39400000
+        expect = 0x814B0048
 
 [[patch]]
     name = "No bloom"
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x824ECEF8
+        address = "code_824ecef8"
         value = 0x39400000
+        expect = 0x814A0038
 
     [[patch.be32]]
-        address = 0x824ED078
+        address = "code_824ed078"
         value = 0x39600000
+        expect = 0x816A0038
 
     [[patch.be32]]
-        address = 0x824ED0A4
+        address = "code_824ed078+0x2c"
         value = 0x39400000
+        expect = 0x814B0038
 
 [[patch]]
     name = "Uncapped frame rate"
@@ -2261,7 +2461,6 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     author = "illusion, boma, xenios-jp"
     is_enabled = true
     refresh_cap = false
-    builds = ["stock"]
 
     [[patch.be32]]
         address = "code_8298cfb0"
@@ -2283,7 +2482,6 @@ data_8313fdb0 = { pattern = "81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  39 21 00 50 
     desc = "Draws the world once without multisampled edges instead of with 2x MSAA: less work for the GPU, rougher edges. The High and Medium picture sizes already do this and use more pixels instead."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
         address = "data_830c9748"
