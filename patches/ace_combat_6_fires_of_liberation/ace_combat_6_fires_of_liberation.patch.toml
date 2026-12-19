@@ -542,6 +542,7 @@ cave_82a5eef4_92 = { pattern = "81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? 
     [[patch.be32]]
         address = "cave_823e1600+0xe4"
         value = 0x3d608207
+        expect = 0x00000000
     [[patch.asm]]
         at = "cave_823e1600+0xe8"
         expect = "zeros"
@@ -1576,6 +1577,7 @@ cave_82a5eef4_92 = { pattern = "81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? 
     desc = "Missions draw as many frames as the device can instead of 30, at the right speed. Cutscenes stay at 30."
     author = "xenios-jp"
     is_enabled = false
+    builds = ["stock"]
     refresh_cap = false
 
     [[patch.be32]]
@@ -1620,6 +1622,7 @@ cave_82a5eef4_92 = { pattern = "81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? 
     [[patch.be32]]
         address = "cave_823e1600+0x618"
         value = 0x3d80823f  # 
+        expect = 0x00000000
 
     [[patch.asm]]
         at = "cave_823e1600+0x61c"
@@ -1655,6 +1658,7 @@ cave_82a5eef4_92 = { pattern = "81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? 
     [[patch.be32]]
         address = "cave_823e1600+0x680"
         value = 0x3d20826f  # 
+        expect = 0x00000000
 
     [[patch.asm]]
         at = "cave_823e1600+0x684"
@@ -2061,6 +2065,7 @@ cave_82a5eef4_92 = { pattern = "81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? 
     [[patch.be32]]
         address = "cave_823e1600+0x940"
         value = 0x3d6082a6  # 
+        expect = 0x00000000
 
     [[patch.asm]]
         at = "cave_823e1600+0x944"
@@ -2129,6 +2134,7 @@ cave_82a5eef4_92 = { pattern = "81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? 
     [[patch.be32]]
         address = "cave_823e1600+0x9c4"
         value = 0x3d6082a6  # 
+        expect = 0x00000000
 
     [[patch.asm]]
         at = "cave_823e1600+0x9c8"
