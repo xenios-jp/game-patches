@@ -87,6 +87,33 @@ cave_83378e94_4 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
 cave_83378e94_5 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ??  38 60 02 00  ?? ?? ?? ??  2F 03 00 14  40 98 ?? ??  38 60 ?? ??  90 7F", at = 4, ea = true }  # 83378E94
 cave_83378e94_6 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ??  38 60 02 00  ?? ?? ?? ??  2F 03 00 14  40 98 ?? ??  38 60 ?? ??  90 7F", at = 4, ea = true }  # 83378E94
 cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ??  38 60 02 00  ?? ?? ?? ??  2F 03 00 14  40 98 ?? ??  38 60 ?? ??  90 7F", at = 4, ea = true }  # 83378E94
+code_822c91c8 = { pattern = "41 9A ?? ??  81 7B ?? ??  81 6B ?? ??  55 6B 01 4A  2B 0B 00 00  41 9A ?? ??  81 7E ?? ??  2F 0B 00 00  40 99 ?? ??  81 7E ?? ??  83 EB ?? ??  2B 1F 00 00  41 9A ?? ??  7F E3 FB 78", at = 56 }  # 822C91C8
+code_82305d74 = { pattern = "93 BF ?? ??  2B 1D 00 00  41 9A ?? ??  38 80 ?? ??  ?? ?? ?? ??  3D 60 ?? ??  38 7D ?? ??  39 6B ?? ??  7E A4 AB 78  38 A0 ?? ??  91 7D ?? ??  ?? ?? ?? ??  3D 60 ?? ??  C0 0B ?? ??  D0 1D ?? ??  ?? ?? ?? ??  3B A0 00 00  83 5E ?? ??  81 5E ?? ??  39 7A", at = 8 }  # 82305D74
+code_823b93cf = { pattern = "38 A0 ?? ??  80 7F ?? ??  ?? ?? ?? ??  38 84 ?? ??  2F 04 00 10  41 98 ?? ??  3D 60 ?? ??  93 C1 00 70  93 C1 00 74" }  # 823B93CC
+code_823bad3c = { pattern = "2B 18 00 01  40 9A ?? ??  81 6F ?? ??  39 40 00 01  2F 0B 00 00  41 9A ?? ??  7E CA B3 78  E9 7F ?? ??  55 6B 05 28", at = 8 }  # 823BAD3C
+code_823bd618 = { pattern = "C2 4A ?? ??  C2 2B ?? ??  81 73 ?? ??  81 58 ?? ??  7F 8B D2 14  83 FC ?? ??  91 5C", at = 12 }  # 823BD618
+code_823d5a98 = { pattern = "3B 20 00 01  38 BF ?? ??  80 7F ?? ??  38 9F ?? ??  ?? ?? ?? ??  39 20 00 00  39 00 00 00  80 7D ?? ??  38 C0 00 00  FC 20 F8 90  7D C5 73 78  38 80 ?? ??  ?? ?? ?? ??  2F 1C 00 00  41 9A", at = 56 }  # 823D5A98
+code_823d5fcc = { pattern = "7E B1 AB 78  2F 16 00 00  40 99 ?? ??  3D 20 ?? ??  3D 40 ?? ??  3D 60 ?? ??  3F 20 ?? ??  3A 8B ?? ??  C3 E9 ?? ??  3A 40 FF FF", at = -4 }  # 823D5FCC
+code_823de090 = { pattern = "7D 4A A3 78  F9 4B ?? ??  80 7C ?? ??  ?? ?? ?? ??  7F E3 FB 78  ?? ?? ?? ??  7E 59 93 78  38 BF ?? ??  80 7F ?? ??  38 9F ?? ??  ?? ?? ?? ??  7F 45 D3 78  7F A4 EB 78  7F 83 E3 78", at = 56 }  # 823DE090
+code_82558000 = { pattern = "3A B5 ?? ??  3A F7 ?? ??  7F 15 58 00  41 98 ?? ??  38 21 00 B0  ?? ?? ?? ??  7C 6B 1B 78  81 4B ?? ??  55 43 0F FE", at = 24 }  # 82558000
+code_82698f50 = { pattern = "91 61 00 9C  91 61 00 A0  40 9A ?? ??  38 77 ?? ??  38 A1 00 90  38 80 ?? ??  ?? ?? ?? ??  7E C5 B3 78  7F 44 D3 78  C0 3C", at = 36 }  # 82698F50
+code_826e1884 = { pattern = "7C DF 33 78  7C 72 1B 78  7C 97 23 78  81 7F ?? ??  2F 0B 00 00  41 9A ?? ??  81 7F", at = 20 }  # 826E1884
+code_8271c49c = { pattern = "93 A1 00 9C  93 A1 00 A0  40 9A ?? ??  38 7C ?? ??  38 A1 00 90  38 80 ?? ??  ?? ?? ?? ??  7E C5 B3 78  7F 64 DB 78  C0 37", at = 36 }  # 8271C49C
+code_828f9ed4 = { pattern = "93 9F ?? ??  93 9F ?? ??  91 5F ?? ??  9B DF ?? ??  C0 0B ?? ??  3D 60 ?? ??  D0 1F ?? ??  D0 1F ?? ??  C1 8B" }  # 828F9ED4
+code_82905f5c = { pattern = "3D 40 ?? ??  7D 64 5A 14  61 4A 96 7F  7F 0B 50 00  91 63 ?? ??  40 99 ?? ??  2F 05 00 01", at = 16 }  # 82905F5C
+code_8295b62c = { pattern = "C0 12 ?? ??  ED A0 00 32  3D 60 ?? ??  7E 65 9B 78  7E 84 A3 78  7F 63 DB 78  C0 0B ?? ??  EC 2D 00 32" }  # 8295B62C
+code_82ad3948 = { pattern = "D0 1D ?? ??  FF 00 F8 00  41 99 ?? ??  D3 FD ?? ??  7F C5 F3 78  7F A4 EB 78  7E A3 AB 78  ?? ?? ?? ??  7F A4 EB 78  7E A3 AB 78  ?? ?? ?? ??  81 63 ?? ??  55 6B AF FE  2B 0B 00 00  40 9A ?? ??  89 77 ?? ??  7F C5 F3 78  7F A4 EB 78  80 DD" }  # 82AD3948
+code_82ad3a20 = { pattern = "C0 1D ?? ??  81 6B ?? ??  7D 6B 07 B4  F9 7F ?? ??  C9 BF ?? ??  FD A0 6E 9C  FD A0 68 18  EC 00 68 28  D0 1D ?? ??  FF 00 F8 00  41 99 ?? ??  D3 FD ?? ??  81 7B ?? ??  89 6B", at = 32 }  # 82AD3A20
+code_82af5738 = { pattern = "3B CB ?? ??  38 A0 00 3C  38 7E ?? ??  D0 1E ?? ??  C0 1F ?? ??  D0 1E ?? ??  81 7F", at = 12 }  # 82AF5738
+code_82b2b6a4 = { pattern = "EC 00 F8 28  D0 1E ?? ??  55 6B 00 C6  2B 0B 00 00  40 9A ?? ??  39 5F ?? ??  FC 00 F8 1E", at = 4 }  # 82B2B6A4
+cave_83109490 = { pattern = "80 61 00 80  57 AB 17 38  7D 6B 52 14  55 6B 18 38  7C 8B C2 14  ?? ?? ?? ??  38 21 01 30", at = 136 }  # 83109490
+cave_8312d400 = { pattern = "91 2A ?? ??  81 4B ?? ??  81 32 ?? ??  91 2A ?? ??  81 6B ?? ??  81 52 ?? ??  91 4B ?? ??  38 21 01 90", at = 244 }  # 8312D400
+data_831ead88 = { pattern = "FF 00 E0 00  41 99 ?? ??  D3 8B ?? ??  7F 4B D3 78  91 6A ?? ??  ?? ?? ?? ??  D0 0B ?? ??  3F 20 ?? ??  89 79", at = 32, ea = true }  # 831EAD88
+data_82003928 = { pattern = "39 4B ?? ??  39 60 00 00  91 5E ?? ??  39 5E ?? ??  91 7E ?? ??  93 BE ?? ??  91 7E ?? ??  91 7E ?? ??  91 7E ?? ??  91 7E", ea = true }  # 82003928
+data_8200fab0 = { pattern = "39 5E ?? ??  39 6B ?? ??  91 5F ?? ??  91 7E ?? ??  39 7E ?? ??  91 7F ?? ??  39 7E ?? ??  91 7F ?? ??  39 7E ?? ??  91 7F ?? ??  E9 7E ?? ??  55 6B 05 AC", at = 4, ea = true }  # 8200FAB0
+code_822c9498 = { pattern = "7C AB 51 D6  80 7F ?? ??  ?? ?? ?? ??  81 7E ?? ??  55 65 08 3C  80 9E ?? ??  80 7F ?? ??  ?? ?? ?? ??  7F E3 FB 78  38 21 00 B0  ?? ?? ?? ??  38 60 00 00  38 21 00 B0  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  91 81 FF F8  94 21 FF A0", at = 60 }  # 822C9498
+code_82614ae8 = { pattern = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  81 63 ?? ??  2F 0B 00 00  40 9A ?? ??  81 63 ?? ??  2F 0B 00 00  41 9A ?? ??  81 64 ?? ??  39 00 00 00  80 EB ?? ??  2F 07 00 00  40 99 ?? ??  81 2B ?? ??  81 69 ?? ??  2B 0B 00 00  41 9A ?? ??  81 4B ?? ??  80 C3 ?? ??  80 AA", at = -256 }  # 82614AE8
+data_8336ca10 = { pattern = "38 6B ?? ??  4E 80 00 20  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  39 81 FF 68  ?? ?? ?? ??  94 21 FD B0  7C 7A 1B 78  7C D0 33 78  81 7A ?? ??  82 3A ?? ??  2F 0B 00 00  41 98 ?? ??  7F 11 58 00", ea = true }  # 8336CA10
 
 [[patch]]
     name = "60 FPS"
@@ -156,16 +183,19 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
     builds = ["stock"]
 
     [[patch.be16]]
-        address = 0x823D5FCC
+        address = "code_823d5fcc"
         value = 0x4800
+        expect = 0x4800
 
     [[patch.be16]]
-        address = 0x823D5A98
+        address = "code_823d5a98"
         value = 0x4800
+        expect = 0x419A
 
     [[patch.be32]]
-        address = 0x823DE090
+        address = "code_823de090"
         value = 0x60000000
+        expect = 0x4BFF7DC1
 
 [[patch]]
     name = "Fill Screen"
@@ -178,7 +208,6 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
     edram = "extended"
     metalfx = true
     size_request = "cave_8312d800+0x7dc"
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "cave_8312d800"
@@ -717,7 +746,7 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
                 stw     r3, lo(data_83235ae4)(r11)
                 lis     r11, ha(data_83235ae8)
                 stw     r4, lo(data_83235ae8)(r11)
-                lis     r11, 0x8219
+                lis     r11, ha(data_82189680_4+0x38)
                 stw     r3, lo(data_82189680_4+0x38)(r11)
                 stw     r4, lo(data_821896bc+0x3c)(r11)
                 stw     r3, lo(data_82189680_5+0xc8)(r11)
@@ -1358,327 +1387,385 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
     desc = "Vulkan FBO and D3D12 RTV exhibits fast, flickering dark spots or shapes crawling over characters, especially during cutscenes. This patch eliminates the flicker by switching to CPU skinning, a safer render method."
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82558000
+        address = "code_82558000"
         value = 0x38600001
+        expect = 0x7C6B1B78
 
     [[patch.be32]]
-        address = 0x82558004
+        address = "code_82558000+0x4"
         value = 0x4E800020
+        expect = 0x814B00E0
 
 [[patch]]
     name = "Disable Occlusion Queries - Stability Fix"
     desc = "May prevent crashing, especially when using Vulkan."
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x823BAD3C
+        address = "code_823bad3c"
         value = 0x39600001
+        expect = 0x816F873C
 
     [[patch.be32]]
-        address = 0x823BD618
+        address = "code_823bd618"
         value = 0x39400001
+        expect = 0x8158873C
 
 [[patch]]
     name = "Post-Processing Upscaling Fix"
     desc = "Patches post-processing effects to be upscaling friendly. Some minor checkboarding artifacts may remain."
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x8295B62C
+        address = "code_8295b62c"
         value = 0xC0000000
+        expect = 0xC0120028
 
     [[patch.be32]]
-        address = 0x82698F50
+        address = "code_82698f50"
         value = 0xC0200000
+        expect = 0xC03C000C
 
     [[patch.be32]]
-        address = 0x8271C49C
+        address = "code_8271c49c"
         value = 0xC01F0000
+        expect = 0xC037000C
 
 [[patch]]
     name = "No depth of field"
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be8]]
-        address = 0x82305D74
+        address = "code_82305d74"
         value = 0x40
+        expect = 0x41
 
 [[patch]]
     name = "No motion blur"
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be8]]
-        address = 0x826E1884
+        address = "code_826e1884"
         value = 0x40
+        expect = 0x41
 
 [[patch]]
     name = "16x anisotropic filtering"
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be8]]
-        address = 0x823B93CF
+        address = "code_823b93cf+0x3"
         value = 0x10
+        expect = 0x04
 
 [[patch]]
     name = "Partial Debug Menu"
     desc = "LT + RT to open"
     author = "illusion"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x831EAD88
+        address = "data_831ead88"
         value = 0x0
+        expect = 0x01000000
 
     [[patch.be32]]
-        address = 0x828F9ED4
+        address = "code_828f9ed4"
         value = 0x93DF0054
+        expect = 0x939F0054
 
 [[patch]]
     name = "Infinite Gold"
     desc = "Buying anything sets your gold to 9,999,999."
     author = "peerloomllc"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82905F5C
+        address = "code_82905f5c"
         value = 0x9143004C
+        expect = 0x9163004C
 
     [[patch.be32]]
-        address = 0x82905F7C
+        address = "code_82905f5c+0x20"
         value = 0x60000000
+        expect = 0x9163004C
 
 [[patch]]
     name = "Infinite Health"
     desc = "Your party takes no damage. Enemies still take theirs."
     author = "peerloomllc"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82B2B6A4
+        address = "code_82b2b6a4"
         value = 0x485DDE2C
+        expect = 0xD01E0A1C
+        b = "cave_83109490+0x40"
 
     [[patch.be32]]
-        address = 0x831094D0
+        address = "cave_83109490+0x40"
         value = 0x801E0090
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094D4
+        address = "cave_83109490+0x44"
         value = 0x74004000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094D8
+        address = "cave_83109490+0x48"
         value = 0x40820008
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094DC
+        address = "cave_83109490+0x4c"
         value = 0xD01E0A1C
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094E0
+        address = "cave_83109490+0x50"
         value = 0x4BA221C8
+        expect = 0x00000000
+        b = "code_82b2b6a4+0x4"
 
 [[patch]]
     name = "Infinite MP"
     desc = "Casting a spell does not use up your party's MP."
     author = "peerloomllc"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82AD3948
+        address = "code_82ad3948"
         value = 0x48635B48
+        expect = 0xD01D0A38
+        b = "cave_83109490"
 
     [[patch.be32]]
-        address = 0x83109490
+        address = "cave_83109490"
         value = 0x801D0090
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109494
+        address = "cave_83109490+0x4"
         value = 0x74004000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109498
+        address = "cave_83109490+0x8"
         value = 0x40820008
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8310949C
+        address = "cave_83109490+0xc"
         value = 0xD01D0A38
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094A0
+        address = "cave_83109490+0x10"
         value = 0x4B9CA4AC
+        expect = 0x00000000
+        b = "code_82ad3948+0x4"
 
     [[patch.be32]]
-        address = 0x82AD3A20
+        address = "code_82ad3a20"
         value = 0x48635A90
+        expect = 0xD01D0A38
+        b = "cave_83109490+0x20"
 
     [[patch.be32]]
-        address = 0x831094B0
+        address = "cave_83109490+0x20"
         value = 0x801D0090
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094B4
+        address = "cave_83109490+0x24"
         value = 0x74004000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094B8
+        address = "cave_83109490+0x28"
         value = 0x40820008
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094BC
+        address = "cave_83109490+0x2c"
         value = 0xD01D0A38
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094C0
+        address = "cave_83109490+0x30"
         value = 0x4B9CA564
+        expect = 0x00000000
+        b = "code_82ad3a20+0x4"
 
 [[patch]]
     name = "One Hit Kills"
     desc = "Any hit you land takes an enemy to zero health."
     author = "peerloomllc"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82B2B6A4
+        address = "code_82b2b6a4"
         value = 0x485DDE4C
+        expect = 0xD01E0A1C
+        b = "cave_83109490+0x60"
 
     [[patch.be32]]
-        address = 0x831094F0
+        address = "cave_83109490+0x60"
         value = 0x801E0090
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094F4
+        address = "cave_83109490+0x64"
         value = 0x74004000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094F8
+        address = "cave_83109490+0x68"
         value = 0x40820008
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x831094FC
+        address = "cave_83109490+0x6c"
         value = 0xEC000028
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109500
+        address = "cave_83109490+0x70"
         value = 0xD01E0A1C
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109504
+        address = "cave_83109490+0x74"
         value = 0x4BA221A4
+        expect = 0x00000000
+        b = "code_82b2b6a4+0x4"
 
 [[patch]]
     name = "Infinite Health and One Hit Kills"
     desc = "Your party takes no damage and any hit you land kills."
     author = "peerloomllc"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82B2B6A4
+        address = "code_82b2b6a4"
         value = 0x485DDE6C
+        expect = 0xD01E0A1C
+        b = "cave_83109490+0x80"
 
     [[patch.be32]]
-        address = 0x83109510
+        address = "cave_83109490+0x80"
         value = 0x801E0090
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109514
+        address = "cave_83109490+0x84"
         value = 0x74004000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109518
+        address = "cave_83109490+0x88"
         value = 0x4082000C
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8310951C
+        address = "cave_83109490+0x8c"
         value = 0xEC000028
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109520
+        address = "cave_83109490+0x90"
         value = 0xD01E0A1C
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109524
+        address = "cave_83109490+0x94"
         value = 0x4BA22184
+        expect = 0x00000000
+        b = "code_82b2b6a4+0x4"
 
 [[patch]]
     name = "Experience x8"
     desc = "Every battle gives eight times the experience."
     author = "peerloomllc"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82AF5738
+        address = "code_82af5738"
         value = 0x48613DF8
+        expect = 0xD01E0010
+        b = "cave_83109490+0xa0"
 
     [[patch.be32]]
-        address = 0x83109530
+        address = "cave_83109490+0xa0"
         value = 0xEC00002A
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109534
+        address = "cave_83109490+0xa4"
         value = 0xEC00002A
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109538
+        address = "cave_83109490+0xa8"
         value = 0xEC00002A
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8310953C
+        address = "cave_83109490+0xac"
         value = 0xD01E0010
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109540
+        address = "cave_83109490+0xb0"
         value = 0x4B9EC1FC
+        expect = 0x00000000
+        b = "code_82af5738+0x4"
 
 [[patch]]
     name = "Skill points x8"
     desc = "Every battle gives eight times the skill points."
     author = "peerloomllc"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82AF5740
+        address = "code_82af5738+0x8"
         value = 0x48613E10
+        expect = 0xD01E0014
+        b = "cave_83109490+0xc0"
 
     [[patch.be32]]
-        address = 0x83109550
+        address = "cave_83109490+0xc0"
         value = 0xEC00002A
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109554
+        address = "cave_83109490+0xc4"
         value = 0xEC00002A
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109558
+        address = "cave_83109490+0xc8"
         value = 0xEC00002A
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8310955C
+        address = "cave_83109490+0xcc"
         value = 0xD01E0014
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x83109560
+        address = "cave_83109490+0xd0"
         value = 0x4B9EC1E4
+        expect = 0x00000000
+        b = "code_82af5738+0xc"
 
 [[patch]]
     name = "Train Freeze Cutscene Crash Fix"
@@ -1688,292 +1775,376 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
     builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x822C91C8
+        address = "code_822c91c8"
         value = 0x48E64239
+        expect = 0x480002D1
+        bl = "cave_8312d400"
 
     [[patch.be32]]
-        address = 0x8312D400
+        address = "cave_8312d400"
         value = 0x7D8802A6
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D404
+        address = "cave_8312d400+0x4"
         value = 0x9181FFF8
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D408
+        address = "cave_8312d400+0x8"
         value = 0x9421FF90
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D40C
+        address = "cave_8312d400+0xc"
         value = 0x90610050
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D410
+        address = "cave_8312d400+0x10"
         value = 0x4B19C089
+        expect = 0x00000000
+        bl = "code_822c9498"
 
     [[patch.be32]]
-        address = 0x8312D414
+        address = "cave_8312d400+0x14"
         value = 0x28030000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D418
+        address = "cave_8312d400+0x18"
         value = 0x418200F4
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D41C
+        address = "cave_8312d400+0x1c"
         value = 0x7D6902A6
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D420
+        address = "cave_8312d400+0x20"
         value = 0x3D808261
+        expect = 0x00000000
+        ha = "code_82614ae8-0x8000"
 
     [[patch.be32]]
-        address = 0x8312D424
+        address = "cave_8312d400+0x24"
         value = 0x618C4AE8
+        expect = 0x00000000
+        lo = "code_82614ae8"
 
     [[patch.be32]]
-        address = 0x8312D428
+        address = "cave_8312d400+0x28"
         value = 0x7C0B6040
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D42C
+        address = "cave_8312d400+0x2c"
         value = 0x408200E0
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D430
+        address = "cave_8312d400+0x30"
         value = 0x90610054
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D434
+        address = "cave_8312d400+0x34"
         value = 0x80610050
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D438
+        address = "cave_8312d400+0x38"
         value = 0x81630000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D43C
+        address = "cave_8312d400+0x3c"
         value = 0x3D808200
+        expect = 0x00000000
+        ha = "data_8200fab0-0x8000"
 
     [[patch.be32]]
-        address = 0x8312D440
+        address = "cave_8312d400+0x40"
         value = 0x618CFAB0
+        expect = 0x00000000
+        lo = "data_8200fab0"
 
     [[patch.be32]]
-        address = 0x8312D444
+        address = "cave_8312d400+0x44"
         value = 0x7C0B6040
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D448
+        address = "cave_8312d400+0x48"
         value = 0x4182002C
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D44C
+        address = "cave_8312d400+0x4c"
         value = 0x816B011C
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D450
+        address = "cave_8312d400+0x50"
         value = 0x7D6903A6
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D454
+        address = "cave_8312d400+0x54"
         value = 0x4E800421
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D458
+        address = "cave_8312d400+0x58"
         value = 0x28030000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D45C
+        address = "cave_8312d400+0x5c"
         value = 0x418200AC
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D460
+        address = "cave_8312d400+0x60"
         value = 0x81630000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D464
+        address = "cave_8312d400+0x64"
         value = 0x3D808200
+        expect = 0x00000000
+        ha = "data_8200fab0-0x8000"
 
     [[patch.be32]]
-        address = 0x8312D468
+        address = "cave_8312d400+0x68"
         value = 0x618CFAB0
+        expect = 0x00000000
+        lo = "data_8200fab0"
 
     [[patch.be32]]
-        address = 0x8312D46C
+        address = "cave_8312d400+0x6c"
         value = 0x7C0B6040
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D470
+        address = "cave_8312d400+0x70"
         value = 0x40820098
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D474
+        address = "cave_8312d400+0x74"
         value = 0x89630050
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D478
+        address = "cave_8312d400+0x78"
         value = 0x280B0002
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D47C
+        address = "cave_8312d400+0x7c"
         value = 0x4082008C
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D480
+        address = "cave_8312d400+0x80"
         value = 0x816300B0
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D484
+        address = "cave_8312d400+0x84"
         value = 0x280B0000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D488
+        address = "cave_8312d400+0x88"
         value = 0x41820080
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D48C
+        address = "cave_8312d400+0x8c"
         value = 0x814B0000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D490
+        address = "cave_8312d400+0x90"
         value = 0x3D808200
+        expect = 0x00000000
+        ha = "data_82003928-0x8000"
 
     [[patch.be32]]
-        address = 0x8312D494
+        address = "cave_8312d400+0x94"
         value = 0x618C3928
+        expect = 0x00000000
+        lo = "data_82003928"
 
     [[patch.be32]]
-        address = 0x8312D498
+        address = "cave_8312d400+0x98"
         value = 0x7C0A6040
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D49C
+        address = "cave_8312d400+0x9c"
         value = 0x4082006C
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4A0
+        address = "cave_8312d400+0xa0"
         value = 0x816B0030
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4A4
+        address = "cave_8312d400+0xa4"
         value = 0x280B0000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4A8
+        address = "cave_8312d400+0xa8"
         value = 0x41820060
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4AC
+        address = "cave_8312d400+0xac"
         value = 0x814B001C
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4B0
+        address = "cave_8312d400+0xb0"
         value = 0x812B0020
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4B4
+        address = "cave_8312d400+0xb4"
         value = 0x28090000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4B8
+        address = "cave_8312d400+0xb8"
         value = 0x41820048
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4BC
+        address = "cave_8312d400+0xbc"
         value = 0x28090400
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4C0
+        address = "cave_8312d400+0xc0"
         value = 0x41810048
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4C4
+        address = "cave_8312d400+0xc4"
         value = 0x7D2903A6
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4C8
+        address = "cave_8312d400+0xc8"
         value = 0x3D808336
+        expect = 0x00000000
+        ha = "data_8336ca10-0x8000"
 
     [[patch.be32]]
-        address = 0x8312D4CC
+        address = "cave_8312d400+0xcc"
         value = 0x618CCA10
+        expect = 0x00000000
+        lo = "data_8336ca10"
 
     [[patch.be32]]
-        address = 0x8312D4D0
+        address = "cave_8312d400+0xd0"
         value = 0x810A0000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4D4
+        address = "cave_8312d400+0xd4"
         value = 0x28080000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4D8
+        address = "cave_8312d400+0xd8"
         value = 0x41820030
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4DC
+        address = "cave_8312d400+0xdc"
         value = 0x80E80014
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4E0
+        address = "cave_8312d400+0xe0"
         value = 0x7C076040
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4E4
+        address = "cave_8312d400+0xe4"
         value = 0x40820014
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4E8
+        address = "cave_8312d400+0xe8"
         value = 0x80E80004
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4EC
+        address = "cave_8312d400+0xec"
         value = 0x28070000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4F0
+        address = "cave_8312d400+0xf0"
         value = 0x41820010
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4F4
+        address = "cave_8312d400+0xf4"
         value = 0x48000014
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4F8
+        address = "cave_8312d400+0xf8"
         value = 0x394A0004
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D4FC
+        address = "cave_8312d400+0xfc"
         value = 0x4200FFD4
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D500
+        address = "cave_8312d400+0x100"
         value = 0x38600000
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D504
+        address = "cave_8312d400+0x104"
         value = 0x48000008
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D508
+        address = "cave_8312d400+0x108"
         value = 0x80610054
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D50C
+        address = "cave_8312d400+0x10c"
         value = 0x38210070
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D510
+        address = "cave_8312d400+0x110"
         value = 0x8181FFF8
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D514
+        address = "cave_8312d400+0x114"
         value = 0x7D8803A6
+        expect = 0x00000000
 
     [[patch.be32]]
-        address = 0x8312D518
+        address = "cave_8312d400+0x118"
         value = 0x4E800020
+        expect = 0x00000000
 
 [[patch]]
     name = "Uncapped frame rate"
@@ -1981,7 +2152,6 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
     author = "xenios-jp"
     is_enabled = false
     refresh_cap = false
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "code_827b4a0c"
@@ -2001,14 +2171,14 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
         at = "cave_8312d800+0x160"
         expect = "zeros"
         code = '''
-                lis     r12, 0x8338
+                lis     r12, ha(cave_83378f18+0x88)
                 fmuls   f0, f31, f0
                 lfs     f13, lo(cave_83378e94_2+0x7c)(r12)
                 fadds   f0, f0, f13
                 lfs     f13, lo(cave_83378f18+0x90)(r12)
                 fcmpu   cr6, f0, f13
                 bge     cr6, l1
-                lfs     f13, -0x70e4(r12)
+                lfs     f13, lo(cave_83378f18+0x88)(r12)
                 fcmpu   cr6, f0, f13
                 blt     cr6, l1
                 fctiwz  f13, f0
@@ -2020,7 +2190,7 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
                 fcfid   f13, f13
                 frsp    f13, f13
                 fsubs   f10, f0, f13
-                stfs    f10, -0x70f0(r12)
+                stfs    f10, lo(cave_83378f18+0x7c)(r12)
                 fmr     f0, f13
         l1:     lwz     r11, 0x2c(r31)
                 blr
@@ -2037,13 +2207,13 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
         at = "cave_8312d800+0x1bc"
         expect = "zeros"
         code = '''
-                lis     r12, 0x8338
+                lis     r12, ha(cave_83378f18+0x6c)
                 lfs     f0, lo(cave_83378e94_4+0x70)(r12)
                 fadds   f0, f0, f1
                 lfs     f13, lo(cave_83378f18+0x84)(r12)
                 mftb    r11
-                lwz     r10, -0x7100(r12)
-                stw     r11, -0x7100(r12)
+                lwz     r10, lo(cave_83378f18+0x6c)(r12)
+                stw     r11, lo(cave_83378f18+0x6c)(r12)
                 subf    r11, r10, r11
                 lis     r10, 0xbf
                 cmplw   cr6, r11, r10
@@ -2052,17 +2222,17 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
                 bne     cr6, l1
                 fcmpu   cr6, f0, f13
                 bge     cr6, l1
-                stfs    f0, -0x70fc(r12)
+                stfs    f0, lo(cave_83378f18+0x70)(r12)
                 li      r11, 1
-                stw     r11, -0x70f4(r12)
+                stw     r11, lo(cave_83378f18+0x78)(r12)
                 blr
         l1:     fcmpu   cr6, f0, f13
                 bge     cr6, l2
                 fmr     f0, f13
-        l2:     stfs    f0, -0x70f8(r12)
+        l2:     stfs    f0, lo(cave_83378f18+0x74)(r12)
                 li      r11, 0
-                stw     r11, -0x70fc(r12)
-                stw     r11, -0x70f4(r12)
+                stw     r11, lo(cave_83378f18+0x70)(r12)
+                stw     r11, lo(cave_83378f18+0x78)(r12)
                 b       code_82397198
         '''
 
@@ -2116,7 +2286,7 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
                 bne     cr6, l1
                 lis     r12, ha(data_83315ed0)
                 lfd     f0, lo(data_83315ed0)(r12)
-                lis     r12, 0x8338
+                lis     r12, ha(cave_83378f18+0x88)
                 lfs     f13, lo(cave_83378f18+0x8c)(r12)
                 fmuls   f0, f0, f13
                 lfs     f13, lo(cave_83378e94_8+0x80)(r12)
@@ -2124,7 +2294,7 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
                 lfs     f13, lo(cave_83378f18+0x90)(r12)
                 fcmpu   cr6, f0, f13
                 bge     cr6, l1
-                lfs     f13, -0x70e4(r12)
+                lfs     f13, lo(cave_83378f18+0x88)(r12)
                 fcmpu   cr6, f0, f13
                 blt     cr6, l1
                 fctiwz  f13, f0
@@ -2136,7 +2306,7 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
                 fcfid   f13, f13
                 frsp    f13, f13
                 fsubs   f10, f0, f13
-                stfs    f10, -0x70ec(r12)
+                stfs    f10, lo(cave_83378f18+0x80)(r12)
                 fmr     f0, f13
                 add     r6, r3, r11
         l1:     blr
@@ -2174,7 +2344,6 @@ cave_83378e94_8 = { pattern = "3F E0 ?? ??  80 7F ?? ??  2F 03 00 00  40 9A ?? ?
     desc = "Draws the world once without multisampled edges instead of with 2x MSAA: less work for the GPU, rougher edges. The High and Medium picture sizes already do this and use more pixels instead."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
         address = "data_83235508"
