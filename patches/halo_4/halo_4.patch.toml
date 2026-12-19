@@ -11,12 +11,129 @@ stock = { hash = "28B1F695AC7E881F" }
 #]
 
 [symbols]
-s1 = { tu10 = 0x8263F070, stock = 0x82628CE0 }
+s1 = { tu10 = 0x8263F070 }
+data_821124f8 = { pattern = "39 47 ?? ??  81 6B ?? ??  3D 20 ?? ??  81 08 ?? ??  38 8A ?? ??  55 66 08 3C  39 29 ?? ??  88 E5", ea = true }  # 821124F8
+code_822ad7cc = { pattern = "81 09 ?? ??  2F 08 00 00  40 9A ?? ??  7E 8B A3 78  3D 40 ?? ??  55 7F 06 3E  7E 95 A3 78  81 6A ?? ??  7F 0B 20 00" }  # 822AD7CC
+code_822b94e4 = { pattern = "FC 20 58 18  FC 40 60 18  ?? ?? ?? ??  3C C0 ?? ??  38 80 ?? ??  39 66 ?? ??  38 6B", at = 8 }  # 822B94E4
+code_82307644 = { pattern = "3D 20 ?? ??  39 60 05 00  39 09 ?? ??  39 40 02 D0  91 61 00 60  91 61 00 C8", at = 4 }  # 82307644
+code_82608b5c = { pattern = "C0 1F ?? ??  ED A0 68 24  C0 1F ?? ??  EC 2D 00 2A  ?? ?? ?? ??  FD 80 08 18" }  # 82608B5C
+code_8309a380 = { pattern = "81 7F ?? ??  39 40 14 00  81 3F ?? ??  7C 8B 53 96  55 23 05 3E", at = 16 }  # 8309A380
+code_8309b13c = { pattern = "55 6B 83 DE  55 2A 05 3E  2F 18 FF FF  7D 6B 53 78", at = 4 }  # 8309B13C
+code_8309b1e0 = { pattern = "51 0B 25 B6  55 2A 05 3E  55 6B 81 9E  7D 6B 53 78", at = 4 }  # 8309B1E0
+code_8309b4c4 = { pattern = "2B 0B 08 00  40 99 ?? ??  7F C4 F3 78  ?? ?? ?? ??  ?? ?? ?? ??  81 7F ?? ??  2F 1D 00 00  65 6B 80 00  91 7F ?? ??  41 9A ?? ??  81 5F ?? ??  3D 60 ?? ??  51 43 00 26  90 7F" }  # 8309B4C4
+cave_832f3f80 = { pattern = "38 6B ?? ??  ?? ?? ?? ??  00 00 00 00  3D 40 ?? ??  3D 60 ?? ??  38 6A ?? ??  39 6B ?? ??  91 6A ?? ??  ?? ?? ?? ??  3D 60 ?? ??  3D 40 ?? ??  39 6B ?? ??  91 6A", at = 6076 }  # 832F3F80
+data_8338ebb0 = { pattern = "93 21 00 50  38 C0 00 01  38 A1 00 50  38 80 ?? ??  80 7F ?? ??  ?? ?? ?? ??  3D 60 ?? ??  38 A0 ?? ??  38 6B ?? ??  38 80 ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  3D 40 ?? ??  3D 60 ?? ??  3B 6A ?? ??  3B 8B", at = 56, ea = true }  # 8338EA30
+data_8338ee80 = { pattern = "00 00 02 D0  00 00 00 00  00 00 00 09  00 00 00 00  00 00 00 0E  82 13 FD CC  00 00 00 00  01 00 00 00  44 20 00 00  43 B4 00 00" }  # 8338EE80
+data_8338ef70 = { pattern = "00 00 05 A0  00 00 0C 10  00 00 00 04  00 00 00 00  00 00 00 11  82 13 FD 6C  00 00 00 00  00 00 00 00  43 00 00 00  43 00 00 00" }  # 8338EF70
+data_8338efc0 = { pattern = "00 00 05 B0  FF FF FF FF  00 00 00 04  00 02 00 00  00 00 00 12  82 13 FD 50" }  # 8338EFC0
+data_8338f010 = { pattern = "00 00 05 C0  FF FF FF FF  00 00 00 04  00 04 00 00  00 00 00 13  82 13 FD 34" }  # 8338F010
+data_8338f060 = { pattern = "00 00 05 D0  FF FF FF FF  00 00 00 04  00 06 00 00  00 00 00 14  82 13 FD 08" }  # 8338F060
+data_8338f150 = { pattern = "00 00 02 D0  00 00 00 00  00 00 00 09  00 00 00 00  00 00 00 17  82 13 FC A8  00 00 00 21  01 00 00 00  40 00 00 00  40 00 00 00" }  # 8338F150
+data_8338f1a0 = { pattern = "00 00 02 D0  00 00 00 00  00 00 00 09  00 00 00 00  00 00 00 18  82 13 FC 88  00 00 00 17  00 00 00 00  3F 80 00 00  3F 80 00 00" }  # 8338F1A0
+data_8338f290 = { pattern = "00 00 02 D0  00 00 00 00  00 00 00 09  00 00 00 00  00 00 00 1B  82 13 FC 1C  00 00 00 01  00 00 00 00  3F 80 00 00  3F 80 00 00" }  # 8338F290
+data_8338f330 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 1B  00 00 00 00  00 00 00 1D  82 13 FB E4" }  # 8338F330
+data_8338f380 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 1B  00 00 00 00  00 00 00 1E  82 13 FB C8" }  # 8338F380
+data_8338f470 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 1B  00 00 00 00  00 00 00 21  82 13 FB 80" }  # 8338F470
+data_8338f4c0 = { pattern = "00 00 02 A0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 22  82 13 FB 68" }  # 8338F4C0
+data_8338f510 = { pattern = "00 00 02 A0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 23  82 13 FB 58" }  # 8338F510
+data_8338f560 = { pattern = "00 00 05 40  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 24  82 13 FB 40" }  # 8338F560
+data_8338f650 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 27  82 13 FA F4" }  # 8338F650
+data_8338f6a0 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 28  82 13 FA D8" }  # 8338F6A0
+data_8338f6f0 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 29  82 13 FA B4" }  # 8338F6F0
+data_8338f740 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 2A  82 13 FA 98" }  # 8338F740
+data_8338f790 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 2B  82 13 FA 7C" }  # 8338F790
+data_8338f7e0 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 2C  82 13 FA 64" }  # 8338F7E0
+data_8338f830 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 2D  82 13 FA 4C" }  # 8338F830
+data_8338f880 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 23  00 00 00 00  00 00 00 2E  82 13 FA 34" }  # 8338F880
+data_8338f8d0 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 2F  82 13 FA 20" }  # 8338F8D0
+data_8338f920 = { pattern = "00 00 06 58  FF FF FF FF  00 00 00 23  00 00 00 00  00 00 00 30  82 13 FA 08" }  # 8338F920
+data_8338f970 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 23  00 0F 00 00  00 00 00 31  82 13 F9 F4" }  # 8338F970
+data_8338f9c0 = { pattern = "00 00 05 A0  00 00 07 08  00 00 00 23  00 1E 00 00  00 00 00 32  82 13 F9 DC  00 00 00 21  00 00 00 00" }  # 8338F9C0
+data_8338fa10 = { pattern = "00 00 07 40  FF FF FF FF  00 00 00 23  00 00 00 00  00 00 00 33  82 13 F9 C0" }  # 8338FA10
+data_8338fa60 = { pattern = "00 00 07 70  FF FF FF FF  00 00 00 23  00 03 C0 00  00 00 00 34  82 13 F9 A8" }  # 8338FA60
+data_8338fab0 = { pattern = "00 00 07 10  00 00 08 D4  00 00 00 23  00 07 80 00  00 00 00 35  82 13 F9 8C" }  # 8338FAB0
+data_8338fb00 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 36  82 13 F9 6C" }  # 8338FB00
+data_8338fb50 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 03  00 00 00 00  00 00 00 37  82 13 F9 40" }  # 8338FB50
+data_8338fc40 = { pattern = "40 80 00 00  1A 20 01 5A  00 00 00 03  00 00 00 00  FF FF FF FB  00 00 05 A0", at = 20 }  # 8338FC40
+data_8338fc90 = { pattern = "1A 20 01 5A  00 00 00 03  00 00 00 00  FF FF FF FB  00 00 05 D2  FF FF FF FF", at = 16 }  # 8338FC90
+data_8338fce0 = { pattern = "1A 20 01 5A  00 00 00 03  00 00 00 00  FF FF FF FB  00 00 06 04  FF FF FF FF", at = 16 }  # 8338FCE0
+data_8338fd30 = { pattern = "1A 20 01 5A  00 00 00 03  00 00 00 00  FF FF FF FB  00 00 06 36  FF FF FF FF", at = 16 }  # 8338FD30
+data_8338fd80 = { pattern = "1A 20 01 5A  00 00 00 03  00 00 00 00  FF FF FF FB  00 00 06 68  FF FF FF FF", at = 16 }  # 8338FD80
+data_8338fdd0 = { pattern = "00 00 06 9A  FF FF FF FF  00 00 00 39  00 00 00 00  00 00 00 3F  82 13 F8 8C" }  # 8338FDD0
+data_8338fe20 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 40  82 13 F8 74  00 00 00 00  00 00 00 00  3F 80 00 00  3F 80 00 00" }  # 8338FE20
+data_8338fe70 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 41  82 13 F8 5C  00 00 00 00  00 00 00 00  3F 80 00 00  3F 80 00 00" }  # 8338FE70
+data_8338fec0 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 42  82 13 F8 44  00 00 00 00  00 00 00 00  3F 80 00 00  3F 80 00 00" }  # 8338FEC0
+data_8338ff10 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 43  82 13 F8 2C  00 00 00 00  00 00 00 00  3F 80 00 00  3F 80 00 00" }  # 8338FF10
+data_8338ff60 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 44  82 13 F8 14  00 00 00 00  00 00 00 00  3F 80 00 00  3F 80 00 00" }  # 8338FF60
+data_8338ffb0 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 45  82 13 F7 FC  00 00 00 00  00 00 00 00  3F 80 00 00  3F 80 00 00" }  # 8338FFB0
+data_83390000 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 46  82 13 F7 E4  00 00 00 00  00 00 00 00  3F 80 00 00  3F 80 00 00" }  # 83390000
+data_83390050 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 47  82 13 F7 C8  00 00 00 01  00 00 00 00" }  # 83390050
+data_833900a0 = { pattern = "00 00 05 40  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 48  82 13 F7 A0  00 00 00 21  00 00 00 00" }  # 833900A0
+data_833900f0 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 49  82 13 F7 74" }  # 833900F0
+data_83390140 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 4A  82 13 F7 4C" }  # 83390140
+data_83390190 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 04  00 20 00 00  00 00 00 4B  82 13 F7 30" }  # 83390190
+data_833901e0 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 23  00 00 00 00  00 00 00 4C  82 13 F7 1C" }  # 833901E0
+data_83390230 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 4D  82 13 F7 00  00 00 00 00  01 00 00 00" }  # 83390230
+data_83390280 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 06  00 00 00 00  00 00 00 4E  82 13 F6 E0" }  # 83390280
+data_83390320 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 39  00 00 00 00  00 00 00 50  82 13 F6 A0" }  # 83390320
+data_83390370 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 51  82 13 F6 78" }  # 83390370
+data_833903c0 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 50  00 00 00 00  00 00 00 52  82 13 F6 58" }  # 833903C0
+data_83390410 = { pattern = "43 00 00 00  43 00 00 00  1A 20 01 86  00 00 00 00  00 00 00 00  00 00 00 00  00 00 05 A0  FF FF FF FF", at = 24 }  # 83390410
+data_83390460 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 54  82 13 F6 1C  00 00 00 01  00 00 00 00" }  # 83390460
+data_833904b0 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 09  00 1E 00 00  00 00 00 55  82 13 F6 04" }  # 833904B0
+data_83390500 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 56  82 13 F5 E8" }  # 83390500
+data_83390550 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 09  00 00 00 00  00 00 00 57  82 13 F5 CC" }  # 83390550
+data_833905a0 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 20  00 00 00 00  00 00 00 58  82 13 F5 B0" }  # 833905A0
+data_833905f0 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 09  00 00 00 00  00 00 00 59  82 13 F5 94" }  # 833905F0
+data_83390640 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 21  00 00 00 00  00 00 00 5A  82 13 F5 78" }  # 83390640
+data_83390690 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 23  00 00 00 00  00 00 00 5B  82 13 F5 5C" }  # 83390690
+data_833906e0 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 50  00 00 00 00  00 00 00 5C  82 13 F5 44" }  # 833906E0
+data_83390730 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 5D  82 13 F5 28" }  # 83390730
+data_83390780 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 5E  82 13 F5 0C" }  # 83390780
+data_833907d0 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 5F  82 13 F4 F4" }  # 833907D0
+data_83390820 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 3C  00 00 00 00  00 00 00 60  82 13 F4 E0" }  # 83390820
+data_83390870 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 06  00 00 00 00  00 00 00 61  82 13 F4 C4" }  # 83390870
+data_83390910 = { pattern = "00 00 05 A0  00 00 06 AE  00 00 00 06  00 00 00 00  00 00 00 63  82 13 F4 80  00 00 00 00  00 00 00 00  43 00 00 00  42 80 00 00" }  # 83390910
+data_83390960 = { pattern = "42 80 00 00  1A 22 AA A6  00 00 00 00  00 00 00 00  00 00 00 00  00 00 07 08  FF FF FF FF  00 00 00 00", at = 20 }  # 83390960
+data_833909b0 = { pattern = "42 80 00 00  1A 22 AA 60  00 00 00 00  00 00 00 00  00 00 00 00  00 00 07 28  FF FF FF FF  00 00 00 00", at = 20 }  # 833909B0
+data_83390a00 = { pattern = "00 00 07 40  FF FF FF FF  00 00 00 00  00 00 00 00  00 00 00 66  82 13 F4 04  00 00 00 40  00 00 00 00" }  # 83390A00
+data_83390a50 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 67  82 13 F3 E8" }  # 83390A50
+data_83390aa0 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 08 00 00  00 00 00 68  82 13 F3 CC" }  # 83390AA0
+data_83390af0 = { pattern = "00 00 05 D0  FF FF FF FF  00 00 00 04  00 0C 00 00  00 00 00 69  82 13 F3 AC" }  # 83390AF0
+data_83390b40 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 39  00 00 00 00  00 00 00 6A  82 13 F3 88" }  # 83390B40
+data_83390b90 = { pattern = "43 A0 00 00  43 34 00 00  1A 22 01 97  00 00 00 00  00 00 00 00  00 00 00 00  00 00 05 D0  00 00 07 08", at = 24 }  # 83390B90
+data_83390be0 = { pattern = "00 00 05 D0  FF FF FF FF  00 00 00 06  00 00 00 00  00 00 00 6C  82 13 F3 40" }  # 83390BE0
+data_83390c30 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 6D  82 13 F3 1C" }  # 83390C30
+data_83390c80 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 6E  82 13 F3 08" }  # 83390C80
+data_83390cd0 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 6F  82 13 F2 F4" }  # 83390CD0
+data_83390d20 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 70  82 13 F2 E0" }  # 83390D20
+data_83390d70 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 71  82 13 F2 BC" }  # 83390D70
+data_83390dc0 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 00 00 00  00 00 00 72  82 13 F2 AC" }  # 83390DC0
+data_83390e10 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 12 30 00  00 00 00 73  82 13 F2 90" }  # 83390E10
+data_83390e60 = { pattern = "00 00 05 A0  FF FF FF FF  00 00 00 04  00 12 30 00  00 00 00 74  82 13 F2 74" }  # 83390E60
+data_83390eb0 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 36  00 00 00 00  00 00 00 75  82 13 F2 60" }  # 83390EB0
+data_83390f00 = { pattern = "00 00 02 D0  FF FF FF FF  00 00 00 36  00 00 00 00  00 00 00 76  82 13 F2 44" }  # 83390F00
+data_83390f50 = { pattern = "3C 7F 00 02  38 A0 40 00  38 86 ?? ??  38 63 ?? ??  93 7C ?? ??  93 BC", at = 8, ea = true }  # 83391330
+data_833ea034 = { pattern = "39 2B ?? ??  D3 E1 00 6C  38 61 03 00  D3 E1 00 80  D3 E1 00 88", ea = true }  # 833EA034
+data_8405dd60 = { pattern = "3D 00 ?? ??  7C EA 48 50  80 CB ?? ??  7F A6 38 50  7C 9D 40 50", at = 8, ea = true }  # 8405DD60
+code_82628ce0 = { pattern = "2B 0B 00 00  41 9A ?? ??  C0 1C ?? ??  FF 01 00 00  40 99 ?? ??  81 61 00 50  D3 E1 00 60  D3 E1 00 64  FF 40 F8 90", at = 16 }
 
 [[patch]]
     name = "Disable Lens Flares"
     author = "boma, Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be16]]
+        address = "code_82628ce0"
+        value = 0x4800
+        expect = 0x4099
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "boma, Sowa_95"
+    is_enabled = false
+    builds = ["tu10"]
 
     [[patch.be16]]
         address = "s1"
@@ -30,681 +147,857 @@ s1 = { tu10 = 0x8263F070, stock = 0x82628CE0 }
     builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x822AD7CC
+        address = "code_822ad7cc"
         value = 0x39000000
+        expect = 0x81090008
 
     [[patch.be32]]
-        address = 0x822B94E4
+        address = "code_822b94e4"
         value = 0x4903AADC
+        expect = 0x4BFE1ED5
+        b = "cave_832f3f80+0x40"
 
     [[patch.be32]]
-        address = 0x82307644
+        address = "code_82307644"
         value = 0x39600780
+        expect = 0x39600500
 
     [[patch.be32]]
-        address = 0x8230764C
+        address = "code_82307644+0x8"
         value = 0x39400438
+        expect = 0x394002D0
 
     [[patch.be32]]
-        address = 0x82608B5C
+        address = "code_82608b5c"
         value = 0x48CEB424
+        expect = 0xC01F0570
+        b = "cave_832f3f80"
 
     [[patch.be32]]
-        address = 0x82608B90
+        address = "code_82608b5c+0x34"
         value = 0x48CEB400
+        expect = 0xC1BF0574
+        b = "cave_832f3f80+0x10"
 
     [[patch.be32]]
-        address = 0x82608BC4
+        address = "code_82608b5c+0x68"
         value = 0x48CEB3DC
+        expect = 0xC1BF0570
+        b = "cave_832f3f80+0x20"
 
     [[patch.be32]]
-        address = 0x82608BF8
+        address = "code_82608b5c+0x9c"
         value = 0x48CEB3B8
+        expect = 0xC1BF0574
+        b = "cave_832f3f80+0x30"
 
     [[patch.be32]]
-        address = 0x8309A380
+        address = "code_8309a380"
         value = 0x552304FE
+        expect = 0x5523053E
 
     [[patch.be32]]
-        address = 0x8309B13C
+        address = "code_8309b13c"
         value = 0x552A04FE
+        expect = 0x552A053E
 
     [[patch.be32]]
-        address = 0x8309B1E0
+        address = "code_8309b1e0"
         value = 0x552A04FE
+        expect = 0x552A053E
 
     [[patch.be32]]
-        address = 0x8309B4C4
+        address = "code_8309b4c4"
         value = 0x2B0B1800
+        expect = 0x2B0B0800
 
     [[patch.be32]]
-        address = 0x8309B4F4
+        address = "code_8309b4c4+0x30"
         value = 0x51430024
+        expect = 0x51430026
 
     [[patch.be32]]
-        address = 0x8309B524
+        address = "code_8309b4c4+0x60"
         value = 0x51630024
+        expect = 0x51630026
 
     [[patch.be32]]
-        address = 0x832F3FF4
+        address = "cave_832f3f80+0x74"
         value = 0x4AFC54F4
+        expect = 0x00000000
+        b = "code_822b94e4+0x4"
 
     [[patch.be32]]
-        address = 0x8338EBB0
+        address = "data_8338ebb0+0x180"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338EC00
+        address = "data_8338ebb0+0x1d0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338EC50
+        address = "data_8338ebb0+0x220"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338ECA0
+        address = "data_8338ebb0+0x270"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338ECF0
+        address = "data_8338ebb0+0x2c0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338EE80
+        address = "data_8338ee80"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338EF70
+        address = "data_8338ef70"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338EFC0
+        address = "data_8338efc0"
         value = 0xCF0
+        expect = 0x000005B0
 
     [[patch.be32]]
-        address = 0x8338EFCC
+        address = "data_8338efc0+0xc"
         value = 0x48000
+        expect = 0x00020000
 
     [[patch.be32]]
-        address = 0x8338F010
+        address = "data_8338f010"
         value = 0xD10
+        expect = 0x000005C0
 
     [[patch.be32]]
-        address = 0x8338F01C
+        address = "data_8338f010+0xc"
         value = 0x90000
+        expect = 0x00040000
 
     [[patch.be32]]
-        address = 0x8338F060
+        address = "data_8338f060"
         value = 0xD30
+        expect = 0x000005D0
 
     [[patch.be32]]
-        address = 0x8338F06C
+        address = "data_8338f060+0xc"
         value = 0xD8000
+        expect = 0x00060000
 
     [[patch.be32]]
-        address = 0x8338F150
+        address = "data_8338f150"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F1A0
+        address = "data_8338f1a0"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F290
+        address = "data_8338f290"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F330
+        address = "data_8338f330"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F380
+        address = "data_8338f380"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F470
+        address = "data_8338f470"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F4C0
+        address = "data_8338f4c0"
         value = 0x5E8
+        expect = 0x000002A0
 
     [[patch.be32]]
-        address = 0x8338F510
+        address = "data_8338f510"
         value = 0x5E8
+        expect = 0x000002A0
 
     [[patch.be32]]
-        address = 0x8338F560
+        address = "data_8338f560"
         value = 0xBD0
+        expect = 0x00000540
 
     [[patch.be32]]
-        address = 0x8338F600
+        address = "data_8338f560+0xa0"
         value = 0x360
+        expect = 0x00000180
 
     [[patch.be32]]
-        address = 0x8338F60C
+        address = "data_8338f560+0xac"
         value = 0x10E000
+        expect = 0x00078000
 
     [[patch.be32]]
-        address = 0x8338F650
+        address = "data_8338f650"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F6A0
+        address = "data_8338f6a0"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F6F0
+        address = "data_8338f6f0"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F740
+        address = "data_8338f740"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F790
+        address = "data_8338f790"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F7E0
+        address = "data_8338f7e0"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F830
+        address = "data_8338f830"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F880
+        address = "data_8338f880"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F8D0
+        address = "data_8338f8d0"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338F920
+        address = "data_8338f920"
         value = 0xE60
+        expect = 0x00000658
 
     [[patch.be32]]
-        address = 0x8338F970
+        address = "data_8338f970"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338F97C
+        address = "data_8338f970+0xc"
         value = 0x1FE000
+        expect = 0x000F0000
 
     [[patch.be32]]
-        address = 0x8338F9C0
+        address = "data_8338f9c0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338F9CC
+        address = "data_8338f9c0+0xc"
         value = 0x3FC000
+        expect = 0x001E0000
 
     [[patch.be32]]
-        address = 0x8338FA10
+        address = "data_8338fa10"
         value = 0x1070
+        expect = 0x00000740
 
     [[patch.be32]]
-        address = 0x8338FA60
+        address = "data_8338fa60"
         value = 0x10E0
+        expect = 0x00000770
 
     [[patch.be32]]
-        address = 0x8338FA6C
+        address = "data_8338fa60+0xc"
         value = 0x87000
+        expect = 0x0003C000
 
     [[patch.be32]]
-        address = 0x8338FAB0
+        address = "data_8338fab0"
         value = 0x1000
+        expect = 0x00000710
 
     [[patch.be32]]
-        address = 0x8338FABC
+        address = "data_8338fab0+0xc"
         value = 0x10E000
+        expect = 0x00078000
 
     [[patch.be32]]
-        address = 0x8338FB00
+        address = "data_8338fb00"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338FB50
+        address = "data_8338fb50"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8338FC40
+        address = "data_8338fc40"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338FC90
+        address = "data_8338fc90"
         value = 0xD40
+        expect = 0x000005D2
 
     [[patch.be32]]
-        address = 0x8338FCE0
+        address = "data_8338fce0"
         value = 0xDB0
+        expect = 0x00000604
 
     [[patch.be32]]
-        address = 0x8338FD30
+        address = "data_8338fd30"
         value = 0xE20
+        expect = 0x00000636
 
     [[patch.be32]]
-        address = 0x8338FD80
+        address = "data_8338fd80"
         value = 0xE90
+        expect = 0x00000668
 
     [[patch.be32]]
-        address = 0x8338FDD0
+        address = "data_8338fdd0"
         value = 0xF00
+        expect = 0x0000069A
 
     [[patch.be32]]
-        address = 0x8338FE20
+        address = "data_8338fe20"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338FE70
+        address = "data_8338fe70"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338FEC0
+        address = "data_8338fec0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338FF10
+        address = "data_8338ff10"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338FF60
+        address = "data_8338ff60"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x8338FFB0
+        address = "data_8338ffb0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390000
+        address = "data_83390000"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390050
+        address = "data_83390050"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x833900A0
+        address = "data_833900a0"
         value = 0xBD0
+        expect = 0x00000540
 
     [[patch.be32]]
-        address = 0x833900F0
+        address = "data_833900f0"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83390140
+        address = "data_83390140"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83390190
+        address = "data_83390190"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8339019C
+        address = "data_83390190+0xc"
         value = 0x480000
+        expect = 0x00200000
 
     [[patch.be32]]
-        address = 0x833901E0
+        address = "data_833901e0"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83390230
+        address = "data_83390230"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83390280
+        address = "data_83390280"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390320
+        address = "data_83390320"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390370
+        address = "data_83390370"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x833903C0
+        address = "data_833903c0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390410
+        address = "data_83390410"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390460
+        address = "data_83390460"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x833904B0
+        address = "data_833904b0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x833904BC
+        address = "data_833904b0+0xc"
         value = 0x3FC000
+        expect = 0x001E0000
 
     [[patch.be32]]
-        address = 0x83390500
+        address = "data_83390500"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390550
+        address = "data_83390550"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x833905A0
+        address = "data_833905a0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x833905F0
+        address = "data_833905f0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390640
+        address = "data_83390640"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390690
+        address = "data_83390690"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x833906E0
+        address = "data_833906e0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390730
+        address = "data_83390730"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390780
+        address = "data_83390780"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x833907D0
+        address = "data_833907d0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390820
+        address = "data_83390820"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390870
+        address = "data_83390870"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390910
+        address = "data_83390910"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390960
+        address = "data_83390960"
         value = 0xFF0
+        expect = 0x00000708
 
     [[patch.be32]]
-        address = 0x833909B0
+        address = "data_833909b0"
         value = 0x1040
+        expect = 0x00000728
 
     [[patch.be32]]
-        address = 0x83390A00
+        address = "data_83390a00"
         value = 0x1070
+        expect = 0x00000740
 
     [[patch.be32]]
-        address = 0x83390A50
+        address = "data_83390a50"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390AA0
+        address = "data_83390aa0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390AAC
+        address = "data_83390aa0+0xc"
         value = 0x120000
+        expect = 0x00080000
 
     [[patch.be32]]
-        address = 0x83390AF0
+        address = "data_83390af0"
         value = 0xD30
+        expect = 0x000005D0
 
     [[patch.be32]]
-        address = 0x83390AFC
+        address = "data_83390af0+0xc"
         value = 0x1B0000
+        expect = 0x000C0000
 
     [[patch.be32]]
-        address = 0x83390B40
+        address = "data_83390b40"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390B90
+        address = "data_83390b90"
         value = 0xD30
+        expect = 0x000005D0
 
     [[patch.be32]]
-        address = 0x83390BE0
+        address = "data_83390be0"
         value = 0xD30
+        expect = 0x000005D0
 
     [[patch.be32]]
-        address = 0x83390C30
+        address = "data_83390c30"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390C80
+        address = "data_83390c80"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390CD0
+        address = "data_83390cd0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390D20
+        address = "data_83390d20"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390D70
+        address = "data_83390d70"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390DC0
+        address = "data_83390dc0"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390E10
+        address = "data_83390e10"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390E1C
+        address = "data_83390e10+0xc"
         value = 0x28F000
+        expect = 0x00123000
 
     [[patch.be32]]
-        address = 0x83390E60
+        address = "data_83390e60"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83390E6C
+        address = "data_83390e60+0xc"
         value = 0x28F000
+        expect = 0x00123000
 
     [[patch.be32]]
-        address = 0x83390EB0
+        address = "data_83390eb0"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83390F00
+        address = "data_83390f00"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83390F50
+        address = "data_83390f50-0x3e0"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83390FA0
+        address = "data_83390f50-0x390"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83390FF0
+        address = "data_83390f50-0x340"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83391040
+        address = "data_83390f50-0x2f0"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83391090
+        address = "data_83390f50-0x2a0"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x833910E0
+        address = "data_83390f50-0x250"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83391130
+        address = "data_83390f50-0x200"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x83391220
+        address = "data_83390f50-0x110"
         value = 0xFE0
+        expect = 0x00000700
 
     [[patch.be32]]
-        address = 0x83391270
+        address = "data_83390f50-0xc0"
         value = 0xFE0
+        expect = 0x00000700
 
     [[patch.be32]]
-        address = 0x833912C0
+        address = "data_83390f50-0x70"
         value = 0xCC0
+        expect = 0x000005A0
 
     [[patch.be32]]
-        address = 0x83391310
+        address = "data_83390f50-0x20"
         value = 0x660
+        expect = 0x000002D0
 
     [[patch.be32]]
-        address = 0x8405DD60
+        address = "data_8405dd60"
         value = 0x20D0000
+        expect = 0x00000000
 
     [[patch.be64]]
-        address = 0x82112518
+        address = "data_821124f8+0x20"
         value = 0x78000000438
+        expect = "00 00 05 00 00 00 02 D0"
 
     [[patch.be64]]
-        address = 0x821125B0
+        address = "data_821124f8+0xb8"
         value = 0x7800000021C
+        expect = "00 00 05 00 00 00 01 68"
 
     [[patch.be64]]
-        address = 0x82112648
+        address = "data_821124f8+0x150"
         value = 0x3C00000021C
+        expect = "00 00 02 80 00 00 01 68"
 
     [[patch.be64]]
-        address = 0x821126E0
+        address = "data_821124f8+0x1e8"
         value = 0x5A00000021C
+        expect = "00 00 03 C0 00 00 01 68"
 
     [[patch.be64]]
-        address = 0x82112778
+        address = "data_821124f8+0x280"
         value = 0x780000003F0
+        expect = "00 00 05 00 00 00 02 A0"
 
     [[patch.be64]]
-        address = 0x82112810
+        address = "data_821124f8+0x318"
         value = 0x3C000000180
+        expect = "00 00 02 80 00 00 01 00"
 
     [[patch.be64]]
-        address = 0x8338ED60
+        address = "data_8338ebb0+0x330"
         value = 0x44F0000042400000
+        expect = "44 A0 00 00 42 00 00 00"
 
     [[patch.be64]]
-        address = 0x8338ED78
+        address = "data_8338ebb0+0x348"
         value = 0x44F0000042400000
+        expect = "44 A0 00 00 42 00 00 00"
 
     [[patch.be64]]
-        address = 0x8338EEA0
+        address = "data_8338ee80+0x20"
         value = 0x4470000044070000
+        expect = "44 20 00 00 43 B4 00 00"
 
     [[patch.be64]]
-        address = 0x8338EEB8
+        address = "data_8338ee80+0x38"
         value = 0x4470000044070000
+        expect = "44 20 00 00 43 B4 00 00"
 
     [[patch.be64]]
-        address = 0x8338EEF0
+        address = "data_8338ee80+0x70"
         value = 0x44B4000044070000
+        expect = "44 70 00 00 43 B4 00 00"
 
     [[patch.be64]]
-        address = 0x8338EF08
+        address = "data_8338ee80+0x88"
         value = 0x44B4000044070000
+        expect = "44 70 00 00 43 B4 00 00"
 
     [[patch.be64]]
-        address = 0x8338F580
+        address = "data_8338f560+0x20"
         value = 0x44F0000044100000
+        expect = "44 A0 00 00 43 C0 00 00"
 
     [[patch.be64]]
-        address = 0x8338F598
+        address = "data_8338f560+0x38"
         value = 0x44F0000044100000
+        expect = "44 A0 00 00 43 C0 00 00"
 
     [[patch.be64]]
-        address = 0x8338F5D0
+        address = "data_8338f560+0x70"
         value = 0x44F0000043FC0000
+        expect = "44 A0 00 00 43 A8 00 00"
 
     [[patch.be64]]
-        address = 0x8338F5E8
+        address = "data_8338f560+0x88"
         value = 0x44F0000043FC0000
+        expect = "44 A0 00 00 43 A8 00 00"
 
     [[patch.be64]]
-        address = 0x833EA034
+        address = "data_833ea034"
         value = 0x78000000438
+        expect = "00 00 05 00 00 00 02 D0"
 
     [[patch.array]]
-        address = 0x821124F8
+        address = "data_821124f8"
         value = "00000780000004380000078000000438"
+        expect = "00 00 05 00 00 00 02 D0 00 00 05 00 00 00 02 D0"
 
     [[patch.array]]
-        address = 0x82112590
+        address = "data_821124f8+0x98"
         value = "000007800000021c000007800000021c"
+        expect = "00 00 05 00 00 00 01 68 00 00 05 00 00 00 01 68"
 
     [[patch.array]]
-        address = 0x82112628
+        address = "data_821124f8+0x130"
         value = "000003c00000021c000003c00000021c"
+        expect = "00 00 02 80 00 00 01 68 00 00 02 80 00 00 01 68"
 
     [[patch.array]]
-        address = 0x821126C0
+        address = "data_821124f8+0x1c8"
         value = "000005a00000021c000005a00000021c"
+        expect = "00 00 03 C0 00 00 01 68 00 00 03 C0 00 00 01 68"
 
     [[patch.array]]
-        address = 0x82112758
+        address = "data_821124f8+0x260"
         value = "000007800000043800000780000003f0"
+        expect = "00 00 05 00 00 00 02 D0 00 00 05 00 00 00 02 A0"
 
     [[patch.array]]
-        address = 0x82112784
+        address = "data_821124f8+0x28c"
         value = "000003f00000078000000438"
+        expect = "00 00 02 A0 00 00 05 00 00 00 02 D0"
 
     [[patch.array]]
-        address = 0x821127F0
+        address = "data_821124f8+0x2f8"
         value = "000003c000000180000003c00000009c"
+        expect = "00 00 02 80 00 00 01 00 00 00 02 80 00 00 00 68"
 
     [[patch.array]]
-        address = 0x8211281C
+        address = "data_821124f8+0x324"
         value = "00000180000003c00000021c"
+        expect = "00 00 01 00 00 00 02 80 00 00 01 68"
 
     [[patch.array]]
-        address = 0x832F3F80
+        address = "cave_832f3f80"
         value = "3d6044f091610050c00100504b314bd4"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.array]]
-        address = 0x832F3F90
+        address = "cave_832f3f80+0x10"
         value = "3d60448791610050c1a100504b314bf8"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.array]]
-        address = 0x832F3FA0
+        address = "cave_832f3f80+0x20"
         value = "3d6044f091610050c1a100504b314c1c"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.array]]
-        address = 0x832F3FB0
+        address = "cave_832f3f80+0x30"
         value = "3d60448791610050c1a100504b314c40"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.array]]
-        address = 0x832F3FC0
+        address = "cave_832f3f80+0x40"
         value = "d0210050d0410054"
+        expect = "00 00 00 00 00 00 00 00"
 
     [[patch.array]]
-        address = 0x832F3FC8
+        address = "cave_832f3f80+0x48"
         value = "3d603f2a616baaab91610058c0010058"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.array]]
-        address = 0x832F3FD8
+        address = "cave_832f3f80+0x58"
         value = "ec210032ec4200324afa73d9"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.array]]
-        address = 0x832F3FE4
+        address = "cave_832f3f80+0x64"
         value = "c0010050d01e0130c0010054d01e0134"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
