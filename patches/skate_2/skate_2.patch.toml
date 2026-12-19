@@ -8,6 +8,18 @@ title_ids = ["4541087F"] # EA-2175
 [builds]
 stock = { hash = "E37B93112490ED35" } # default.xex
 
+[symbols]
+display_ratio = { pattern = "3F FC 71 C7 1C 71 C7 1C 3F E0 00 00 00 00 00 00" }
+code_8232d4e8 = { pattern = "95 03 ?? ??  94 E3 ?? ??  94 C3 ?? ??  90 7F ?? ??  81 7F ?? ??  2B 0B 00 00  41 9A ?? ??  2B 0B 00 01  41 9A", at = 16 }
+code_8234fa20 = { pattern = "81 29 ?? ??  3D 40 ?? ??  9B FE ?? ??  7C 98 23 78  38 C0 00 01  91 68 ?? ??  38 EA ?? ??  88 A9 ?? ??  2B 05 00 00", at = 16 }
+code_8234fd60 = { pattern = "38 C0 00 70  38 A0 ?? ??  38 80 ?? ??  80 79 ?? ??  ?? ?? ?? ??  7F C3 F3 78  ?? ?? ?? ??  89 7E ?? ??  2B 0B 00 00  40 9A ?? ??  ?? ?? ?? ??  54 6B 06 3E", at = 24 }
+code_8234fd70 = { pattern = "89 7E ?? ??  2B 0B 00 00  40 9A ?? ??  ?? ?? ?? ??  54 6B 06 3E  7F 04 C3 78  2B 0B 00 00  7F C3 F3 78", at = 12 }
+code_82512218 = { pattern = "EC 21 07 F2  38 A1 00 80  7F E4 FB 78  80 6B ?? ??  ?? ?? ?? ??  3C E0 ?? ??  83 E7 ?? ??  2B 1F 00 00  41 9A", at = 16 }
+code_82695988 = { pattern = "3B 80 00 00  13 C0 30 C7  3B 60 00 01  13 E0 48 C7  38 A0 04 80  E8 C1 00 80  38 60 02 80  90 81 00 50  91 01 00 A8", at = 16 }
+code_82695990 = { pattern = "3B 60 00 01  13 E0 48 C7  38 A0 04 80  E8 C1 00 80  38 60 02 80  90 81 00 50  91 01 00 A8  39 41 01 C0  90 E1 00 80", at = 16 }
+code_826956b4 = { pattern = "80 BF ?? ??  3B C0 00 00  61 4A 01 96  80 9F ?? ??  39 60 04 80  93 C1 00 A8  91 41 01 C8  39 00 01 00  91 41 01 CC", at = 16 }
+code_826956cc = { pattern = "91 41 01 C8  39 00 01 00  91 41 01 CC  3B A0 00 01  3B 80 02 80  93 C1 00 90  39 20 02 20  93 C1 01 D0  38 E0 02 00", at = 16 }
+
 [[patch]]
     name = "60 FPS"
     desc = "Force 60 FPS everywhere regardless of gameplay mode."
@@ -15,8 +27,9 @@ stock = { hash = "E37B93112490ED35" } # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x8232d4e8
+        address = "code_8232d4e8"
         value = 0x39600001
+        expect = 0x817F351C
 
 [[patch]]
     name = "21:9 Aspect Ratio"
@@ -25,7 +38,8 @@ stock = { hash = "E37B93112490ED35" } # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x82000bf0
+        address = "display_ratio"
+        expect = 0x3FFC71C7
         value = 0x4002f1bd
 
 [[patch]]
@@ -34,8 +48,9 @@ stock = { hash = "E37B93112490ED35" } # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x8234fa20
-        value = 0x38c00000
+        address = "code_8234fa20"
+        value = 0x38C00000
+        expect = 0x38C00001
 
 [[patch]]
     name = "No Bloom"
@@ -43,8 +58,9 @@ stock = { hash = "E37B93112490ED35" } # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x8234fd60
+        address = "code_8234fd60"
         value = 0x60000000
+        expect = 0x4800A979
 
 [[patch]]
     name = "No Fisheye"
@@ -52,8 +68,9 @@ stock = { hash = "E37B93112490ED35" } # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x8234fd70
+        address = "code_8234fd70"
         value = 0x60000000
+        expect = 0x4BFC5299
 
 [[patch]]
     name = "Skip Intro Logos"
@@ -61,8 +78,9 @@ stock = { hash = "E37B93112490ED35" } # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x82512218
+        address = "code_82512218"
         value = 0x60000000
+        expect = 0x4BFDBC49
 
 [[patch]]
     name = "1280x720 Resolution"
@@ -71,14 +89,18 @@ stock = { hash = "E37B93112490ED35" } # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x82695988
-        value = 0x38a00500
+        address = "code_82695988"
+        value = 0x38A00500
+        expect = 0x38A00480
     [[patch.be32]]
-        address = 0x82695990
-        value = 0x386002d0
+        address = "code_82695990"
+        value = 0x386002D0
+        expect = 0x38600280
     [[patch.be32]]
-        address = 0x826956b4
+        address = "code_826956b4"
         value = 0x39600500
+        expect = 0x39600480
     [[patch.be32]]
-        address = 0x826956cc
-        value = 0x3b8002d0
+        address = "code_826956cc"
+        value = 0x3B8002D0
+        expect = 0x3B800280
