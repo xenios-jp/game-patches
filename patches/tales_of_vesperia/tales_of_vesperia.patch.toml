@@ -16,6 +16,10 @@ near = 10.0
 # Where the patches below write, found by pattern in the game's code: the
 # address each was written for is after it.
 [symbols]
+# The Japanese release has StrConfig.stp and BTL_M01.se3 without the US_ prefix.
+sound_config = { pattern = "73 6E 64 2F 55 53 5F 53 74 72 43 6F 6E 66 69 67 2E 73 74 70 00", at = 4 }
+battle_audio = { pattern = "73 69 6D 3A 2F 73 6E 64 2F 55 53 5F 42 54 4C 5F 4D 30 31 2E 73 65 33 00", at = 9 }
+sound_path = { pattern = "73 6E 64 2F 55 53 5F 25 73 00", at = 4 }
 data_820054bc = { pattern = "39 40 00 50  39 2B ?? ??  39 00 00 64  91 5F ?? ??  38 E0 00 01  91 3F ?? ??  91 1F", at = 4, ea = true }  # 820054A4
 data_820056b0 = { pattern = "80 6B ?? ??  ?? ?? ?? ??  38 21 00 70  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 90  7C 7D 1B 78  3D 60 ?? ??  3B FD ?? ??  39 4B ?? ??  3B C0 00 01  91 5D ?? ??  3B FF ?? ??  7F E3 FB 78  ?? ?? ?? ??  37 DE FF FF  40 80", at = 44, ea = true }  # 82005698
 data_8201296c = { pattern = "39 4B ?? ??  91 5F ?? ??  ?? ?? ?? ??  38 7F ?? ??  ?? ?? ?? ??  38 7F ?? ??  ?? ?? ?? ??  3C E0 ?? ??  39 60 00 00  39 5F ?? ??  91 7F ?? ??  39 3F ?? ??  91 7F", ea = true }  # 82012950
@@ -69,6 +73,33 @@ code_823cab50 = { pattern = "13 83 D9 87  13 83 D1 87  13 83 C9 87  13 83 C1 87 
 cave_82529f40 = { pattern = "80 CF ?? ??  80 B2 ?? ??  90 A6 ?? ??  80 8F ?? ??  81 72 ?? ??  91 64 ?? ??  38 21 01 50", at = 3740 }  # 82529F40
 cave_82529f74 = { pattern = "80 CF ?? ??  80 B2 ?? ??  90 A6 ?? ??  80 8F ?? ??  81 72 ?? ??  91 64 ?? ??  38 21 01 50", at = 3792 }  # 82529F74
 data_82e865c0 = { pattern = "80 AB ?? ??  80 7C ?? ??  ?? ?? ?? ??  3D 40 ?? ??  80 7C ?? ??  80 8A ?? ??  ?? ?? ?? ??  3D 20 ?? ??  80 7C ?? ??  3D 00", ea = true }  # 82E865C0
+
+[[patch]]
+    # The US and Japanese filenames are both present in the executable.
+    # Limit the fallback to the release with Japanese-only sound files.
+    name = "Japanese audio startup fix"
+    desc = "Prevents a startup crash on the Japanese release by using its audio filenames."
+    author = "xenios-jp"
+    is_enabled = true
+    builds = ["stock"]
+
+    [[patch.array]]
+        address = "sound_config"
+        builds = ["stock"]
+        expect = "55 53 5F 53 74 72 43 6F 6E 66 69 67 2E 73 74 70 00"
+        value = "537472436F6E6669672E73747000000000"
+
+    [[patch.array]]
+        address = "battle_audio"
+        builds = ["stock"]
+        expect = "55 53 5F 42 54 4C 5F 4D 30 31 2E 73 65 33 00"
+        value = "42544C5F4D30312E73653300000000"
+
+    [[patch.array]]
+        address = "sound_path"
+        builds = ["stock"]
+        expect = "55 53 5F 25 73 00"
+        value = "257300000000"
 
 [[patch]]
     name = "Fill Screen"
@@ -757,6 +788,8 @@ data_82e865c0 = { pattern = "80 AB ?? ??  80 7C ?? ??  ?? ?? ?? ??  3D 40 ?? ?? 
         '''
     [[patch.be32]]
         address = "data_820056b0+0x18"
+        expect = 0x821790B0
+        addr32 = "cave_825290e0+0x360"
         value = 0x82529440  # party panels: down
     [[patch.asm]]
         at = "cave_825290e0+0x360"
@@ -769,6 +802,8 @@ data_82e865c0 = { pattern = "80 AB ?? ??  80 7C ?? ??  ?? ?? ?? ??  3D 40 ?? ?? 
         '''
     [[patch.be32]]
         address = "data_820054bc+0x18"
+        expect = 0x82174BB8
+        addr32 = "cave_825290e0+0x370"
         value = 0x82529450  # over limit gauge: down
     [[patch.asm]]
         at = "cave_825290e0+0x370"
@@ -781,6 +816,8 @@ data_82e865c0 = { pattern = "80 AB ?? ??  80 7C ?? ??  ?? ?? ?? ??  3D 40 ?? ?? 
         '''
     [[patch.be32]]
         address = "data_8201296c+0x1c"
+        expect = 0x8225F2B8
+        addr32 = "cave_825290e0+0x380"
         value = 0x82529460  # combo and damage count: up, right
     [[patch.asm]]
         at = "cave_825290e0+0x380"
@@ -793,6 +830,8 @@ data_82e865c0 = { pattern = "80 AB ?? ??  80 7C ?? ??  ?? ?? ?? ??  3D 40 ?? ?? 
         '''
     [[patch.be32]]
         address = "data_82012b84+0x1c"
+        expect = 0x82261ED0
+        addr32 = "cave_825290e0+0x390"
         value = 0x82529470  # names of the moves: up
     [[patch.asm]]
         at = "cave_825290e0+0x390"
