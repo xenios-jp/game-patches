@@ -1,0 +1,262 @@
+title_name = "Pure"
+title_ids = ["425607D9"]
+
+[builds]
+stock = { hash = "B50337F19EF8AA2F" } # default.xex
+
+# The reference locations below are for the stock disc.
+[symbols]
+back_buffer = { pattern = "38 80 05 00  38 60 02 D0  81 7F ?? ??  3C C0 ?? ??  81 3F ?? ??  3C A0 ?? ??  80 FF" }  # 8231F708
+scratch = { pattern = "81 1F ?? ??  80 FF ?? ??  80 DF ?? ??  80 BF ?? ??  80 9F ?? ??  80 7F ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  80 7F ?? ??  ?? ?? ?? ??  3D 40 ?? ??  81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  38 60", at = 152 }  # 8231F900
+camera_height = { pattern = "ED 8D 00 32  D1 81 00 64  ED 6C 07 F2  D1 61 00 60" }  # 82345604
+flash_viewport = { pattern = "C1 5E ?? ??  7C E5 0E 70  C1 1E ?? ??  7C C4 07 B4  C1 3E ?? ??  7D 65 01 94" }  # 826D073C
+display_aspect = { pattern = "FD 60 0E 5E  7D 63 37 AE  FD 20 6E 5E  7D 23 5F AE  4E 80 00 20  81 63", at = 20 }  # 828BB1A0
+msaa_mode = { pattern = "F9 63 ?? ??  F9 63 ?? ??  F9 63 ?? ??  F9 63 ?? ??  F9 63 ?? ??  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 9E 23 78  80 BE ?? ??  2F 05 00 00  41 9A ?? ??  80 9E", at = 52 }  # 828D8E70
+edram_limit = { pattern = "2B 0B 08 00  40 99 ?? ??  7F C4 F3 78  ?? ?? ?? ??  ?? ?? ?? ??  81 7F ?? ??  2F 1D 00 00  65 6B 80 00  91 7F ?? ??  41 9A ?? ??  81 5F ?? ??  3D 60 ?? ??  51 43 00 26  90 7F" }  # 829D8B1C
+edram_remaining = { pattern = "7D 65 FA 14  7C 9D FA 14  2B 0B 08 00  40 99 ?? ??  20 BF 08 00", at = 8 }  # 82D8B730
+
+race_interval = { pattern = "93 DF 03 20  3D 40 ?? ??  38 80 00 02  80 6A ?? ??  ?? ?? ?? ??  9B DF 03 24  93 DF 03 28", at = 8 }  # 8233B588
+race_step = { pattern = "7E E4 07 B4  C1 BF 03 3C  3B 20 00 01  F8 81 00 C0  C9 81 00 C0  C1 6B 00 10  FD 40 66 9C  C0 06 ?? ??  FD 20 50 18  C3 87 ?? ??  ED 00 00 72  EC FC 58 24  3B A0 00 00  EF A7 02 32  EF E9 07 72  EC CD F8 2A", at = 44 }  # 8233B894
+
+[[patch]]
+    name = "Fill Screen"
+    desc = "Fits the camera, menus and HUD to the screen. With 40 MB of EDRAM, High draws at 1920x1080 and Medium at 1600x900 without MSAA. Original keeps 1280x720 with 2x MSAA. Restart after changing picture size."
+    author = "xenios-jp"
+    is_enabled = false
+    aspect_auto = true
+    aspect_min = 0.45
+    edram = "extended"
+
+    # The screen's width / height. Every camera asks the function at 828BB1A0, which divided the display mode's
+    # width by its height; it now returns this.
+    [[patch.f32]]
+        address = "scratch"
+        expect = 0x00000000
+        value = 1.7777778
+        aspect = "ratio"
+        aspect_side = "fit"
+    # Narrower than 16:9 the view gets taller instead of losing its sides: 16:9 / ratio, 1 when wider.
+    [[patch.f32]]
+        address = "scratch+0x4"
+        expect = 0x00000000
+        value = 1.0
+        aspect = "inverse"
+        aspect_hi = 1.7777778
+        aspect_side = "fit"
+    [[patch.asm]]
+        at = "scratch+0x10"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(scratch)
+                lfs     f1, lo(scratch)(r11)
+                blr
+        '''
+    [[patch.asm]]
+        at = "scratch+0x20"
+        expect = "zeros"
+        code = '''
+                fmuls   f12, f13, f0
+                lis     r11, ha(scratch+0x4)
+                lfs     f0, lo(scratch+0x4)(r11)
+                fmuls   f12, f12, f0
+                blr
+        '''
+    [[patch.asm]]
+        at = "display_aspect"
+        expect = "lwz r11, 0x1c(r3)"
+        code = '''
+                b       scratch+0x10
+        '''
+    # Main camera (823454F0): view height 2*tan(fov/2), then width = height * ratio
+    [[patch.asm]]
+        at = "camera_height"
+        expect = "fmuls f12, f13, f0"
+        code = '''
+                bl      scratch+0x20
+        '''
+
+    # Menus and HUD (Scaleform). The renderer scales its viewport about the screen's centre by a pair of factors
+    # (renderer+0x1B0, +0x1B4; the game's safe-frame setting) when a movie starts drawing (the function at 826D06B8).
+    # They are multiplied here: wider than 16:9 the width shrinks, narrower the height, so nothing is stretched.
+    [[patch.f32]]
+        address = "scratch+0x8"
+        expect = 0x00000000
+        value = 1.0
+        aspect = "inverse"
+        aspect_lo = 1.7777778
+        aspect_side = "fit"
+    [[patch.f32]]
+        address = "scratch+0xc"
+        expect = 0x00000000
+        value = 1.0
+        aspect = "scale"
+        aspect_hi = 1.7777778
+        aspect_side = "fit"
+    [[patch.asm]]
+        at = "scratch+0x40"
+        expect = "zeros"
+        code = '''
+                lfs     f10, 0x1b4(r30)
+                lis     r11, ha(scratch+0xc)
+                lfs     f13, lo(scratch+0xc)(r11)
+                fmuls   f10, f10, f13
+                blr
+        '''
+    [[patch.asm]]
+        at = "scratch+0x60"
+        expect = "zeros"
+        code = '''
+                lfs     f8, 0x1b0(r30)
+                lis     r11, ha(scratch+0x8)
+                lfs     f13, lo(scratch+0x8)(r11)
+                fmuls   f8, f8, f13
+                blr
+        '''
+    [[patch.asm]]
+        at = "flash_viewport"
+        expect = "lfs f10, 0x1b4(r30)"
+        code = '''
+                bl      scratch+0x40
+        '''
+    [[patch.asm]]
+        at = "flash_viewport+0x8"
+        expect = "lfs f8, 0x1b0(r30)"
+        code = '''
+                bl      scratch+0x60
+        '''
+
+    # Back buffer size given to CreateDevice (the function at 8231F6E8); every screen-sized target follows it.
+    [[patch.be32]]
+        address = "back_buffer"
+        expect = 0x38800500
+        value = 0x38800780          # li r4, 1920
+        value_medium = 0x38800640   # li r4, 1600
+        value_original = 0x38800500 # li r4, 1280
+        edram = "extended"
+    [[patch.be32]]
+        address = "back_buffer+0x4"
+        expect = 0x386002D0
+        value = 0x38600438          # li r3, 1080
+        value_medium = 0x38600384   # li r3, 900
+        value_original = 0x386002D0 # li r3, 720
+        edram = "extended"
+    # Targets with MSAA are drawn in bands from a table of 1280x720-only modes (FindMode at 828E3AA0). At High and Medium
+    # the targets are made without MSAA, so whole: li r5,0 / stw r5,20(r30) / b to the no-MSAA path.
+    [[patch.be32]]
+        address = "msaa_mode"
+        expect = 0x80BE0014
+        value = 0x38A00000
+        value_medium = 0x38A00000
+        value_original = 0x80BE0014
+        edram = "extended"
+    [[patch.be32]]
+        address = "msaa_mode+0x4"
+        expect = 0x2F050000
+        value = 0x90BE0014
+        value_medium = 0x90BE0014
+        value_original = 0x2F050000
+        edram = "extended"
+    [[patch.be32]]
+        address = "msaa_mode+0x8"
+        expect = 0x419A0088
+        value = 0x48000088
+        value_medium = 0x48000088
+        value_original = 0x419A0088
+        edram = "extended"
+    # D3D's 2048-tile EDRAM limit
+    [[patch.asm]]
+        at = "edram_limit"
+        edram = "extended"
+        expect = "cmplwi cr6, r11, 0x800"
+        code = '''
+                cmplwi  cr6, r11, 0x1000
+        '''
+    [[patch.asm]]
+        at = "edram_remaining"
+        edram = "extended"
+        expect = "cmplwi cr6, r11, 0x800"
+        code = '''
+                cmplwi  cr6, r11, 0x1000
+        '''
+    [[patch.asm]]
+        at = "edram_remaining+0x8"
+        edram = "extended"
+        expect = "subfic r5, r31, 0x800"
+        code = '''
+                subfic  r5, r31, 0x1000
+        '''
+
+[[patch]]
+    name = "Uncapped frame rate"
+    desc = "Removes the 30 fps limit during races. Physics follows elapsed time. Menus keep their original timing."
+    author = "xenios-jp"
+    is_enabled = true
+
+    # The race requests two refreshes per frame. An interval of zero lets it present immediately.
+    [[patch.asm]]
+        at = "race_interval"
+        expect = "li r4, 2"
+        code = '''
+                li      r4, 0
+        '''
+
+    # Low word of the previous time base reading and seconds per tick at 50 MHz.
+    [[patch.be32]]
+        address = "scratch+0x80"
+        expect = 0
+        value = 0
+    [[patch.f32]]
+        address = "scratch+0x84"
+        expect = 0
+        value = 2e-8
+
+    # The race runs r23 physics steps per frame, each f7 seconds before time scaling.
+    # f9 holds the same count as a float. The original code multiplies f7 by the time scale
+    # for each physics step and by f9 for the whole frame. Reuse its conversion slot at sp+0xc0.
+    # Keep zero-step updates paused and bound the first frame after a stall to 1/30 second.
+    [[patch.asm]]
+        at = "scratch+0x90"
+        expect = "zeros"
+        code = '''
+                lis     r10, ha(scratch+0x80)
+                addi    r10, r10, lo(scratch+0x80)
+                mftb    r9
+                lwz     r8, 0(r10)
+                stw     r9, 0(r10)
+                fdivs   f7, f28, f11
+                cmpwi   cr6, r23, 0
+                blelr   cr6
+                subf    r9, r8, r9
+                clrldi  r9, r9, 32
+                lis     r8, 0x19
+                ori     r8, r8, 0x6e6b            # 1,666,667 ticks
+                cmplw   cr6, r9, r8
+                ble     cr6, elapsed
+                mr      r9, r8
+        elapsed:
+                cmplwi  cr6, r9, 1
+                bltlr   cr6
+                std     r9, 0xc0(r1)
+                lfd     f7, 0xc0(r1)
+                fcfid   f7, f7
+                lfs     f6, 4(r10)
+                fmuls   f7, f7, f6
+                lis     r8, 0xf
+                ori     r8, r8, 0x4240            # split frames longer than 20 ms
+                li      r23, 1
+                cmplw   cr6, r9, r8
+                ble     cr6, count
+                li      r23, 2
+        count:
+                std     r23, 0xc0(r1)
+                lfd     f9, 0xc0(r1)
+                fcfid   f9, f9
+                fdivs   f7, f7, f9
+                blr
+        '''
+    [[patch.asm]]
+        at = "race_step"
+        expect = "fdivs f7, f28, f11"
+        code = '''
+                bl      scratch+0x90
+        '''
