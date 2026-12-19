@@ -17,20 +17,30 @@ title_ids = ["4541080F"]
 tu5_gameui_360_dll = { hash = "DE3EA44FCC45B8D4", module = "GameUI_360.dll" } # GameUI_360.dll (TU5)
 tu5_engine_360_dll = { hash = "60AAD59F84CCE211", module = "engine_360.dll" } # engine_360.dll (TU5)
 tu5_tf_bin_server_360_dll = { hash = "9E53F69A6E1EACF2", module = "Server_360.dll" } # TF2 Server_360.dll (TU5)
-appchooser_360_dll = { hash = "A9EC5110DB06ABA0", module = "AppChooser_360.dll" }
+appchooser_360_dll = { hash = "A9EC5110DB06ABA0", module = "bin/AppChooser_360.dll" }
 default_xex = { hash = "B3D3A97499F8785B" } # default.xex (TU0, TU5)
-engine_360_dll = { hash = "4E2AC80A4D9E15AE", module = "engine_360.dll" } # engine_360.dll
-episodic_client_360_dll = { hash = "94FA7EAB23B848A7", module = "Client_360.dll" }
-gameui_360_dll = { hash = "A1CB908FA52C9049", module = "GameUI_360.dll" }
-hl2_client_360_dll = { hash = "7ED05AE343D22309", module = "Client_360.dll" }
-materialsystem_360_dll = { hash = "054DA4D216CD75CB", module = "MaterialSystem_360.dll" }
-portal_client_360_dll = { hash = "3BA3B0782443F610", module = "Client_360.dll" }
-shaderapidx9_360_dll = { hash = "B2D30DDB83DBF3C0", module = "shaderapidx9_360.dll" } # shaderapidx9_360.dll
-tf_bin_client_360_dll = { hash = "C7DE4F76C4D0E02F", module = "Client_360.dll" } # tf/bin/Client_360.dll
-tier0_360_dll = { hash = "143C11CBC0A0AA32", module = "tier0_360.dll" }
-vguimatsurface_360_dll = { hash = "09ADFE4D714A020D", module = "vguimatsurface_360.dll" }
+engine_360_dll = { hash = "4E2AC80A4D9E15AE", module = "bin/engine_360.dll" } # engine_360.dll
+episodic_client_360_dll = { hash = "94FA7EAB23B848A7", module = "episodic/bin/Client_360.dll" }
+gameui_360_dll = { hash = "A1CB908FA52C9049", module = "bin/GameUI_360.dll" }
+hl2_client_360_dll = { hash = "7ED05AE343D22309", module = "hl2/bin/Client_360.dll" }
+materialsystem_360_dll = { hash = "054DA4D216CD75CB", module = "bin/MaterialSystem_360.dll" }
+portal_client_360_dll = { hash = "3BA3B0782443F610", module = "portal/bin/Client_360.dll" }
+shaderapidx9_360_dll = { hash = "B2D30DDB83DBF3C0", module = "bin/shaderapidx9_360.dll" } # shaderapidx9_360.dll
+tf_bin_client_360_dll = { hash = "C7DE4F76C4D0E02F", module = "tf/bin/Client_360.dll" } # tf/bin/Client_360.dll
+tier0_360_dll = { hash = "143C11CBC0A0AA32", module = "bin/tier0_360.dll" }
+vguimatsurface_360_dll = { hash = "09ADFE4D714A020D", module = "bin/vguimatsurface_360.dll" }
 
 [symbols]
+fog_default = { pattern = "4E 80 00 20  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  3D 60 ?? ??  3B EB ?? ??  57 EB 07 7E  2B 0B 00 00", at = 408 }
+fog_name = { pattern = "4E 80 00 20  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  3D 60 ?? ??  3B EB ?? ??  57 EB 07 7E  2B 0B 00 00", at = 416, ea = true }
+fog_off = { pattern = "4E 80 00 20  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  3D 60 ?? ??  3B EB ?? ??  57 EB 07 7E  2B 0B 00 00", at = 408, ea = true }
+caption_trace = { pattern = "7D 88 03 A6  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  94 21 FF A0  3D 60 ?? ??  38 C0 02 00  38 EB", at = -128 }
+caption_trace_name = { pattern = "7D 88 03 A6  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  94 21 FF A0  3D 60 ?? ??  38 C0 02 00  38 EB", at = -120, ea = true }
+# The four clients register mat_disable_bloom in the same sequence.
+# Check the instructions that load both arguments, the setting's name
+# and the replacement "1" string before changing the default.
+bloom_init = { pattern = "38 C0 40 00  38 AB ?? ??  3D 60 ?? ??  38 8B ?? ??  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20  7D 88 02 A6  91 81 FF F8  94 21 FF A0  3D 60 ?? ??  38 C0 40 00  38 EB ?? ??  3D 60 ?? ??  38 AB ?? ??  3D 60 ?? ??  38 8B ?? ??  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20  7D 88 02 A6  91 81 FF F8  94 21 FF A0  3D 60 ?? ??  38 C0 40 00  38 AB", at = -716 }
+bloom_name = { pattern = "38 C0 40 00  38 AB ?? ??  3D 60 ?? ??  38 8B ?? ??  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20  7D 88 02 A6  91 81 FF F8  94 21 FF A0  3D 60 ?? ??  38 C0 40 00  38 EB ?? ??  3D 60 ?? ??  38 AB ?? ??  3D 60 ?? ??  38 8B ?? ??  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20  7D 88 02 A6  91 81 FF F8  94 21 FF A0  3D 60 ?? ??  38 C0 40 00  38 AB", at = -708, ea = true }
 code_82010000 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 90  7C 7F 1B 78  7C BE 2B 78" }  # 82010000
 code_8279b578 = { pattern = "38 60 02 D0  39 20 05 00  39 7F ?? ??  2B 0B 00 04  41 99", at = 8 }  # 8279B578
 cave_827afbc0 = { pattern = "00 01 BA 40  00 01 BA C0  00 01 BB D8  00 01 BC F0", at = 56 }  # 827AFBC0
@@ -867,52 +877,29 @@ cut_distance = 200
 [[patch]]
     builds = ["engine_360_dll"]
     name = "Performance Enhancements"
-    desc = "These may or may not improve performance. Also see patches for tf/bin/Client_360.dll."
-    author = "Margen67"
+    desc = "Enables the fast fog volume test. In Team Fortress 2, turns off diagnostics for missing captions."
+    author = "Margen67, xenios-jp"
     is_enabled = false
 
-    [[patch.be8]]  # Change unicode 60 at 860147e4 to 66
-        address = 0x860147e5
-        value = 0x36
-    [[patch.be8]]  # Redirect snd_refdb value to different unicode 60
-        address = 0x86356e27
-        value = 0x5a
-    #[[patch.be8]]  # r_fastzreject 1
-    #    address = 0x8635b64f
-    #    value = 0xfc
-    [[patch.be8]]  # r_fastzrejectdisp 1
-        address = 0x8635b69f
-        value = 0xfc
-    [[patch.be8]]  # fast_fogvolume 1
-        address = 0x8635b864
-        value = 0xfc
-    [[patch.be8]]  # r_norefresh 1
-        address = 0x8635ca6f
-        value = 0xfc
-    [[patch.be8]]  # sv_logfile 0
-        address = 0x8635f407
-        value = 0xf8
-    [[patch.be8]]  # sv_logecho 0
-        address = 0x8635f4a7
-        value = 0xf8
-    [[patch.be8]]  # Redirect cl_cmdrate to unicode 66 (1)
-        address = 0x8634fd87
-        value = 0x01
-    [[patch.be16]] # Redirect cl_cmdrate to unicode 66 (2)
-        address = 0x8634fd8a
-        value = 0x47e4
-    [[patch.be8]]  # Redirect cl_updaterate to unicode 66 (1)
-        address = 0x8634fe07
-        value = 0x01
-    [[patch.be16]] # Redirect cl_updaterate to unicode 66 (2)
-        address = 0x8634fe0a
-        value = 0x47e4
-    [[patch.be8]]  # sv_rcon_log 0
-        address = 0x863607df
-        value = 0xf8
-    [[patch.be8]]  # snd_noextraupdate 1
-        address = 0x86360f5f
-        value = 0xfc
+    # Check both default strings and the fast_fogvolume registration.
+    # Leave fast Z rejection off. Forcing it leaves holes in world geometry.
+    [[patch.expect_hash]]
+        at = "fog_off"
+        size = 6
+        sha256 = "57EA94D3466520A34B110350E5C9B3C85FAA0E9D745DA4AF533978991FA2D55A"
+    [[patch.expect_hash]]
+        at = "fog_name"
+        size = 15
+        sha256 = "59998644BFD893B5A017CC00ECE7C274AF22122BD97E08B9AAED7D4F3A80A90C"
+    [[patch.expect_hash]]
+        at = "fog_default-8"
+        size = 20
+        sha256 = "10DB1DF3E84984E69692246867D2B2244F3F4B3DA2F878A72083AA0BD8E7DFBD"
+    [[patch.asm]]
+        at = "fog_default"
+        code = '''
+                addi    r5, r11, lo(fog_off+4)
+        '''
 
 [[patch]]
     builds = ["engine_360_dll"]
@@ -1263,8 +1250,20 @@ cut_distance = 200
     desc = "Turns the glow around bright things off."
     author = "xenios-jp"
     is_enabled = false
+    [[patch.expect_hash]]
+        at = "bloom_init-8"
+        size = 20
+        sha256 = "BE2808C8F3D2D4F324DDAC5E3BEA82DE838BD8FF704021872B06ED1DEC34C1F2"
+    [[patch.expect_hash]]
+        at = "bloom_name"
+        size = 18
+        sha256 = "B6D03441A4B69385EECFDDFBDD23B3C7DF54506C90BFB729F6BDF9E6952ADABF"
+    [[patch.expect_hash]]
+        at = "bloom_name-0x4021d"
+        size = 2
+        sha256 = "E79E418E48623569D75E2A7B09AE88ED9B77B126A445B9FF9DC6989A08EFA079"
     [[patch.asm]]
-        at = 0x87557adc
+        at = "bloom_init"
         expect = "addi r5, r11, 0xfc0"
         code = '''
                 addi    r5, r11, 0xb83            # mat_disable_bloom = 1 (was 0)
@@ -1756,8 +1755,20 @@ cut_distance = 200
     desc = "Turns the glow around bright things off."
     author = "xenios-jp"
     is_enabled = false
+    [[patch.expect_hash]]
+        at = "bloom_init-8"
+        size = 20
+        sha256 = "CFB76E71574342E1AA7C925E95DBDE0426753A83FFBEF418D2E8FD12CC0E6C1F"
+    [[patch.expect_hash]]
+        at = "bloom_name"
+        size = 18
+        sha256 = "B6D03441A4B69385EECFDDFBDD23B3C7DF54506C90BFB729F6BDF9E6952ADABF"
+    [[patch.expect_hash]]
+        at = "bloom_name-0x4016d"
+        size = 2
+        sha256 = "E79E418E48623569D75E2A7B09AE88ED9B77B126A445B9FF9DC6989A08EFA079"
     [[patch.asm]]
-        at = 0x8753c014
+        at = "bloom_init"
         expect = "addi r5, r11, 0xfb0"
         code = '''
                 addi    r5, r11, 0xb83            # mat_disable_bloom = 1 (was 0)
@@ -2184,8 +2195,20 @@ cut_distance = 200
     desc = "Turns the glow around bright things off."
     author = "xenios-jp"
     is_enabled = false
+    [[patch.expect_hash]]
+        at = "bloom_init-8"
+        size = 20
+        sha256 = "251874107AC20BA161658B435244B9216AAE6C4E0762122D6BD94287F9693979"
+    [[patch.expect_hash]]
+        at = "bloom_name"
+        size = 18
+        sha256 = "B6D03441A4B69385EECFDDFBDD23B3C7DF54506C90BFB729F6BDF9E6952ADABF"
+    [[patch.expect_hash]]
+        at = "bloom_name-0x40345"
+        size = 2
+        sha256 = "E79E418E48623569D75E2A7B09AE88ED9B77B126A445B9FF9DC6989A08EFA079"
     [[patch.asm]]
-        at = 0x87581ab4
+        at = "bloom_init"
         expect = "addi r5, r11, 0xfb0"
         code = '''
                 addi    r5, r11, 0xb83            # mat_disable_bloom = 1 (was 0)
@@ -3942,13 +3965,29 @@ cut_distance = 200
 [[patch]]
     builds = ["tf_bin_client_360_dll"]
     name = "Performance Enhancements"
-    desc = "These may or may not improve performance."
-    author = "Margen67"
+    desc = "Disables the missing-caption diagnostic in Team Fortress 2. Captions still work."
+    author = "Margen67, xenios-jp"
     is_enabled = false
 
-    [[patch.be16]] # cc_captiontrace 0
-        address = 0x875d5d2e
-        value = 0xd0b3
+    # Register cc_captiontrace with default "0" in r5. Leave the name in r4.
+    [[patch.expect_hash]]
+        at = "caption_trace_name"
+        size = 16
+        sha256 = "B528D6091646361A9B813ADCD2CE1B9CD9D66687109A4CA4C92DE3F03A502769"
+    [[patch.expect_hash]]
+        at = "caption_trace_name-0xd41"
+        size = 2
+        sha256 = "E4F60D0AA6D7F3D3B6A6494B1C861B99F649C6F9EC51ABAF201B20F297327C95"
+    [[patch.expect_hash]]
+        at = "caption_trace-4"
+        size = 16
+        sha256 = "B323DC2872C306E6AEC62FB13EE4133D7940F3534D68A5F06A5D4F25BE575C7B"
+    [[patch.asm]]
+        at = "caption_trace-4"
+        code = '''
+                lis     r11, ha(caption_trace_name-0xd41)
+                addi    r5, r11, lo(caption_trace_name-0xd41)
+        '''
 
 [[patch]]
     builds = ["tf_bin_client_360_dll"]
@@ -4005,8 +4044,20 @@ cut_distance = 200
     desc = "Turns the glow around bright things off."
     author = "xenios-jp"
     is_enabled = false
+    [[patch.expect_hash]]
+        at = "bloom_init-8"
+        size = 20
+        sha256 = "D0A17073D10553731AC98F9E9F12942383AAE3EF6D9E01D9EF18CDCC80C4E9EF"
+    [[patch.expect_hash]]
+        at = "bloom_name"
+        size = 18
+        sha256 = "B6D03441A4B69385EECFDDFBDD23B3C7DF54506C90BFB729F6BDF9E6952ADABF"
+    [[patch.expect_hash]]
+        at = "bloom_name-0x4357d"
+        size = 2
+        sha256 = "E79E418E48623569D75E2A7B09AE88ED9B77B126A445B9FF9DC6989A08EFA079"
     [[patch.asm]]
-        at = 0x875df484
+        at = "bloom_init"
         expect = "addi r5, r11, 0x1270"
         code = '''
                 addi    r5, r11, 0xbc3            # mat_disable_bloom = 1 (was 0)
