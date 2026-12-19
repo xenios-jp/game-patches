@@ -14,43 +14,97 @@ stock = { hash = "EF4AD5E9DD1982ED" }
 #]
 
 [symbols]
-s1 = { tu6_disc_tu1_xbl = 0x82B09E5F, stock = 0x82AF66BF }
-s2 = { tu6_disc_tu1_xbl = 0x8254E4A8, stock = 0x8253D9B0 }
-s3 = { tu6_disc_tu1_xbl = 0x827C4F80, stock = 0x827B2BD0 }
-s4 = { tu6_disc_tu1_xbl = 0x827C9090, stock = 0x827B6C58 }
-s5 = { tu6_disc_tu1_xbl = 0x82774444, stock = 0x82762C54 }
-s6 = { tu6_disc_tu1_xbl = 0x827DB8B8, stock = 0x827C9628 }
-s7 = { tu6_disc_tu1_xbl = 0x82440F60, stock = 0x82430640 }
-s8 = { tu6_disc_tu1_xbl = 0x827B4C9C, stock = 0x827A2BCC }
-s9 = { tu6_disc_tu1_xbl = 0x8297A65C, stock = 0x82969614 }
-s10 = { tu6_disc_tu1_xbl = 0x827CAB9C, stock = 0x827B8764 }
-s11 = { tu6_disc_tu1_xbl = 0x827CACF8, stock = 0x827B88C0 }
-s12 = { tu6_disc_tu1_xbl = 0x827CAFE0, stock = 0x827B8BA8 }
-s13 = { tu6_disc_tu1_xbl = 0x8237271C, stock = 0x824BAA50 }
-s14 = { tu6_disc_tu1_xbl = 0x824CAF60, stock = 0x82593DC4 }
-s15 = { tu6_disc_tu1_xbl = 0x82372718, stock = 0x82593DC0 }
-s16 = { tu6_disc_tu1_xbl = 0x8237D02C, stock = 0x8236C98C }
-s17 = { tu6_disc_tu1_xbl = 0x827E0A88, stock = 0x827CE810 }
-s18 = { tu6_disc_tu1_xbl = 0x827E2AF0, stock = 0x827D0878 }
-s19 = { tu6_disc_tu1_xbl = 0x823118A0, stock = 0x82301218 }
-s20 = { tu6_disc_tu1_xbl = 0x823118A4, stock = 0x8230121C }
-s21 = { tu6_disc_tu1_xbl = 0x823118A8, stock = 0x82301220 }
-s22 = { tu6_disc_tu1_xbl = 0x823118AC, stock = 0x82301224 }
-s23 = { tu6_disc_tu1_xbl = 0x823118B0, stock = 0x82301228 }
-s24 = { tu6_disc_tu1_xbl = 0x823118B4, stock = 0x8230122C }
-s25 = { tu6_disc_tu1_xbl = 0x823118B8, stock = 0x82301230 }
-s26 = { tu6_disc_tu1_xbl = 0x823118BC, stock = 0x82301234 }
-s27 = { tu6_disc_tu1_xbl = 0x823118C0, stock = 0x82301238 }
-s28 = { tu6_disc_tu1_xbl = 0x827DCF3C, stock = 0x827CACC4 }
-s29 = { tu6_disc_tu1_xbl = 0x829B29D4, stock = 0x829A138C }
-s30 = { tu6_disc_tu1_xbl = 0x83439898, stock = 0x834290D8 }
-s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
+shadow_loop = { pattern = "40 99 ?? ??  55 4B 00 84  2B 0B 00 00  40 9A ?? ??  39 70 ?? ??  53 AA BA 10  7E 1F 83 78  91 61 00 54  7D 70 5B 78", at = 16 }
+next_shadow = { pattern = "57 EB 10 3A  7D 6B BA 15  41 82 ?? ??  93 CB ?? ??  81 7A ?? ??  3B 9C ?? ??  3B 7B ?? ??  7F 1C 58 00  41 98", at = 16 }
+shadow_space = { pattern = "55 6A 00 3E  7D 3E 50 50  7F 09 F8 40  40 98 ?? ??  38 60 00 01  ?? ?? ?? ??  7F A3 EB 78  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  38 60 00 01  38 21 00 70  ?? ?? ?? ??  38 60 00 00  38 21 00 70", at = 68 }
+shadow_quality = { pattern = "40 9A ?? ??  2B 0B 00 00  3A A0 00 01  41 9A ?? ??  7E 75 9B 78  3D 60 ?? ??  38 A0 00 00  38 80 00 00  81 6B", at = 16 }
+shadow_filter = { pattern = "3C A0 ?? ??  91 7E ?? ??  38 65 ?? ??  ?? ?? ?? ??  3D 60 ?? ??  39 4B ?? ??  80 6A ?? ??  ?? ?? ?? ??  2B 1F 00 00  41 9A ?? ??  7F E3 FB 78", at = 24 }
+shadow_flags = { pattern = "38 A0 ?? ??  7F E3 FB 78  ?? ?? ?? ??  81 75 ?? ??  81 4B ?? ??  55 49 00 00  2B 09 00 00  41 9A ?? ??  81 5B", at = 16 }
+dynamic_shadows = { pattern = "81 76 ?? ??  55 6A 07 38  2B 0A 00 00  41 9A ?? ??  81 75 ?? ??  2B 0B 00 00  41 9A ?? ??  7E 85 A3 78  7F E4 FB 78", at = 16 }
+s1 = { tu6_disc_tu1_xbl = 0x82B09E5F }
+s2 = { tu6_disc_tu1_xbl = 0x8254E4A8 }
+s3 = { tu6_disc_tu1_xbl = 0x827C4F80 }
+s4 = { tu6_disc_tu1_xbl = 0x827C9090 }
+s5 = { tu6_disc_tu1_xbl = 0x82774444 }
+s6 = { tu6_disc_tu1_xbl = 0x827DB8B8 }
+s7 = { tu6_disc_tu1_xbl = 0x82440F60 }
+s8 = { tu6_disc_tu1_xbl = 0x827B4C9C }
+s9 = { tu6_disc_tu1_xbl = 0x8297A65C }
+s10 = { tu6_disc_tu1_xbl = 0x827CAB9C }
+s11 = { tu6_disc_tu1_xbl = 0x827CACF8 }
+s12 = { tu6_disc_tu1_xbl = 0x827CAFE0 }
+s13 = { tu6_disc_tu1_xbl = 0x8237271C }
+s14 = { tu6_disc_tu1_xbl = 0x824CAF60 }
+s15 = { tu6_disc_tu1_xbl = 0x82372718 }
+s16 = { tu6_disc_tu1_xbl = 0x8237D02C }
+s17 = { tu6_disc_tu1_xbl = 0x827E0A88 }
+s18 = { tu6_disc_tu1_xbl = 0x827E2AF0 }
+s19 = { tu6_disc_tu1_xbl = 0x823118A0 }
+s20 = { tu6_disc_tu1_xbl = 0x823118A4 }
+s21 = { tu6_disc_tu1_xbl = 0x823118A8 }
+s22 = { tu6_disc_tu1_xbl = 0x823118AC }
+s23 = { tu6_disc_tu1_xbl = 0x823118B0 }
+s24 = { tu6_disc_tu1_xbl = 0x823118B4 }
+s25 = { tu6_disc_tu1_xbl = 0x823118B8 }
+s26 = { tu6_disc_tu1_xbl = 0x823118BC }
+s27 = { tu6_disc_tu1_xbl = 0x823118C0 }
+s28 = { tu6_disc_tu1_xbl = 0x827DCF3C }
+s29 = { tu6_disc_tu1_xbl = 0x829B29D4 }
+s30 = { tu6_disc_tu1_xbl = 0x83439898 }
+s31 = { tu6_disc_tu1_xbl = 0x834398AC }
+data_820cde2c = { pattern = "7D 6A 1E 70  7D 6A 01 94  7D 6B 1A 14  3B EB ?? ??  ?? ?? ?? ??  38 60 00 00  38 21 00 70  ?? ?? ?? ??  7F E3 FB 78  38 21 00 70  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  94 21 FF 80  3D 60 ?? ??  3D 40 ?? ??  38 8A ?? ??  80 6B ?? ??  ?? ?? ?? ??  38 60 00 00  38 21 00 80  81 81 FF F8  7D 88 03 A6  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  94 21 FF 80  3D 60 ?? ??  3D 40 ?? ??  38 8A", at = 64, ea = true }  # 820CE0E8
+code_825f8640 = { pattern = "7D C6 73 78  7E A4 AB 78  7F 45 D3 78  7F 83 E3 78  ?? ?? ?? ??  80 61 00 D0  93 A1 00 D8  93 A1 00 D4", at = 4 }  # 825F8640
+code_8261be60 = { pattern = "12 00 39 C7  11 20 21 C7  E9 6A ?? ??  F9 68 ?? ??  42 00 ?? ??  81 7C ?? ??  2B 0B 00 00  41 9A ?? ??  81 4B", at = 28 }  # 8261BE60
+code_8261bef0 = { pattern = "83 41 01 00  83 21 00 F8  ?? ?? ?? ??  C0 1B ?? ??  7F 1A C8 40  EC 5F 00 32", at = 12 }  # 8261BEF0
+code_827c583c = { pattern = "81 7F ?? ??  83 C9 ?? ??  7F 0B E8 40  41 98 ?? ??  81 7F ?? ??  7F 0B F0 40  40 98", at = 4 }  # 827C583C
+code_82861fd0 = { pattern = "55 66 00 00  7F 06 48 40  40 9A ?? ??  65 6B 40 00  91 63 ?? ??  38 80 ?? ??  7F E3 FB 78  ?? ?? ?? ??  3D 60 ?? ??  39 6B ?? ??  81 4B", at = 40 }  # 82861FD0
+code_82960c7a = { pattern = "C1 B4 ?? ??  C0 14 ?? ??  3F A0 ?? ??  EC 0D 00 32  39 60 02 D0  3D 40", at = 16 }  # 82960C78
+code_82ac316e = { pattern = "81 4B ?? ??  3D 60 ?? ??  2F 0A 00 01  81 6B ?? ??  40 99 ?? ??  2F 0B 05 00  3B C0 00 01  40 9A ?? ??  3B E0 00 00  ?? ?? ?? ??  2F 0B 05 00", at = 20 }  # 82AC316C
+code_82aef1ee = { pattern = "83 C1 00 50  7F BE E2 14  2B 1D 08 00  40 99 ?? ??  3D 60 ?? ??  80 6B ?? ??  7C 7B 1B 78  ?? ?? ?? ??  81 7B", at = 8 }  # 82AEF1EC
+code_82bc9d84 = { pattern = "38 A0 00 34  ?? ?? ?? ??  00 00 00 00  81 63 ?? ??  90 83 ?? ??  38 83 ?? ??  81 6B ?? ??  7D 69 03 A6  4E 80 04 20  81 63 ?? ??  90 83 ?? ??  38 83 ?? ??  81 6B", at = 16 }  # 82BC9D84
+code_82c3fa6f = { pattern = "81 6A ?? ??  35 6B FF FF  91 6A ?? ??  40 82 ?? ??  7D 43 53 78  ?? ?? ?? ??  57 CB 06 3F  41 82 ?? ??  3B E0 00 00  ?? ?? ?? ??  81 7F ?? ??  3D 40 ?? ??  38 61 00 58  38 AA ?? ??  80 8B", at = 32 }  # 82C3FA6C
+data_83392428 = { pattern = "1D 69 00 1C  7F 4B 52 14  81 63 ?? ??  81 43 ?? ??  7D 6B 52 14  7D 6B FA 14  7D 6B F2 14  7C 6B D2 14  ?? ?? ?? ??  00 00 00 00  3D 60 ?? ??  80 6B", at = 44, ea = true }  # 83392428
+code_82af66bf = { pattern = "31 6B FF FF  7D 6B 59 10  7D 6B 50 38  ?? ?? ?? ??  39 60 00 02  ?? ?? ?? ??  39 60 00 01  81 5F ?? ??  55 6B 40 2E", at = 19 }
+code_8253d9b0 = { pattern = "81 69 ?? ??  C0 28 ?? ??  2B 0B 00 00  4D 9A 00 20  C0 23 ?? ??  4E 80 00 20  7D 88 02 A6  ?? ?? ?? ??  DB C1 FF 58", at = 16 }
+code_827b2bd0 = { pattern = "93 81 00 94  81 7C ?? ??  2B 0B 00 00  41 9A ?? ??  81 7C ?? ??  2B 0B 00 00  41 9A ?? ??  3A A0 00 00  39 60 00 01", at = 16 }
+code_827b6c58 = { pattern = "41 9A ?? ??  81 7E ?? ??  65 6A 0C 00  91 5E ?? ??  81 6E ?? ??  2B 0B 00 00  41 9A ?? ??  81 6E ?? ??  2B 0B 00 00", at = 16 }
+code_82762c54 = { pattern = "39 4B ?? ??  7C 9B 23 78  7C BD 2B 78  7C DF 33 78  81 6A ?? ??  2B 0B 00 00  41 9A ?? ??  81 66 ?? ??  55 6A 00 00", at = 16 }
+code_827c9628 = { pattern = "94 21 FF 50  3D 60 ?? ??  7C 7F 1B 78  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  41 9A ?? ??  80 83 ?? ??  2B 04 00 00", at = 16 }
+code_82430640 = { pattern = "2B 0A 00 00  41 9A ?? ??  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  81 6B", at = 16 }
+code_827a2bcc = { pattern = "2B 0A 00 00  41 9A ?? ??  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  41 9A ?? ??  38 60", at = 16 }
+code_82969614 = { pattern = "3D 60 ?? ??  7F 84 E3 78  3F E0 ?? ??  3B CB ?? ??  80 BE ?? ??  2F 05 00 01  40 98 ?? ??  38 A0 00 01", at = 16 }
+code_827b8764 = { pattern = "41 9A ?? ??  38 A0 ?? ??  7F 24 CB 78  7F E3 FB 78  ?? ?? ?? ??  81 7D ?? ??  7C 6A 5B 78  91 5D ?? ??  81 7F", at = 16 }
+code_827b88c0 = { pattern = "38 A0 ?? ??  7F 24 CB 78  7F E3 FB 78  ?? ?? ?? ??  38 21 00 E0  CB E1 FF 90  ?? ?? ?? ??  81 7F", at = 12 }
+code_827b8ba8 = { pattern = "38 A0 ?? ??  38 80 ?? ??  7F 63 DB 78  ?? ?? ?? ??  81 7B ?? ??  7F FE FB 78  2F 0B 00 00  40 99", at = 12 }
+code_824baa50 = { pattern = "7D 29 03 A6  4E 80 04 20  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  41 9A ?? ??  81 64 ?? ??  81 4B", at = 16 }
+code_82593dc4 = { pattern = "4E 80 00 20  3D 60 ?? ??  39 6B ?? ??  81 4B ?? ??  81 6B ?? ??  2B 0A 00 00  2B 0B 00 00  41 9A ?? ??  81 64", at = 16 }
+code_82593dc0 = { pattern = "7D 88 03 A6  4E 80 00 20  3D 60 ?? ??  39 6B ?? ??  81 4B ?? ??  81 6B ?? ??  2B 0A 00 00  2B 0B 00 00  41 9A", at = 16 }
+data_834290d8 = { pattern = "91 61 00 9C  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  3D 40 ?? ??  38 60 00 01  81 6A ?? ??  69 6B 00 01  91 6A ?? ??  38 21 01 A0  ?? ?? ?? ??  3D 60", at = 24, ea = true }
+data_834290ec = { pattern = "3D 20 ?? ??  3D 00 ?? ??  39 40 00 00  38 60 00 01  81 69 ?? ??  91 48 ?? ??  69 6B 00 01  91 69 ?? ??  38 21 01 A0", at = 16, ea = true }
 
 [[patch]]
     name = "Unlock FPS"
     desc = "See note about framerate patches in the README."
     author = "illusion, boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "code_82af66bf"
+        value = 0x01
+        expect = 0x02
+
+    [[patch.be32]]
+        address = "code_8253d9b0"
+        value = 0x60000000
+        expect = 0xC02304C8
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["tu6_disc_tu1_xbl"]
 
     [[patch.be8]]
         address = "s1"
@@ -65,6 +119,24 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     desc = "Force occlusion testing against full-resolution depth, reducing geometry popping that sometimes occurs when using strict occlusion queries."
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_827b2bd0"
+        value = 0x39600000
+        expect = 0x817C0A8C
+
+    [[patch.be32]]
+        address = "code_827b6c58"
+        value = 0x39600000
+        expect = 0x816E0A8C
+
+[[patch]]
+    name = "Occlusion Query Fix"
+    desc = "Force occlusion testing against full-resolution depth, reducing geometry popping that sometimes occurs when using strict occlusion queries."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6_disc_tu1_xbl"]
 
     [[patch.be32]]
         address = "s3"
@@ -91,13 +163,31 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82861FD0
+        address = "code_82861fd0"
         value = 0x39400000
+        expect = 0x814B0060
 
 [[patch]]
     name = "Disable Ambient Occlusion"
     author = "illusion, boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82762c54"
+        value = 0x39600000
+        expect = 0x816A0410
+
+    [[patch.be32]]
+        address = "code_827c9628"
+        value = 0x39600000
+        expect = 0x816A0410
+
+[[patch]]
+    name = "Disable Ambient Occlusion"
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["tu6_disc_tu1_xbl"]
 
     [[patch.be32]]
         address = "s5"
@@ -112,6 +202,24 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     desc = "Solves most ghosting and artifacting caused by quickly panning cameras."
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82430640"
+        value = 0x39600000
+        expect = 0x816A0038
+
+    [[patch.be32]]
+        address = "code_827a2bcc"
+        value = 0x39600000
+        expect = 0x816A0080
+
+[[patch]]
+    name = "Disable Motion Blur"
+    desc = "Solves most ghosting and artifacting caused by quickly panning cameras."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6_disc_tu1_xbl"]
 
     [[patch.be32]]
         address = "s7"
@@ -125,6 +233,18 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     name = "16x Anisotropic Filtering"
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82969614"
+        value = 0x38A00010
+        expect = 0x80BE0344
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6_disc_tu1_xbl"]
 
     [[patch.be32]]
         address = "s9"
@@ -135,6 +255,29 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     desc = "Dramatically changes the overall look of the game, but fixes all edge-detection overcorrection and color smearing."
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_827b8764"
+        value = 0x38A00001
+        expect = 0x48000B65
+
+    [[patch.be32]]
+        address = "code_827b88c0"
+        value = 0x38A00000
+        expect = 0x48000A09
+
+    [[patch.be32]]
+        address = "code_827b8ba8"
+        value = 0x38800004
+        expect = 0x48000721
+
+[[patch]]
+    name = "Resolution Scaling Fix / Disable All Post-Processing"
+    desc = "Dramatically changes the overall look of the game, but fixes all edge-detection overcorrection and color smearing."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6_disc_tu1_xbl"]
 
     [[patch.be32]]
         address = "s10"
@@ -152,6 +295,23 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     name = "Disable Depth of Field"
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_824baa50"
+        value = 0x39600000
+        expect = 0x816A0040
+
+    [[patch.be32]]
+        address = "code_82593dc4"
+        value = 0x39600000
+        expect = 0x816B0040
+
+[[patch]]
+    name = "Disable Depth of Field"
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6_disc_tu1_xbl"]
 
     [[patch.be32]]
         address = "s13"
@@ -165,6 +325,18 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     name = "Disable Bloom"
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82593dc0"
+        value = 0x39400000
+        expect = 0x814B0048
+
+[[patch]]
+    name = "Disable Bloom"
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6_disc_tu1_xbl"]
 
     [[patch.be32]]
         address = "s15"
@@ -175,6 +347,25 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     desc = "Significantly improves performance if GPU limited. Not recommended on high-end GPUs. Most effective on NVIDIA GPUs, as it struggles with UE3 dynamic shadows when using Vulkan FBO or D3D12 RTV render paths."
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    # Clear the tested flag without leaving a partial load instruction.
+    [[patch.be32]]
+        address = "shadow_flags"
+        expect = 0x814B00C4
+        value = 0x39400000
+
+    [[patch.be32]]
+        address = "dynamic_shadows"
+        expect = 0x81750414
+        value = 0x39600000
+
+[[patch]]
+    name = "Performance Patch, Option A: Low Settings (No Dynamic Shadows)"
+    desc = "Significantly improves performance if GPU limited. Not recommended on high-end GPUs. Most effective on NVIDIA GPUs, as it struggles with UE3 dynamic shadows when using Vulkan FBO or D3D12 RTV render paths."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu6_disc_tu1_xbl"]
 
     [[patch.be8]]
         address = "s16"
@@ -189,6 +380,46 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     desc = "Recommended for most people who want a big FPS boost without major visual loss. Some cutscenes and specific situations may be missing shadows, but the change is generally mild. Can nearly double average FPS, with the largest gains typically on NVIDIA GPUs."
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.asm]]
+        at = "shadow_loop"
+        expect = "addi r11, r16, 1"
+        code = '''
+                b       shadow_space
+        '''
+
+    [[patch.asm]]
+        at = "shadow_space"
+        expect = "zeros"
+        code = '''
+                lwz     r10, 0x4e0(r30)
+                rlwinm  r9, r10, 0, 5, 6
+                cmplwi  cr6, r9, 0
+                bne     cr6, draw
+                cmpwi   cr6, r16, 20
+                bge     cr6, skip
+        draw:   addi    r11, r16, 1
+                b       shadow_loop+0x4
+        skip:   b       next_shadow
+        '''
+
+    [[patch.be32]]
+        address = "shadow_quality"
+        expect = 0x7E759B78
+        value = 0x3AA00001
+
+    [[patch.be32]]
+        address = "shadow_filter"
+        expect = 0x806A006C
+        value = 0x38600000
+
+[[patch]]
+    name = "Performance Patch, Option B: Optimized Settings (Smart Shadow Cuts)"
+    desc = "Recommended for most people who want a big FPS boost without major visual loss. Some cutscenes and specific situations may be missing shadows, but the change is generally mild. Can nearly double average FPS, with the largest gains typically on NVIDIA GPUs."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6_disc_tu1_xbl"]
 
     [[patch.be32]]
         address = "s18"
@@ -253,6 +484,23 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     name = "Show FPS"
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "data_834290d8"
+        value = 0x01
+        expect = 0x00
+
+    [[patch.be8]]
+        address = "data_834290ec"
+        value = 0x01
+        expect = 0x00
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu6_disc_tu1_xbl"]
 
     [[patch.be8]]
         address = "s30"
@@ -313,32 +561,39 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     builds = ["stock"]
 
     [[patch.be8]]
-        address = 0x82C3FA6F
+        address = "code_82c3fa6f+0x3"
         value = 0x1
+        expect = 0x00
 
     [[patch.be16]]
-        address = 0x82960C7A
+        address = "code_82960c7a+0x2"
         value = 0x438
+        expect = 0x02D0
 
     [[patch.be16]]
-        address = 0x82AEF1EE
+        address = "code_82aef1ee+0x2"
         value = 0x1000
+        expect = 0x0800
 
     [[patch.be16]]
-        address = 0x82AC316E
+        address = "code_82ac316e+0x2"
         value = 0x780
+        expect = 0x0500
 
     [[patch.be16]]
-        address = 0x82AC3182
+        address = "code_82ac316e+0x16"
         value = 0x780
+        expect = 0x0500
 
     [[patch.be64]]
-        address = 0x83392428
+        address = "data_83392428"
         value = 0x78000000438
+        expect = "00 00 05 00 00 00 02 D0"
 
     [[patch.be64]]
-        address = 0x82960C94
+        address = "code_82960c7a+0x1c"
         value = 0x39600780480002D0
+        expect = "81 61 00 54 2F 0B 03 84"
 
 [[patch]]
     name = "21:9 Aspect Ratio Ultrawide Patch"
@@ -399,45 +654,60 @@ s31 = { tu6_disc_tu1_xbl = 0x834398AC, stock = 0x834290EC }
     builds = ["stock"]
 
     [[patch.be16]]
-        address = 0x82960C7A
+        address = "code_82960c7a+0x2"
         value = 0x226
+        expect = 0x02D0
 
     [[patch.be16]]
-        address = 0x8261BE60
+        address = "code_8261be60"
         value = 0x4800
+        expect = 0x419A
 
     [[patch.be32]]
-        address = 0x82BC9D84
+        address = "code_82bc9d84"
         value = 0x38800001
+        expect = 0x90830088
 
     [[patch.be32]]
-        address = 0x827C583C
+        address = "code_827c583c"
         value = 0x3BC002D0
+        expect = 0x83C9242C
 
     [[patch.be32]]
-        address = 0x8261BEF0
+        address = "code_8261bef0"
         value = 0x4BFDC750
+        expect = 0xC01B0630
+        b = "code_825f8640"
 
     [[patch.be32]]
-        address = 0x825F8640
+        address = "code_825f8640"
         value = 0x3D80825F
+        expect = 0x7EA4AB78
+        ha = "code_825f8640-0x7ff0"
 
     [[patch.be32]]
-        address = 0x825F8644
+        address = "code_825f8640+0x4"
         value = 0x618C8650
+        expect = 0x7F45D378
+        lo = "code_825f8640+0x10"
 
     [[patch.be32]]
-        address = 0x825F8648
+        address = "code_825f8640+0x8"
         value = 0xC00C0000
+        expect = 0x7F83E378
 
     [[patch.be32]]
-        address = 0x825F864C
+        address = "code_825f8640+0xc"
         value = 0x480238A8
+        expect = 0x4BCFF8B5
+        b = "code_8261bef0+0x4"
 
     [[patch.f32]]
-        address = 0x825F8650
+        address = "code_825f8640+0x10"
         value = 0.010975
+        expect = 0x806100D0
 
     [[patch.f32]]
-        address = 0x820CDE2C
+        address = "data_820cde2c-0x2bc"
         value = 2.3272
+        expect = 0x3FE38E4C
