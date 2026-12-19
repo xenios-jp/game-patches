@@ -9,16 +9,42 @@ stock = { hash = "7FF9FFABF2E048FE" }
 #media_id = "26848425" # Disc (USA): https://redump.info/disc/103810
 
 [symbols]
-s1 = { special_edition = 0x82497F97, tu2 = 0x824982CF, stock = 0x8248A21B }
-s2 = { special_edition = 0x8212145C, tu2 = 0x8212145C, stock = 0x8211144C }
-s3 = { special_edition = 0x82455C1E, tu2 = 0x82455F2E, stock = 0x8243DF96 }
-s4 = { special_edition = 0x82455C22, tu2 = 0x82455F32, stock = 0x8243DF9A }
+present_interval = { pattern = "2B 0A 00 04  40 9A ?? ??  39 40 00 03  ?? ?? ?? ??  39 40 00 02  ?? ?? ?? ??  39 40 00 01  ?? ?? ?? ??  81 41 00 50", at = 16 }
+frame_limit = { pattern = "FC 00 06 9C  FD A0 00 18  C0 0B ?? ??  EC 00 68 24  D0 1E ?? ??  ?? ?? ?? ??  81 63 ?? ??  81 6B ?? ??  7D 69 03 A6", at = 16 }
+s1 = { special_edition = 0x82497F97, tu2 = 0x824982CF }
+s2 = { special_edition = 0x8212145C, tu2 = 0x8212145C }
+s3 = { special_edition = 0x82455C1E, tu2 = 0x82455F2E }
+s4 = { special_edition = 0x82455C22, tu2 = 0x82455F32 }
+code_8243df96 = { pattern = "81 1F ?? ??  D3 DD ?? ??  2F 08 00 00  41 9A ?? ??  39 60 05 00  39 40 02 D0  ?? ?? ?? ??  39 60 02 80  39 40 01 E0", at = 18 }
+code_8243df9a = { pattern = "D3 DD ?? ??  2F 08 00 00  41 9A ?? ??  39 60 05 00  39 40 02 D0  ?? ?? ?? ??  39 60 02 80  39 40 01 E0  7D 67 07 B4", at = 18 }
 
 [[patch]]
     name = "Unlock FPS"
     desc = "See note about framerate patches in the README."
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.asm]]
+        at = "present_interval"
+        expect = "li r10, 2"
+        code = '''
+                li      r10, 1
+        '''
+
+    [[patch.asm]]
+        at = "frame_limit"
+        expect = "stfs f0, 0x18(r30)"
+        code = '''
+                nop
+        '''
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["special_edition", "tu2"]
 
     [[patch.be8]]
         address = "s1"
@@ -33,6 +59,24 @@ s4 = { special_edition = 0x82455C22, tu2 = 0x82455F32, stock = 0x8243DF9A }
     desc = "Internal_display_resolution must be set to 16. Some post-processing doesn't scale properly, could be improved. Original resolution is 1280x720."
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be16]]
+        address = "code_8243df96"
+        value = 0x0780
+        expect = 0x0500
+
+    [[patch.be16]]
+        address = "code_8243df9a"
+        value = 0x0438
+        expect = 0x02D0
+
+[[patch]]
+    name = "1920x1080 Resolution"
+    desc = "Internal_display_resolution must be set to 16. Some post-processing doesn't scale properly, could be improved. Original resolution is 1280x720."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["special_edition", "tu2"]
 
     [[patch.be16]]
         address = "s3"
