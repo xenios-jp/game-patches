@@ -5,21 +5,30 @@ title_ids = ["53450813"] # SE-2067
 [builds]
 stock = { hash = "7B5CEE819A2D50D9" } # default.xex
 
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+[symbols]
+code_82d659f8 = { pattern = "C0 0B ?? ??  D0 1F ?? ??  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  ?? ?? ?? ??  3D 60 ?? ??  D0 2B ?? ??  ?? ?? ?? ??  3D 60 ?? ??  D3 EB", at = 44 }  # 82D659F8
+data_82fd62b4 = { pattern = "93 7F ?? ??  93 7F ?? ??  38 9F ?? ??  81 7F ?? ??  2B 0B 00 00  40 9A ?? ??  ?? ?? ?? ??  90 64 ?? ??  2B 03 00 00  41 9A ?? ??  93 C3 ?? ??  ?? ?? ?? ??  3D 60 ?? ??  C0 2B", at = 52, ea = true }  # 82FD62B4
+
 [[patch]]
     name = "Game Speed x2"
     author = "Adrian"
     is_enabled = false
 
     [[patch.f32]]
-        address = 0x82fd62b4
+        address = "data_82fd62b4"
         value = 2.0
+        expect = 0x3F800000
 
     # Skip setting default game speed
     [[patch.be32]]
-        address = 0x82d659f8
+        address = "code_82d659f8"
         value = 0x60000000
+        expect = 0x3D6082FD
 
     # Skip setting default game speed
     [[patch.be32]]
-        address = 0x82d659fc
+        address = "code_82d659f8+0x4"
         value = 0x60000000
+        expect = 0xD3EB62B4
