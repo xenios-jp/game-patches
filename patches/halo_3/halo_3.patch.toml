@@ -140,8 +140,12 @@ static inline float3 h3_beam(texture2d<float> depth, texture2d<float> shafts, co
 // Over all that's drawn but what's in front of the game.
 fragment Lit h3_shafts(float4 position [[position]], Lit lit, texture2d<float> depth [[texture(0)]],
                        texture2d<float> shafts [[texture(1)]], constant Frame& frame [[buffer(0)]]) {
-  float3 light = h3_decode(lit);
+  // Keep both of the game's targets intact on bright sky. Reconstructing
+  // a clipped channel from the other target can turn white clouds pink.
+  if (any(lit.low.rgb > 0.995f)) return lit;
   float3 beam = h3_beam(depth, shafts, frame, uint2(position.xy), position.xy / frame.size);
+  if (all(beam == 0.0f)) return lit;
+  float3 light = h3_decode(lit);
   return h3_encode(light + beam * (1.0f - saturate(light * 0.5f)), lit);
 }
 // How bright the picture was before the shafts: the game's exposure would take back what they add.
@@ -700,6 +704,9 @@ fill_825276a0 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  DB E1 ?? ??  94 21 ?? ?? 
 ea_825276c8 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  DB E1 ?? ??  94 21 ?? ??  38 81 ?? ??  7C DD 33 78", at = 40, ea = true }  # 825276C8
 code_8215333c = { pattern = "89 6B ?? ??  99 68 ?? ??  41 9A ?? ??  39 60 01 0C  57 E8 08 3C  38 E0 00 01  7D 1F 42 14" }  # 8215333C
 code_8216c2cc = { pattern = "7C D0 33 78  7C F6 3B 78  7D 15 43 78  93 E1 00 50" }  # 8216C2CC
+code_823a15e8 = { pattern = "7C E3 3B 78  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20  00 00 00 00  3D 40 ?? ??  7C 6B 1B 78  61 4A 79 F8  38 60 00 00  7D 6B 50 2E  2F 0B 00 06  41 9A ?? ??  2F 0B 00 07  41 9A ?? ??  2F 0B 00 08" }  # 823A15E8
+code_8245ad60 = { pattern = "7E EB 52 14  3D 60 ?? ??  83 77 ?? ??  81 6B ?? ??  57 6A 1B 78  7D 6A 5A 14  83 8B ?? ??  81 7C ?? ??  2F 0B 00 00  40 99", at = 36 }  # 8245AD60
+code_826bd0dc = { pattern = "39 40 00 05  81 61 00 98  51 44 80 1E  91 61 00 B0", at = 16 }  # 826BD0DC
 
 [code]
 uncap = { file = "uncap.code.toml", sources = ["stubs.S", "uncap.c"] }
@@ -3739,6 +3746,8 @@ uncap = { file = "uncap.code.toml", sources = ["stubs.S", "uncap.c"] }
     author = "xenios-jp"
     is_enabled = false
     effect = "shafts"
+    # On unlisted versions, identify the lighting and motion blur paths.
+    effect_requires = ["at_mid_light", "code_8215333c"]
 
 [[patch]]
     name = "HDR"
@@ -3746,6 +3755,8 @@ uncap = { file = "uncap.code.toml", sources = ["stubs.S", "uncap.c"] }
     author = "xenios-jp"
     is_enabled = false
     effect = "hdr"
+    # On unlisted versions, identify the lighting and motion blur paths.
+    effect_requires = ["at_mid_light", "code_8215333c"]
 
 [[patch]]
     name = "Water Reflections"
@@ -3753,6 +3764,8 @@ uncap = { file = "uncap.code.toml", sources = ["stubs.S", "uncap.c"] }
     author = "xenios-jp"
     is_enabled = false
     effect = "water"
+    # On unlisted versions, identify the lighting and motion blur paths.
+    effect_requires = ["at_mid_light", "code_8215333c"]
 
 
 [[patch]]
@@ -3814,8 +3827,9 @@ uncap = { file = "uncap.code.toml", sources = ["stubs.S", "uncap.c"] }
     is_enabled = false
 
     [[patch.be16]]
-        address = 0x8245ad60
+        address = "code_8245ad60"
         value = 0x4800
+        expect = 0x4099
 
 [[patch]]
     name = "Allow public IP addresses"
@@ -3825,7 +3839,7 @@ uncap = { file = "uncap.code.toml", sources = ["stubs.S", "uncap.c"] }
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x823a15e8  # transport_address_get_insecure_xbox_address
+        address = "code_823a15e8"  # transport_address_get_insecure_xbox_address
         value = 0x60000000
 
 [[patch]]
@@ -3835,5 +3849,5 @@ uncap = { file = "uncap.code.toml", sources = ["stubs.S", "uncap.c"] }
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x826bd0dc
+        address = "code_826bd0dc"
         value = 0x60000000
