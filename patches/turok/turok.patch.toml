@@ -2,6 +2,7 @@ title_name = "Turok"
 title_ids = ["425607D3"]
 
 [builds]
+games_on_demand = { hash = "9D5E26F9FC6EBAFE" }
 tu2 = { hash = "1FB4E3210AB7A7A9" }
 stock = { hash = "C01C5BA21C8272D2" }
 
@@ -12,11 +13,27 @@ s1 = { tu2 = 0x827FFF77, stock = 0x827FFD5F }
 s2 = { tu2 = 0x830282B4, stock = 0x83027C04 }
 s3 = { tu2 = 0x828A2BBF, stock = 0x828A29AF }
 
+present_interval = { pattern = "39 40 00 03  ?? ?? ?? ??  39 40 00 02  ?? ?? ?? ??  39 40 00 01  ?? ?? ?? ??  81 41 00 50  81 3F ?? ??  55 48 40 2E", at = 8 }
+max_anisotropy = { pattern = "38 80 00 00  3F C0 ?? ??  38 A0 00 04  80 7E ?? ??  ?? ?? ?? ??  38 84 00 01  2F 04 00 10  41 98 ?? ??  38 80 00 00", at = 8 }
+
 [[patch]]
     name = "60 FPS"
     desc = "See note about framerate patches in the README. Increases vsync target to 60FPS."
     author = "Sowa_95"
     is_enabled = false
+    builds = ["games_on_demand"]
+
+    [[patch.be32]]
+        address = "present_interval"
+        expect = 0x39400002
+        value = 0x39400001
+
+[[patch]]
+    name = "60 FPS"
+    desc = "See note about framerate patches in the README. Increases vsync target to 60FPS."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu2", "stock"]
 
     [[patch.be8]]
         address = "s1"
@@ -27,6 +44,7 @@ s3 = { tu2 = 0x828A2BBF, stock = 0x828A29AF }
     desc = "White = current frame time, Red = average frame time."
     author = "Adrian"
     is_enabled = false
+    builds = ["tu2", "stock"]
 
     [[patch.be8]]
         address = 0x834893A4
@@ -36,6 +54,7 @@ s3 = { tu2 = 0x828A2BBF, stock = 0x828A29AF }
     name = "Show Location"
     author = "Adrian"
     is_enabled = false
+    builds = ["tu2", "stock"]
 
     [[patch.be8]]
         address = 0x834893AC
@@ -45,6 +64,18 @@ s3 = { tu2 = 0x828A2BBF, stock = 0x828A29AF }
     name = "16x Anisotropic Filtering"
     author = "boma, Sowa_95"
     is_enabled = false
+    builds = ["games_on_demand"]
+
+    [[patch.be32]]
+        address = "max_anisotropy"
+        expect = 0x38A00004
+        value = 0x38A00010
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma, Sowa_95"
+    is_enabled = false
+    builds = ["tu2", "stock"]
 
     [[patch.be32]]
         address = "s2"
@@ -55,6 +86,7 @@ s3 = { tu2 = 0x828A2BBF, stock = 0x828A29AF }
     desc = "Allows for Coalesced modifications."
     author = "Sowa_95"
     is_enabled = false
+    builds = ["tu2", "stock"]
 
     [[patch.be8]]
         address = "s3"
