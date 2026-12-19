@@ -8,15 +8,41 @@ stock = { hash = "5806D7FB6E48CE49" }
 #media_id = "6A9CA6D7" # Disc (World): https://redump.info/disc/35659
 
 [symbols]
-s1 = { tu4 = 0x836F6307, stock = 0x836E009F }
-s2 = { tu4 = 0x828939A0, stock = 0x82883FD0 }
-s3 = { tu4 = 0x8208F9DE, stock = 0x8208F82E }
+present_interval = { pattern = "31 6B FF FF  7D 6B 59 10  7D 6B 50 38  ?? ?? ?? ??  39 60 00 02  ?? ?? ?? ??  39 60 00 01  81 5F ?? ??  55 6B 40 2E", at = 16 }
+frame_limit = { pattern = "7D 49 03 A6  4E 80 04 21  7C 7E 1B 78  2B 03 00 00  41 9A ?? ??  81 7F ?? ??  3D 40 ?? ??  55 69 07 BC  3B AA", at = 16 }
+intro_movies = { pattern = "5F 66 61 73 74 6C 6F 61 64 2F 49 6E 74 72 6F 4D 6F 76 69 65 73 2E 70 61 6B 00" }
+s1 = { tu4 = 0x836F6307 }
+s2 = { tu4 = 0x828939A0 }
+s3 = { tu4 = 0x8208F9DE }
 
 [[patch]]
     name = "Unlock FPS"
     desc = "See note about framerate patches in the README."
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.asm]]
+        at = "present_interval"
+        expect = "li r11, 2"
+        code = '''
+                li      r11, 1
+        '''
+
+    # Leave the sys_MaxFPS lookup intact and take its zero-limit path.
+    [[patch.asm]]
+        at = "frame_limit"
+        expect = "beq cr6, frame_limit+0x114"
+        code = '''
+                b       frame_limit+0x114
+        '''
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu4"]
 
     [[patch.be8]]
         address = "s1"
@@ -30,6 +56,18 @@ s3 = { tu4 = 0x8208F9DE, stock = 0x8208F82E }
     name = "Skip intro"
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "intro_movies+0xa"
+        expect = 0x496E7472
+        value = 0x60000000
+
+[[patch]]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu4"]
 
     [[patch.be32]]
         address = "s3"
