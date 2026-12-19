@@ -45,6 +45,7 @@ code_827fdec0 = { pattern = "FF 01 10 00  3D 40 ?? ??  40 98 ?? ??  ED 62 08 28 
     desc = "Fits the view to the screen's shape, wider, narrower or upright, and follows it when the screen changes. HUD, menus and videos keep their shape in the middle of the screen. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
+    builds = ["stock"]
     edram = "extended"
     metalfx = true
     aspect_auto = true
@@ -284,6 +285,7 @@ code_827fdec0 = { pattern = "FF 01 10 00  3D 40 ?? ??  40 98 ?? ??  ED 62 08 28 
     [[patch.be32]]
         address = "cave_82c5c380+0x1ac"
         value = 0x3d608200
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82c5c380+0x1b0"
         value = 0x4e800020
