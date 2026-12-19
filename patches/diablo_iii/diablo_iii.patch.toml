@@ -84,12 +84,14 @@ data_83319ee0_3 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ?
 data_83319ee0_4 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ??  F9 63 ?? ??  4E 80 00 20  3D 60 ?? ??  38 6B ?? ??  4E 80 00 20  00 00 00 00  90 83 ?? ??  4E 80 00 20  81 63 ?? ??  2F 0B 00 08  41 9A ?? ??  2F 0B 00 09", at = 28, ea = true }  # 83319EE0
 data_83319ee0_5 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ??  F9 63 ?? ??  4E 80 00 20  3D 60 ?? ??  38 6B ?? ??  4E 80 00 20  00 00 00 00  90 83 ?? ??  4E 80 00 20  81 63 ?? ??  2F 0B 00 08  41 9A ?? ??  2F 0B 00 09", at = 28, ea = true }  # 83319EE0
 data_83319ee0_6 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ??  F9 63 ?? ??  4E 80 00 20  3D 60 ?? ??  38 6B ?? ??  4E 80 00 20  00 00 00 00  90 83 ?? ??  4E 80 00 20  81 63 ?? ??  2F 0B 00 08  41 9A ?? ??  2F 0B 00 09", at = 28, ea = true }  # 83319EE0
+cave_83251290 = { pattern = "3D 40 ?? ??  39 6B ?? ??  91 6A ?? ??  4E 80 00 20  00 00 00 00  82 D1 ?? ??  82 2D ?? ??  FB E1 FF F8  3B E1 FF F0  94 21 FF F0  3D 60 ?? ??  3D 40 ?? ??  39 6B ?? ??  91 6A ?? ??  38 3F ?? ??  EB E1 FF F8  4E 80 00 20  7D 88 02 A6  91 81 FF F8  94 21 FF E0  3D 60 ?? ??  38 6B", at = 8460 }  # 83251290
 
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the view to the screen's shape, wider, narrower or upright, and follows it when the screen changes. The HUD and menus keep their shape. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
+    builds = ["stock"]
     aspect_auto = true
     metalfx = true
     edram = "extended"
@@ -137,6 +139,7 @@ data_83319ee0_6 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ?
     [[patch.be32]]
         address = "cave_83250a00+0x2c"
         value = 0x3d00832d
+        expect = 0x00000000
     [[patch.asm]]
         at = "cave_83250a00+0x30"
         expect = "zeros"
@@ -691,6 +694,7 @@ data_83319ee0_6 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ?
     [[patch.be32]]
         address = "cave_83250a00+0x984"
         value = 0x4bffff0c
+        b = "cave_83251290"
         expect = 0x00000000
     [[patch.asm]]
         at = "code_823df6ac"
@@ -747,6 +751,7 @@ data_83319ee0_6 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ?
     [[patch.be32]]
         address = "cave_83250a00+0x98c"
         value = 0x4bffff04
+        b = "cave_83251290"
         expect = 0x00000000
     [[patch.asm]]
         at = "code_823e189c"
@@ -767,6 +772,7 @@ data_83319ee0_6 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ?
     [[patch.be32]]
         address = "cave_83250a00+0x994"
         value = 0x4bfffefc
+        b = "cave_83251290"
         expect = 0x00000000
     [[patch.asm]]
         at = "code_824290c8"
@@ -781,6 +787,7 @@ data_83319ee0_6 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ?
     [[patch.be32]]
         address = "cave_83250a00+0x99c"
         value = 0x4bfffef4
+        b = "cave_83251290"
         expect = 0x00000000
     [[patch.asm]]
         at = "code_82429424"
@@ -795,6 +802,7 @@ data_83319ee0_6 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ?
     [[patch.be32]]
         address = "cave_83250a00+0x9a4"
         value = 0x4bfffeec
+        b = "cave_83251290"
         expect = 0x00000000
     [[patch.asm]]
         at = "code_8242aa64"
@@ -809,6 +817,7 @@ data_83319ee0_6 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ?
     [[patch.be32]]
         address = "cave_83250a00+0x9ac"
         value = 0x4bfffee4
+        b = "cave_83251290"
         expect = 0x00000000
     [[patch.asm]]
         at = "code_8259e7dc"
@@ -902,6 +911,7 @@ data_83319ee0_6 = { pattern = "F9 63 ?? ??  4E 80 00 20  39 60 00 00  F9 63 ?? ?
     [[patch.be32]]
         address = "cave_83250a00+0xa94"
         value = 0x3d60832d
+        expect = 0x00000000
     [[patch.asm]]
         at = "cave_83250a00+0xa98"
         expect = "zeros"
