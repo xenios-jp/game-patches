@@ -328,6 +328,7 @@ s2 = { sep_27_2008_prototype_mp = 0x828726A8, sep_27_2008_prototype_sp = 0x82556
         ha = "data_82001a54"
     [[patch.be32]]
         address = "code_82306cc0+0x24"
+        expect = "C0 2B ?? ??"
         value = 0xc02b1a54  # lfs f1, 90.0 (was 65.0)
         lo = "data_82001a54"
 
@@ -357,6 +358,7 @@ s2 = { sep_27_2008_prototype_mp = 0x828726A8, sep_27_2008_prototype_sp = 0x82556
         ha = "cave_85f5ce90+0xd0"
     [[patch.be32]]
         address = "code_823f1524+0x4"
+        expect = "C0 0B ?? ??"
         value = 0xc00bce90
         lo = "cave_85f5ce90+0xd0"
 
@@ -568,6 +570,7 @@ s2 = { sep_27_2008_prototype_mp = 0x828726A8, sep_27_2008_prototype_sp = 0x82556
         b = "code_8214cf68"
     [[patch.be32]]
         address = "code_8214cf48"
+        expect = "C1 A9 ?? ??"
         value = 0x48327c38  # b FOV cave (was lfs f13,1.0)
         b = "cave_82474ad0+0xb0"
 
@@ -586,6 +589,7 @@ s2 = { sep_27_2008_prototype_mp = 0x828726A8, sep_27_2008_prototype_sp = 0x82556
         ha = "data_820b2fd4"
     [[patch.be32]]
         address = "code_8216c598+0x14"
+        expect = "C0 25 ?? ??"
         value = 0xc0252fd4  # lfs f1, 90.0 (was 65.0)
         lo = "data_820b2fd4"
 
