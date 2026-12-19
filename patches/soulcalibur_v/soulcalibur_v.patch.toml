@@ -8,13 +8,27 @@ tu1 = { hash = "22FA243E64C97C2E" }
 #media_id = "165FAD4F" # Disc (World): https://redump.info/disc/43237
 
 [symbols]
-s1 = { tu0 = 0x8216E5FC, tu1 = 0x8216E63C }
+s1 = { tu1 = 0x8216E63C }
+code_8216e5fc = { pattern = "38 A8 ?? ??  60 EA C5 3F  1C E9 00 3D  7D 26 58 2E  7D 06 28 2E  7D 28 4A 14  7D 44 53 78  7C 69 50 96  7C 68 26 70", at = 16 }
 
 [[patch]]
     name = "Reduce input lag"
     desc = "Reduce the delay of your button presses by 2 frames in all offline modes. This works by completely disabling the forced 'Practice with Frame Delay' system listed in Training."
     author = "WAZAAAAA"
     is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be32]]
+        address = "code_8216e5fc"
+        value = 0x39000000
+        expect = 0x7D06282E
+
+[[patch]]
+    name = "Reduce input lag"
+    desc = "Reduce the delay of your button presses by 2 frames in all offline modes. This works by completely disabling the forced 'Practice with Frame Delay' system listed in Training."
+    author = "WAZAAAAA"
+    is_enabled = false
+    builds = ["tu1"]
 
     [[patch.be32]]
         address = "s1"
