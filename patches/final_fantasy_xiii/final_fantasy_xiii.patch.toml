@@ -270,15 +270,13 @@ cave_82c49600 = { pattern = "49 B6 BA E7  49 D4 EA B7  49 F8 17 28  34 00 00 00"
         '''
 
     # Marks over people and things in the world: from the screen to the canvas.
-    [[patch.be32]]
-        address = "cave_82a55b00+0x150"
-        value = 0x3d8082a5
     [[patch.asm]]
-        at = "cave_82a55b00+0x154"
+        at = "cave_82a55b00+0x150"
         expect = "zeros"
         code = '''
+                lis     r12, ha(cave_82a55b00+0x410)
                 lfs     f12, 0x70(r1)
-                lfs     f13, 0x5f10(r12)
+                lfs     f13, lo(cave_82a55b00+0x410)(r12)
                 fmuls   f12, f12, f13
                 lis     r12, ha(data_82001c38)
                 lfs     f13, lo(data_82001c38)(r12)
