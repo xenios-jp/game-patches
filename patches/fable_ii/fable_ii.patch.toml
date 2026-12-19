@@ -52,6 +52,13 @@ code_822757d0 = { pattern = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  DB E1 FF E8 
 code_82a39e30 = { pattern = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  DB A1 FF D8  DB C1 FF E0  DB E1 FF E8  39 80 FF C0  13 E1 61 CF  94 21 FE F0" }  # 82A39E30
 code_82a5e85c = { pattern = "FE C0 38 18  EC A6 48 24  EF 85 00 24  41 9A ?? ??  3C C0", at = 12 }  # 82A5E85C
 data_8336019c = { pattern = "38 21 01 C0  38 00 FF 50  13 E1 00 CF  CB E1 FF 60  ?? ?? ?? ??  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 90  3D 60 ?? ??  7C 7E 1B 78  38 80 00 00  89 4B ?? ??  3D 60 ?? ??  2B 0A 00 00  80 6B", at = 56, ea = true }  # 8336019C
+code_8220ef10 = { pattern = "FF E0 F0 90  ?? ?? ?? ??  2B 12 00 00  41 9A ?? ??  81 61 04 D4  3B A0 00 00  89 4B", at = 12 }  # 8220EF10
+code_8233ae98 = { pattern = "D8 09 ?? ??  3D 40 ?? ??  C9 A6 ?? ??  38 6A ?? ??  90 A1 00 68  91 61 00 6C  C8 01 00 68" }  # 8233AE98
+code_8238df3f = { pattern = "39 20 00 02  39 4B ?? ??  7F E3 FB 78  81 6A ?? ??  39 40 02 D0  2F 0B 00 00  91 5F ?? ??  39 60 04 60" }  # 8238DF3C
+code_824b366c = { pattern = "7F 07 E0 40  40 9A ?? ??  38 21 00 80  ?? ?? ?? ??  38 60 00 39  4E 80 00 20  7D 88 02 A6  91 81 FF F8  94 21 FF A0  2B 04 00 00  41 9A ?? ??  89 64 ?? ??  55 6A 06 72  39 60 00 01  2B 0A 00 00  40 9A ?? ??  39 60 00 00  55 6B 06 3E  2B 0B 00 00  41 9A ?? ??  81 44 ?? ??  39 60 00 00  55 49 3F FE", at = 708 }  # 824B366C
+code_8256e4b8 = { pattern = "99 2B ?? ??  83 CA ?? ??  83 AA ?? ??  ?? ?? ?? ??  80 63 ?? ??  ?? ?? ?? ??  7C 7C 1B 78  88 81 00 50  38 C0 ?? ??  7F E5 FB 78  38 61 00 54  ?? ?? ?? ??  7C 65 1B 78  7F 84 E3 78  7F A3 EB 78  7F C9 03 A6  4E 80 04 21  7C 7E 1B 78  38 61 00 54  ?? ?? ?? ??  57 C8 06 3E  81 7F ?? ??  38 E0 00 01  7D 06 00 34", at = -108 }  # 8256E4B8
+code_82e41f54 = { pattern = "91 61 00 84  3D 60 ?? ??  39 6B ?? ??  91 61 00 94  39 7F ?? ??  81 41 00 60  81 6B", at = 24 }  # 82E41F54
+data_83319511 = { pattern = "C8 0A ?? ??  7D 69 07 B4  F9 21 00 50  C9 81 00 50  FD 60 66 9C  FD 4D 58 3A", ea = true }  # 83319510
 
 [[patch]]
     name = "60 FPS"
@@ -948,7 +955,6 @@ data_8336019c = { pattern = "38 21 01 C0  38 00 FF 50  13 E1 00 CF  CB E1 FF 60 
     desc = "Sharper ground and walls seen at a low angle: 16 samples along the slant wherever the game filters that way. UI and shadows stay as they are."
     author = "xenios-jp"
     is_enabled = true
-    builds = ["goty_platinum_edition"]
 
     [[patch.be32]]
         address = "data_82005138+0x8"
@@ -1011,7 +1017,6 @@ data_8336019c = { pattern = "38 21 01 C0  38 00 FF 50  13 E1 00 CF  CB E1 FF 60 
     author = "xenios-jp"
     is_enabled = true
     refresh_cap = false
-    builds = ["goty_platinum_edition"]
 
     [[patch.asm]]
         at = "code_82b9c8e8"
@@ -1031,11 +1036,11 @@ data_8336019c = { pattern = "38 21 01 C0  38 00 FF 50  13 E1 00 CF  CB E1 FF 60 
     name = "No MSAA"
     author = "Margen67"
     is_enabled = false
-    builds = ["goty_platinum_edition"]
 
     [[patch.be8]]
-        address = 0x8238DF3F
+        address = "code_8238df3f+0x3"
         value = 0x1
+        expect = 0x02
 
 [[patch]]
     name = "Disable Texture Morphing"
@@ -1045,8 +1050,9 @@ data_8336019c = { pattern = "38 21 01 C0  38 00 FF 50  13 E1 00 CF  CB E1 FF 60 
     builds = ["goty_platinum_edition"]
 
     [[patch.be16]]
-        address = 0x8220EF10
+        address = "code_8220ef10"
         value = 0x4280
+        expect = 0x419A
 
 [[patch]]
     name = "Disable Texture Morphing"
@@ -1067,12 +1073,14 @@ data_8336019c = { pattern = "38 21 01 C0  38 00 FF 50  13 E1 00 CF  CB E1 FF 60 
     builds = ["goty_platinum_edition"]
 
     [[patch.be8]]
-        address = 0x83319511
+        address = "data_83319511+0x1"
         value = 0x3E
+        expect = 0x2E
 
     [[patch.be32]]
-        address = 0x8233AEB4
+        address = "code_8233ae98+0x1c"
         value = 0x60000000
+        expect = 0xD8089510
 
 [[patch]]
     name = "High Tick Rate"
@@ -1105,12 +1113,14 @@ data_8336019c = { pattern = "38 21 01 C0  38 00 FF 50  13 E1 00 CF  CB E1 FF 60 
     builds = ["goty_platinum_edition"]
 
     [[patch.be8]]
-        address = 0x8256E4E3
+        address = "code_8256e4b8+0x2b"
         value = 0x1
+        expect = 0x00
 
     [[patch.be32]]
-        address = 0x8256E4B8
+        address = "code_8256e4b8"
         value = 0x42800028
+        expect = 0x419A0028
 
 [[patch]]
     name = "Unlock Website Items"
@@ -1135,8 +1145,9 @@ data_8336019c = { pattern = "38 21 01 C0  38 00 FF 50  13 E1 00 CF  CB E1 FF 60 
     builds = ["goty_platinum_edition"]
 
     [[patch.be32]]
-        address = 0x824B366C
+        address = "code_824b366c"
         value = 0x39200001
+        expect = 0x81230010
 
 [[patch]]
     name = "Unlock Collectors Edition Content"
@@ -1154,15 +1165,16 @@ data_8336019c = { pattern = "38 21 01 C0  38 00 FF 50  13 E1 00 CF  CB E1 FF 60 
     desc = "Doubles HF to 60 Hz. Use with Guy's High Tick Rate (30 Hz LF) to keep a 2:1 HF:LF ratio."
     author = "Ultra"
     is_enabled = false
-    builds = ["goty_platinum_edition"]
 
     [[patch.be8]]
-        address = 0x83319519
+        address = "data_83319511+0x9"
         value = 0x4E
+        expect = 0x2E
 
     [[patch.be32]]
-        address = 0x8233AE98
+        address = "code_8233ae98"
         value = 0x60000000
+        expect = 0xD8099518
 
 [[patch]]
     name = "High Tick Rate Stairs & Ledge Fix"
@@ -1172,8 +1184,9 @@ data_8336019c = { pattern = "38 21 01 C0  38 00 FF 50  13 E1 00 CF  CB E1 FF 60 
     builds = ["goty_platinum_edition"]
 
     [[patch.be32]]
-        address = 0x82E41F54
+        address = "code_82e41f54"
         value = 0x39600001
+        expect = 0x816B0000
 
 [[patch]]
     name = "High Tick Rate Stairs & Ledge Fix"
