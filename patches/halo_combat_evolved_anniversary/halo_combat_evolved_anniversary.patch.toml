@@ -5,6 +5,11 @@ title_ids = ["4D5309B1"] # MS-2481
 [builds]
 stock = { hash = "0090413901D1E609" } # default.xex
 
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+[symbols]
+code_82499306 = { pattern = "81 41 00 70  3B 60 04 80  3B A0 02 88  2B 0A 05 00", at = 4 }  # 82499304
+
 [[patch]]
     name = "1280x720 Resolution"
     desc = "Breaks non-classic mode. Original resolution is 1152x648."
@@ -12,11 +17,13 @@ stock = { hash = "0090413901D1E609" } # default.xex
     is_enabled = false
 
     [[patch.be16]]
-        address = 0x82499306
+        address = "code_82499306+0x2"
         value = 0x0500
+        expect = 0x0480
     [[patch.be16]]
-        address = 0x8249930a
+        address = "code_82499306+0x6"
         value = 0x02d0
+        expect = 0x0288
 
 [[patch]]
     name = "960x540 Resolution"
@@ -25,8 +32,10 @@ stock = { hash = "0090413901D1E609" } # default.xex
     is_enabled = false
 
     [[patch.be16]]
-        address = 0x82499306
+        address = "code_82499306+0x2"
         value = 0x03c0
+        expect = 0x0480
     [[patch.be16]]
-        address = 0x8249930a
+        address = "code_82499306+0x6"
         value = 0x021c
+        expect = 0x0288
