@@ -557,8 +557,9 @@ WIDTH_TODO = {"burnout_revenge", "gears_of_war", "gears_of_war_2", "lost_odyssey
 # is drawn: write the list the app leaves at `size_request`, then make the targets again.
 LIVE_SIZE_TODO = {
     "ace_combat_6_fires_of_liberation", "assassins_creed", "assassins_creed_ii", "beautiful_katamari",
-    "diablo_iii", "dishonored", "fable_ii", "final_fantasy_xiii", "left_4_dead_2",
-    "lost_planet", "minecraft", "nhl_legacy_edition", "nier", "red_dead_redemption", "skate_3",
+    "dark_souls", "dark_souls_ii", "diablo_iii", "dishonored", "fable_ii", "final_fantasy_xiii",
+    "left_4_dead_2", "lost_planet", "minecraft", "nhl_legacy_edition", "nier", "pure",
+    "red_dead_redemption", "resident_evil_5", "resident_evil_revelations", "skate_3",
     "sonic_unleashed", "ssxtm", "the_amazing_spider_man", "the_elder_scrolls_iv_oblivion",
     "the_elder_scrolls_v_skyrim", "the_simpsons_game", "virtua_fighter_5",
 }
@@ -613,6 +614,23 @@ def odd_widths(patch):
                     if w and same and 1280 < w < 2048 and w % 80:
                         out.add(int(w))
     return sorted(out)
+
+
+def written_over(patch):
+    """Places where a be32 entry limited to some builds or an EDRAM size is written again by a later entry without
+    that limit, so it never shows. The app writes a patch's own be32 entries first and its blocks' words after."""
+    def limits(e):
+        return e.get("edram"), None if e.get("builds") is None else frozenset(e["builds"])
+    seen, lost = {}, []
+    for e in patch.get("be32", []):
+        a = addr(e.get("address"))
+        edram, builds = limits(e)
+        for old_edram, old_builds in seen.get(a, []):
+            wider = (edram, builds) != (old_edram, old_builds)
+            if wider and edram in (None, old_edram) and (builds is None or old_builds is not None and builds >= old_builds):
+                lost.append(a)
+        seen.setdefault(a, []).append((edram, builds))
+    return sorted(set(lost))
 
 
 def sizes_at_start_only(patch):
@@ -671,6 +689,18 @@ def block_line(text, patch, at, n):
     return code + int(n) + (1 if lines[code].rstrip().endswith("\'\'\'") else 0)
 
 
+def valid_module_path(name):
+    """Use the same relative path components as the loader's IsPlainFileName."""
+    if not isinstance(name, str):
+        return False
+    for part in re.split(r"[/\\]", name):
+        if not re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9_.-]*", part):
+            return False
+        if re.fullmatch(r"CON|PRN|AUX|NUL|(?:COM|LPT)[1-9]", part.split(".")[0].upper()):
+            return False
+    return True
+
+
 def check_file(path, r, explicit=False):
     """Every check of one game's file and its folder."""
     folder, file = os.path.split(path)
@@ -703,6 +733,10 @@ def check_file(path, r, explicit=False):
     builds = set(d.get("builds", {}))
     patches = d.get("patch", [])
     modules = {b for b, v in d.get("builds", {}).items() if "module" in v}
+    for build in sorted(modules):
+        if not valid_module_path(d["builds"][build]["module"]):
+            r.add(path, "", "", f"build {build} needs a module path relative to the game folder",
+                  'Use a filename or a path such as "hl2/bin/Client_360.dll".')
     at_start = [x.get("name") for x in patches if sizes_at_start_only(x)]
     if at_start and game not in LIVE_SIZE_TODO:
         r.add(path, text, at_start[0], "picture sizes (value_medium, value_original) without `size_request`: "
@@ -720,6 +754,10 @@ def check_file(path, r, explicit=False):
                 elif explicit and "expect" not in e and not hashed(x, e, kind):
                     r.add(path, text, name, f"writes at {addr(e.get('address'))} without `expect`: nothing stops it "
                           "writing over other code on another version", "Add expect = what is there now.", note=True)
+        for a in written_over(x):
+            r.add(path, text, name, f"the limited entry at {a} is written over by a later one for every build or "
+                  "EDRAM size: blocks are written after the patch's own be32 entries",
+                  "Write the limited one as a [[patch.asm]] block below the block it changes.")
         if "edits" in x:
             r.add(path, text, name, "`edits` is an old form", "Write them as [[patch.asm]] blocks.")
         if "use" in x:
@@ -1086,6 +1124,12 @@ stock = {{ hash = "{version}" }}
 
 def test():
     bad = []
+    for name in ("BF.Main.xex", "hl2/bin/Client_360.dll", r"bin\client.dll"):
+        if not valid_module_path(name):
+            bad.append(f"rejected module {name}")
+    for name in (None, "", "/a.dll", "a//b", "bin/", "c:/a.dll", r"bin\..\a.dll", "bin/NUL.dll"):
+        if valid_module_path(name):
+            bad.append(f"accepted invalid module {name}")
     for n, case in enumerate(CASES.strip().split("\n"), 1):          # the assembler
         at, code, want = (x.strip() for x in case.split(" | "))
         try:
@@ -1119,6 +1163,9 @@ def test():
     except ValueError as e:
         if "relocation type" not in str(e):
             bad.append(f"link: every relocation: {e}")
+    over = [{"address": "c+0x4", "value": 1, "edram": "extended"}, {"address": "c+0x4", "value": 2}]
+    if written_over({"be32": over}) != ["c+0x4"] or written_over({"be32": over[::-1]}):   # the order of writes
+        bad.append("check: a limited entry that a later one writes over is not caught")
     with tempfile.TemporaryDirectory() as tmp:                      # new writes a file check passes
         os.makedirs(os.path.join(tmp, "patches"))
         out = sys.stdout

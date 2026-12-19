@@ -412,7 +412,16 @@ snake_case (`call_of_duty_world_at_war`). The app reads nothing that isn't liste
 | --- | --- |
 | `stock = { hash = "19EB90F06A070ED6" }` | A version: its Game version, the "module hash". The name (`stock`, `disc`, `tu10`) is yours. |
 | `stock = { hashes = ["19EB...", "3FE7..."] }` | One version that shipped as several. |
-| `engine = { hash = "...", module = "engine_360.dll" }` | A DLL of the game. Then every patch says `builds`. |
+| `engine = { hash = "...", module = "bin/engine_360.dll" }` | A secondary module. Use its path from the game folder so the copy check can find it. |
+
+When several modules share a filename, include the game directory, as in
+`hl2/bin/Client_360.dll` and `portal/bin/Client_360.dll`. Give each patch its
+`builds` list. A file for just one secondary build can omit that list.
+
+A listed hash still identifies its build. For an unlisted secondary module, the
+loader matches the title and trailing path components, ignoring case and slash
+direction. Each write needs a unique pattern and an `expect` or `expect_hash`
+check. If two variants of the same switch match, the loader skips both.
 
 ### `[symbols]`
 
@@ -442,6 +451,7 @@ snake_case (`call_of_duty_world_at_war`). The app reads nothing that isn't liste
 | `refresh_cap` | true/false | `true` | `false`: the game keeps time without 60 refreshes a second |
 | `metalfx` | true/false | `false` | MetalFX may enlarge the picture, with the file's `[scene]` |
 | `effect` | text or list | | `effect = "hdr"`: the file's `[[effect]]`s the patch turns on |
+| `effect_requires` | list | | For a host effect with no guest writes, `["light", "postprocess"]` lets an unlisted build use it only if every named pattern in `[symbols]` resolves uniquely. Listed builds keep their usual checks. Older loaders ignore this key and leave the effect off on unlisted builds. |
 | `code` | text or list | | `code = "uncap"`: the `[code]` the patch places |
 | `replaces` | list | | names of older patches this one does the same as (read by people, not the app) |
 
@@ -480,6 +490,9 @@ and must fit where they go. A branch to another name than the block's own is fil
 loads (only `b` and `bl`); a conditional branch stays on the block's own name. `ba`/`bla` take an
 address within 32 MB of 0. Code is ASCII; comments may hold anything. Any other key leaves the patch
 out.
+
+A patch's blocks are written after its own `be32` entries, each in the file's order. To change one
+word of a block for some builds or one EDRAM size, write a second block below it, not a `be32` entry.
 
 ### `[[patch.expect_hash]]`
 
