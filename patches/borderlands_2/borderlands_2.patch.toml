@@ -70,6 +70,8 @@ data_83a2a580 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ?? 
 data_83a2a580_2 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ??  81 4B ?? ??  2B 0A 00 00  40 9A ?? ??  7C 69 00 34  39 4B ?? ??  55 2B DF FE  39 0B", ea = true }  # 83A2A580
 data_83a2a580_3 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ??  81 4B ?? ??  2B 0A 00 00  40 9A ?? ??  7C 69 00 34  39 4B ?? ??  55 2B DF FE  39 0B", ea = true }  # 83A2A580
 data_83a2a580_4 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ??  81 4B ?? ??  2B 0A 00 00  40 9A ?? ??  7C 69 00 34  39 4B ?? ??  55 2B DF FE  39 0B", ea = true }  # 83A2A580
+code_828ebfdc = { pattern = "81 75 ?? ??  2B 0B 00 00  41 9A ?? ??  3A 00 00 00  38 61 00 70  92 01 00 70  38 95 ?? ??  92 01 00 74" }  # 828EBFDC
+code_82919180 = { pattern = "81 6E ?? ??  2B 0B 00 00  41 9A ?? ??  81 6E ?? ??  2B 0B 00 00  41 9A ?? ??  81 6E ?? ??  C0 1E ?? ??  C1 BE ?? ??  F9 61 00 90  C9 81 00 90" }  # 82919180
 
 [[patch]]
     name = "Fill Screen"
@@ -81,7 +83,6 @@ data_83a2a580_4 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ?
     edram = "extended"
     metalfx = true
     size_request = "cave_8356d200+0xc48"
-    builds = ["base"]
 
     [[patch.asm]]
         at = "cave_8356d200"
@@ -1100,7 +1101,6 @@ data_83a2a580_4 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ?
     author = "Sowa_95, xenios-jp"
     is_enabled = true
     refresh_cap = false
-    builds = ["base"]
 
     [[patch.be32]]
         address = "code_82671100"
@@ -1117,15 +1117,16 @@ data_83a2a580_4 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ?
     desc = "Force occlusion testing against full-resolution depth, reducing geometry popping that sometimes occurs when using strict occlusion queries."
     author = "boma"
     is_enabled = false
-    builds = ["base"]
 
     [[patch.be32]]
-        address = 0x828EBFDC
+        address = "code_828ebfdc"
         value = 0x39600000
+        expect = 0x8175095C
 
     [[patch.be32]]
-        address = 0x82919180
+        address = "code_82919180"
         value = 0x39600000
+        expect = 0x816E095C
 
 [[patch]]
     name = "16x Anisotropic Filtering"
@@ -1136,6 +1137,7 @@ data_83a2a580_4 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ?
     [[patch.be32]]
         address = "aniso"
         value = 0x38A00010
+        expect = 0x80BE0374
 
 [[patch]]
     name = "16x Anisotropic Filtering"
@@ -1162,7 +1164,6 @@ data_83a2a580_4 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ?
     desc = "Turns off the soft contact shadows. Saves graphics time."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["base"]
 
     [[patch.asm]]
         at = "code_828bf7f0"
@@ -1183,7 +1184,6 @@ data_83a2a580_4 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ?
     desc = "Turns on the engine's motion blur, which the game leaves off."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["base"]
 
     [[patch.asm]]
         at = "code_82508950"
@@ -1197,7 +1197,6 @@ data_83a2a580_4 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ?
     desc = "Uses the highest view distance setting of the game's engine file."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["base"]
 
     [[patch.asm]]
         at = "code_824e9c54"
