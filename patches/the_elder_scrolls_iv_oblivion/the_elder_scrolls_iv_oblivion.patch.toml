@@ -55,13 +55,18 @@ data_82a85f7c = { pattern = "81 6B ?? ??  7D 63 07 B4  7C 8B 23 78  F8 61 00 58 
 code_821c95ae = { pattern = "39 60 02 58  91 7A 00 00  3D 60 ?? ??  3B 2B ?? ??  39 60 04 00  91 79 00 00  81 7F ?? ??  2F 0B 00 02  40 99 ?? ??  39 60 00 02  48 00 ?? ??  81 ?? 00 6C" }  # 821C95AC
 code_821c966f = { pattern = "2F 0B 00 03  40 99 ?? ??  2F 0B 00 04  40 9A ?? ??  3D 60 ?? ??  3B EB ?? ??  39 60 00 03  ?? ?? ?? ??  3D 60 ?? ??  3B EB ?? ??  39 60 00 02", at = 40 }  # 821C966C
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+alternatives = ["1280x720 resolution", "960x540 resolution"]  # set the size themselves: never with ours
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fills the screen at any shape: more of the world at the sides on wide screens, more above and below on upright ones. Menus, HUD and movies keep their shape, in the middle. Follows the screen while the game runs."
     author = "xenios-jp"
     builds = ["goty"]
     is_enabled = true
-    edram = "extended"
     aspect_auto = true
     aspect_min = 0.45
     aspect_max = 2.4

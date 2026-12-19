@@ -18,6 +18,11 @@ edram_remaining = { pattern = "7D 65 FA 14  7C 9D FA 14  2B 0B 08 00  40 99 ?? ?
 race_interval = { pattern = "93 DF 03 20  3D 40 ?? ??  38 80 00 02  80 6A ?? ??  ?? ?? ?? ??  9B DF 03 24  93 DF 03 28", at = 8 }  # 8233B588
 race_step = { pattern = "7E E4 07 B4  C1 BF 03 3C  3B 20 00 01  F8 81 00 C0  C9 81 00 C0  C1 6B 00 10  FD 40 66 9C  C0 06 ?? ??  FD 20 50 18  C3 87 ?? ??  ED 00 00 72  EC FC 58 24  3B A0 00 00  EF A7 02 32  EF E9 07 72  EC CD F8 2A", at = 44 }  # 8233B894
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the camera, menus and HUD to the screen. With 40 MB of EDRAM, High draws at 1920x1080 and Medium at 1600x900 without MSAA. Original keeps 1280x720 with 2x MSAA. Restart after changing picture size."
@@ -25,7 +30,6 @@ race_step = { pattern = "7E E4 07 B4  C1 BF 03 3C  3B 20 00 01  F8 81 00 C0  C9 
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
 
     # The screen's width / height. Every camera asks the function at 828BB1A0, which divided the display mode's
     # width by its height; it now returns this.

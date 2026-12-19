@@ -42,6 +42,13 @@ code_82f915ec_2 = { pattern = "39 60 04 60  39 40 02 48  91 67 ?? ??  91 48 ?? ?
 data_8200f1e8 = { pattern = "93 BF ?? ??  39 2A ?? ??  9B 9F ?? ??  91 3F ?? ??  ?? ?? ?? ??  3B E0 00 00  38 80 ?? ??  7F C3 F3 78  ?? ?? ?? ??  7C 6B 1B 78  3D 40 ?? ??  38 80 D8 F0  38 AA ?? ??  7F C3 F3 78  93 EB ?? ??  ?? ?? ?? ??  38 80 ?? ??  7F C3 F3 78  ?? ?? ?? ??  38 60 00 01  38 21 00 80  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 70  38 A0 00 00  38 80 ?? ??  7C 7F 1B 78  3B A0 00 00  ?? ?? ?? ??  7C 7C 1B 78  7F E3 FB 78  38 80 ?? ??  ?? ?? ?? ??  7C 7B 1B 78  38 80 ?? ??  7F E3 FB 78  ?? ?? ?? ??  80 63 ?? ??  81 63 ?? ??  81 4B ?? ??  7D 49 03 A6  4E 80 04 21  81 23 ?? ??  38 C0 00 01  38 A0 00 00  38 80 00 24", at = 4, ea = true }  # 8200F1E8
 code_8288f1c8 = { pattern = "FF C0 18 90  FF A0 20 90  C8 0B ?? ??  FC 21 00 32  ?? ?? ?? ??  FC 01 07 B2", at = 4 }  # 8288F1C8
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+alternatives = ["1280x720 Resolution", "960x540 Resolution", "1280x720 resolution", "960x540 resolution"]  # set the size themselves: never with ours
+
 [[patch]]
     name = "60 FPS"
     desc = "Raises the frame rate cap from 30 to 60 fps. This version of the game has no checked unlimited frame rate yet, so 60 is the highest it offers. Off by default: not yet checked on this version."
@@ -86,8 +93,6 @@ code_8288f1c8 = { pattern = "FF C0 18 90  FF A0 20 90  C8 0B ?? ??  FC 21 00 32 
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
-    metalfx = true
 
     [[patch.be32]]
         edram = "extended"

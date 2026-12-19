@@ -133,14 +133,18 @@ prepare_to_die_edition_s3 = { prepare_to_die_edition_tu1 = 0x822F2FC8, prepare_t
 prepare_to_die_edition_s4 = { prepare_to_die_edition_tu1 = 0x822F2FCC, prepare_to_die_edition_stock = 0x822F3454 }
 
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the view to the screen. The HUD stays centered on tall screens. With 40 MB of EDRAM, High draws at 1760x992 and Medium at 1440x816. Original keeps 1024x720. Restart after changing picture size. High and Medium disable MSAA. Original follows the No MSAA setting."
     author = "xenios-jp"
     is_enabled = false
-    edram = "extended"
     aspect_auto = false
-    metalfx = true
     aspect_min = 0.45
 
     # numbers that follow the screen

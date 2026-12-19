@@ -122,15 +122,19 @@ data_8292515c = { pattern = "89 4B ?? ??  2B 0A 00 00  41 9A ?? ??  3D 60 ?? ?? 
 data_82925264 = { pattern = "93 49 ?? ??  7F 4A D3 78  9B 48 ?? ??  7F 7F DB 78  3B 80 00 01  3B A0 00 04", ea = true }  # 82925264
 data_82947abc = { pattern = "88 9F ?? ??  80 7D ?? ??  ?? ?? ?? ??  89 7F ?? ??  99 7E ?? ??  3F E0 ?? ??  3D 20 ?? ??  81 5F ?? ??  81 69", at = 32, ea = true }  # 82947ABC
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     replaces = ["Aspect Ratio"]
-    metalfx = true
     desc = "Fits the view and the HUD to the screen's shape, wider, narrower or upright, and follows it when the screen changes. Menus and videos keep their shape in the middle of the screen. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
     builds = ["stock"]
-    edram = "extended"
     size_request = "cave_82762e00+0x1200"
     aspect_auto = true
     aspect_min = 0.45

@@ -74,6 +74,12 @@ cave_82529f40 = { pattern = "80 CF ?? ??  80 B2 ?? ??  90 A6 ?? ??  80 8F ?? ?? 
 cave_82529f74 = { pattern = "80 CF ?? ??  80 B2 ?? ??  90 A6 ?? ??  80 8F ?? ??  81 72 ?? ??  91 64 ?? ??  38 21 01 50", at = 3792 }  # 82529F74
 data_82e865c0 = { pattern = "80 AB ?? ??  80 7C ?? ??  ?? ?? ?? ??  3D 40 ?? ??  80 7C ?? ??  80 8A ?? ??  ?? ?? ?? ??  3D 20 ?? ??  80 7C ?? ??  3D 00", ea = true }  # 82E865C0
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     # The US and Japanese filenames are both present in the executable.
     # Limit the fallback to the release with Japanese-only sound files.
@@ -107,9 +113,7 @@ data_82e865c0 = { pattern = "80 AB ?? ??  80 7C ?? ??  ?? ?? ?? ??  3D 40 ?? ?? 
     author = "xenios-jp"
     is_enabled = false
     aspect_auto = true
-    metalfx = true
     aspect_min = 0.45
-    edram = "extended"
     size_request = "cave_825290e0+0xe90"
 
     # The game has one aspect value, read by every camera and by what decides what is in view.

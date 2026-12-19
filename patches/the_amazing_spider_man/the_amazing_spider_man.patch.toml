@@ -40,14 +40,18 @@ code_82703a74 = { pattern = "EF E1 F8 2A  D3 FE ?? ??  FF 1F F0 00  D3 FE ?? ?? 
 code_82703a8c = { pattern = "FF E0 F0 90  ?? ?? ?? ??  3D 60 ?? ??  C0 0B ?? ??  FF 1F 00 00  40 99 ?? ??  FF E0 00 90  D3 FE", at = 8 }  # 82703A8C
 code_827fdec0 = { pattern = "FF 01 10 00  3D 40 ?? ??  40 98 ?? ??  ED 62 08 28  3D 60 ?? ??  3D 20 ?? ??  C0 0A ?? ??  D0 03 ?? ??  C1 8B" }  # 827FDEC0
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the view to the screen's shape, wider, narrower or upright, and follows it when the screen changes. HUD, menus and videos keep their shape in the middle of the screen. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
     builds = ["stock"]
-    edram = "extended"
-    metalfx = true
     aspect_auto = true
     aspect_min = 0.45
 

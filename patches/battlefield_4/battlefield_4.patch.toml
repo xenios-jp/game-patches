@@ -40,6 +40,11 @@ cave_898f7fd4_3 = { pattern = "81 4B ?? ??  2F 0A 00 00  40 9A ?? ??  3D 00 ?? ?
 cave_898f7fd4_4 = { pattern = "81 4B ?? ??  2F 0A 00 00  40 9A ?? ??  3D 00 ?? ??  39 40 FF FD  39 20 00 01  91 2B ?? ??  91 48 ?? ??  38 60 00 00  4E 80 00 20  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  A1 23 ?? ??  3D 40 ?? ??  A1 03", ea = true }  # 898F7FD4
 cave_89966500 = { pattern = "89 94 73 E8  89 13 30 20  89 99 F4 80  00 00 00 00", at = 284 }  # 89966500
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original"]
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the view, HUD and menus to the screen's shape, wider, narrower or upright, and follows it live. Menus and HUD keep their shape in the middle of the screen. Turns on by itself."
@@ -47,7 +52,6 @@ cave_89966500 = { pattern = "89 94 73 E8  89 13 30 20  89 99 F4 80  00 00 00 00"
     is_enabled = false
     builds = ["stock"]
     aspect_auto = true
-    metalfx = true
     aspect_min = 0.45
 
     [[patch.f32]]

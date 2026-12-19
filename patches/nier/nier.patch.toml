@@ -50,6 +50,12 @@ code_825d2128 = { pattern = "55 6B 00 01  FC 22 68 2E  4D 82 00 20  FC 20 08 50 
 cave_8262b5e0 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07", at = 3052 }  # 8262B5E0
 cave_8262b5e4 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07", at = 3056 }  # 8262B5E4
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the picture to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. Turns on by itself."
@@ -57,8 +63,6 @@ cave_8262b5e4 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07"
     is_enabled = false
     builds = ["stock"]
     aspect_auto = true
-    metalfx = true
-    edram = "extended"
     aspect_min = 0.45
 
     [[patch.f32]]

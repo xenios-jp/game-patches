@@ -711,14 +711,18 @@ code_826bd0dc = { pattern = "39 40 00 05  81 61 00 98  51 44 80 1E  91 61 00 B0"
 [code]
 uncap = { file = "uncap.code.toml", sources = ["stubs.S", "uncap.c"] }
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     replaces = ["Aspect Ratio"]
     desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
-    metalfx = true
-    edram = "extended"
     size_request = "cave+0x7b0"
     aspect_auto = true
     aspect_min = 0.45

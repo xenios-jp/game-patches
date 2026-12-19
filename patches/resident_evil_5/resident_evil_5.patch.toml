@@ -47,15 +47,19 @@ code_8250a69c = { pattern = "83 7E ?? ??  2F 0B 02 08  41 99 ?? ??  2F 0B 02 06 
 code_8264337c = { pattern = "13 40 41 C7  13 20 39 C7  13 00 31 C7  7F E3 FB 78  38 21 00 80  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  81 7F ?? ??  D0 3F ?? ??  81 4B ?? ??  7D 49 03 A6  4E 80 04 21", at = 64 }  # 8264337C
 code_827597d0 = { pattern = "38 6B ?? ??  ?? ?? ?? ??  81 7F ?? ??  7F 24 CB 78  38 6B ?? ??  ?? ?? ?? ??  54 6B 06 3E  2B 0B 00 00  40 9A ?? ??  9B 17 ?? ??  7E DB B3 78  7F 1C C3 78", at = 4 }  # 827597D0
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the camera, menus and HUD to the screen as its shape changes. With 40 MB of EDRAM, High targets 1.25 million pixels and Medium targets 921,600. Original keeps 1280x720. Restart after changing picture size."
     author = "xenios-jp"
     is_enabled = false
     builds = ["stock"]
-    edram = "extended"
     aspect_auto = false
-    metalfx = true
     aspect_min = 0.45
     aspect_max = 2.4
 

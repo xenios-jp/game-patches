@@ -43,6 +43,12 @@ cave_829196d0 = { pattern = "83 C1 0A 44  38 81 03 90  38 7E ?? ??  ?? ?? ?? ?? 
 data_8210db28 = { pattern = "D0 21 FF A0  61 6A 3F 6D  3D 60 ?? ??  C0 0B ?? ??  3D 60 ?? ??  C1 AB ?? ??  3D 60 ?? ??  D1 A1 FF B0", at = 20, ea = true }  # 8210DB28
 code_824bc36c = { pattern = "F9 5F ?? ??  ?? ?? ?? ??  FC 00 03 72  FC 00 06 5E  D8 01 00 68  E9 41 00 68  7D 6A 5A 14  F9 7F ?? ??  38 21 00 90  81 81 FF F8", at = 36 }  # 824BC36C
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. Turns on by itself."
@@ -52,8 +58,6 @@ code_824bc36c = { pattern = "F9 5F ?? ??  ?? ?? ?? ??  FC 00 03 72  FC 00 06 5E 
     aspect_auto = true
     aspect_min = 0.45
     aspect_max = 2.4
-    metalfx = true
-    edram = "extended"
 
     # The shape of the screen, kept current by the patcher (k = shape / 16:9).
     [[patch.f32]]

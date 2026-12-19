@@ -37,6 +37,12 @@ code_8214b8a0 = { pattern = "61 4A 00 01  F9 5F ?? ??  91 7F ?? ??  93 9F ?? ?? 
 code_827e6df0 = { pattern = "81 52 ?? ??  7C 7E 58 2E  7D 7E 50 2E  91 63 ?? ??  ?? ?? ?? ??  81 72 ?? ??  3B BD ?? ??  3B DE ?? ??  55 6B 74 BE  7F 1D 58 40  41 98 ?? ??  38 21 00 F0  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 7F 1B 78  7C 9E 23 78  38 9F ?? ??  7F C3 F3 78  ?? ?? ?? ??  38 9F", at = 156 }  # 827E6DF0
 code_827ed9c0 = { pattern = "3B FF ?? ??  7F 1F C8 40  40 9A ?? ??  38 21 00 90  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  2B 05 00 00  41 9A ?? ??  3D 60 ?? ??  3C C0 ?? ??  38 6B ?? ??  38 E0 ?? ??  60 C6 6A 21  7F E4 FB 78  ?? ?? ?? ??  2B 1F 00 00  41 9A ?? ??  3D 60 ?? ??  39 40 00 03  39 6B", at = 228 }  # 827ED9C0
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the picture, menus and films to the screen's shape, wider, narrower or upright, and follows it when the device is turned or the window resized. The HUD, menus and films keep their shape in the middle. With 40 MB of EDRAM the scene is drawn in one piece."
@@ -44,8 +50,6 @@ code_827ed9c0 = { pattern = "3B FF ?? ??  7F 1F C8 40  40 9A ?? ??  38 21 00 90 
     is_enabled = true
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
-    metalfx = true
 
     [[patch.asm]]
         at = "cave_82ba1100+0x40"

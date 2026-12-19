@@ -44,13 +44,18 @@ code_8251cc10 = { pattern = "13 9F 41 C7  38 21 00 A0  81 81 FF F8  7D 88 03 A6 
 code_8272168c = { pattern = "7F 85 E3 78  FC 20 F8 90  7F 63 DB 78  81 6B ?? ??  80 8A ?? ??  89 0B ?? ??  7D 07 00 34  54 E6 DF FE  68 CB 00 01" }  # 8272168C
 cave_82c49600 = { pattern = "49 B6 BA E7  49 D4 EA B7  49 F8 17 28  34 00 00 00", at = 292 }  # 82C49600
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+metalfx = true
+alternatives = ["1280x720 resolution"]  # set the size themselves: never with ours
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fills any screen shape: the 3D view widens or grows taller, nothing is stretched. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
     aspect_auto = true
-    metalfx = true
     aspect_min = 0.45
 
     # One camera class; the field of view is horizontal. Only cameras with the screen shape 16:9 follow the screen.

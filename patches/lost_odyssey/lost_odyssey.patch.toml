@@ -115,6 +115,12 @@ code_822c9498 = { pattern = "7C AB 51 D6  80 7F ?? ??  ?? ?? ?? ??  81 7E ?? ?? 
 code_82614ae8 = { pattern = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  81 63 ?? ??  2F 0B 00 00  40 9A ?? ??  81 63 ?? ??  2F 0B 00 00  41 9A ?? ??  81 64 ?? ??  39 00 00 00  80 EB ?? ??  2F 07 00 00  40 99 ?? ??  81 2B ?? ??  81 69 ?? ??  2B 0B 00 00  41 9A ?? ??  81 4B ?? ??  80 C3 ?? ??  80 AA", at = -256 }  # 82614AE8
 data_8336ca10 = { pattern = "38 6B ?? ??  4E 80 00 20  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  39 81 FF 68  ?? ?? ?? ??  94 21 FD B0  7C 7A 1B 78  7C D0 33 78  81 7A ?? ??  82 3A ?? ??  2F 0B 00 00  41 98 ?? ??  7F 11 58 00", ea = true }  # 8336CA10
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "60 FPS"
     desc = "Disabling vsync in Xenia Canary config for over 60 FPS isn't recommended as it causes numerous gameplay issues."
@@ -205,8 +211,6 @@ data_8336ca10 = { pattern = "38 6B ?? ??  4E 80 00 20  00 00 00 00  7D 88 02 A6 
     is_enabled = false
     aspect_auto = false
     aspect_min = 0.45
-    edram = "extended"
-    metalfx = true
     size_request = "cave_8312d800+0x7dc"
 
     [[patch.asm]]

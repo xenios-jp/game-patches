@@ -40,6 +40,12 @@ data_830285d4 = { pattern = "38 85 ?? ??  90 E3 ?? ??  81 7F ?? ??  90 CB ?? ?? 
 code_825f5110 = { pattern = "81 49 ?? ??  40 98 ?? ??  39 60 FF FF  7D 6B 52 14  2F 0B 00 02  40 99 ?? ??  39 60 00 00  ?? ?? ?? ??  2F 0B 00 00  40 98 ?? ??  39 60 00 02  91 69 ?? ??  ?? ?? ?? ??  54 6B 06 3E  2B 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  81 6B ?? ??  E9 4A ?? ??  81 2B ?? ??  39 60 00 01  80 69 ?? ??  E9 03 ?? ??  7F 28 50 40", at = 16 }  # 825F5110
 code_82d65eb0 = { pattern = "C0 0B ?? ??  ?? ?? ?? ??  C0 0B ?? ??  57 AB 06 3E  EF A0 07 F2  39 40 02 60", at = 8 }  # 82D65EB0
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the view, HUD and menus to the screen's shape, wider, narrower or upright, and follows it live. Turns on by itself."
@@ -47,8 +53,6 @@ code_82d65eb0 = { pattern = "C0 0B ?? ??  ?? ?? ?? ??  C0 0B ?? ??  57 AB 06 3E 
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
-    metalfx = true
 
     # Same engine as Skate 2. The ratio of every screen camera (a double, read by the projection and by the view corners)
     [[patch.f64]]

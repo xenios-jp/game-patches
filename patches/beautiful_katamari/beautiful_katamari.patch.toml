@@ -150,6 +150,12 @@ data_82ad5834 = { pattern = "3C 60 ?? ??  4E 80 00 20  3D 60 ?? ??  38 6B ?? ?? 
 data_8313e4c0 = { pattern = "38 AB ?? ??  81 5F ?? ??  81 6A ?? ??  7D 69 03 A6  4E 80 04 21  81 5F ?? ??  3D 60 ?? ??  7F E3 FB 78  38 8B ?? ??  81 6A ?? ??  7D 69 03 A6  4E 80 04 21  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  81 63 ?? ??  80 84 ?? ??  81 6B ?? ??  7D 69 03 A6  4E 80 04 20  00 00 00 00  81 63 ?? ??  80 84 ?? ??  81 6B", ea = true }  # 8313E4C0
 data_83157fd8 = { pattern = "83 AB ?? ??  69 4A 00 01  7F AB 00 34  55 6B DF FE  69 6B 00 01  7D 6B 50 38", ea = true }  # 83157FD8
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the view to the screen's shape, wider, narrower or upright, and follows it when the screen changes. The HUD, menus and movies keep their shape in the middle of the screen. Turns on by itself."
@@ -157,8 +163,6 @@ data_83157fd8 = { pattern = "83 AB ?? ??  69 4A 00 01  7F AB 00 34  55 6B DF FE 
     is_enabled = false
     builds = ["stock"]
     aspect_auto = false
-    metalfx = true
-    edram = "extended"
     aspect_min = 0.45
 
     # What follows the screen: the scales the code below reads.

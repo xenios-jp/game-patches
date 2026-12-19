@@ -34,6 +34,12 @@ code_822c2ce4 = { pattern = "55 6B 40 2E  7D 69 33 78  ?? ?? ?? ??  7D 88 02 A6 
 code_82350d48 = { pattern = "3D 60 ?? ??  7C 85 23 78  39 6B ?? ??  7C 64 1B 78  3D 6B 00 06  38 6B ?? ??  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  91 81 FF F8  94 21 FF A0  7C 89 23 78" }  # 82350D48
 
 # NOT VERIFIED YET
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fills any screen shape, menus and HUD keep their shape. Turns on by itself."
@@ -41,8 +47,6 @@ code_82350d48 = { pattern = "3D 60 ?? ??  7C 85 23 78  39 6B ?? ??  7C 64 1B 78 
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
-    metalfx = true
 
     [[patch.f32]]
         address = "cave_82635b00"

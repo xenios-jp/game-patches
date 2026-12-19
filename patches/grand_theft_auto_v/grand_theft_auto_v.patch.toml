@@ -275,6 +275,12 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
         read = ["hdr_world", "final", "ramp"]
         write = ["hdr_gain"]
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     builds = ["tu10"]
     name = "60 FPS"
@@ -596,9 +602,7 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
 
 [[patch]]
     name = "Fill Screen"
-    edram = "extended"
     code = "live"
-    metalfx = true
     size_request = "cave_83cd7804+0x7fc"
     desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. With the larger EDRAM the game draws 1600x896 instead of 1280x720. Turns on by itself."
     author = "xenios-jp"

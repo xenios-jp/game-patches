@@ -189,6 +189,11 @@ code_821b9308 = { pattern = "41 9A ?? ??  C3 EB ?? ??  81 5D ?? ??  2F 0A 00 00 
 data_82106e8f = { pattern = "81 44 ?? ??  81 2A ?? ??  7D 29 03 A6  4E 80 04 21  81 1F ?? ??  80 7F ?? ??  2B 08 00 08  40 98 ?? ??  38 7F ?? ??  3D 60 ?? ??  80 BF ?? ??  38 8B", at = 44, ea = true }  # 82106E4C
 data_8298ee80 = { pattern = "39 4B ?? ??  80 8A ?? ??  ?? ?? ?? ??  7F A3 EB 78  ?? ?? ?? ??  7C 64 1B 78  38 DF ?? ??  7F 65 DB 78  38 7F ?? ??  ?? ?? ?? ??  2F 03 00 00  40 98 ?? ??  7F 43 D3 78  ?? ?? ?? ??  57 9C 10 3A  81 7F ?? ??  3B BA ?? ??  80 BF ?? ??  55 66 06 3E  38 80 ?? ??  7C 7C E8 2E  ?? ?? ?? ??  2F 03 00 00  40 98 ?? ??  3D 60 ?? ??  7F 43 D3 78  38 8B ?? ??  ?? ?? ?? ??  80 7F ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  81 7F ?? ??  ?? ?? ?? ??  2B 0B 00 00", ea = true }  # 8298EE40
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+
 [[patch]]
     name = "Fill Screen"
     replaces = ["Resolution"]
@@ -197,7 +202,6 @@ data_8298ee80 = { pattern = "39 4B ?? ??  80 8A ?? ??  ?? ?? ?? ??  7F A3 EB 78 
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
     builds = ["tu0"]
 
     # The world: the game's perspective call, scaled. Later builds make one for the hand too.
@@ -857,7 +861,6 @@ data_8298ee80 = { pattern = "39 4B ?? ??  80 8A ?? ??  ?? ?? ?? ??  7F A3 EB 78 
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
     builds = ["tu1"]
 
     # The world: the game's perspective call, scaled. Later builds make one for the hand too.
@@ -1538,7 +1541,6 @@ data_8298ee80 = { pattern = "39 4B ?? ??  80 8A ?? ??  ?? ?? ?? ??  7F A3 EB 78 
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
     builds = ["apr2013"]
 
     # The world: the game's perspective call, scaled. Later builds make one for the hand too.
@@ -2260,7 +2262,6 @@ data_8298ee80 = { pattern = "39 4B ?? ??  80 8A ?? ??  ?? ?? ?? ??  7F A3 EB 78 
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
     builds = ["jun2016"]
 
     # The world: the game's perspective call, scaled. Later builds make one for the hand too.

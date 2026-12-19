@@ -90,6 +90,13 @@ data_8327b450 = { pattern = "39 6B ?? ??  7D 20 00 A6  7D A1 01 64  7D 40 58 28 
 code_82ba6810 = { pattern = "3D 60 ?? ??  89 6B ?? ??  28 0B 00 00  41 82 ?? ??  89 7E ?? ??  28 0B 00 00  41 82 ?? ??  38 A0 ?? ??  80 7F", at = 16 }
 code_82fb9be0 = { pattern = "C9 81 00 B8  FD 60 6E 9C  3C A0 ?? ??  FD 40 66 9C  C3 A5 ?? ??  FD 20 58 18  55 09 10 3A  39 C0 00 00  91 4F", at = 16 }
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+alternatives = ["1280x720 Resolution", "1280x720 resolution"]  # set the size themselves: never with ours
+
 [[patch]]
     name = "60 FPS"
     desc = "See note about framerate patches in the README."
@@ -231,8 +238,6 @@ code_82fb9be0 = { pattern = "C9 81 00 B8  FD 60 6E 9C  3C A0 ?? ??  FD 40 66 9C 
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
-    metalfx = true
     builds = ["stock"]
 
     [[patch.asm]]

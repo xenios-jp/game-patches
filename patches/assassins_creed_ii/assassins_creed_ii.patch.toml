@@ -35,6 +35,12 @@ code_82e91c30 = { pattern = "C1 A1 00 8C  38 E0 00 14  D1 A1 00 A0  38 C1 00 60 
 cave_832a2000 = { pattern = "99 4B ?? ??  7D 29 42 14  9B CB ?? ??  98 6B ?? ??  98 AB ?? ??  98 8B ?? ??  99 2B ?? ??  38 21 01 90", at = 300 }  # 832A2000
 code_82369600 = { pattern = "39 40 00 07  63 DE 00 0E  ?? ?? ?? ??  39 40 00 01  7F 3E CB 78  51 4B 07 3E  7F E3 FB 78  91 7A ?? ??  ?? ?? ?? ??  7F C3 F3 78  38 21 00 90  ?? ?? ?? ??  7D 88 02 A6", at = 48 }  # 82369600
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Unlock FPS"
     desc = "See note about framerate patches in the README. UI animation acceleration occurs above 60 FPS."
@@ -53,8 +59,6 @@ code_82369600 = { pattern = "39 40 00 07  63 DE 00 0E  ?? ?? ?? ??  39 40 00 01 
     is_enabled = true
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
-    metalfx = true
 
     [[patch.asm]]
         at = "cave_832a2000+0x40"

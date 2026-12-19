@@ -781,7 +781,59 @@ def check_file(path, r, explicit=False):
         if sum(len(s) for s in sets) != len(set().union(*sets)):
             r.add(path, text, name, "two patches of this name can apply to one build",
                   "Give each its own builds = [...], or a name of its own.")
+    check_picture(path, text, d, r)
     check_code(path, d, game, r)
+
+
+RESOLUTION = re.compile(r"^\s*(native |force )?\d{3,4} ?x ?\d{3,4}( resolution| picture\b.*)?\s*$|^force 720p$", re.I)
+LEVELS = ("original", "medium", "high")
+PICTURE_KEYS = {"screen", "levels", "edram", "metalfx", "alternatives"}
+
+
+def check_picture(path, text, d, r):
+    """The picture's size, the EDRAM and MetalFX are the [picture_setting]'s alone: no switch changes them
+    by itself, and the Canary patches that set the size are its alternatives, never on with ours."""
+    pic = d.get("picture_setting")
+    patches = d.get("patch", [])
+    screen = pic.get("screen") if isinstance(pic, dict) else None
+    alternatives = set(pic.get("alternatives", [])) if isinstance(pic, dict) else set()
+    fix = "Say it in [picture_setting] (README.md, \"The Picture setting\")."
+    if isinstance(pic, dict):
+        if set(pic) - PICTURE_KEYS:
+            r.add(path, "", "", f"[picture_setting] has {sorted(set(pic) - PICTURE_KEYS)}, not keys of it",
+                  f"Its keys: {', '.join(sorted(PICTURE_KEYS))}.")
+        levels = pic.get("levels", [])
+        if not levels or "original" not in levels or set(levels) - set(LEVELS):
+            r.add(path, "", "", "[picture_setting] levels lists original and any of medium and high")
+        if set(pic.get("edram", [])) - set(levels) or "original" in pic.get("edram", []):
+            r.add(path, "", "", "[picture_setting] edram lists levels of `levels`, never original: "
+                  "the console's own size fits the console's EDRAM")
+        names = {x.get("name") for x in patches}
+        for n in [screen, *alternatives]:
+            if n not in names:
+                r.add(path, "", "", f"[picture_setting] names \"{n}\", which is no patch of this file")
+    for x in patches:
+        name = x.get("name")
+        sized = any("value_medium" in e or "value_original" in e
+                    for v in x.values() if isinstance(v, list) for e in v if isinstance(e, dict))
+        if name in alternatives:
+            if name == screen or x.get("is_enabled"):
+                r.add(path, text, name, "an alternative to the Picture setting's sizes is off by default")
+            continue
+        if name == screen:
+            for k in ("edram", "metalfx"):
+                if k in x:
+                    r.add(path, text, name, f"`{k}` is the Picture setting's, per level, not the patch's", fix)
+            continue
+        what = [k for k in ("edram", "metalfx", "size_request") if k in x] + (["picture sizes"] if sized else [])
+        if what:
+            r.add(path, text, name, f"a switch that changes {', '.join(what)} by itself: the player would get "
+                  "a bigger picture, more memory or MetalFX without seeing it", fix)
+        elif pic is not None and RESOLUTION.match(name or ""):
+            r.add(path, text, name, "sets the picture's size, as the Picture setting does: never both at once",
+                  "List it in [picture_setting] alternatives.")
+    if pic is None and any("aspect_auto" in x and (x.get("edram") or x.get("metalfx")) for x in patches):
+        r.add(path, "", "", "a Fill Screen that sets edram or metalfx needs a [picture_setting]", fix)
 
 
 def check_code(path, d, game, r):

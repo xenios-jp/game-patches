@@ -137,6 +137,12 @@ code_824ed0b0 = { pattern = "39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  40 9A ?? ?? 
 data_83123468 = { pattern = "80 C1 01 EC  3C A0 ?? ??  F8 E1 00 C0  C0 06 ?? ??  81 65 ?? ??  2B 0B 00 00  C9 A1 00 C0  FD 80 6E 9C  FD 60 60 18", at = 16, ea = true }
 data_83123470 = { pattern = "FD 4A 00 32  3D 60 ?? ??  FC CB 00 32  FC A9 00 32  81 6B ?? ??  FC E4 03 32  FC 83 03 32  2B 0B 00 00  FC 62 03 32", at = 16, ea = true }
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Unlock FPS"
     desc = "See note about framerate patches in the README."
@@ -760,8 +766,6 @@ data_83123470 = { pattern = "FD 4A 00 32  3D 60 ?? ??  FC CB 00 32  FC A9 00 32 
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
-    metalfx = true
     size_request = "cave_82f5da00+0x59c"
     builds = ["stock"]
 

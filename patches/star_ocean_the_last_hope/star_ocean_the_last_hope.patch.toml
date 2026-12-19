@@ -133,15 +133,19 @@ cave_82b0e400 = { pattern = "80 CF ?? ??  80 B2 ?? ??  90 A6 ?? ??  80 8F ?? ?? 
 data_82be3858 = { pattern = "98 C1 00 5F  80 68 ?? ??  89 5E ?? ??  A3 AB ?? ??  7D 5B 07 74  A1 2B", at = 4, ea = true }  # 82BE3858
 data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ??  80 7F ?? ??  38 80 ?? ??  ?? ?? ?? ??  38 C0 20 00  38 A0 ?? ??  80 7F", ea = true }  # 82BE3888
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fills any screen shape: the 3D view widens or grows taller, nothing is stretched. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
     aspect_auto = true
-    metalfx = true
     aspect_min = 0.45
-    edram = "extended"
     size_request = "cave_82b0c700+0x83c"
 
     # The main view (id 0): aspect = the screen, lens widened to match, worked out again every frame.

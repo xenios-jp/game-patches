@@ -23,6 +23,12 @@ cave_8398e540 = { pattern = "00 46 48 98  00 46 48 C8  00 46 49 70  00 46 40 30"
 code_82724ff0 = { pattern = "00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  83 E3 ?? ??  39 64 ?? ??  38 A0 00 01  38 C0 00 10  39 44 ?? ??  38 E0 00 20  83 DF ?? ??  39 24 ?? ??  98 BF", at = 4 }  # 82724FF0
 data_83d22e20 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ??  39 40 00 00  2B 03 00 00  4C 9A 00 20  81 2B ?? ??  81 04 ?? ??  7F 09 40 40  40 9A ?? ??  81 24 ?? ??  81 0B ?? ??  7F 08 48 40  40 9A ?? ??  81 2B ?? ??  81 04", at = 12, ea = true }  # 83D22E20
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the view, HUD and menus to the screen's shape, wider, narrower or upright, and follows it live. Turns on by itself."
@@ -30,8 +36,6 @@ data_83d22e20 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ?? 
     is_enabled = false
     aspect_auto = true
     aspect_min = 0.45
-    edram = "extended"
-    metalfx = true
 
     # The frame's width / height for the game's cameras: normally asked from the display surface (or fixed 16:9 in one video mode)
     [[patch.f32]]

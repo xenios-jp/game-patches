@@ -144,13 +144,18 @@ cut_distance = 200
 # Where the patches below write, found by pattern in the game's code: the
 # address each was written for is after it.
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     builds = ["client_360_dll"]
     name = "Fill Screen"
     desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
-    edram = "extended"
     aspect_auto = true
     aspect_min = 0.45
 
@@ -728,8 +733,6 @@ cut_distance = 200
     desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
-    edram = "extended"
-    metalfx = true
     aspect_auto = true
     aspect_min = 0.45
 
@@ -747,7 +750,6 @@ cut_distance = 200
     desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
-    edram = "extended"
     aspect_auto = true
     aspect_min = 0.45
 
@@ -1057,7 +1059,6 @@ cut_distance = 200
     desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
-    edram = "extended"
     aspect_auto = true
     size_request = "cave_857b4038+0x2634"  # the app puts a list of new values here when the player picks another size
     aspect_min = 0.45
@@ -2275,7 +2276,6 @@ cut_distance = 200
     desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
-    edram = "extended"
     aspect_auto = true
     aspect_min = 0.45
 
@@ -2364,7 +2364,6 @@ cut_distance = 200
     desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
-    edram = "extended"
     aspect_auto = true
     aspect_min = 0.45
 

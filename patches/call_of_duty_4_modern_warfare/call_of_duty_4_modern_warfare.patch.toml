@@ -78,6 +78,13 @@ data_82587168 = { pattern = "C0 4B ?? ??  3D 60 ?? ??  FC 20 10 90  38 6B ?? ?? 
 data_83793550 = { pattern = "4C 99 00 20  3D 60 ?? ??  39 6B ?? ??  39 0B ?? ??  38 CB ?? ??  38 AB ?? ??  38 8B", at = 8, ea = true }  # 83793550
 data_83793550_2 = { pattern = "4C 99 00 20  3D 60 ?? ??  39 6B ?? ??  39 0B ?? ??  38 CB ?? ??  38 AB ?? ??  38 8B", at = 8, ea = true }  # 83793550
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+alternatives = ["Native 1280x720 resolution"]  # set the size themselves: never with ours
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the view, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. Turns on by itself."
@@ -91,8 +98,6 @@ data_83793550_2 = { pattern = "4C 99 00 20  3D 60 ?? ??  39 6B ?? ??  39 0B ?? ?
     # memory (a 2.41 Mac window: code fetch faults at pixel values, 2026-12-17). A wider screen gets the
     # 2.4 picture with thin bars.
     aspect_max = 2.4
-    edram = "extended"
-    metalfx = true
     size_request = "cave_82345800+0x9b7c"
 
     [[patch.asm]]

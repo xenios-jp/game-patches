@@ -106,6 +106,13 @@ cave_8294ece8_7 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
 cave_8294ece8_8 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 50  2B 09 00 1D  40 98", ea = true }  # 8294ECE8
 cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 50  2B 09 00 1D  40 98", ea = true }  # 8294ECE8
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+alternatives = ["1920x1080 Resolution"]  # set the size themselves: never with ours
+
 [[patch]]
     name = "60 FPS - Game Speed Fix"
     desc = "Increases vsync target to 60 FPS and enables deltatime, preventing game speed fluctuations based on frame rate. See note about framerate patches in the README. Due to aggressive double buffering, keeping vsync enabled will result in common drops to 30 FPS whenever there are performance dips."
@@ -222,8 +229,6 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
     author = "xenios-jp"
     is_enabled = false
     aspect_auto = true
-    edram = "extended"
-    metalfx = true
     size_request = "cave_8294f000+0x318"
     builds = ["stock"]
 

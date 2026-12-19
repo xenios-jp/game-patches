@@ -79,14 +79,18 @@ s6 = { japan = 0x82F0A4DC, usa_rev_1 = 0x82EAF10C, stock = 0x82EAF12C }
 code_823649dc = { pattern = "38 61 00 C0  7F E4 FB 78  ?? ?? ?? ??  38 61 00 70  ?? ?? ?? ??  E9 61 00 70  3F 60 ?? ??  F9 61 00 70  C8 01 00 70  FD A0 06 9C" }  # 823649DC
 code_82673870 = { pattern = "EC 1C 00 24  D0 01 00 50  C8 01 00 60  E8 C1 00 50  FC 00 06 9C  FC 00 00 18  EF E1 00 24", at = 4 }  # 82673870
 
+[picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
+screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]
+edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never original
+metalfx = true
+
 [[patch]]
     name = "Fill Screen"
     desc = "Fits the camera and interface to the screen as its shape changes. With 40 MB of EDRAM, switch between High, Medium and Original during play. On tall screens the HUD stays in the center."
     author = "xenios-jp"
     is_enabled = false
     aspect_auto = false
-    metalfx = true
-    edram = "extended"
     size_request = "cave_82d8e800+0x7dc"
     aspect_min = 0.45
 

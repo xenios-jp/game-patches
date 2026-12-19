@@ -153,9 +153,7 @@ iPhone on its side, 1.33 for an iPad, 0.46 for an iPhone upright. From GTA V's *
 ```toml
 [[patch]]
     name = "Fill Screen"
-    edram = "extended"
     code = "live"
-    metalfx = true
     size_request = 0x83cd8000
     desc = "Fits the picture, HUD and menus to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. With the larger EDRAM the game draws 1600x896 instead of 1280x720. Turns on by itself."
     author = "xenios-jp"
@@ -185,8 +183,28 @@ iPhone on its side, 1.33 for an iPad, 0.46 for an iPhone upright. From GTA V's *
 
 ### A picture size the player picks
 
-An entry with three values is the picture's size at the player's choice of High, Medium or
-Original. From GTA V's **Fill Screen**:
+Every game with a Fill Screen has one **Picture** setting: the player picks the Screen (Fill or
+16:9), the Quality (Original, Medium, High or Auto) and MetalFX, for that game. The file says what
+each choice does, in one block. Midnight Club: Los Angeles's:
+
+```toml
+[picture_setting]
+screen = "Fill Screen"                   # Screen: Fill. This patch is part of the setting, not a switch
+levels = ["original", "medium", "high"]  # the Quality levels its sized entries have
+edram = ["medium", "high"]               # the levels that need 40 MB of EDRAM; never original
+metalfx = true                           # MetalFX may enlarge the picture, with the file's [scene]
+alternatives = ["1920x1080 Resolution"]  # patches that set the size themselves: never on with ours
+```
+
+The app takes 40 MB of EDRAM only at a level that needs it, so Original is always the console's own
+picture with the console's own memory. Auto is Original on an iPhone and Medium on an iPad; on a Mac
+High, or Medium where High would draw more than the Mac's GPU holds at full speed; never a level
+that needs more memory than the device has free. The player sees what each level gives and costs in
+plain words, never these keys. No switch may change the size, the EDRAM or MetalFX by itself:
+`patch.py check` refuses one.
+
+An entry with three values is the picture's size at Quality High, Medium and Original. From GTA
+V's **Fill Screen**:
 
 ```toml
     [[patch.be32]]
@@ -203,7 +221,7 @@ player picks another size, the app writes there the address of a list: a count, 
 pairs of address and value. The patch's own code (Halo 3's is the block two rungs up) writes the
 values, clears the word, and has the game make its pictures again.
 
-**Try it:** in GTA V, switch **Picture Size** while the game runs.
+**Try it:** in GTA V, change **Picture** > **Quality** while the game runs.
 
 ### No frame rate limit
 
@@ -303,10 +321,11 @@ neither: every one applies to both, from the same lines.
 
 These are keys of the file or of a patch; the app does the work.
 
-- `edram = "extended"`: 40 MB of the console's fast picture memory instead of 10, for larger
-  pictures. Mark the entries that need it with `edram = "extended"` and the ones that don't with
-  `edram = "standard"`; widths are multiples of 80.
-- `metalfx = true` and `[scene]`: MetalFX enlarges the picture over time when the player turns it on.
+- `[picture_setting]` `edram`: 40 MB of the console's fast picture memory instead of 10, for larger
+  pictures, at the levels it lists. Mark the entries that need it with `edram = "extended"` and the
+  ones that don't with `edram = "standard"`; widths are multiples of 80.
+- `[picture_setting]` `metalfx = true` and `[scene]`: MetalFX enlarges the picture over time when the
+  player turns it on.
   `[scene]` says where the game keeps its camera. Halo 3's:
 
   ```toml
@@ -402,6 +421,7 @@ snake_case (`call_of_duty_world_at_war`). The app reads nothing that isn't liste
 | `[builds]` | table, required | | every version the file knows, by its Game version (below) |
 | `[symbols]` | table | | named places (below) |
 | `[code]` | table | | compiled code (below) |
+| `[picture_setting]` | table | | the game's Picture setting: Screen, Quality, MetalFX (below) |
 | `[scene]`, `[hud]` | table | | the camera and the HUD (below) |
 | `[[picture]]`, `[[effect]]` | list | | frame effects (below) |
 | `[[patch]]` | list | | one per switch on the Patches screen |
@@ -446,10 +466,9 @@ check. If two variants of the same switch match, the loader skips both.
 | `aspect_min`, `aspect_max` | number | none | `aspect_min = 0.45`: the screen's shape is held within these |
 | `aspect_fit_base` | number | `aspect_base` | the shape the fit side's values are for: `1.3333334` for a 4:3 mode |
 | `aspect_native_min` | number | just above `aspect_base` | `1.85`: the native side only from this shape up |
-| `size_request` | place | none | `size_request = "cave+0x7b0"`: the word the app writes picture size lists to |
-| `edram` | text | | `"extended"`: 40 MB of EDRAM where the device allows |
+| `size_request` | place | none | `size_request = "cave+0x7b0"`: the word the app writes picture size lists to. The Picture setting's screen patch only |
+| `edram` | text | | `"extended"`: 40 MB of EDRAM where the device allows. Only on an alternative of `[picture_setting]` |
 | `refresh_cap` | true/false | `true` | `false`: the game keeps time without 60 refreshes a second |
-| `metalfx` | true/false | `false` | MetalFX may enlarge the picture, with the file's `[scene]` |
 | `effect` | text or list | | `effect = "hdr"`: the file's `[[effect]]`s the patch turns on |
 | `effect_requires` | list | | For a host effect with no guest writes, `["light", "postprocess"]` lets an unlisted build use it only if every named pattern in `[symbols]` resolves uniquely. Listed builds keep their usual checks. Older loaders ignore this key and leave the effect off on unlisted builds. |
 | `code` | text or list | | `code = "uncap"`: the `[code]` the patch places |
@@ -520,6 +539,19 @@ or `addr32` for words that depend on where things land. The app places the block
 image, before the patch's own entries. Its names can't repeat a `[symbols]` name. The build compiles
 for the Xbox 360's 32-bit big-endian PowerPC without its vector unit, no position-independent code,
 `-Os` for C; the flags are in patch.py.
+
+### `[picture_setting]`
+
+| Key | Type | Default | Example and meaning |
+| --- | --- | --- | --- |
+| `screen` | text | | `screen = "Fill Screen"`: the patch that is the setting's Screen: Fill. The player sees no switch for it |
+| `levels` | list | | `["original", "medium", "high"]`: the Quality levels; `original` always, `medium` where entries have `value_medium` |
+| `edram` | list | none | `["medium", "high"]`: the levels that need 40 MB of EDRAM. Never `original` |
+| `metalfx` | true/false | `false` | MetalFX may enlarge the picture, with the file's `[scene]` |
+| `alternatives` | list | none | patches that set the picture's size themselves (Canary's `1920x1080 Resolution`): off by default, and never on with the screen patch |
+
+`patch.py check` fails a file where any other patch has `edram`, `metalfx`, `size_request` or sized
+entries, or a resolution patch isn't an alternative.
 
 ### `[scene]`
 
