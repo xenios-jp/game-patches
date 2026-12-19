@@ -8,21 +8,40 @@ tu2 = { hash = "2A9BE95315738F6D" }
 #media_id = "596F9615" # Disc (World): https://redump.info/disc/11830
 
 [symbols]
-s1 = { tu0 = 0x82BAA3AD, tu2 = 0x82C3ABB4 }
-s2 = { tu0 = 0x82DE4F14, tu2 = 0x82E7BC18 }
-s3 = { tu0 = 0x82DE4D1A, tu2 = 0x82E7BA2C }
-s4 = { tu0 = 0x82DE25A9, tu2 = 0x82E79A00 }
-s5 = { tu0 = 0x82DE4D1A, tu2 = 0x82E7BA2C }
-s6 = { tu0 = 0x82DE4F14, tu2 = 0x82E7BC18 }
-s7 = { tu0 = 0x82DE25A9, tu2 = 0x82E79A00 }
-s8 = { tu0 = 0x82BAA3AA, tu2 = 0x82C3ABB1 }
-s9 = { tu0 = 0x82DE25B3, tu2 = 0x82C3ABCC }
+bloom_enabled = { pattern = "81 77 ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  89 6B ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  89 6B", at = 16, ea = true }
+shadows_enabled = { pattern = "80 6B ?? ??  2B 03 00 00  41 9A ?? ??  3D 60 ?? ??  89 6B ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  3D 40", at = 16, ea = true }
+data_82baa3ad = { pattern = "80 6B ?? ??  2B 03 00 00  41 9A ?? ??  3D 60 ?? ??  89 6B ?? ??  2B 0B 00 00  41 9A ?? ??  7E C4 B3 78", at = 16, ea = true }
+data_82de4f14 = { pattern = "EB C1 FF E8  EB E1 FF F0  4E 80 00 20  3D 60 ?? ??  81 4B ?? ??  7D 4A 00 34  55 4A DF FE  91 4B ?? ??  4E 80 00 20", at = 16, ea = true }
+data_82de4d1a = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  3D 60 ?? ??  89 6B ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  3B CB", at = 16, ea = true }
+data_82de25a9 = { pattern = "3D 40 ?? ??  81 1F ?? ??  39 60 00 01  2B 08 00 08  99 6A ?? ??  41 98 ?? ??  80 9F ?? ??  ?? ?? ?? ??  38 9F", at = 16, ea = true }
+s1 = { tu2 = 0x82C3ABB4 }
+s2 = { tu2 = 0x82E7BC18 }
+s3 = { tu2 = 0x82E7BA2C }
+s4 = { tu2 = 0x82E79A00 }
+s5 = { tu2 = 0x82E7BA2C }
+s6 = { tu2 = 0x82E7BC18 }
+s7 = { tu2 = 0x82E79A00 }
+s8 = { tu2 = 0x82C3ABB1 }
+s9 = { tu2 = 0x82C3ABCC }
 
 [[patch]]
     name = "Global Lights Rendering"
     desc = "Disable rendering of lights to fix lights through walls. During reticle target calibration red lights will not render."
     author = "Adrian"
     is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be8]]
+        address = "data_82baa3ad"
+        value = 0x00
+        expect = 0x01
+
+[[patch]]
+    name = "Global Lights Rendering"
+    desc = "Disable rendering of lights to fix lights through walls. During reticle target calibration red lights will not render."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu2"]
 
     [[patch.be8]]
         address = "s1"
@@ -32,6 +51,28 @@ s9 = { tu0 = 0x82DE25B3, tu2 = 0x82C3ABCC }
     name = "On-screen FPS counter"
     author = "Adrian"
     is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be8]]
+        address = "data_82de4f14"
+        value = 0x01
+        expect = 0x00
+
+    [[patch.be8]]
+        address = "data_82de4d1a"
+        value = 0x00
+        expect = 0x00
+
+    [[patch.be8]]
+        address = "data_82de25a9"
+        value = 0x01
+        expect = 0x00
+
+[[patch]]
+    name = "On-screen FPS counter"
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu2"]
 
     [[patch.be8]]
         address = "s2"
@@ -50,6 +91,29 @@ s9 = { tu0 = 0x82DE25B3, tu2 = 0x82C3ABCC }
     desc = "This will show FPS and Performance Graphs."
     author = "Adrian"
     is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be8]]
+        address = "data_82de4d1a"
+        value = 0x01
+        expect = 0x00
+
+    [[patch.be8]]
+        address = "data_82de4f14"
+        value = 0x01
+        expect = 0x00
+
+    [[patch.be8]]
+        address = "data_82de25a9"
+        value = 0x01
+        expect = 0x00
+
+[[patch]]
+    name = "Show CPU/GPU performance graphs"
+    desc = "This will show FPS and Performance Graphs."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu2"]
 
     [[patch.be8]]
         address = "s5"
@@ -65,9 +129,22 @@ s9 = { tu0 = 0x82DE25B3, tu2 = 0x82C3ABCC }
 
 [[patch]]
     name = "Light Bloom"
+    desc = "Disable light bloom."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be8]]
+        address = "bloom_enabled"
+        expect = 0x01
+        value = 0x00
+
+[[patch]]
+    name = "Light Bloom"
     desc = "Toggle fullbright, may improve performance."
     author = "Adrian"
     is_enabled = false
+    builds = ["tu2"]
 
     [[patch.be8]]
         address = "s8"
@@ -75,9 +152,22 @@ s9 = { tu0 = 0x82DE25B3, tu2 = 0x82C3ABCC }
 
 [[patch]]
     name = "Shadows"
+    desc = "Disable shadows."
+    author = "Adrian"
+    is_enabled = false
+    builds = ["tu0"]
+
+    [[patch.be8]]
+        address = "shadows_enabled"
+        expect = 0x01
+        value = 0x00
+
+[[patch]]
+    name = "Shadows"
     desc = "May improve performance."
     author = "Adrian"
     is_enabled = false
+    builds = ["tu2"]
 
     [[patch.be8]]
         address = "s9"
@@ -85,18 +175,7 @@ s9 = { tu0 = 0x82DE25B3, tu2 = 0x82C3ABCC }
 
 [[patch]]
     name = "Helicam / Fly around the map"
-    desc = "Teleport your character. Cheat Engine address: 1836C615B."
-    author = "Adrian"
-    is_enabled = false
-    builds = ["tu0"]
-
-    [[patch.be8]]
-        address = 0x836C615B
-        value = 0x1
-
-[[patch]]
-    name = "Helicam / Fly around the map"
-    desc = "Teleport your character. Cheat Engine address: 182E79A06."
+    desc = "Teleport your character."
     author = "Adrian"
     is_enabled = false
     builds = ["tu2"]
