@@ -4,37 +4,56 @@ title_ids = ["5454082B"]
 #media_id = "5B48AF70" # Disc (USA, Europe): https://redump.info/disc/21650
 
 [builds]
+goty_alt = { hash = "79111616CD4891B5" } # Games on Demand
 goty_disc_1 = { hash = "C46F07B398560962" }
 goty_disc_2 = { hash = "EAE1A29200C7C15C" }
 original_ntsc = { hash = "94A999EAFF6AB07B" }
 original_ntsc_tu9 = { hash = "1A284CDE0A9F0CF8" }
 
 #media_id = "3EE87B76" # Disc (USA, Europe): https://redump.info/disc/58711
-# The entries after ours come from Xenia Canary's game-patches (github.com/xenia-canary/game-patches), unchanged.
+# Additional patches adapted from Xenia Canary (github.com/xenia-canary/game-patches).
 
 undead_nightmare_platinum_hits = { hash = "17A27E1218741DDD" } # default.xex
 
 [symbols]
-s1 = { goty_disc_1 = 0x827E8DBC, goty_disc_2 = 0x827E8724, original_ntsc_tu9 = 0x827BA164 }
-s2 = { goty_disc_1 = 0x82770DBC, goty_disc_2 = 0x8277035C, original_ntsc = 0x82754BC4, original_ntsc_tu9 = 0x8274267C }
-s3 = { goty_disc_1 = 0x82770D08, goty_disc_2 = 0x827702A8, original_ntsc = 0x82754B10, original_ntsc_tu9 = 0x827425C8 }
-s4 = { goty_disc_1 = 0x82770D40, original_ntsc = 0x82754B48, original_ntsc_tu9 = 0x82742600 }
+code_82300ad0 = { pattern = "38 A0 ?? ??  38 80 ?? ??  80 6A ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  3D 20 ?? ??  39 09 ?? ??  81 68 ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  C0 0B ?? ??  ?? ?? ?? ??  3D 60 ?? ??  39 4B", at = 32 }
+code_8242011c = { pattern = "7E CA B3 78  91 61 00 70  7E C9 B3 78  91 61 00 6C  81 68 ?? ??  2B 0B 00 00  40 9A ?? ??  38 80 ?? ??  38 60", at = 16 }
+code_823df33c = { pattern = "3C E0 ?? ??  38 C8 ?? ??  38 67 ?? ??  38 81 00 50  81 66 ?? ??  30 AB FF FF  7F C5 59 10  ?? ?? ?? ??  81 7F", at = 16 }
+code_82c77738 = { pattern = "ED 4D 00 28  FC 2A 60 2E  ?? ?? ?? ??  89 47 ?? ??  C1 A7 ?? ??  D1 A7 ?? ??  2B 0A 00 00  41 9A ?? ??  89 67", at = 16 }
+code_82c7773c = { pattern = "FC 2A 60 2E  ?? ?? ?? ??  89 47 ?? ??  C1 A7 ?? ??  D1 A7 ?? ??  2B 0A 00 00  41 9A ?? ??  89 67 ?? ??  2B 0B 00 00", at = 16 }
+code_825b8544 = { pattern = "C0 16 ?? ??  C1 B6 ?? ??  ED 80 C8 28  55 6A 05 EE  ED 6D C8 2A  D1 96 ?? ??  D1 76 ?? ??  2B 0A 00 00  41 9A", at = 16 }
+code_825b503c = { pattern = "C0 1F ?? ??  ED A1 00 2A  D1 BF ?? ??  ?? ?? ?? ??  EC 00 08 2A  D0 1F ?? ??  A1 4B ?? ??  7D 44 07 34  FC 20 08 50", at = 16 }
+code_825b5054 = { pattern = "A1 4B ?? ??  7D 44 07 34  FC 20 08 50  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  54 6B 06 3E  2B 0B 00 00  41 9A", at = 16 }
+code_825b9dd4 = { pattern = "4C 9A 00 20  C0 0A ?? ??  FF 00 08 00  41 98 ?? ??  ED A0 08 28  D1 AA ?? ??  4E 80 00 20  81 43 ?? ??  3D 20", at = 16 }
+code_825b9dd8 = { pattern = "C0 0A ?? ??  FF 00 08 00  41 98 ?? ??  ED A0 08 28  D1 AA ?? ??  4E 80 00 20  81 43 ?? ??  3D 20 ?? ??  C0 09", at = 16 }
+code_827e8dbc = { pattern = "41 98 ?? ??  39 60 00 01  55 6B 06 3E  2B 0B 00 00  41 9A ?? ??  54 CB 06 3E  2B 0B 00 00  41 9A ?? ??  7F E3 FB 78", at = 16 }
+code_82770dbc = { pattern = "91 68 ?? ??  3D 60 ?? ??  91 47 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  41 9A ?? ??  3D 00 ?? ??  93 C9", at = 16 }
+code_82770d08 = { pattern = "39 29 ?? ??  38 67 ?? ??  39 06 ?? ??  39 65 ?? ??  81 5C ?? ??  2B 0A 00 00  41 9A ?? ??  3C E0 ?? ??  81 4B", at = 16 }
+code_82770d40 = { pattern = "93 E3 ?? ??  91 0B ?? ??  3C E0 ?? ??  38 C7 ?? ??  80 E6 ?? ??  2B 07 00 00  41 9A ?? ??  3D 40 ?? ??  91 0B", at = 16 }
+code_8276cec8 = { pattern = "7C 1F 4D 2E  39 66 ?? ??  7F 5F 21 AE  7F DF 19 2E  81 6B ?? ??  2B 0B 00 00  40 9A ?? ??  38 C0 ?? ??  7E E4 BB 78", at = 16 }
+code_822ee494 = { pattern = "7C DC 33 78  7C FB 3B 78  3B 00 00 04  2B 05 00 00  41 9A ?? ??  81 65 ?? ??  3C E0 ?? ??  81 23 ?? ??  3D 40", at = 16 }
+code_82927b40 = { pattern = "41 9A ?? ??  7F BF EB 78  38 60 ?? ??  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  7F A3 EB 78  81 78 ?? ??  3B 9C ?? ??  7C 7F 59 2E", at = 24 }
+code_827d809c = { pattern = "3D 60 ?? ??  83 6B ?? ??  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  7F 4B 16 70  7F 4B 01 94", at = 16 }
+s1 = { goty_disc_2 = 0x827E8724, original_ntsc_tu9 = 0x827BA164 }
+s2 = { goty_disc_2 = 0x8277035C, original_ntsc = 0x82754BC4, original_ntsc_tu9 = 0x8274267C }
+s3 = { goty_disc_2 = 0x827702A8, original_ntsc = 0x82754B10, original_ntsc_tu9 = 0x827425C8 }
+s4 = { original_ntsc = 0x82754B48, original_ntsc_tu9 = 0x82742600 }
 s5 = { goty_disc_2 = 0x82782B4C, original_ntsc = 0x82766BAC, original_ntsc_tu9 = 0x82754C14 }
-s6 = { goty_disc_1 = 0x8276CEC8, goty_disc_2 = 0x8276C3F0, original_ntsc = 0x82750D18, original_ntsc_tu9 = 0x8273E758 }
-s7 = { goty_disc_1 = 0x822EE494, goty_disc_2 = 0x822EE5E4, original_ntsc_tu9 = 0x822EDE84 }
-s8 = { goty_disc_1 = 0x82927B40, goty_disc_2 = 0x82927830, original_ntsc = 0x82902070, original_ntsc_tu9 = 0x828F9220 }
-s9 = { goty_disc_1 = 0x827D809C, goty_disc_2 = 0x827D78CC, original_ntsc = 0x827B63FC, original_ntsc_tu9 = 0x827A93BC }
+s6 = { goty_disc_2 = 0x8276C3F0, original_ntsc = 0x82750D18, original_ntsc_tu9 = 0x8273E758 }
+s7 = { goty_disc_2 = 0x822EE5E4, original_ntsc_tu9 = 0x822EDE84 }
+s8 = { goty_disc_2 = 0x82927830, original_ntsc = 0x82902070, original_ntsc_tu9 = 0x828F9220 }
+s9 = { goty_disc_2 = 0x827D78CC, original_ntsc = 0x827B63FC, original_ntsc_tu9 = 0x827A93BC }
 s10 = { goty_disc_2 = 0x8278EF28, original_ntsc_tu9 = 0x82760C20 }
 s11 = { goty_disc_2 = 0x8278F0C8, original_ntsc_tu9 = 0x82760DC0 }
-s12 = { goty_disc_1 = 0x82300AD0, goty_disc_2 = 0x82300BD0, original_ntsc = 0x822FEF88, original_ntsc_tu9 = 0x82300438 }
-s13 = { goty_disc_1 = 0x8242011C, goty_disc_2 = 0x824200FC, original_ntsc = 0x8241A53C, original_ntsc_tu9 = 0x8241F0E0 }
-s14 = { goty_disc_1 = 0x823DF33C, goty_disc_2 = 0x823DF164, original_ntsc = 0x823DF854, original_ntsc_tu9 = 0x823DE36C }
-s15 = { goty_disc_1 = 0x82C77738, goty_disc_2 = 0x82C76038, original_ntsc_tu9 = 0x82C48710 }
-s16 = { goty_disc_1 = 0x82C7773C, goty_disc_2 = 0x82C7603C, original_ntsc_tu9 = 0x82C48714 }
-s17 = { goty_disc_1 = 0x825B8544, goty_disc_2 = 0x825B88AC, original_ntsc_tu9 = 0x825B5AA4 }
-s18 = { goty_disc_1 = 0x825B503C, goty_disc_2 = 0x825B53A4, original_ntsc_tu9 = 0x825B2594 }
-s19 = { goty_disc_1 = 0x825B9DD4, goty_disc_2 = 0x825BA13C, original_ntsc_tu9 = 0x825B7334 }
-s20 = { goty_disc_1 = 0x825B9DD8, goty_disc_2 = 0x825BA140, original_ntsc_tu9 = 0x825B7338 }
+s12 = { goty_disc_2 = 0x82300BD0, original_ntsc = 0x822FEF88, original_ntsc_tu9 = 0x82300438 }
+s13 = { goty_disc_2 = 0x824200FC, original_ntsc = 0x8241A53C, original_ntsc_tu9 = 0x8241F0E0 }
+s14 = { goty_disc_2 = 0x823DF164, original_ntsc = 0x823DF854, original_ntsc_tu9 = 0x823DE36C }
+s15 = { goty_disc_2 = 0x82C76038, original_ntsc_tu9 = 0x82C48710 }
+s16 = { goty_disc_2 = 0x82C7603C, original_ntsc_tu9 = 0x82C48714 }
+s17 = { goty_disc_2 = 0x825B88AC, original_ntsc_tu9 = 0x825B5AA4 }
+s18 = { goty_disc_2 = 0x825B53A4, original_ntsc_tu9 = 0x825B2594 }
+s19 = { goty_disc_2 = 0x825BA13C, original_ntsc_tu9 = 0x825B7334 }
+s20 = { goty_disc_2 = 0x825BA140, original_ntsc_tu9 = 0x825B7338 }
 s21 = { goty_disc_2 = 0x82C4CF0F, original_ntsc = 0x82C23347, original_ntsc_tu9 = 0x82C1F5BF }
 s22 = { goty_disc_2 = 0x823C655C, original_ntsc = 0x823C53F4, original_ntsc_tu9 = 0x823C5784 }
 s23 = { goty_disc_2 = 0x822B5EE0, original_ntsc = 0x822B4B30, original_ntsc_tu9 = 0x822B55F8 }
@@ -47,7 +66,8 @@ code_8241e6b4 = { pattern = "C3 E9 ?? ??  98 D3 ?? ??  D0 13 ?? ??  D3 F3 ?? ?? 
 code_82770d80 = { pattern = "93 EB ?? ??  89 7D ?? ??  3D 00 ?? ??  3C E0 ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  39 40 32 00  ?? ?? ?? ??  39 60 04 00" }  # 82770D80
 code_827717a0 = { pattern = "93 A1 00 54  3C A0 ?? ??  38 8B ?? ??  39 40 00 00  39 20 00 00  39 00 00 01  38 E0 ?? ??  38 C0 ?? ??  60 A5 D0 00", at = 4 }  # 827717A0
 code_8281c0f0 = { pattern = "7D 6A 59 10  99 7F ?? ??  99 7F ?? ??  ?? ?? ?? ??  C0 1F ?? ??  C1 BF ?? ??  38 80 01 00" }  # 8281C0F0
-code_82a9f7ac = { pattern = "93 9E ?? ??  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  38 60 ?? ??  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  ?? ?? ?? ??  90 7E ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  93 9E ?? ??  7F 83 E3 78  ?? ?? ?? ??  ?? ?? ?? ??  93 9E ?? ??  3D 60 ?? ??  39 4B ?? ??  81 6A ?? ??  2B 0B 00 00  40 9A ?? ??  38 60", at = 20 }  # 82A9F7AC
+directional_shadow = { pattern = "83 FE ?? ??  55 6B 06 3E  2B 0B 00 00  41 9A ?? ??  83 FE ?? ??  40 9A ?? ??  57 2B 06 3E  2B 0B 00 00", at = 12 }
+shadow_geometry = { pattern = "91 41 01 10  ?? ?? ?? ??  57 28 06 3E  2B 08 00 00  41 9A ?? ??  80 BE ?? ??  ?? ?? ?? ??  80 BE ?? ??  38 61 31 C0", at = 16 }
 code_82c4dcdc = { pattern = "55 6B 83 DE  55 2A 05 3E  2F 18 FF FF  7D 6B 53 78", at = 4 }  # 82C4DCDC
 code_82c4dd80 = { pattern = "51 0B 25 B6  55 2A 05 3E  55 6B 81 9E  7D 6B 53 78", at = 4 }  # 82C4DD80
 code_82c4dfec = { pattern = "83 C1 00 50  38 81 00 50  7F C3 F3 78  ?? ?? ?? ??  2C 03 00 00  40 82 ?? ??  3C 80 ?? ??  7F E3 FB 78  ?? ?? ?? ??  ?? ?? ?? ??  80 61 00 50  7D 63 F2 14  2B 0B 08 00", at = 48 }  # 82C4DFEC
@@ -57,6 +77,10 @@ data_82fbf2bc = { pattern = "91 01 00 A8  D3 E1 00 A4  91 41 00 70  ?? ?? ?? ?? 
 data_82000d90 = { pattern = "C0 0B ?? ??  ED 8D 00 32  D1 83 ?? ??  C1 64 ?? ??  D1 63 ?? ??  C1 44 ?? ??  D1 43 ?? ??  C0 0A ?? ??  C1 24", ea = true }  # 82000D90
 code_822e8234 = { pattern = "7F CB 1A 14  41 80 ?? ??  7F DD F0 50  7F 89 03 A6  7F C3 F3 78  4E 80 04 21  37 FF FF FF  40 80 ?? ??  38 21 00 80  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6", at = 48 }  # 822E8234
 code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2  4E 80 00 20  38 63 ?? ??  ?? ?? ?? ??  7D 88 02 A6", at = 28 }  # 8230D9A8
+code_822b5e10 = { pattern = "55 4A F7 3E  38 AA ?? ??  7D 3E 58 2E  7F 09 28 40  41 9A ?? ??  7C BE 59 2E", at = 20 }  # 822B5E10
+code_827833b4 = { pattern = "41 9A ?? ??  38 61 00 60  ?? ?? ?? ??  ?? ?? ?? ??  3D 60 ?? ??  3D 40 ?? ??  3F 9F 00 02  3D 20 ?? ??  3B AB ?? ??  39 01 00 60  3B 9C ?? ??  C3 EA ?? ??  38 63 ?? ??  D3 E1 00 50  D3 E1 00 54" }  # 827833B4
+code_8278f6b0 = { pattern = "9B 81 00 50  2F 0B 03 E8  40 99 ?? ??  89 63 ?? ??  2B 0B 00 00  41 9A ?? ??  9B 83 ?? ??  3D 60 ?? ??  83 C3", at = 8 }  # 8278F6B0
+code_8278f850 = { pattern = "9B 7F ?? ??  80 7F ?? ??  2B 03 00 00  41 9A ?? ??  81 7F ?? ??  2F 0B 00 00  41 9A ?? ??  35 6B FF FF  91 7F ?? ??  40 82 ?? ??  83 CD ?? ??  3B A0 00 78", at = -4 }  # 8278F850
 
 
 [scene]
@@ -75,7 +99,6 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     aspect_min = 0.45
     edram = "extended"
     metalfx = true
-    builds = ["goty_disc_1"]
 
     [[patch.asm]]
         at = "cave_82f66800+0x40"
@@ -328,7 +351,6 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     desc = "Draws without 2x MSAA: less GPU work, rougher edges."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["goty_disc_1"]
 
     [[patch.asm]]
         at = "code_82770d80"
@@ -342,13 +364,30 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     desc = "Turns the shadows of clouds off."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["goty_disc_1"]
-
+    # Keep the cloud object alive. Select DirectionalShadowWithoutClouds
+    # or its three-tile variant, preserving the game's tile count.
+    # The two layouts differ by one slot in the technique table.
+    [[patch.expect_hash]]
+        at = "directional_shadow-0x1c"
+        size = 84
+        sha256 = ["2357BB1F57501A0DF418A3C1CD2544C920D9CD1A804DC6F35A8CF47EF0345C2D", "0DBF75B7BFF7F7CACCBE249DEF8F58C8255C83977E4CFD7B389906E9CC04290F"]
     [[patch.asm]]
-        at = "code_82a9f7ac"
-        expect = "bne cr6, code_82a9f7ac+0x34"
+        at = "directional_shadow"
+        expect = "beq cr6, directional_shadow+0xc"
         code = '''
-                b       code_82a9f7ac+0x34
+                b       directional_shadow+0x18
+        '''
+
+    # Use the corresponding three-tile geometry pass.
+    [[patch.expect_hash]]
+        at = "shadow_geometry-8"
+        size = 32
+        sha256 = ["97CFB5621B246158F3E8FD74034CAE9CEDC7AFF3DB68DACE5D933569008B9B39", "743CD112928C1805E2A32640CFB2144C59548EF06EBD41FF37FDFAFE063595E5"]
+    [[patch.asm]]
+        at = "shadow_geometry"
+        expect = "beq cr6, shadow_geometry+0xc"
+        code = '''
+                b       shadow_geometry+0xc
         '''
 
 [[patch]]
@@ -356,7 +395,6 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     desc = "Water no longer mirrors the world: less GPU work near water."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["goty_disc_1"]
 
     [[patch.asm]]
         at = "code_8281c0f0"
@@ -371,7 +409,6 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     author = "xenios-jp"
     is_enabled = false
     refresh_cap = false
-    builds = ["goty_disc_1"]
 
     [[patch.asm]]
         at = "code_8241e6b4"
@@ -380,9 +417,14 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
                 nop
         '''
 
+    # Both loads read 120.0. The constant moved from 0xc24 to 0xc18 on the Games on Demand release.
+    [[patch.expect_hash]]
+        at = "code_8241e6b4+0x28"
+        size = 4
+        sha256 = ["e11813ff07ff6e0641ff6f55e43def20cd4ebca5c6e06c1a66c5545d3a8995e8", "53c19686149945498c1b2c2e228ad41c7f89ee33f6da920916922c9ae2093f3b"]
+
     [[patch.asm]]
         at = "code_8241e6b4+0x28"
-        expect = "lfs f13, 0xc24(r10)"
         code = '''
                 lfs     f13, lo(data_82000d90)(r10)
         '''
@@ -391,7 +433,18 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     name = "Disable Depth of Field & Motion Blur"
     author = "illusion, boma"
     is_enabled = false
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc_tu9"]
+    builds = ["goty_disc_1"]
+
+    [[patch.be16]]
+        address = "code_827e8dbc"
+        value = 0x4800
+        expect = 0x419A
+
+[[patch]]
+    name = "Disable Depth of Field & Motion Blur"
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc_tu9"]
 
     [[patch.be16]]
         address = "s1"
@@ -412,29 +465,53 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     desc = "Sharper ground and walls at a distance."
     author = "boma"
     is_enabled = true
-    builds = ["goty_disc_1"]
 
     [[patch.be32]]
-        address = 0x822B5E10
+        address = "code_822b5e10"
         value = 0x38A00010
+        expect = 0x7CBE592E
 
 [[patch]]
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
     name = "360p Mode"
     desc = "Internally renders the game at 360p and upscales to 720p. Certain objects and terrain will exhibit irregular pop-in."
     author = "boma"
     is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = "code_82770dbc"
+        value = 0x39600001
+        expect = 0x816A0004
+
+[[patch]]
+    name = "360p Mode"
+    desc = "Internally renders the game at 360p and upscales to 720p. Certain objects and terrain will exhibit irregular pop-in."
+    author = "boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
 
     [[patch.be32]]
         address = "s2"
         value = 0x39600001
 
 [[patch]]
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
     name = "480p Mode"
     desc = "Internally renders the game at 480p and upscales to 720p."
     author = "boma"
     is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = "code_82770d08"
+        value = 0x39400001
+        expect = 0x815C0004
+
+[[patch]]
+    name = "480p Mode"
+    desc = "Internally renders the game at 480p and upscales to 720p."
+    author = "boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
 
     [[patch.be32]]
         address = "s3"
@@ -445,7 +522,19 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     desc = "Internally renders the game at 540p, upscales to 720p and increases multisample anti-aliasing from 2x to 4x."
     author = "cornishlardon, boma"
     is_enabled = false
-    builds = ["goty_disc_1", "original_ntsc", "original_ntsc_tu9"]
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = "code_82770d40"
+        value = 0x38E00001
+        expect = 0x80E60004
+
+[[patch]]
+    name = "540p Mode, 4x MSAA"
+    desc = "Internally renders the game at 540p, upscales to 720p and increases multisample anti-aliasing from 2x to 4x."
+    author = "cornishlardon, boma"
+    is_enabled = false
+    builds = ["original_ntsc", "original_ntsc_tu9"]
 
     [[patch.be32]]
         address = "s4"
@@ -470,8 +559,9 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     builds = ["goty_disc_1"]
 
     [[patch.be16]]
-        address = 0x827833B4
+        address = "code_827833b4"
         value = 0x4800
+        expect = 0x419A
 
 [[patch]]
     name = "Disable Sun Flare"
@@ -485,11 +575,23 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
         value = 0x4800
 
 [[patch]]
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
     name = "No Trees - Performance Mode"
     desc = "Prevents trees and all other foliage from rendering. Provides a substantial performance boost."
     author = "boma"
     is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = "code_8276cec8"
+        value = 0x39600001
+        expect = 0x816B0004
+
+[[patch]]
+    name = "No Trees - Performance Mode"
+    desc = "Prevents trees and all other foliage from rendering. Provides a substantial performance boost."
+    author = "boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
 
     [[patch.be32]]
         address = "s6"
@@ -500,7 +602,19 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     desc = "Gets rid of grass."
     author = "illusion, boma"
     is_enabled = false
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc_tu9"]
+    builds = ["goty_disc_1"]
+
+    [[patch.be16]]
+        address = "code_822ee494"
+        value = 0x4800
+        expect = 0x419A
+
+[[patch]]
+    name = "Skip Grass Occlusion"
+    desc = "Gets rid of grass."
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc_tu9"]
 
     [[patch.be16]]
         address = "s7"
@@ -518,20 +632,42 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
         value = 0x4800
 
 [[patch]]
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
     name = "Disable Shadows"
     author = "boma"
     is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = "code_82927b40"
+        value = 0x60000000
+        expect = 0x4B9F2CE9
+
+[[patch]]
+    name = "Disable Shadows"
+    author = "boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
 
     [[patch.be32]]
         address = "s8"
         value = 0x60000000
 
 [[patch]]
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
     name = "Higher Quality Post Processing"
     author = "boma"
     is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = "code_827d809c"
+        value = 0x39600001
+        expect = 0x816A0004
+
+[[patch]]
+    name = "Higher Quality Post Processing"
+    author = "boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
 
     [[patch.be32]]
         address = "s9"
@@ -545,12 +681,15 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     builds = ["goty_disc_1"]
 
     [[patch.be32]]
-        address = 0x8278F6B0
+        address = "code_8278f6b0"
         value = 0x480001A0
+        expect = 0x40990138
+        b = "code_8278f850"
 
     [[patch.be32]]
-        address = 0x8278F850
+        address = "code_8278f850"
         value = 0x3B600001
+        expect = 0x48000008
 
 [[patch]]
     name = "Skip Intro"
@@ -587,11 +726,28 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
         value = 0x9B7F000D
 
 [[patch]]
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
     name = "Alternative Script Timing & Asset Garbage Collection"
     desc = "May provide a small performance boost for CPU-limited systems."
     author = "boma"
     is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = "code_82300ad0"
+        expect = 0x81680004
+        value = 0x39600001
+
+    [[patch.be32]]
+        address = "code_8242011c"
+        expect = 0x81680004
+        value = 0x39600001
+
+[[patch]]
+    name = "Alternative Script Timing & Asset Garbage Collection"
+    desc = "May provide a small performance boost for CPU-limited systems."
+    author = "boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
 
     [[patch.be32]]
         address = "s12"
@@ -602,11 +758,23 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
         value = 0x39600001
 
 [[patch]]
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
     name = "Use Separate Audio Heap"
     desc = "Changes audio component heap memory. Will lower the quality of realtime audio post-processing but may provide a small performance boost for CPU-limited systems."
     author = "boma"
     is_enabled = false
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = "code_823df33c"
+        expect = 0x81660004
+        value = 0x39600001
+
+[[patch]]
+    name = "Use Separate Audio Heap"
+    desc = "Changes audio component heap memory. Will lower the quality of realtime audio post-processing but may provide a small performance boost for CPU-limited systems."
+    author = "boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc", "original_ntsc_tu9"]
 
     [[patch.be32]]
         address = "s14"
@@ -616,7 +784,23 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     name = "Infinite Horse Stamina"
     author = "illusion, boma"
     is_enabled = false
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc_tu9"]
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = "code_82c77738"
+        expect = 0xC1A70010
+        value = 0x3C003F80
+
+    [[patch.be32]]
+        address = "code_82c7773c"
+        expect = 0xD1A7000C
+        value = 0x9007000C
+
+[[patch]]
+    name = "Infinite Horse Stamina"
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc_tu9"]
 
     [[patch.be32]]
         address = "s15"
@@ -644,7 +828,25 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     name = "Bottomless Clip / Infinite Gun Magazine Size"
     author = "illusion, boma"
     is_enabled = false
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc_tu9"]
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = "code_825b8544"
+        expect = 0xED6DC82A
+        value = 0x48000008
+        b = "code_825b8544+0x8"
+
+    [[patch.be32]]
+        address = "code_825b503c"
+        expect = 0xEC00082A
+        value = 0x48000018
+        b = "code_825b5054"
+
+[[patch]]
+    name = "Bottomless Clip / Infinite Gun Magazine Size"
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc_tu9"]
 
     [[patch.be32]]
         address = "s17"
@@ -673,7 +875,24 @@ code_8230d9a8 = { pattern = "EC E9 68 28  FC C7 43 6E  EC A6 5B 3A  EC 25 02 B2 
     desc = "100 in reserved magazine."
     author = "illusion, boma"
     is_enabled = false
-    builds = ["goty_disc_1", "goty_disc_2", "original_ntsc_tu9"]
+    builds = ["goty_disc_1"]
+
+    [[patch.be32]]
+        address = "code_825b9dd4"
+        expect = 0xEDA00828
+        value = 0x3C0042C8
+
+    [[patch.be32]]
+        address = "code_825b9dd8"
+        expect = 0xD1AA0000
+        value = 0x900A0000
+
+[[patch]]
+    name = "Infinite Ammo"
+    desc = "100 in reserved magazine."
+    author = "illusion, boma"
+    is_enabled = false
+    builds = ["goty_disc_2", "original_ntsc_tu9"]
 
     [[patch.be32]]
         address = "s19"
