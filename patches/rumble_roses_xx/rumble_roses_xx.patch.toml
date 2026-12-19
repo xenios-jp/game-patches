@@ -5,23 +5,36 @@ title_ids = ["4B4E07D1"] # KN-2001
 [builds]
 stock = { hash = "2E2AEA278FC17517" } # default.xex
 
+[symbols]
+blur_first = { pattern = "3F 80 ?? ??  ED 60 02 F2  81 2B ?? ??  D1 61 00 D4  38 C0 00 01  7D 25 07 B4  39 21 00 50  C1 7C ?? ??  38 80 00 12", at = 16 }
+blur_second = { pattern = "38 C0 ?? ??  38 E0 ?? ??  ?? ?? ?? ??  C0 1D ?? ??  38 C0 00 01  C1 BD ?? ??  38 A1 00 B0  C0 FD ?? ??  38 80 00 0D", at = 16 }
+data_82498dac = { pattern = "81 4B ?? ??  2F 0A 00 00  40 9A ?? ??  3D 60 ?? ??  81 6B ?? ??  2F 0B 00 00  41 9A ?? ??  7F 43 D3 78", at = 16, ea = true }
+code_8228a7ef = { pattern = "81 3C ?? ??  2F 09 00 00  41 9A ?? ??  3D 60 ?? ??  38 80 00 01  83 EB ?? ??  7F E3 FB 78  83 7F ?? ??  83 5F", at = 19 }
+code_8226c12f = { pattern = "38 80 ?? ??  38 61 00 60  ?? ?? ?? ??  81 79 ?? ??  38 C0 00 01  38 A1 00 88  38 80 00 0A  38 61 00 60  C1 8B", at = 19 }
+code_8226c153 = { pattern = "D1 81 00 88  C1 6B ?? ??  D1 61 00 90  ?? ?? ?? ??  38 C0 00 01  38 A1 00 90  38 80 ?? ??  38 61 00 60", at = 19 }
+code_822a5b87 = { pattern = "41 9A ?? ??  ?? ?? ?? ??  2F 03 00 07  40 9A ?? ??  38 80 00 01  38 60 00 01  ?? ?? ?? ??  38 60 ?? ??  38 80", at = 19 }
+data_82012d00 = { pattern = "7C 7F 1B 78  81 6B ?? ??  2B 0B 00 01  41 98 ?? ??  40 9A ?? ??  3D 60 ?? ??  C0 4B ?? ??  ?? ?? ?? ??  3D 60 ?? ??  C0 4B ?? ??  38 7F ?? ??  C0 9F", at = 24, ea = true }
+
 [[patch]]
     name = "Blur Off"
     desc = "Removes blur from the game"
     author = "Rumble XX"
     is_enabled = false
 
-    [[patch.be8]]
-        address = 0x8226bf23
-        value = 0x00
+    # Leave the adjacent float move and draw call intact.
+    [[patch.asm]]
+        at = "blur_first"
+        expect = "li r6, 1"
+        code = '''
+                li      r6, 0
+        '''
 
-    [[patch.be8]]
-        address = 0x8226c0a7
-        value = 0x00
-
-    [[patch.be32]]
-        address = 0x8226de12
-        value = 0x00000000
+    [[patch.asm]]
+        at = "blur_second"
+        expect = "li r6, 1"
+        code = '''
+                li      r6, 0
+        '''
 
 [[patch]]
     name = "Bloom Slight Off 1"
@@ -30,8 +43,9 @@ stock = { hash = "2E2AEA278FC17517" } # default.xex
     is_enabled = false
 
     [[patch.be8]]
-        address = 0x8226c12f
+        address = "code_8226c12f"
         value = 0x00
+        expect = 0x01
 
 [[patch]]
     name = "Bloom Slight Off 2"
@@ -39,8 +53,9 @@ stock = { hash = "2E2AEA278FC17517" } # default.xex
     is_enabled = false
 
     [[patch.be8]]
-        address = 0x8226c153
+        address = "code_8226c153"
         value = 0x00
+        expect = 0x01
 
 [[patch]]
     name = "Remove Background Crowds"
@@ -48,7 +63,8 @@ stock = { hash = "2E2AEA278FC17517" } # default.xex
     is_enabled = false
 
     [[patch.be8]]
-        address = 0x82498daf
+        address = "data_82498dac+0x3"
+        expect = 0x01
         value = 0x00
 
 [[patch]]
@@ -57,7 +73,8 @@ stock = { hash = "2E2AEA278FC17517" } # default.xex
     is_enabled = false
 
     [[patch.be8]]
-        address = 0x8228a7ef
+        address = "code_8228a7ef"
+        expect = 0x01
         value = 0x00
 
 [[patch]]
@@ -66,8 +83,9 @@ stock = { hash = "2E2AEA278FC17517" } # default.xex
     is_enabled = false
 
     [[patch.be8]]
-        address = 0x822a5b87
+        address = "code_822a5b87"
         value = 0x00
+        expect = 0x01
 
 [[patch]]
     name = "Change Ratio to 21:9"
@@ -76,5 +94,6 @@ stock = { hash = "2E2AEA278FC17517" } # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x82012d00
-        value = 0x4018e38e
+        address = "data_82012d00"
+        value = 0x4018E38E
+        expect = 0x3FE38E39
