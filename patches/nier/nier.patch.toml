@@ -55,6 +55,7 @@ cave_8262b5e4 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07"
     desc = "Fits the picture to the screen's shape, wider, narrower or upright, and follows it when the device is turned, folded or unfolded. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
+    builds = ["stock"]
     aspect_auto = true
     metalfx = true
     edram = "extended"
@@ -397,6 +398,7 @@ cave_8262b5e4 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07"
     [[patch.be32]]
         address = "cave_8262ac00+0xa9c"
         value = 0x3d608263
+        expect = 0x00000000
         edram = "extended"
 
     [[patch.asm]]
@@ -593,6 +595,7 @@ cave_8262b5e4 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07"
     desc = "Removes the frame rate cap: the game runs as fast as the device allows, at the right speed."
     author = "xenios-jp"
     is_enabled = true
+    builds = ["stock"]
     refresh_cap = false
 
     [[patch.asm]]
@@ -624,10 +627,12 @@ cave_8262b5e4 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07"
     [[patch.array]]
         address = "cave_8262ac00+0x810"
         value = "0x3D608263C00BB400EC000072C1ABB4043D408602D00A9010C18A9014EC00602A39200001FF00680041980014EC006828812A901839290001912A9018D00A9014912A901C4BF2FF5C"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.array]]
         address = "cave_8262ac00+0x8a0"
         value = "0x3D608602816B901C4E800020"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.asm]]
         at = "code_821f06f8"
@@ -667,6 +672,7 @@ cave_8262b5e4 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07"
     [[patch.array]]
         address = "cave_8262ac00+0x8b0"
         value = "0xD9A1FFF03D808602C1AC9010ED4A0372C9A1FFF0D141006C4E800020"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.asm]]
         at = "code_82248afc"
@@ -678,6 +684,7 @@ cave_8262b5e4 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07"
     [[patch.array]]
         address = "cave_8262ac00+0x8d0"
         value = "0xD9A1FFF03D808602C1AC9010EFFF0372EC1F0032C9A1FFF04E800020"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.asm]]
         at = "code_821b6470"
@@ -689,6 +696,7 @@ cave_8262b5e4 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07"
     [[patch.array]]
         address = "cave_8262ac00+0x8f0"
         value = "0xD901FFF0D921FFE83D808263C12CB40CED0D4828C12CB408FD084B6EED8C0272ED8C4024ED600272C901FFF0C921FFE84E800020"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.asm]]
         at = "code_821a5b68"
@@ -700,6 +708,7 @@ cave_8262b5e4 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07"
     [[patch.array]]
         address = "cave_8262ac00+0x930"
         value = "0x3D808602C1AC9010EFBD0372EFDE0372FDA0FA104E800020"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
 
     [[patch.asm]]
         at = "code_8218665c"
@@ -711,3 +720,4 @@ cave_8262b5e4 = { pattern = "13 56 3D 07  13 36 35 07  13 16 5D 07  13 F6 55 07"
     [[patch.array]]
         address = "cave_8262ac00+0x950"
         value = "0x3D808602C00C9010EC0006B2EC0600324E800020"
+        expect = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
