@@ -20,20 +20,43 @@ hashes = [
 ]
 
 [symbols]
-s1 = { tu6 = 0x8244E9E4, stock = 0x8244E46C }
-s2 = { tu6 = 0x82436500, stock = 0x82435E20 }
-s3 = { tu6 = 0x8270D7E0, stock = 0x8270D308 }
-s4 = { tu6 = 0x827EA8C0, stock = 0x827EA770 }
-s5 = { tu6 = 0x8273CB80, stock = 0x8273CA60 }
-s6 = { tu6 = 0x82090621, stock = 0x8208FD21 }
-
+code_82435e20 = { pattern = "91 1E ?? ??  ?? ?? ?? ??  90 7D ?? ??  38 21 00 80  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  81 64 ?? ??  7C BF 2B 78  39 6B ?? ??  91 64 ?? ??  ?? ?? ?? ??  90 7F ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  81 64 ?? ??  7C BF 2B 78", at = 56 }
+startup_movie = { pattern = "00 4D 00 6F 00 76 00 69 00 65 00 73 00 5C 00 53 00 74 00 61 00 72 00 74 00 75 00 70 00 2E 00 73 00 77 00 66 00 00", at = 15 }
+s1 = { tu6 = 0x8244E9E4 }
+s2 = { tu6 = 0x82436500 }
+s3 = { tu6 = 0x8270D7E0 }
+s4 = { tu6 = 0x827EA8C0 }
+s5 = { tu6 = 0x8273CB80 }
+s6 = { tu6 = 0x82090621 }
+code_8224f803 = { pattern = "31 6B FF FF  7D 6B 59 10  7D 6B 50 38  ?? ?? ?? ??  39 60 00 02  ?? ?? ?? ??  39 60 00 01  81 5F ?? ??  55 6B 40 2E", at = 19 }
+code_8244e46c = { pattern = "C0 2A ?? ??  81 69 ?? ??  2B 0B 00 00  4D 9A 00 20  C0 23 ?? ??  4E 80 00 20  00 00 00 00  3D 60 ?? ??  FC 60 08 90", at = 16 }
+code_8270d308 = { pattern = "7F E3 FB 78  ?? ?? ?? ??  3D 60 ?? ??  39 6B ?? ??  81 4B ?? ??  2B 0A 00 00  41 9A ?? ??  89 5F ?? ??  81 6B", at = 16 }
+code_827ea770 = { pattern = "3D 60 ?? ??  7F BF EB 78  3F C0 ?? ??  3B 8B ?? ??  80 BC ?? ??  2F 05 00 01  40 98 ?? ??  38 A0 00 01", at = 16 }
+code_8273ca60 = { pattern = "2B 08 00 00  41 9A ?? ??  3D 60 ?? ??  39 0B ?? ??  81 68 ?? ??  2B 0B 00 00  41 9A ?? ??  3D 60 ?? ??  81 6B", at = 16 }
 
 [[patch]]
-    builds = ["tu6", "stock"]
     name = "Unlock FPS"
     desc = "See note about framerate patches in the README."
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "code_8224f803"
+        value = 0x01
+        expect = 0x02
+
+    [[patch.be32]]
+        address = "code_8244e46c"
+        value = 0x60000000
+        expect = 0xC02304C0
+
+[[patch]]
+    name = "Unlock FPS"
+    desc = "See note about framerate patches in the README."
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be8]]
         address = 0x8224F803
@@ -44,51 +67,107 @@ s6 = { tu6 = 0x82090621, stock = 0x8208FD21 }
         value = 0x60000000
 
 [[patch]]
-    builds = ["tu6", "stock"]
     name = "Debug Menu"
     desc = "Activate with RB+Start."
     author = "dron_3"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82435e20"
+        expect = 0x48204BB9
+        value = 0x38600000
+
+[[patch]]
+    name = "Debug Menu"
+    desc = "Activate with RB+Start."
+    author = "dron_3"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be32]]
         address = "s2"
         value = 0x38600000
 
 [[patch]]
-    builds = ["tu6", "stock"]
     name = "Disable Lens Flares"
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_8270d308"
+        value = 0x39400000
+        expect = 0x814B0080
+
+[[patch]]
+    name = "Disable Lens Flares"
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be32]]
         address = "s3"
         value = 0x39400000
 
 [[patch]]
-    builds = ["tu6", "stock"]
     name = "16x Anisotropic Filtering"
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_827ea770"
+        value = 0x38A00010
+        expect = 0x80BC03D0
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be32]]
         address = "s4"
         value = 0x38A00010
 
 [[patch]]
-    builds = ["tu6", "stock"]
     name = "Disable Motion Blur"
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_8273ca60"
+        value = 0x39600000
+        expect = 0x8168003C
+
+[[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be32]]
         address = "s5"
         value = 0x39600000
 
 [[patch]]
-    builds = ["tu6", "stock"]
     name = "Skip intro"
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "startup_movie"
+        expect = 0x53007400
+        value = 0x60000000
+
+[[patch]]
+    name = "Skip intro"
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu6"]
 
     [[patch.be32]]
         address = "s6"
