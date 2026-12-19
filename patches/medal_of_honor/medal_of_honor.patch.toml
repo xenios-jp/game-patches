@@ -5,13 +5,18 @@ title_ids = ["454108F7"] # EA-2295
 [builds]
 stock = { hash = "F8A84A92CAAB33AB" } # default.xex
 
+[symbols]
+data_83854094 = { pattern = "40 9A ?? ??  3D 20 ?? ??  3D 00 ?? ??  38 61 00 60  81 49 ?? ??  81 68 ?? ??  38 EA ?? ??  0C CB 00 00  7C C7 5B 96", at = 16, ea = true }
+code_82bf8c84 = { pattern = "C0 2A ?? ??  81 69 ?? ??  2B 0B 00 00  4D 9A 00 20  C0 23 ?? ??  4E 80 00 20  00 00 00 00  3D 60 ?? ??  38 6B", at = 16 }
+
 [[patch]]
     name = "Blown-out Bloom Fix"
     author = "HouseofTudor"
     is_enabled = false
 
     [[patch.be8]]
-        address = 0x83854097
+        address = "data_83854094+0x3"
+        expect = 0x01
         value = 0x04
 
 [[patch]]
@@ -21,5 +26,6 @@ stock = { hash = "F8A84A92CAAB33AB" } # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x82bf8c84
+        address = "code_82bf8c84"
         value = 0x60000000
+        expect = 0xC023059C
