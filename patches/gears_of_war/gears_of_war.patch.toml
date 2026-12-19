@@ -16,14 +16,15 @@ japan = { hash = "9C6FEF626FA0B86D" }
     cut_distance = 300
 
 [symbols]
-s1 = { stock = 0x82BB6BBB, japan = 0x82BE700B }
-s2 = { stock = 0x82BB6B53, japan = 0x82BE6FA3 }
-s3 = { stock = 0x82587F94, tu5 = 0x8259E474 }
-s4 = { stock = 0x82446000, tu5 = 0x82459B98 }
-s5 = { stock = 0x82445CB0, tu5 = 0x82459848 }
+data_82bb6bb8 = { pattern = "38 61 00 70  ?? ?? ?? ??  3D 60 ?? ??  38 61 00 70  81 4B ?? ??  7D 4A 00 34  55 4A DF FE  91 4B", at = 16, ea = true }
+s1 = { japan = 0x82BE700B }
+s2 = { japan = 0x82BE6FA3 }
+s3 = { tu5 = 0x8259E474 }
+s4 = { tu5 = 0x82459B98 }
+s5 = { tu5 = 0x82459848 }
 s6 = { stock = 0x826132AF, tu5 = 0x829F4F2F }
 s7 = { stock = 0x8245D088, tu5 = 0x82472E88 }
-s8 = { stock = 0x82BFA0CC, tu5 = 0x82FDACE4, japan = 0x82C2AAA4 }
+s8 = { tu5 = 0x82FDACE4, japan = 0x82C2AAA4 }
 data_82083764 = { pattern = "7E 97 A3 78  3B 6A ?? ??  39 40 00 01  FA 8B ?? ??  92 8B ?? ??  3D 60 ?? ??  3B 1B ?? ??  92 81 00 54", at = 4, ea = true }  # 82083728
 code_8221d620 = { pattern = "7C AB D8 2E  ?? ?? ?? ??  3D 60 ?? ??  80 7F ?? ??  7F 47 D3 78  38 AB ?? ??  38 C0 ?? ??  38 80 ?? ??  ?? ?? ?? ??  81 7B ?? ??  2F 0B 00 00  40 9A ?? ??  39 40 00 00  80 7F", at = 44 }  # 8221D620
 code_8221ffec = { pattern = "7E CB B3 78  51 0B 25 B6  55 2A 05 3E  55 6B 81 9E", at = 8 }  # 8221FFEC
@@ -90,6 +91,14 @@ data_82becb9c = { pattern = "93 C1 00 7C  93 C1 00 80  80 6B ?? ??  93 C1 00 84 
 data_82becba0 = { pattern = "3F A0 ?? ??  93 7A ?? ??  80 7D ?? ??  ?? ?? ?? ??  83 FD ?? ??  3B 80 FF FF  83 DF ?? ??  93 7F", at = 8, ea = true }  # 82BECBA0
 data_82c0ca5c = { pattern = "FE C0 40 90  91 0A ?? ??  90 EA ?? ??  91 6A ?? ??  C1 A1 00 6C  EC 00 03 72  D0 01 00 6C  40 9A ?? ??  3D 60 ?? ??  83 8B", at = 36, ea = true }  # 82C0CA5C
 data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00  39 61 00 50  3D 40 ?? ??  7E 97 A3 78  3B 6A", ea = true }  # 82C0EC68
+code_82487484 = { pattern = "38 A0 ?? ??  80 66 ?? ??  ?? ?? ?? ??  38 84 ?? ??  2F 04 00 10  41 98 ?? ??  3D 60 ?? ??  93 C1 00 70  93 C1 00 74" }  # 82487484
+code_825307ec = { pattern = "DB E1 FF 90  94 21 FE 80  7C DF 33 78  7C 74 1B 78  7C 9A 23 78  81 7F", at = 20 }  # 825307EC
+code_82554b8c = { pattern = "3A C0 00 00  81 7B ?? ??  2F 0B 00 00  40 99 ?? ??  3B 40 00 00  3E E0 ?? ??  81 7B ?? ??  3B 80 00 00  7F CB D2 14", at = 12 }  # 82554B8C
+code_825b70b4 = { pattern = "ED 40 60 28  FD 8B 03 6E  FF 8A 03 6E  EC 2C 07 72", at = 12 }  # 825B70B4
+code_82587f94 = { pattern = "91 61 00 50  81 6A ?? ??  7D 69 03 A6  4E 80 04 21  81 61 00 50  3F C0 ?? ??  55 6B A0 16  39 6B ?? ??  55 6B 00 26", at = 16 }
+code_82446000 = { pattern = "7E C3 B2 14  7F 03 C0 50  7F 16 B8 40  40 99 ?? ??  3A 60 00 00  80 7D ?? ??  93 5D ?? ??  ?? ?? ?? ??  81 55", at = 16 }
+code_82445cb0 = { pattern = "C1 AB ?? ??  FF 00 68 00  41 98 ?? ??  FC 00 68 90  D0 1F ?? ??  81 55 ?? ??  2B 0A 00 00  40 9A ?? ??  81 49", at = 16 }
+data_82bfa0cc = { pattern = "7D 69 03 A6  4E 80 04 21  3D 60 ?? ??  3A A0 00 FF  81 6B ?? ??  2F 0B 00 00  3D 60 ?? ??  3A CB ?? ??  41 9A", at = 16, ea = true }
 
 [[patch]]
     name = "Fill Screen"
@@ -100,7 +109,6 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
     aspect_min = 0.45
     edram = "extended"
     size_request = "cave_82af7a00+0x57c"
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "cave_82af7a00"
@@ -892,7 +900,7 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
                 stw     r3, lo(data_82bb6fec)(r11)
                 lis     r11, ha(data_82bb6ff0)
                 stw     r4, lo(data_82bb6ff0)(r11)
-                lis     r11, 0x8208
+                lis     r11, ha(data_82083728_4+0x38)
                 stw     r3, lo(data_82083728_4+0x38)(r11)
                 stw     r4, lo(data_82083764+0x3c)(r11)
                 stw     r3, lo(data_82083728_5+0xc8)(r11)
@@ -1273,13 +1281,13 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
                 stw     r8, 0x70(r3)
                 lwz     r8, 0x40(r28)
                 lwz     r8, 0x1a0(r8)
-                lis     r12, 0x82af
+                lis     r12, ha(cave_82af7fb0)
                 stw     r8, lo(cave_82af7fa4)(r12)
                 lwz     r8, lo(cave_82af7fb0)(r12)
                 cmpwi   cr6, r8, 0
                 ble     cr6, l1
                 addi    r8, r8, -1
-                stw     r8, 0x7fb0(r12)
+                stw     r8, lo(cave_82af7fb0)(r12)
         l1:     li      r8, 1
                 lis     r12, ha(cave_82af7fa0)
                 stw     r8, lo(cave_82af7fa0)(r12)
@@ -1643,7 +1651,24 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
     desc = "Solves most dynamic lighting artifacts caused by an issue with light environments and MSAA tiling."
     author = "boma"
     is_enabled = false
-    builds = ["stock", "japan"]
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "data_82bb6bb8+0x3"
+        expect = 0x01
+        value = 0x0
+
+    [[patch.be8]]
+        address = "data_82bb6b50+0x3"
+        expect = 0x01
+        value = 0x04
+
+[[patch]]
+    name = "Black Shading Fix"
+    desc = "Solves most dynamic lighting artifacts caused by an issue with light environments and MSAA tiling."
+    author = "boma"
+    is_enabled = false
+    builds = ["japan"]
 
     [[patch.be8]]
         address = "s1"
@@ -1673,7 +1698,29 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
     desc = "Minimizes the slow pop-in behavior common in heavy scenes, especially when using custom resolution scaling, allowing textures to stream in sooner and maintain higher visual detail during gameplay."
     author = "boma"
     is_enabled = false
-    builds = ["stock", "tu5"]
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_82587f94"
+        value = 0x396000C4
+        expect = 0x81610050
+
+    [[patch.be32]]
+        address = "code_82446000"
+        value = 0x60000000
+        expect = 0x3A600000
+
+    [[patch.be32]]
+        address = "code_82445cb0"
+        value = 0x60000000
+        expect = 0xD01F0018
+
+[[patch]]
+    name = "Texture Streaming Fix"
+    desc = "Minimizes the slow pop-in behavior common in heavy scenes, especially when using custom resolution scaling, allowing textures to stream in sooner and maintain higher visual detail during gameplay."
+    author = "boma"
+    is_enabled = false
+    builds = ["tu5"]
 
     [[patch.be32]]
         address = "s3"
@@ -1691,11 +1738,11 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
     name = "No motion blur"
     author = "illusion, boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x825307EC
+        address = "code_825307ec"
         value = 0x39600000
+        expect = 0x817F0004
 
 [[patch]]
     name = "Disable All Post-Processing"
@@ -1705,8 +1752,9 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
     builds = ["stock"]
 
     [[patch.be16]]
-        address = 0x82554B8C
+        address = "code_82554b8c"
         value = 0x4800
+        expect = 0x4099
 
 [[patch]]
     name = "Disable All Post-Processing"
@@ -1722,11 +1770,11 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
     name = "16x anisotropic filtering"
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x82487484
+        address = "code_82487484"
         value = 0x38A00010
+        expect = 0x38A00004
 
 [[patch]]
     name = "Disable Coalesced Hash Check"
@@ -1747,6 +1795,18 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
     name = "Show Frametime"
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "data_82bfa0cc"
+        value = 0x01
+        expect = 0x00
+
+[[patch]]
+    name = "Show Frametime"
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu5", "japan"]
 
     [[patch.be8]]
         address = "s8"
@@ -1757,22 +1817,22 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
     desc = "Forces the blur radius to 0, disabling Gaussian blur. Helps upscaling by reducing checkboard artifacts caused by blur sampling/resolves at higher internal resolutions without having to disable all post-processing."
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
-        address = 0x825B70B4
+        address = "code_825b70b4"
         value = 0xEC210828
+        expect = 0xEC2C0772
 
     [[patch.be32]]
-        address = 0x825B70C8
+        address = "code_825b70b4+0x14"
         value = 0xEC210828
+        expect = 0xEC3C0772
 
 [[patch]]
     name = "Flickering Decals Fix"
     desc = "Blood pools and bullet holes keep a larger distance from the surface they lie on, for devices where they flicker."
     author = "boma, xenios-jp"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
         address = "cave_82af7a00+0x100"
@@ -1842,7 +1902,6 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
     author = "boma, xenios-jp"
     is_enabled = true
     refresh_cap = false
-    builds = ["stock"]
 
     [[patch.be32]]
         address = "code_8223e7b8"
@@ -1859,7 +1918,6 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
     desc = "Draws the world once without multisampled edges instead of with 2x MSAA: less work for the GPU, rougher edges. The High and Medium picture sizes already do this and use more pixels instead."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be32]]
         address = "data_82bb6b50"
@@ -1871,7 +1929,6 @@ data_82c0ec68 = { pattern = "81 69 ?? ??  2F 0B 00 00  40 9A ?? ??  3A 80 00 00 
     desc = "Less work for the GPU, the same picture: lights and screen distortion no longer copy the scene out of the EDRAM and draw it back. Needs the 40 MB EDRAM."
     author = "xenios-jp"
     is_enabled = true
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "code_825a9ebc"
