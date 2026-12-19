@@ -9,16 +9,49 @@ world_tu2 = { hash = "1DB607EDA25BFED7" }
 #media_id = "0E6FB1CE", # Disc (Japan): https://redump.info/disc/93943
 
 [symbols]
-s1 = { japan_tu3 = 0x83648A76, world = 0x836261E6, world_tu2 = 0x83648AEE }
-s2 = { japan_tu3 = 0x83648A7A, world = 0x837C62FE, world_tu2 = 0x837EBA46 }
-s3 = { japan_tu3 = 0x837EB9F2, world = 0x836261EA, world_tu2 = 0x83648AF2 }
-s4 = { japan_tu3 = 0x837EB9F6, world = 0x837C62FA, world_tu2 = 0x837EBA42 }
+s1 = { japan_tu3 = 0x83648A76, world_tu2 = 0x83648AEE }
+s2 = { japan_tu3 = 0x83648A7A, world_tu2 = 0x837EBA46 }
+s3 = { japan_tu3 = 0x837EB9F2, world_tu2 = 0x83648AF2 }
+s4 = { japan_tu3 = 0x837EB9F6, world_tu2 = 0x837EBA42 }
+code_836261e6 = { pattern = "7F 47 D3 78  91 61 00 5C  38 C0 00 00  38 A0 ?? ??  38 80 ?? ??  38 60 ?? ??  ?? ?? ?? ??  81 7E ?? ??  7F 8A E3 78", at = 18 }
+code_837c62fe = { pattern = "94 21 FF 60  7C 7F 1B 78  39 40 04 60  39 20 02 48  3B 60 00 01  3B 20 00 00  81 7F ?? ??  91 5F", at = 14 }
+code_836261ea = { pattern = "91 61 00 5C  38 C0 00 00  38 A0 ?? ??  38 80 ?? ??  38 60 ?? ??  ?? ?? ?? ??  81 7E ?? ??  7F 8A E3 78  93 E1 00 6C", at = 18 }
+code_837c62fa = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 60  7C 7F 1B 78  39 40 04 60  39 20 02 48  3B 60 00 01  3B 20 00 00  81 7F", at = 18 }
+code_82834c78 = { pattern = "94 21 FF 90  3D 60 ?? ??  7C 7D 1B 78  39 6B ?? ??  83 CB ?? ??  2B 1E 00 00  40 9A ?? ??  38 60 00 00  38 21 00 70", at = 16 }
 
 [[patch]]
     name = "1280x720 Resolution"
     desc = "Original resolution is 1120x584."
     author = "Margen67"
     is_enabled = false
+    builds = ["world"]
+
+    [[patch.be16]]
+        address = "code_836261e6"
+        value = 0x02D0
+        expect = 0x0248
+
+    [[patch.be16]]
+        address = "code_837c62fe"
+        value = 0x02D0
+        expect = 0x0248
+
+    [[patch.be16]]
+        address = "code_836261ea"
+        value = 0x0500
+        expect = 0x0460
+
+    [[patch.be16]]
+        address = "code_837c62fa"
+        value = 0x0500
+        expect = 0x0460
+
+[[patch]]
+    name = "1280x720 Resolution"
+    desc = "Original resolution is 1120x584."
+    author = "Margen67"
+    is_enabled = false
+    builds = ["japan_tu3", "world_tu2"]
 
     [[patch.be16]]
         address = "s1"
@@ -59,5 +92,6 @@ s4 = { japan_tu3 = 0x837EB9F6, world = 0x837C62FA, world_tu2 = 0x837EBA42 }
     builds = ["world"]
 
     [[patch.be32]]
-        address = 0x82834C78
+        address = "code_82834c78"
         value = 0x3BC00000
+        expect = 0x83CB0030
