@@ -12,6 +12,25 @@ near = [90.018, 0.009]
 # Where the patches below write, found by pattern in the game's code: the
 # address each was written for is after it.
 [symbols]
+hud_table_8207e0a8 = { pattern = "EB E1 FF F0  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 7F 1B 78  3D 60 ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 0B ?? ??  80 7F ?? ??  38 EA ?? ??  38 C9 ?? ??  91 1F ?? ??  3B C0 00 00  90 FF ?? ??  2B 03 00 00  90 DF ?? ??  41 9A ?? ??  81 63 ?? ??  38 80 00 01", at = 48, ea = true }
+hud_table_8204e7b8 = { pattern = "D0 43 ?? ??  4E 80 00 20  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  3D 60 ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 0B ?? ??  80 7F ?? ??  38 EA ?? ??  38 C9 ?? ??  91 1F ?? ??  90 FF ?? ??  2B 03 00 00  90 DF ?? ??  41 9A ?? ??  81 63", at = 40, ea = true }
+hud_table_8204e670 = { pattern = "91 7F ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  3D 60 ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 0B ?? ??  80 7F ?? ??  38 EA ?? ??  38 C9 ?? ??  91 1F ?? ??  90 FF ?? ??  2B 03 00 00  90 DF ?? ??  41 9A ?? ??  81 63 ?? ??  38 80 00 01  81 4B ?? ??  7D 49 03 A6  4E 80 04 21", at = 56, ea = true }
+hud_table_8207df90 = { pattern = "3D 40 ?? ??  3D 20 ?? ??  3D 00 ?? ??  3C E0 ?? ??  39 60 00 00  38 C9 ?? ??  C0 0A ?? ??  38 A8 ?? ??  D0 1F ?? ??  38 87 ?? ??  D0 1F", at = 20, ea = true }
+hud_table_82073468 = { pattern = "3D 00 ?? ??  3C C0 ?? ??  C0 0A ?? ??  38 AB ?? ??  38 67 ?? ??  C1 A9 ?? ??  39 60 00 00  90 BF ?? ??  38 88 ?? ??  90 7F ?? ??  39 46 ?? ??  D0 1F", at = 32, ea = true }
+hud_table_8207dd20 = { pattern = "38 63 ?? ??  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  ?? ?? ?? ??  3D 40 ?? ??  3D 20 ?? ??  3D 00 ?? ??  39 60 00 00  38 EA ?? ??  38 C9 ?? ??  91 7F ?? ??  38 A8 ?? ??  90 FF ?? ??  90 DF ?? ??  3C 80 ?? ??  90 BF ?? ??  7F E3 FB 78  91 7F ?? ??  91 7F ?? ??  C0 24", at = 48, ea = true }
+hud_table_8207e6d8 = { pattern = "94 21 FF A0  7C 7F 1B 78  ?? ?? ?? ??  3D 40 ?? ??  3D 20 ?? ??  3D 00 ?? ??  3C E0 ?? ??  39 60 00 00  38 C9 ?? ??  C0 0A ?? ??  38 A8 ?? ??  D0 1F ?? ??  38 87 ?? ??  90 DF ?? ??  90 BF ?? ??  3D 40", at = 32, ea = true }
+hud_table_8204ea38 = { pattern = "CB C1 FF C8  CB E1 FF D0  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  3D 60 ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 0B ?? ??  80 7F ?? ??  38 EA ?? ??  38 C9 ?? ??  91 1F ?? ??  90 FF ?? ??  2B 03 00 00  90 DF ?? ??  41 9A ?? ??  81 63 ?? ??  38 80 00 01  81 4B", at = 48, ea = true }
+hud_table_8207e2e8 = { pattern = "7C 7F 1B 78  ?? ?? ?? ??  3D 60 ?? ??  3D 40 ?? ??  39 2B ?? ??  39 0A ?? ??  3B C0 00 00  91 3F ?? ??  39 5F", at = 16, ea = true }
+hud_table_8204f110 = { pattern = "EB C1 FF E8  EB E1 FF F0  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  3D 60 ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 0B ?? ??  80 7F ?? ??  38 EA ?? ??  38 C9 ?? ??  91 1F ?? ??  90 FF ?? ??  2B 03 00 00  90 DF ?? ??  41 9A ?? ??  81 63 ?? ??  38 80 00 01  81 4B", at = 48, ea = true }
+hud_table_8204f1a8 = { pattern = "00 00 00 00  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  ?? ?? ?? ??  3D 60 ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 0B ?? ??  38 EA ?? ??  38 C9 ?? ??  91 1F ?? ??  90 FF ?? ??  3C A0 ?? ??  90 DF ?? ??  7F E3 FB 78  C0 25", at = 40, ea = true }
+hud_table_8204c0b8 = { pattern = "4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  ?? ?? ?? ??  3D 40 ?? ??  3D 20 ?? ??  3D 00 ?? ??  39 60 00 00  38 EA ?? ??  38 C9 ?? ??  91 7F ?? ??  38 A8 ?? ??  90 FF ?? ??  90 DF ?? ??  3C 80 ?? ??  90 BF ?? ??  7F E3 FB 78  91 7F ?? ??  C0 24", at = 48, ea = true }
+hud_table_8204edc0 = { pattern = "99 63 ?? ??  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  3D 60 ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 0B ?? ??  80 7F ?? ??  38 EA ?? ??  38 C9 ?? ??  91 1F ?? ??  90 FF ?? ??  2B 03 00 00  90 DF ?? ??  41 9A ?? ??  81 63", at = 40, ea = true }
+hud_table_8204f320 = { pattern = "38 60 00 01  38 21 00 90  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  3D 60 ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 0B ?? ??  80 7F ?? ??  38 EA ?? ??  38 C9 ?? ??  91 1F ?? ??  90 FF ?? ??  2B 03 00 00  90 DF ?? ??  41 9A ?? ??  81 63 ?? ??  38 80 00 01  81 4B", at = 48, ea = true }
+hud_table_8204d458 = { pattern = "38 21 00 A0  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 7F 1B 78  3D 60 ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 0B ?? ??  80 7F ?? ??  38 EA ?? ??  38 C9 ?? ??  91 1F ?? ??  3B C0 00 00  90 FF ?? ??  2B 03 00 00  90 DF ?? ??  41 9A ?? ??  81 63 ?? ??  38 80 00 01", at = 44, ea = true }
+hud_table_8204f268 = { pattern = "CB C1 FF D0  CB E1 FF D8  ?? ?? ?? ??  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 7F 1B 78  3D 60 ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 0B ?? ??  80 7F ?? ??  38 EA ?? ??  38 C9 ?? ??  91 1F ?? ??  3B C0 00 00  90 FF ?? ??  2B 03 00 00  90 DF ?? ??  41 9A ?? ??  81 63 ?? ??  38 80 00 01", at = 48, ea = true }
+hud_table_8207d328 = { pattern = "91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  ?? ?? ?? ??  3D 40 ?? ??  3D 20 ?? ??  39 60 00 00  39 0A ?? ??  38 E9 ?? ??  91 7F ?? ??  38 C0 00 01  91 1F ?? ??  90 FF ?? ??  7F E3 FB 78  90 DF", at = 32, ea = true }
+hud_table_82044af8 = { pattern = "38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  94 21 FF A0  90 61 00 74  80 61 00 74  ?? ?? ?? ??  3D 60 ?? ??  39 4B ?? ??  81 21 00 74  91 49 ?? ??  81 01 00 74  3C E0 ?? ??  38 C7 ?? ??  90 C8 ?? ??  80 61 00 74  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20", at = 48, ea = true }
+hud_table_82042858 = { pattern = "81 61 00 94  38 6B ?? ??  ?? ?? ?? ??  3D 40 ?? ??  39 2A ?? ??  81 01 00 94  91 28 ?? ??  80 E1 00 94  3C C0", at = 16, ea = true }
 data_820833a8 = { pattern = "39 08 ?? ??  54 A7 F0 BE  80 CB ?? ??  38 84 ?? ??  83 EB ?? ??  3B C0 00 01  7C DD 33 78  54 C6 B7 FE", ea = true }  # 820833A0
 code_8214f748 = { pattern = "38 80 ?? ??  ?? ?? ?? ??  80 7C ?? ??  ?? ?? ?? ??  88 FF ?? ??  54 E6 07 BC  2B 06 00 00  40 9A ?? ??  3D 80 ?? ??  81 5F" }  # 8214F748
 code_8215547c = { pattern = "40 9A ?? ??  81 5F ?? ??  89 2A ?? ??  55 28 07 38  2B 08 00 00  41 9A ?? ??  81 5F ?? ??  3D 20 ?? ??  C1 1F ?? ??  3D 00 ?? ??  C0 FF" }  # 8215547C
@@ -987,6 +1006,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x1290"
+        addr32 = "hud_table_8207e0a8"
         value = 0x8207e0a8
         expect = 0x00000000
     [[patch.f32]]
@@ -1003,6 +1023,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x12a0"
+        addr32 = "hud_table_8204e7b8"
         value = 0x8204e7b8
         expect = 0x00000000
     [[patch.f32]]
@@ -1019,6 +1040,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x12b0"
+        addr32 = "hud_table_8204e670"
         value = 0x8204e670
         expect = 0x00000000
     [[patch.f32]]
@@ -1035,6 +1057,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x12c0"
+        addr32 = "hud_table_8207df90"
         value = 0x8207df90
         expect = 0x00000000
     [[patch.f32]]
@@ -1051,6 +1074,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x12d0"
+        addr32 = "hud_table_82073468"
         value = 0x82073468
         expect = 0x00000000
     [[patch.f32]]
@@ -1067,6 +1091,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x12e0"
+        addr32 = "hud_table_8207dd20"
         value = 0x8207dd20
         expect = 0x00000000
     [[patch.f32]]
@@ -1083,6 +1108,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x12f0"
+        addr32 = "hud_table_8207e6d8"
         value = 0x8207e6d8
         expect = 0x00000000
     [[patch.f32]]
@@ -1099,6 +1125,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x1300"
+        addr32 = "hud_table_8204ea38"
         value = 0x8204ea38
         expect = 0x00000000
     [[patch.f32]]
@@ -1115,6 +1142,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x1310"
+        addr32 = "hud_table_8207e2e8"
         value = 0x8207e2e8
         expect = 0x00000000
     [[patch.f32]]
@@ -1131,6 +1159,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x1320"
+        addr32 = "hud_table_8204f110"
         value = 0x8204f110
         expect = 0x00000000
     [[patch.f32]]
@@ -1147,6 +1176,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x1330"
+        addr32 = "hud_table_8204f1a8"
         value = 0x8204f1a8
         expect = 0x00000000
     [[patch.f32]]
@@ -1163,6 +1193,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x1340"
+        addr32 = "hud_table_8204c0b8"
         value = 0x8204c0b8
         expect = 0x00000000
     [[patch.f32]]
@@ -1179,6 +1210,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x1350"
+        addr32 = "hud_table_8204edc0"
         value = 0x8204edc0
         expect = 0x00000000
     [[patch.f32]]
@@ -1195,6 +1227,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x1360"
+        addr32 = "hud_table_8204f320"
         value = 0x8204f320
         expect = 0x00000000
     [[patch.f32]]
@@ -1211,6 +1244,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x1370"
+        addr32 = "hud_table_8204d458"
         value = 0x8204d458
         expect = 0x00000000
     [[patch.f32]]
@@ -1227,6 +1261,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x1380"
+        addr32 = "hud_table_8204f268"
         value = 0x8204f268
         expect = 0x00000000
     [[patch.f32]]
@@ -1243,6 +1278,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x1390"
+        addr32 = "hud_table_8207d328"
         value = 0x8207d328
         expect = 0x00000000
     [[patch.f32]]
@@ -1259,6 +1295,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x13a0"
+        addr32 = "hud_table_82044af8"
         value = 0x82044af8
         expect = 0x00000000
     [[patch.f32]]
@@ -1275,6 +1312,7 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b0c700+0x13b0"
+        addr32 = "hud_table_82042858"
         value = 0x82042858
         expect = 0x00000000
     [[patch.f32]]
@@ -1314,6 +1352,8 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         '''
     [[patch.be32]]
         address = "cave_82b0c700+0x1408"
+        expect = 0x00000000
+        ha = "cave_82b0d988"
         value = 0x3d8082b1
     [[patch.asm]]
         at = "cave_82b0c700+0x140c"
@@ -1324,11 +1364,11 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
                 bne     cr6, l1
                 li      r8, 0xc8
                 b       l2
-        l1:     lwz     r8, -0x2678(r12)
+        l1:     lwz     r8, lo(cave_82b0d988)(r12)
                 cmpwi   cr6, r8, 0
                 ble     cr6, l3
                 addi    r8, r8, -1
-        l2:     stw     r8, -0x2678(r12)
+        l2:     stw     r8, lo(cave_82b0d988)(r12)
                 lis     r12, ha(cave_82b0c700+0x1280)
                 lfs     f0, lo(cave_82b0c700+0x1280)(r12)
                 lis     r12, ha(cave_82b0c700+0x810)
@@ -1369,6 +1409,8 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         '''
     [[patch.be32]]
         address = "cave_82b0c700+0x163c"
+        expect = 0x00000000
+        ha = "cave_82b0dac4"
         value = 0x3d8082b1
     [[patch.asm]]
         at = "cave_82b0c700+0x1640"
@@ -1389,6 +1431,8 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         '''
     [[patch.be32]]
         address = "cave_82b0c700+0x1670"
+        expect = 0x00000000
+        ha = "cave_82b0dac4"
         value = 0x3d8082b1
     [[patch.asm]]
         at = "cave_82b0c700+0x1674"
@@ -1429,6 +1473,8 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         '''
     [[patch.be32]]
         address = "cave_82b0c700+0x16c8"
+        expect = 0x00000000
+        ha = "cave_82b0dac4"
         value = 0x3d8082b1
     [[patch.asm]]
         at = "cave_82b0c700+0x16cc"
@@ -1449,6 +1495,8 @@ data_82be3888 = { pattern = "80 7F ?? ??  ?? ?? ?? ??  38 C0 40 00  38 A0 ?? ?? 
         '''
     [[patch.be32]]
         address = "cave_82b0c700+0x16fc"
+        expect = 0x00000000
+        ha = "cave_82b0dac4"
         value = 0x3d8082b1
     [[patch.asm]]
         at = "cave_82b0c700+0x1700"
