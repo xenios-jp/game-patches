@@ -17,9 +17,9 @@ cut_distance = 500.0
 [symbols]
 aniso = { pattern = "3B CB ?? ?? 80 BE ?? ?? 2F 05 00 01 40 98 ?? ?? 38 A0 00 01 ?? ?? ?? ?? 2F 05 00 10 41 98", at = 4 } # Unreal Engine 3; the same place in Gears of War 3 and Silent Hill Downpour
 s1 = { europe = 0x8274A10C, tu4 = 0x8277F014 }
-s2 = { usa = 0x83410EA4, europe = 0x834114A8, tu4 = 0x834EA644 }
-s3 = { usa = 0x83410EB0, europe = 0x834114B4, tu4 = 0x834EA650 }
-s4 = { usa = 0x83410EBC, europe = 0x834114C0, tu4 = 0x834EA65C }
+s2 = { europe = 0x834114A8, tu4 = 0x834EA644 }
+s3 = { europe = 0x834114B4, tu4 = 0x834EA650 }
+s4 = { europe = 0x834114C0, tu4 = 0x834EA65C }
 s5 = { europe = 0x82A4E9BB, tu4 = 0x82B025D3 }
 s6 = { europe = 0x8242D308, tu4 = 0x82461838 }
 data_82086c98 = { pattern = "3A EA ?? ??  3B A9 ?? ??  7D 3F B8 2E  7E B9 AB 78  7E AA AB 78", at = 4, ea = true }  # 82086C60
@@ -37,6 +37,7 @@ code_825fee90 = { pattern = "7F 0B 38 40  41 9A ?? ??  ?? ?? ?? ??  2B 03 00 00 
 code_8270c800 = { pattern = "38 61 01 70  ?? ?? ?? ??  81 7B ?? ??  7F 63 DB 78  81 4B ?? ??  7D 49 03 A6  4E 80 04 21  ?? ?? ?? ??  81 3B ?? ??  80 83 ?? ??  7C 68 1B 78  38 A1 01 70  7F 63 DB 78  80 E9 ?? ??  7C E9 03 A6  4E 80 04 21  38 21 01 E0", at = 8 }  # 8270C800
 code_8270f8e8 = { pattern = "3D 60 ?? ??  81 6B ?? ??  2B 0B 00 00  41 9A ?? ??  38 80 ?? ??  38 61 00 78  ?? ?? ?? ??  3B 40 00 00  83 E1 00 7C  83 61 00 80  83 81 00 78" }  # 8270F8E8
 code_82710c20 = { pattern = "38 9F ?? ??  38 61 00 70  ?? ?? ?? ??  38 BF ?? ??  38 9F ?? ??  80 C1 00 74  7F E3 FB 78  82 C1 00 70  ?? ?? ?? ??  81 7F", at = 32 }  # 82710C20
+code_8273fa4c = { pattern = "93 61 00 60  93 61 00 64  38 81 00 60  80 7F ?? ??  91 41 00 68  91 21 00 6C", at = 24 }  # 8273FA4C
 code_82741f7c = { pattern = "38 A0 05 00  93 61 00 88  38 80 02 D0  93 E1 00 94" }  # 82741F7C
 code_82742014 = { pattern = "90 61 00 60  3C A0 ?? ??  38 E1 00 60  38 C0 00 00  60 A5 01 86  38 80", at = 20 }  # 82742014
 code_827420a4 = { pattern = "3D 00 ?? ??  39 40 00 03  39 20 00 00  61 08 01 06  90 67 ?? ??  38 E0 00 00  38 C0 00 01  38 A0 ?? ??  38 80 ?? ??  38 60", at = 32 }  # 827420A4
@@ -50,6 +51,9 @@ data_832e067c = { pattern = "3A EA ?? ??  3B A9 ?? ??  7D 3F B8 2E  7E B9 AB 78 
 code_82390f40 = { pattern = "38 6B ?? ??  ?? ?? ?? ??  21 43 00 00  7D 2A 51 10  55 2B 07 B6  38 6B ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  00 00 00 00  7D 88 02 A6", at = 48 }  # 82390F40
 code_8270c710 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FE 20  81 63 ?? ??  7C 9D 23 78  7C 7F 1B 78  7C A4 2B 78  7C DB 33 78  2B 0B 00 00  41 9A ?? ??  38 61 00 70  ?? ?? ?? ??  7C 7E 1B 78  38 61 00 B0  ?? ?? ?? ??  38 BF ?? ??  7F C4 F3 78  38 61 00 B0  ?? ?? ?? ??  81 7F ?? ??  2B 0B 00 00  41 9A ?? ??  3B DF ?? ??  39 60 00 00  38 9F" }  # 8270C710
 cave_82fae440 = { pattern = "7D 29 42 14  9B CB ?? ??  98 6B ?? ??  98 AB ?? ??  98 8B ?? ??  99 2B ?? ??  38 21 01 90", at = 2736 }  # 82FAE440
+data_83410ea4 = { pattern = "91 61 00 70  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  3D 40 ?? ??  38 60 00 01  81 6A ?? ??  69 6B 00 01  91 6A ?? ??  38 21 01 60  ?? ?? ?? ??  3D 60", at = 24, ea = true }
+data_83410eb0 = { pattern = "3D 20 ?? ??  3D 00 ?? ??  39 40 00 00  38 60 00 01  81 69 ?? ??  91 48 ?? ??  69 6B 00 01  91 69 ?? ??  38 21 01 60", at = 16, ea = true }
+data_83410ebc = { pattern = "94 21 FE 40  3D 60 ?? ??  7C 7F 1B 78  7C 99 23 78  81 6B ?? ??  2B 0B 00 00  41 9A ?? ??  81 63 ?? ??  81 4B", at = 16, ea = true }
 
 [[patch]]
     name = "Fill Screen"
@@ -60,7 +64,6 @@ cave_82fae440 = { pattern = "7D 29 42 14  9B CB ?? ??  98 6B ?? ??  98 AB ?? ?? 
     aspect_min = 0.45
     edram = "extended"
     metalfx = true
-    builds = ["usa"]
 
     [[patch.asm]]
         at = "cave_82fada00"
@@ -726,6 +729,16 @@ cave_82fae440 = { pattern = "7D 29 42 14  9B CB ?? ??  98 6B ?? ??  98 AB ?? ?? 
                 bl      cave_82fada00+0x7f4
         '''
 
+    # When the back buffer becomes the target, the game set the viewport to its viewport object's size. During the
+    # startup films that is still 1280x720, so in a bigger picture they sat in the top left corner. Without the call
+    # the viewport is the whole back buffer, as Direct3D leaves it.
+    [[patch.asm]]
+        at = "code_8273fa4c"
+        expect = "48 ?? ?? ??"
+        code = '''
+                nop
+        '''
+
     [[patch.be32]]
         edram = "extended"
         value_medium = 962594368
@@ -1064,7 +1077,6 @@ cave_82fae440 = { pattern = "7D 29 42 14  9B CB ?? ??  98 6B ?? ??  98 AB ?? ?? 
     author = "Sowa_95, xenios-jp"
     is_enabled = true
     refresh_cap = false
-    builds = ["usa"]
 
     [[patch.be32]]
         address = "code_8242d4d0"
@@ -1085,6 +1097,7 @@ cave_82fae440 = { pattern = "7D 29 42 14  9B CB ?? ??  98 6B ?? ??  98 AB ?? ?? 
     [[patch.be32]]
         address = "aniso"
         value = 0x38A00010
+        expect = 0x80BE0370
 
 [[patch]]
     name = "16x Anisotropic Filtering"
@@ -1100,6 +1113,23 @@ cave_82fae440 = { pattern = "7D 29 42 14  9B CB ?? ??  98 6B ?? ??  98 AB ?? ?? 
     name = "Show FPS"
     author = "Sowa_95"
     is_enabled = false
+    builds = ["usa"]
+
+    [[patch.be8]]
+        address = "data_83410ea4"
+        value = 0x01
+        expect = 0x00
+
+    [[patch.be8]]
+        address = "data_83410eb0"
+        value = 0x01
+        expect = 0x00
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["europe", "tu4"]
 
     [[patch.be8]]
         address = "s2"
@@ -1113,6 +1143,18 @@ cave_82fae440 = { pattern = "7D 29 42 14  9B CB ?? ??  98 6B ?? ??  98 AB ?? ?? 
     name = "Show FPS Graph"
     author = "Sowa_95"
     is_enabled = false
+    builds = ["usa"]
+
+    [[patch.be8]]
+        address = "data_83410ebc"
+        value = 0x01
+        expect = 0x00
+
+[[patch]]
+    name = "Show FPS Graph"
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["europe", "tu4"]
 
     [[patch.be8]]
         address = "s4"
@@ -1123,7 +1165,6 @@ cave_82fae440 = { pattern = "7D 29 42 14  9B CB ?? ??  98 6B ?? ??  98 AB ?? ?? 
     desc = "Smooths edges with the cheaper of the two filters the game has."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["usa"]
 
     [[patch.asm]]
         at = "code_8238d244"
