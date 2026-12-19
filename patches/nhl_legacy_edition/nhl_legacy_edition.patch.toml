@@ -22,10 +22,6 @@ code_8367cb5c = { pattern = "98 C3 ?? ??  D0 03 ?? ??  39 40 05 00  C0 08 ?? ?? 
 cave_8398e540 = { pattern = "00 46 48 98  00 46 48 C8  00 46 49 70  00 46 40 30", at = 32 }  # 8398E540
 code_82724ff0 = { pattern = "00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  83 E3 ?? ??  39 64 ?? ??  38 A0 00 01  38 C0 00 10  39 44 ?? ??  38 E0 00 20  83 DF ?? ??  39 24 ?? ??  98 BF", at = 4 }  # 82724FF0
 data_83d22e20 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ??  39 40 00 00  2B 03 00 00  4C 9A 00 20  81 2B ?? ??  81 04 ?? ??  7F 09 40 40  40 9A ?? ??  81 24 ?? ??  81 0B ?? ??  7F 08 48 40  40 9A ?? ??  81 2B ?? ??  81 04", at = 12, ea = true }  # 83D22E20
-data_83d22e20_3 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ??  39 40 00 00  2B 03 00 00  4C 9A 00 20  81 2B ?? ??  81 04 ?? ??  7F 09 40 40  40 9A ?? ??  81 24 ?? ??  81 0B ?? ??  7F 08 48 40  40 9A ?? ??  81 2B ?? ??  81 04", at = 12, ea = true }  # 83D22E20
-data_83d22e20_5 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ??  39 40 00 00  2B 03 00 00  4C 9A 00 20  81 2B ?? ??  81 04 ?? ??  7F 09 40 40  40 9A ?? ??  81 24 ?? ??  81 0B ?? ??  7F 08 48 40  40 9A ?? ??  81 2B ?? ??  81 04", at = 12, ea = true }  # 83D22E20
-data_83d22e20_7 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ??  39 40 00 00  2B 03 00 00  4C 9A 00 20  81 2B ?? ??  81 04 ?? ??  7F 09 40 40  40 9A ?? ??  81 24 ?? ??  81 0B ?? ??  7F 08 48 40  40 9A ?? ??  81 2B ?? ??  81 04", at = 12, ea = true }  # 83D22E20
-data_83d22e20_9 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ??  39 40 00 00  2B 03 00 00  4C 9A 00 20  81 2B ?? ??  81 04 ?? ??  7F 09 40 40  40 9A ?? ??  81 24 ?? ??  81 0B ?? ??  7F 08 48 40  40 9A ?? ??  81 2B ?? ??  81 04", at = 12, ea = true }  # 83D22E20
 
 [[patch]]
     name = "Fill Screen"
@@ -197,61 +193,41 @@ data_83d22e20_9 = { pattern = "00 00 00 00  3D 60 ?? ??  38 60 00 00  39 6B ?? ?
     [[patch.asm]]
         at = "cave_8398e540+0x1c0"
         edram = "extended"
-        code = '''
-                lis     r9, 0x83d2                # lis 9,-31790
-        '''
-    [[patch.asm]]
-        at = "cave_8398e540+0x1c4"
-        edram = "extended"
         expect = "zeros"
         code = '''
+                lis     r9, ha(data_83d22e20)
                 lwz     r11, lo(data_83d22e20)(r9)        # lwz 11,0x2E20(9)
-                lwz     r10, lo(data_83d22e20_3+0x4)(r9)  # lwz 10,0x2E24(9)
+                lwz     r10, lo(data_83d22e20+0x4)(r9)  # lwz 10,0x2E24(9)
                 blr
         '''
     [[patch.asm]]
         at = "cave_8398e540+0x1d0"
         edram = "extended"
-        code = '''
-                lis     r9, 0x83d2                # lis 9,-31790
-        '''
-    [[patch.asm]]
-        at = "cave_8398e540+0x1d4"
-        edram = "extended"
         expect = "zeros"
         code = '''
+                lis     r9, ha(data_83d22e20)
                 lwz     r4, lo(data_83d22e20)(r9)        # lwz 4,0x2E20(9)
-                lwz     r5, lo(data_83d22e20_5+0x4)(r9)  # lwz 5,0x2E24(9)
+                lwz     r5, lo(data_83d22e20+0x4)(r9)  # lwz 5,0x2E24(9)
                 blr
         '''
     [[patch.asm]]
         at = "cave_8398e540+0x1e0"
         edram = "extended"
-        code = '''
-                lis     r5, 0x83d2                # lis 5,-31790
-        '''
-    [[patch.asm]]
-        at = "cave_8398e540+0x1e4"
-        edram = "extended"
         expect = "zeros"
         code = '''
+                lis     r5, ha(data_83d22e20)
                 lwz     r10, lo(data_83d22e20)(r5)       # lwz 10,0x2E20(5)
-                lwz     r5, lo(data_83d22e20_7+0x4)(r5)  # lwz 5,0x2E24(5)
+                lwz     r5, lo(data_83d22e20+0x4)(r5)  # lwz 5,0x2E24(5)
                 b       code_8367cb5c+0x4                # b @back
         '''
     [[patch.asm]]
         at = "cave_8398e540+0x1f0"
         edram = "extended"
-        code = '''
-                lis     r4, 0x83d2                # lis 4,-31790
-        '''
-    [[patch.asm]]
-        at = "cave_8398e540+0x1f4"
-        edram = "extended"
         expect = "zeros"
         code = '''
+                lis     r4, ha(data_83d22e20)
                 lwz     r8, lo(data_83d22e20)(r4)        # lwz 8,0x2E20(4)
-                lwz     r4, lo(data_83d22e20_9+0x4)(r4)  # lwz 4,0x2E24(4)
+                lwz     r4, lo(data_83d22e20+0x4)(r4)  # lwz 4,0x2E24(4)
                 blr
         '''
     # scene
