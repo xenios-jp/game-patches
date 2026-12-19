@@ -2,7 +2,7 @@ title_name = "The Elder Scrolls V: Skyrim"
 title_ids = ["425307E6"]
 
 [builds]
-stock = { hash = "4EA242EA99AD16F0" }
+stock = { hashes = ["4EA242EA99AD16F0", "8C9EA1C5662B9730"] }
 
 [scene]
     camera = [248, 0, 1]  # 248: the camera's world to screen matrix, kept there by Fill Screen; 0 and 1: the game's own, which leave out where the camera stands
@@ -55,6 +55,7 @@ cave_83350828 = { pattern = "7D 6C 42 E6  55 6A 00 3E  7D 3E 50 50  7F 09 F8 40"
 data_83659034 = { pattern = "80 6B ?? ??  ?? ?? ?? ??  38 80 ?? ??  38 60 ?? ??  ?? ?? ?? ??  38 60 ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  38 80 ?? ??  38 60 ?? ??  ?? ?? ?? ??  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  00 00 00 00  2B 03 00 00  41 9A ?? ??  81 63 ?? ??  2B 0B 00 00  41 9A ?? ??  3D 00 ?? ??  39 40 00 00  38 E0 00 01  39 2B ?? ??  91 4B ?? ??  61 06 80 00  91 43 ?? ??  91 43", ea = true }  # 83659034
 data_8365d870 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ??  93 41 00 7C  38 81 00 7C", ea = true }  # 8365D870
 data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ??  93 41 00 7C  38 81 00 7C", ea = true }  # 8365D870
+code_822b7643 = { pattern = "39 60 00 02  ?? ?? ?? ??  39 60 00 01  81 5F ?? ??  55 6B 40 2E  80 9F ?? ??  55 4A 4E 7E  81 3F ?? ??  7D 4B 5B 78" }  # 822B7640
 
 [[patch]]
     name = "Fill Screen"
@@ -140,12 +141,12 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
                 beq     cr6, l1
                 fsubs   f9, f7, f12
                 fabs    f9, f9
-                lfs     f10, 0x814(r11)
+                lfs     f10, lo(cave_83350800+0x14)(r11)
                 fcmpu   cr6, f9, f10
                 bgt     cr6, l5
                 fcmpu   cr6, f0, f8
                 beq     cr6, l5
-        l1:     lfs     f13, 0x810(r11)
+        l1:     lfs     f13, lo(cave_83350800+0x10)(r11)
                 fcmpu   cr6, f0, f8
                 bne     cr6, l2
                 fmr     f0, f12
@@ -159,7 +160,7 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
                 bge     cr6, l4
                 fmuls   f10, f13, f9
                 fdivs   f11, f10, f0
-        l4:     lfs     f12, 0x818(r11)
+        l4:     lfs     f12, lo(cave_83350800+0x18)(r11)
                 fadds   f5, f1, f2
                 fmuls   f5, f5, f12
                 fadds   f6, f3, f4
@@ -210,12 +211,12 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
                 beq     cr6, l1
                 fsubs   f9, f7, f12
                 fabs    f9, f9
-                lfs     f10, 0x814(r11)
+                lfs     f10, lo(cave_83350800+0x14)(r11)
                 fcmpu   cr6, f9, f10
                 bgt     cr6, l5
                 fcmpu   cr6, f0, f8
                 beq     cr6, l5
-        l1:     lfs     f13, 0x810(r11)
+        l1:     lfs     f13, lo(cave_83350800+0x10)(r11)
                 fcmpu   cr6, f0, f8
                 bne     cr6, l2
                 fmr     f0, f12
@@ -229,7 +230,7 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
                 bge     cr6, l4
                 fmuls   f10, f13, f9
                 fdivs   f11, f10, f0
-        l4:     lfs     f12, 0x818(r11)
+        l4:     lfs     f12, lo(cave_83350800+0x18)(r11)
                 fadds   f5, f1, f2
                 fmuls   f5, f5, f12
                 fadds   f6, f3, f4
@@ -394,7 +395,7 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
                 fmuls   f10, f10, f28
                 fmuls   f10, f10, f9
                 fadds   f12, f31, f10
-                lfs     f0, 0x808(r11)
+                lfs     f0, lo(cave_83350800+0x8)(r11)
                 fmuls   f28, f28, f0
                 fmuls   f10, f10, f0
                 fsubs   f31, f12, f10
@@ -478,12 +479,14 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
         '''
 
     # fades to black (FaderMenu) are drawn 8 times as large, so they cover every shape
-    [[patch.asm]]
+    [[patch.expect_hash]]
         at = "data_8215fa04+0x18"
-        expect = "lwz r17, 0x3398(r24)"
-        code = '''
-                lwz     r25, 0xcd8(r21)           # FaderMenu draw
-        '''
+        size = 4
+        sha256 = ["002b6ac23fa47c6529ef878e42ce0f17908ff75756c239cb80de2e2dbbfbe033", "9e16ea85fa8020a48091a17c29c92f7473af85c396bed6c9f3975058d5565abc"]
+    [[patch.be32]]
+        address = "data_8215fa04+0x18"
+        value = 0x83350000  # FaderMenu draw pointer, both stubs in the same 64 KB page
+        lo = "cave_83350800+0x4d8"
     [[patch.asm]]
         at = "cave_83350800+0x4d8"
         expect = "zeros"
@@ -504,40 +507,59 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
                 blr
         '''
 
+    # Each checked call targets code_822e6a60 on both builds.
     # floating quest markers and map markers: where a place is on the screen, as a place on the 16:9 canvas
+    [[patch.expect_hash]]
+        at = "code_828a2ff0"
+        size = 4
+        sha256 = ["33df2f79652f4fb1c917e27c94218a0062a8d314b1b645c5bc66da245d8cba4e", "553892ef3ed03e6eff67c4bf1654f9730ae622dbca60ee4d40d38cfdf351bddf"]
     [[patch.asm]]
         at = "code_828a2ff0"
-        expect = "bl code_828a2ff0-0x5bc590"
         code = '''
                 bl      cave_83350800+0x518
         '''
+    [[patch.expect_hash]]
+        at = "code_828cd620"
+        size = 4
+        sha256 = ["edeab7d005cd8b806e858c4ba93d8fd61a6615d13cae0b98bbc5deca3dbf0fec", "d41a4938d6196cd7b8f0372a89c90a726abd59aa1c359231b5ceb250e063053c"]
     [[patch.asm]]
         at = "code_828cd620"
-        expect = "bl code_828cd620-0x5e6bc0"
         code = '''
                 bl      cave_83350800+0x518
         '''
+    [[patch.expect_hash]]
+        at = "code_828dee7c"
+        size = 4
+        sha256 = ["91f201c115673e3ddd15abf97942bd39e074c3767774f5e93dfbebcf46189261", "64ace2ca9507f05228cf3f0ef6f869d6393e6f7db6874d82d9c0932e3b72b9c2"]
     [[patch.asm]]
         at = "code_828dee7c"
-        expect = "bl code_828dee7c-0x5f841c"
         code = '''
                 bl      cave_83350800+0x518
         '''
+    [[patch.expect_hash]]
+        at = "code_828e6a90"
+        size = 4
+        sha256 = ["6ae261b28b2531f66423ec6c3875dbde6fcc2de0834e293a44d1e0483b50c149", "b00da7fb37c6854af9ad44dc36bba02a0666e82c45f4a4cb4fc0532bfbdf6db1"]
     [[patch.asm]]
         at = "code_828e6a90"
-        expect = "bl code_828e6a90-0x600030"
         code = '''
                 bl      cave_83350800+0x518
         '''
+    [[patch.expect_hash]]
+        at = "code_828e7030"
+        size = 4
+        sha256 = ["ee4238aef2db271e5abb3869f24d9904a0a22291cba6d3d81e46c8069141f57d", "868c6277f9c7b0e8a1281577492815576d9fab4fd58a533e19885570649a54a9"]
     [[patch.asm]]
         at = "code_828e7030"
-        expect = "bl code_828e7030-0x6005d0"
         code = '''
                 bl      cave_83350800+0x518
         '''
+    [[patch.expect_hash]]
+        at = "code_828e7030+0x24"
+        size = 4
+        sha256 = ["ee84eee99c8fef501095711859530c57003e6bfc85e9d1aa0e45dc3cdbf0fd3e", "b5b0dc073ddfde4c9d8bd57d50214baa77a2d87bba8fedcc71cf580783e0179e"]
     [[patch.asm]]
         at = "code_828e7030+0x24"
-        expect = "bl code_828e7030-0x6005d0"
         code = '''
                 bl      cave_83350800+0x518
         '''
@@ -562,7 +584,7 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
                 stfs    f0, 0(r11)
                 lwz     r11, 0x54(r1)
                 lfs     f0, 0(r11)
-                lfs     f12, 0x808(r12)
+                lfs     f12, lo(cave_83350800+0x8)(r12)
                 fsubs   f0, f0, f13
                 fdivs   f0, f0, f12
                 fadds   f0, f0, f13
@@ -574,9 +596,12 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
         '''
 
     # menus and HUD: the part of the stage Scaleform shows follows the screen, and the menus lock their parts to its corners, also while it changes
+    [[patch.expect_hash]]
+        at = "code_829ec53c"
+        size = 4
+        sha256 = ["5699f16351dfe6cc88679e8306a0fc251a0c662cf7f2617e26e4cfb3edfd8474", "1615b3bab559248e21342eb033c7920ebc8283feec8473e66b2bf0b40e3c16e2"]
     [[patch.asm]]
         at = "code_829ec53c"
-        expect = "bl code_829ec53c-0x16c17c"
         code = '''
                 bl      cave_83350800+0x5e8       # menu loader
         '''
@@ -731,8 +756,14 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
         value = 0x000002d0  # the same with 10 MB
         expect = 0x00000000
         edram = "standard"
+    # Keep the size switch local to this stub. Both calls move between builds.
+    [[patch.be32]]
+        address = "cave_83350800+0x740"
+        expect = 0x00000000
+        value = 0x60000000
+        value_original = 0x48000010  # skip the size loads, keep the game's arguments
     [[patch.asm]]
-        at = "cave_83350800+0x740"
+        at = "cave_83350800+0x744"
         expect = "zeros"
         code = '''
                 lis     r11, ha(cave_83350800+0x20)
@@ -740,12 +771,17 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
                 lwz     r4, lo(cave_83350800+0x24)(r11)
                 b       code_8298f878
         '''
-    [[patch.be32]]
-        address = "code_82acd928"
-        value = 0x48883619  # create the renderer
-        expect = 0x4BEC1F51
+    # Both original calls target code_8298f878, with different displacements.
+    [[patch.expect_hash]]
+        at = "code_82acd928"
+        size = 4
+        sha256 = ["a0cafcbbec9e383b370d7bf60ffea3ad4ccbe85ab509a2ef04f4c8ea5142fee4", "82d90d2cc7d682398119b3d948859117d5e8fe5a49845168b703b46e7ea23070"]
+    [[patch.asm]]
+        at = "code_82acd928"
         edram = "extended"
-        value_original = 1273765713
+        code = '''
+                bl      cave_83350800+0x740
+        '''
     [[patch.asm]]
         at = "code_8299cb7c"
         edram = "extended"
@@ -784,9 +820,12 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
         '''
 
     # menus and HUD are laid out on a 1280x720 canvas: put it over the whole picture
+    [[patch.expect_hash]]
+        at = "code_82336124"
+        size = 4
+        sha256 = ["956f63cae0e68d064c191ae04b1c17f58a7b9020f18c442106d5601cf16b5867", "90fa34c52731fe0f9ec6361950072e24db4a4b44353574bad41ba554c800bebc"]
     [[patch.asm]]
         at = "code_82336124"
-        expect = "bl code_82336124-0x2aae4"
         code = '''
                 bl      cave_83350800+0x758
         '''
@@ -976,5 +1015,6 @@ data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ?
     is_enabled = false
 
     [[patch.be8]]
-        address = 0x822b7643
+        address = "code_822b7643+0x3"
         value = 0x01
+        expect = 0x02
