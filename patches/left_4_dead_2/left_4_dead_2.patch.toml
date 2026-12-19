@@ -4,16 +4,17 @@ title_ids = ["454108D4"]
 # For upscaling over time: where the game keeps its camera. The gun and hands have a projection of their own.
 
 [builds]
-client_360_dll = { hash = "D6AE5B6C8DB5A4E8", module = "client_360.dll" }
+client_360_dll = { hash = "D6AE5B6C8DB5A4E8", module = "left4dead2/bin/client_360.dll" }
 default_xex = { hash = "5AE9BD3319AF9534" } # default.xex
-engine_360_dll = { hash = "9FCB11F41A6CA0A2", module = "engine_360.dll" }
-gameui_360_dll = { hash = "09F0E424C940501A", module = "GameUI_360.dll" }
-materialsystem_360_dll = { hash = "F3C86BE1C6D4B3C6", module = "MaterialSystem_360.dll" }
-shaderapidx9_360_dll = { hash = "54A3775A37B41F8A", module = "shaderapidx9_360.dll" }
-tier0_360_dll = { hash = "B1F11C33B922808A", module = "tier0_360.dll" }
-vguimatsurface_360_dll = { hash = "8D032EB0D74255F0", module = "vguimatsurface_360.dll" }
+engine_360_dll = { hash = "9FCB11F41A6CA0A2", module = "bin/engine_360.dll" }
+gameui_360_dll = { hash = "09F0E424C940501A", module = "bin/GameUI_360.dll" }
+materialsystem_360_dll = { hash = "F3C86BE1C6D4B3C6", module = "bin/MaterialSystem_360.dll" }
+shaderapidx9_360_dll = { hash = "54A3775A37B41F8A", module = "bin/shaderapidx9_360.dll" }
+tier0_360_dll = { hash = "B1F11C33B922808A", module = "bin/tier0_360.dll" }
+vguimatsurface_360_dll = { hash = "8D032EB0D74255F0", module = "bin/vguimatsurface_360.dll" }
 
 [symbols]
+postprocess_one = { pattern = "65 66 66 65  63 74 73 2F  66 6C 61 73  68 6C 69 67  68 74 30 30  31 00 00 00", at = 20 }  # final 1 of effects/flashlight001
 code_82010000 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 90  7C 7F 1B 78  7C BE 2B 78" }  # 82010000
 code_82c22aa8 = { pattern = "39 7F ?? ??  2B 0B 00 04  41 99 ?? ??  7D 69 03 A6  2F 0B 00 00" }  # 82C22AA8
 cave_82c39040 = { pattern = "00 02 2F 10  00 02 2F 68  00 02 30 78  00 02 31 90", at = 64 }  # 82C39040
@@ -147,10 +148,10 @@ cut_distance = 200
 
     # The last pass over the world in one piece, so that the HUD is told from it
     [[patch.asm]]
-        at = 0x886e5520
+        at = "code_886e5450+0xd0"
         expect = "addi r5, r11, -0x9f8"
         code = '''
-                addi    r5, r11, -0x7d20          # mat_postprocess_x = 1 (was 4)
+                addi    r5, r11, lo(postprocess_one)  # mat_postprocess_x = 1 (was 4)
         '''
 
     # The gun is in the depth the game copies
@@ -493,10 +494,10 @@ cut_distance = 200
     author = "xenios-jp"
     is_enabled = false
     [[patch.asm]]
-        at = 0x886e5638
+        at = "code_886e5450+0x1e8"
         expect = "addi r5, r11, -0x23e4"
         code = '''
-                addi    r5, r11, -0x3949          # mat_motion_blur_enabled = 0 (was 1)
+                addi    r5, r11, lo(data_8810c6b7)  # mat_motion_blur_enabled = 0 (was 1)
         '''
 
 [[patch]]
@@ -506,10 +507,10 @@ cut_distance = 200
     author = "xenios-jp"
     is_enabled = false
     [[patch.asm]]
-        at = 0x886e5270
+        at = "code_886e51d0+0xa0"
         expect = "addi r5, r10, -0xde0"
         code = '''
-                addi    r5, r10, -0x3949          # mat_software_aa_strength = 0 (was -1.0)
+                addi    r5, r10, lo(data_8810c6b7)  # mat_software_aa_strength = 0 (was -1.0)
         '''
     [[patch.asm]]
         at = "code_886e5450"
@@ -525,10 +526,10 @@ cut_distance = 200
     author = "xenios-jp"
     is_enabled = false
     [[patch.asm]]
-        at = 0x886e52c0
+        at = "code_886e51d0+0xf0"
         expect = "addi r5, r10, 0x1118"
         code = '''
-                addi    r5, r10, 0x4bb            # mat_software_aa_quality = 1 (was 0)
+                addi    r5, r10, lo(data_881004b0+0xb)  # mat_software_aa_quality = 1 (was 0)
         '''
 
 [[patch]]
@@ -538,10 +539,10 @@ cut_distance = 200
     author = "xenios-jp"
     is_enabled = false
     [[patch.asm]]
-        at = 0x886e5830
+        at = "code_886e5450+0x3e0"
         expect = "addi r5, r11, -0x23e4"
         code = '''
-                addi    r5, r11, -0x3949          # mat_dof_enabled = 0 (was 1)
+                addi    r5, r11, lo(data_8810c6b7)  # mat_dof_enabled = 0 (was 1)
         '''
 
 [[patch]]
@@ -564,10 +565,10 @@ cut_distance = 200
     author = "xenios-jp"
     is_enabled = false
     [[patch.asm]]
-        at = 0x886e5140
+        at = "code_886e5188-0x48"
         expect = "addi r5, r11, -0x23e4"
         code = '''
-                addi    r5, r11, -0x3949          # mat_grain_enable = 0 (was 1)
+                addi    r5, r11, lo(data_8810c6b7)  # mat_grain_enable = 0 (was 1)
         '''
     [[patch.be8]]
         address = "data_8815790f+0x157"
