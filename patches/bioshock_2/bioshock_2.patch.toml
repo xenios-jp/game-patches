@@ -67,6 +67,7 @@ data_830199ec = { pattern = "39 40 02 D0  38 A0 00 78  93 48 ?? ??  38 80 00 00 
     desc = "Fits the view to the screen's shape, wider, narrower or upright, and follows it when the screen changes. HUD, menus and videos keep their shape in the middle of the screen. Turns on by itself."
     author = "xenios-jp"
     is_enabled = false
+    builds = ["stock"]
     aspect_auto = true
     edram = "extended"
     metalfx = true
@@ -199,6 +200,7 @@ data_830199ec = { pattern = "39 40 02 D0  38 A0 00 78  93 48 ?? ??  38 80 00 00 
     [[patch.be32]]
         address = "cave_82ccf600+0xfc"
         value = 0x3d8082f4  # is this movie the HUD?
+        expect = 0x00000000
     [[patch.asm]]
         at = "cave_82ccf600+0x100"
         expect = "zeros"
