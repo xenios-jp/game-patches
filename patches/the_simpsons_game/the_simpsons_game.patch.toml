@@ -50,37 +50,7 @@ data_82cf8efc = { pattern = "3B DF ?? ??  C0 5F ?? ??  38 C0 ?? ??  C0 AB ?? ?? 
 data_82cf8efc_2 = { pattern = "3B DF ?? ??  C0 5F ?? ??  38 C0 ?? ??  C0 AB ?? ??  C0 3E ?? ??  ?? ?? ?? ??  38 A1 00 54  D0 21 00 54", at = 12, ea = true }  # 82CF8EFC
 data_82d08ea8 = { pattern = "80 6B ?? ??  4E 80 00 20  00 00 00 00  39 60 00 00  91 63 ?? ??  91 63 ?? ??  4E 80 00 20  7D 88 02 A6  91 81 FF F8  94 21 FF A0  ?? ?? ?? ??  3D 60 ?? ??  7C 65 1B 78  39 6B ?? ??  38 80 ?? ??  7D 63 5B 78  38 C0 ?? ??  ?? ?? ?? ??  38 60 00 02  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20  ?? ?? ?? ??  00 00 00 00  ?? ?? ?? ??  00 00 00 00  39 60 00 00  55 6A 04 3E  91 63 ?? ??  91 63 ?? ??  91 63 ?? ??  91 63 ?? ??  91 63 ?? ??  91 63 ?? ??  B1 43 ?? ??  B1 63 ?? ??  91 63 ?? ??  91 63 ?? ??  91 63 ?? ??  91 63", ea = true }  # 82D08EA8
 data_82e3dd60 = { pattern = "91 6A ?? ??  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 80  3D 60 ?? ??  3D 40 ?? ??  3B EB ?? ??  38 A0 00 00  3F C0 ?? ??  39 20 00 00  C0 2A ?? ??  39 00 00 00  81 7F ?? ??  39 40 00 00  80 DF ?? ??  38 E0 00 00  38 80 00 00  80 7E ?? ??  90 A1 00 64", ea = true }  # 82E3DD60
-cave_82e3e27c_10 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_11 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_12 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_13 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_14 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_18 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_19 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_20 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_21 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_22 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_23 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_24 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_27 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_28 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_29 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_3 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_30 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_31 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_32 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_33 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_34 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_35 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_36 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_37 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_38 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_4 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_5 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_6 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_7 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_8 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
-cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
+cave_82e3e27c = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ??  3D 60 ?? ??  3D 40 ?? ??  80 6B ?? ??  39 60 FF FD  91 6A ?? ??  3D 40", at = 4, ea = true }  # 82E3E27C
 
 [[patch]]
     name = "Fill Screen"
@@ -192,17 +162,13 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
         '''
     [[patch.asm]]
         at = "cave_82cc3d00+0xcc"
-        code = '''
-                lis     r11, 0x82e4               # lis 11,-32028
-        '''
-    [[patch.asm]]
-        at = "cave_82cc3d00+0xd0"
         expect = "zeros"
         code = '''
+                lis     r11, ha(cave_82e3e27c+0x88)
                 lha     r9, 0x1c(r10)
-                stw     r9, lo(cave_82e3e27c_3+0x8c)(r11)  # stw 9,-7416(11)
+                stw     r9, lo(cave_82e3e27c+0x8c)(r11)  # stw 9,-7416(11)
                 li      r9, 1
-                stw     r9, lo(cave_82e3e27c_4+0x84)(r11)  # stw 9,-7424(11)
+                stw     r9, lo(cave_82e3e27c+0x84)(r11)  # stw 9,-7424(11)
                 blr
             # HUD
                 mflr    r0
@@ -245,8 +211,8 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
                 li      r9, 0
                 sth     r9, 0x1c(r10)
                 sth     r9, 0x1e(r10)
-                lis     r11, ha(cave_82e3e27c_5+0x84)      # lis 11,-32028
-                stw     r9, lo(cave_82e3e27c_6+0x84)(r11)  # stw 9,-7424(11)
+                lis     r11, ha(cave_82e3e27c+0x84)      # lis 11,-32028
+                stw     r9, lo(cave_82e3e27c+0x84)(r11)  # stw 9,-7424(11)
                 lwz     r3, 0x50(r31)
                 blr
         '''
@@ -274,19 +240,15 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
                 srawi   r11, r9, 0x1f                      # srawi 11,9,31
                 andc    r9, r9, r11
                 sth     r9, 0x1c(r10)
-                lis     r9, ha(cave_82e3e27c_7+0x84)       # lis 9,-32028
+                lis     r9, ha(cave_82e3e27c+0x84)       # lis 9,-32028
                 li      r11, 2
-                stw     r11, lo(cave_82e3e27c_8+0x84)(r9)  # stw 11,-7424(9)
+                stw     r11, lo(cave_82e3e27c+0x84)(r9)  # stw 11,-7424(9)
         '''
     [[patch.asm]]
         at = "cave_82cc3d00+0x19c"
-        code = '''
-                lis     r31, 0x82d1               # lis 31,-0x7d2f
-        '''
-    [[patch.asm]]
-        at = "cave_82cc3d00+0x1a0"
         expect = "zeros"
         code = '''
+                lis     r31, 0x82d1
                 blr
         '''
     # was lis r31,-0x7d2f
@@ -305,8 +267,8 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
                 li      r9, 0
                 sth     r9, 0x1c(r10)
                 sth     r9, 0x1e(r10)
-                lis     r11, ha(cave_82e3e27c_9+0x84)       # lis 11,-32028
-                stw     r9, lo(cave_82e3e27c_10+0x84)(r11)  # stw 9,-7424(11)
+                lis     r11, ha(cave_82e3e27c+0x84)       # lis 11,-32028
+                stw     r9, lo(cave_82e3e27c+0x84)(r11)  # stw 9,-7424(11)
                 mr      r3, r30
                 blr
         '''
@@ -322,8 +284,8 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
         at = "cave_82cc3d00+0x1c4"
         expect = "zeros"
         code = '''
-                lis     r11, ha(cave_82e3e27c_11+0x84)       # lis 11,-32028
-                lwz     r10, lo(cave_82e3e27c_12+0x84)(r11)  # lwz 10,-7424(11)
+                lis     r11, ha(cave_82e3e27c+0x84)       # lis 11,-32028
+                lwz     r10, lo(cave_82e3e27c+0x84)(r11)  # lwz 10,-7424(11)
                 cmplwi  cr6, r10, 0                          # cmplwi 6,10,0
                 beq     cr6, cave_82cc3d00+0x1f8             # beq 6,go
                 lwz     r9, -0x1cf8(r11)                     # lwz 9,-7416(11)
@@ -338,13 +300,9 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
         '''
     [[patch.asm]]
         at = "cave_82cc3d00+0x1f8"
-        code = '''
-                lis     r11, 0x82d5               # lis 11,-32043
-        '''
-    [[patch.asm]]
-        at = "cave_82cc3d00+0x1fc"
         expect = "zeros"
         code = '''
+                lis     r11, 0x82d5
                 b       code_8240f210+0x4         # b @0x8240F214
         '''
     # was lis r11,0x82D5
@@ -359,8 +317,8 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
         at = "cave_82cc3d00+0x1640"
         expect = "zeros"
         code = '''
-                lis     r9, ha(cave_82e3e27c_13+0x84)      # lis 9,-32028
-                lwz     r9, lo(cave_82e3e27c_14+0x84)(r9)  # lwz 9,-7424(9)
+                lis     r9, ha(cave_82e3e27c+0x84)      # lis 9,-32028
+                lwz     r9, lo(cave_82e3e27c+0x84)(r9)  # lwz 9,-7424(9)
                 cmplwi  cr6, r9, 1                         # cmplwi 6,9,1
                 bne     cr6, l1                            # bne 6,1f
                 lis     r9, ha(data_82d08ea8)              # lis 9,-0x7D2F
@@ -524,19 +482,15 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
     # picture is begun with that camera after the shape has changed, bring its view window up to date
     [[patch.asm]]
         at = "cave_82cc3d00+0x1340"
-        code = '''
-                lis     r11, 0x82e4               # lis 11,-32028
-        '''
-    [[patch.asm]]
-        at = "cave_82cc3d00+0x1344"
         expect = "zeros"
         code = '''
-                stw     r3, lo(cave_82e3e27c_18+0x94)(r11)  # stw 3,-7408(11)
+                lis     r11, ha(cave_82e3e27c+0x88)
+                stw     r3, lo(cave_82e3e27c+0x94)(r11)  # stw 3,-7408(11)
                 lis     r12, ha(cave_82cc3d00)              # lis 12,{ha:kh}
                 lwz     r9, lo(cave_82cc3d00)(r12)          # lwz 9,{lo:kh}(12)
-                stw     r9, lo(cave_82e3e27c_19+0x98)(r11)  # stw 9,-7404(11)
+                stw     r9, lo(cave_82e3e27c+0x98)(r11)  # stw 9,-7404(11)
                 lwz     r9, lo(cave_82cc3d00+0x4)(r12)      # lwz 9,{lo:kv}(12)
-                stw     r9, lo(cave_82e3e27c_20+0x9c)(r11)  # stw 9,-7400(11)
+                stw     r9, lo(cave_82e3e27c+0x9c)(r11)  # stw 9,-7400(11)
                 b       code_823f1c98                       # b @setvw
         '''
     # was bl 823F1C98 (RwCameraSetViewWindow)
@@ -550,8 +504,8 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
         at = "cave_82cc3d00+0x1360"
         expect = "zeros"
         code = '''
-                lis     r11, ha(cave_82e3e27c_21+0x94)       # lis 11,-32028
-                lwz     r12, lo(cave_82e3e27c_22+0x94)(r11)  # lwz 12,-7408(11)
+                lis     r11, ha(cave_82e3e27c+0x94)       # lis 11,-32028
+                lwz     r12, lo(cave_82e3e27c+0x94)(r11)  # lwz 12,-7408(11)
                 cmplw   r12, r3
                 bne     l2                                   # bne 2f
                 lis     r12, ha(cave_82cc3d00)               # lis 12,{ha:kh}
@@ -758,9 +712,9 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
         at = "cave_82cc3d00+0x500"
         expect = "zeros"
         code = '''
-                lis     r11, ha(cave_82e3e27c_23+0x88)      # lis 11,-32028
+                lis     r11, ha(cave_82e3e27c+0x88)      # lis 11,-32028
                 li      r0, 0
-                stw     r0, lo(cave_82e3e27c_24+0x88)(r11)  # stw 0,-0x1CFC(11)
+                stw     r0, lo(cave_82e3e27c+0x88)(r11)  # stw 0,-0x1CFC(11)
                 mflr    r12
                 b       code_827a55c0+0x4                   # b @0x827A55C4
         '''
@@ -774,16 +728,12 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
     # the game's own limiter, in 1/60 seconds a frame: none in a level; menus, title and loading screens count frames and keep the game's 2
     [[patch.asm]]
         at = "cave_82cc3d00+0x520"
-        code = '''
-                lis     r11, 0x82e4               # lis 11,-32028
-        '''
-    [[patch.asm]]
-        at = "cave_82cc3d00+0x524"
         expect = "zeros"
         code = '''
-                lwz     r10, lo(cave_82e3e27c_27+0x88)(r11)  # lwz 10,-0x1CFC(11)
+                lis     r11, ha(cave_82e3e27c+0x88)
+                lwz     r10, lo(cave_82e3e27c+0x88)(r11)  # lwz 10,-0x1CFC(11)
                 addi    r10, r10, 1
-                stw     r10, lo(cave_82e3e27c_28+0x88)(r11)  # stw 10,-0x1CFC(11)
+                stw     r10, lo(cave_82e3e27c+0x88)(r11)  # stw 10,-0x1CFC(11)
                 li      r4, 0
                 cmplwi  cr6, r10, 0xc8                       # cmplwi 6,10,200
                 ble     cr6, l1                              # ble 6,go
@@ -905,8 +855,8 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
                 fsubs   f12, f13, f13
                 fsel    f0, f0, f0, f12
                 stfs    f0, 0x48(r3)
-                lis     r10, ha(cave_82e3e27c_29+0xa4)      # lis 10,-0x7D1C
-                stfs    f0, lo(cave_82e3e27c_30+0xa4)(r10)  # stfs 0,-0x1CE0(10)
+                lis     r10, ha(cave_82e3e27c+0xa4)      # lis 10,-0x7D1C
+                stfs    f0, lo(cave_82e3e27c+0xa4)(r10)  # stfs 0,-0x1CE0(10)
                 lfs     f13, lo(cave_82cc3d00+0x1b08)(r11)  # lfs 13,0x5808(11)
                 fmuls   f13, f13, f0
                 lis     r10, ha(data_82cf8efc+0x4)          # lis 10,-0x7D30
@@ -1028,8 +978,8 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
         at = "cave_82cc3d00+0x1bc0"
         expect = "zeros"
         code = '''
-                lis     r11, ha(cave_82e3e27c_31+0xa4)      # lis 11,-0x7D1C
-                lfs     f8, lo(cave_82e3e27c_32+0xa4)(r11)  # lfs 8,-0x1CE0(11)
+                lis     r11, ha(cave_82e3e27c+0xa4)      # lis 11,-0x7D1C
+                lfs     f8, lo(cave_82e3e27c+0xa4)(r11)  # lfs 8,-0x1CE0(11)
                 fmuls   f12, f12, f8
                 fabs    f12, f12
                 b       code_82a2a608+0x4                   # b @0x82A2A60C
@@ -1045,8 +995,8 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
         at = "cave_82cc3d00+0x1be0"
         expect = "zeros"
         code = '''
-                lis     r11, ha(cave_82e3e27c_33+0xa4)      # lis 11,-0x7D1C
-                lfs     f8, lo(cave_82e3e27c_34+0xa4)(r11)  # lfs 8,-0x1CE0(11)
+                lis     r11, ha(cave_82e3e27c+0xa4)      # lis 11,-0x7D1C
+                lfs     f8, lo(cave_82e3e27c+0xa4)(r11)  # lfs 8,-0x1CE0(11)
                 fmuls   f0, f0, f8
                 fabs    f0, f0
                 b       code_82a2a754+0x4                   # b @0x82A2A758
@@ -1062,8 +1012,8 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
         at = "cave_82cc3d00+0x1c00"
         expect = "zeros"
         code = '''
-                lis     r11, ha(cave_82e3e27c_35+0xa4)      # lis 11,-0x7D1C
-                lfs     f8, lo(cave_82e3e27c_36+0xa4)(r11)  # lfs 8,-0x1CE0(11)
+                lis     r11, ha(cave_82e3e27c+0xa4)      # lis 11,-0x7D1C
+                lfs     f8, lo(cave_82e3e27c+0xa4)(r11)  # lfs 8,-0x1CE0(11)
                 fmuls   f13, f13, f8
                 fabs    f13, f13
                 b       code_82a2a660+0x4                   # b @0x82A2A664
@@ -1079,8 +1029,8 @@ cave_82e3e27c_9 = { pattern = "3C C0 ?? ??  81 66 ?? ??  2F 0B 00 00  40 9A ?? ?
         at = "cave_82cc3d00+0x1c20"
         expect = "zeros"
         code = '''
-                lis     r11, ha(cave_82e3e27c_37+0xa4)      # lis 11,-0x7D1C
-                lfs     f8, lo(cave_82e3e27c_38+0xa4)(r11)  # lfs 8,-0x1CE0(11)
+                lis     r11, ha(cave_82e3e27c+0xa4)      # lis 11,-0x7D1C
+                lfs     f8, lo(cave_82e3e27c+0xa4)(r11)  # lfs 8,-0x1CE0(11)
                 fmuls   f13, f0, f8
                 fabs    f13, f13
                 b       code_82a2a388+0x4                   # b @0x82A2A38C
