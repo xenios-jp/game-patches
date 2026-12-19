@@ -1858,7 +1858,6 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
     desc = "Sharper ground and walls at a distance. The game asks for 16x wherever it uses anisotropic filtering."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "code_824d34c8"
@@ -1881,7 +1880,6 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
     desc = "Turns the full-screen blur off."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "code_823c7020"
@@ -1895,7 +1893,6 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
     desc = "Turns ambient occlusion off: less GPU work."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "code_82385f84"
@@ -1909,7 +1906,6 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
     desc = "Turns shadows off: less GPU work."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "code_823a659c"
@@ -1924,7 +1920,6 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
     author = "xenios-jp"
     is_enabled = true
     refresh_cap = false
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "code_821bf318"
@@ -2098,7 +2093,7 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 lwz     r12, 0x2c(r1)
                 addi    r1, r1, 0x30
                 blr
-                lis     r10, 0x827d
+                lis     r10, ha(data_827d7540_5+0x6c)
                 lfs     f13, lo(data_827d7540_5+0x6c)(r10)
                 fadds   f0, f0, f13
                 fctidz  f13, f0
@@ -2109,7 +2104,7 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
                 fctiwz  f13, f0
                 blr
                 mftb    r9
-                lis     r11, 0x827d
+                lis     r11, ha(data_827d7540_9+0x74)
                 lwz     r8, lo(data_827d7540_9+0x74)(r11)
                 stw     r9, lo(data_827d7540_10+0x74)(r11)
                 subf    r9, r8, r9
@@ -2194,7 +2189,6 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
     name = "No motion blur"
     author = "illusion, boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "code_826cd258"
@@ -2214,7 +2208,6 @@ cave_8294ece8_9 = { pattern = "3B EA ?? ??  ?? ?? ?? ??  81 21 00 58  80 E1 00 5
     name = "No MSAA"
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.asm]]
         at = "code_823a6758"
