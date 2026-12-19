@@ -8,17 +8,64 @@ stock = { hash = "7A3D5809776EE6AB" }
 #media_id = "7D387D17" # Disc (USA, Europe): https://redump.info/disc/58138
 
 [symbols]
-s1 = { tu1 = 0x82D21EB3, stock = 0x82D20F83 }
-s2 = { tu1 = 0x825C72E8, stock = 0x825C64C8 }
-s3 = { tu1 = 0x829D43B4, stock = 0x829D342C }
-s4 = { tu1 = 0x837AA494, stock = 0x837A9B14 }
-s5 = { tu1 = 0x837AA4A0, stock = 0x837A9B20 }
+rate_constants = { pattern = "4E 80 00 20  3D 60 ?? ??  3D 40 ?? ??  39 2B ?? ??  39 0A ?? ??  81 69 ?? ??  C0 28 ?? ??  2B 0B 00 00  4D 9A 00 20", at = 16, ea = true }
+present_interval = { pattern = "31 6B FF FF  7D 6B 59 10  7D 6B 50 38  ?? ?? ?? ??  39 60 00 02  ?? ?? ?? ??  39 60 00 01  81 5F ?? ??  55 6B 40 2E", at = 16 }
+frame_limit = { pattern = "81 69 ?? ??  C0 28 ?? ??  2B 0B 00 00  4D 9A 00 20  C0 23 ?? ??  4E 80 00 20  7D 88 02 A6  ?? ?? ?? ??  DB C1 FF 68", at = 16 }
+s1 = { tu1 = 0x82D21EB3 }
+s2 = { tu1 = 0x825C72E8 }
+s3 = { tu1 = 0x829D43B4 }
+s4 = { tu1 = 0x837AA494 }
+s5 = { tu1 = 0x837AA4A0 }
+code_82a04ba0 = { pattern = "37 5A FF FF  40 80 ?? ??  80 7C ?? ??  93 DC ?? ??  93 DC ?? ??  2B 03 00 00  41 9A ?? ??  ?? ?? ?? ??  93 DC ?? ??  7F 83 E3 78  ?? ?? ?? ??  38 21 00 90  ?? ?? ?? ??  2B 03 00 00  4D 9A 00 20  3D 60 ?? ??  39 4B", at = 716 }  # 82A04BA0
+code_82a1095f = { pattern = "80 CB ?? ??  7F 1D 30 00  41 98 ?? ??  3D 60 ?? ??  93 61 00 50  3D 40 ?? ??  3D 20 ?? ??  38 CB ?? ??  38 8A ?? ??  38 69 ?? ??  38 A1 00 50  ?? ?? ?? ??  81 01 00 50  3F 80 ?? ??  2B 08 00 00", at = 56 }  # 82A1095C
+code_829d342c = { pattern = "3D 60 ?? ??  7F 84 E3 78  3F E0 ?? ??  3B CB ?? ??  80 BE ?? ??  2F 05 00 01  40 98 ?? ??  38 A0 00 01", at = 16 }
+data_837a9b14 = { pattern = "91 61 00 90  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  3D 40 ?? ??  38 60 00 01  81 6A ?? ??  69 6B 00 01  91 6A ?? ??  38 21 01 A0  ?? ?? ?? ??  3D 60", at = 24, ea = true }
+data_837a9b20 = { pattern = "3D 20 ?? ??  3D 00 ?? ??  7F CA F3 78  38 60 00 01  81 69 ?? ??  93 C8 ?? ??  69 6B 00 01  91 69 ?? ??  38 21 01 A0", at = 16, ea = true }
+
+[[patch]]
+    name = "60 FPS"
+    replaces = ["Unlock FPS"]
+    desc = "Raises the frame rate limit to 60 FPS. Higher rates slow the camera."
+    author = "illusion, Aphelion, boma, xenios-jp"
+    is_enabled = false
+    builds = ["stock"]
+
+    [[patch.asm]]
+        at = "present_interval"
+        expect = "li r11, 2"
+        code = '''
+                li      r11, 1
+        '''
+
+    # Both returns from the frame rate query use the same checked 60.0f
+    # constant. Keep the game's clock and camera updates intact.
+    [[patch.expect_hash]]
+        at = "frame_limit-0x20"
+        size = 40
+        sha256 = "B4AF420CE08304D81D9016E5FEBECEE582B5F1152DAEC7BAC34AC4D47A858977"
+    [[patch.expect_hash]]
+        at = "rate_constants+0x188"
+        size = 4
+        sha256 = "B1D2919619C1F7FAC6B930D389C96F873D849FDF909B58027EE4C97148483777"
+    [[patch.asm]]
+        at = "frame_limit-0xc"
+        expect = "lfs f1, 0x2c(r8)"
+        code = '''
+                lfs     f1, 0x188(r8)
+        '''
+    [[patch.asm]]
+        at = "frame_limit"
+        expect = "lfs f1, 0x488(r3)"
+        code = '''
+                nop
+        '''
 
 [[patch]]
     name = "Unlock FPS"
     desc = "See note about framerate patches in the README. Camera movement slows down over 60 FPS."
     author = "illusion, Aphelion, boma"
     is_enabled = false
+    builds = ["tu1"]
 
     [[patch.be8]]
         address = "s1"
@@ -42,6 +89,18 @@ s5 = { tu1 = 0x837AA4A0, stock = 0x837A9B20 }
     name = "16x Anisotropic Filtering"
     author = "boma"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "code_829d342c"
+        value = 0x38A00010
+        expect = 0x80BE03E4
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "boma"
+    is_enabled = false
+    builds = ["tu1"]
 
     [[patch.be32]]
         address = "s3"
@@ -51,6 +110,23 @@ s5 = { tu1 = 0x837AA4A0, stock = 0x837A9B20 }
     name = "Show FPS"
     author = "Sowa_95"
     is_enabled = false
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "data_837a9b14"
+        value = 0x01
+        expect = 0x00
+
+    [[patch.be8]]
+        address = "data_837a9b20"
+        value = 0x01
+        expect = 0x00
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+    builds = ["tu1"]
 
     [[patch.be8]]
         address = "s4"
@@ -65,16 +141,18 @@ s5 = { tu1 = 0x837AA4A0, stock = 0x837A9B20 }
     desc = "Post-process anti-aliasing can significantly impact image sharpness and definition. This patch is particularly useful when using resolution upscaling or FSR."
     author = "boma"
     is_enabled = false
-    builds = ["stock"]
 
     [[patch.be16]]
-        address = 0x82A1095F
+        address = "code_82a1095f+0x3"
         value = 0x6441
+        expect = 0x0040
 
     [[patch.be32]]
-        address = 0x82A04BA0
+        address = "code_82a04ba0"
         value = 0x38600000
+        expect = 0x807FAEAC
 
     [[patch.be32]]
-        address = 0x82A10964
+        address = "code_82a1095f+0x8"
         value = 0x39600000
+        expect = 0x817CAEA0
