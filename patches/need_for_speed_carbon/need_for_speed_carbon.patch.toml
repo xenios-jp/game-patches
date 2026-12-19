@@ -11,6 +11,9 @@ near = 0.5
 # Where the patches below write, found by pattern in the game's code: the
 # address each was written for is after it.
 [symbols]
+movie_rgb = { pattern = "38 C0 00 00  7F C5 F3 78  80 7F 00 38  64 C6 80 00  38 80 00 00  ?? ?? ?? ??  80 9F 00 3C  80 7F 00 38  ?? ?? ?? ??  80 9F 00 44", at = 24 }
+movie_yuv = { pattern = "55 6A 08 3C  7D 6B 52 14  55 6B 10 3A  7D 6B FA 14  80 AB 01 28  ?? ?? ?? ??  80 9F 00 3C  80 7F 00 38  ?? ?? ?? ??  80 9F 00 44", at = 24 }
+movie_layout = { pattern = "7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 7F 1B 78  83 DF 00 7C  2B 1E 05 A0  40 9A ?? ??  81 7F 00 80  2B 0B 04 38" }
 data_820103c0 = { pattern = "C0 0B ?? ??  ?? ?? ?? ??  3D 60 ?? ??  C0 0B ?? ??  ED AD 60 24  38 C0 00 00  38 A0 00 01  38 80 00 00  38 60 ?? ??  EC 00 68 24  D0 1F", ea = true }  # 820103C0
 data_820bc108 = { pattern = "39 6B ?? ??  7C 6A 58 2E  4E 80 00 20  00 00 00 00  3D 60 ?? ??  C0 0B ?? ??  39 61 FF F0  EC 01 00 32", ea = true }  # 820BC100
 data_820c7e0c = { pattern = "39 41 FF F0  C0 0B ?? ??  3D 60 ?? ??  C1 AB ?? ??  EC 01 68 3A  FC 00 00 1E  7C 00 57 AE  80 61 FF F0", at = 4, ea = true }  # 820C7E0C
@@ -127,13 +130,52 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
         address = "cave_82b36a80+0x1c"
         value = 120.0
         expect = 0x00000000
-    # Movie player: its 16:9, so the movie rect is fitted to the screen.
+    # Fit the original video inside the current window.
     [[patch.f32]]
         address = "data_820103c0"
         value = 1.7777778
         expect = 0x3FE38E39
-        aspect = "ratio"  # movie pixel aspect
+        aspect = "ratio"  # display aspect
         aspect_side = "fit"
+    # The player caches the pixel aspect and rectangle when it opens a movie.
+    # Rebuild the quad only when the output changes during playback.
+    [[patch.asm]]
+        at = "cave_82b36a80+0x500"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(data_820103c0)
+                lfs     f0, lo(data_820103c0)(r11)
+                lfs     f12, 0x84(r31)
+                lfs     f13, 0x88(r31)
+                fdivs   f12, f12, f13
+                fdivs   f0, f0, f12
+                lfs     f13, 0x8c(r31)
+                fcmpu   cr6, f0, f13
+                beq     cr6, done
+                stfs    f0, 0x8c(r31)
+                mflr    r12
+                stw     r12, -8(r1)
+                stwu    r1, -0x60(r1)
+                mr      r3, r31
+                bl      movie_layout
+                addi    r1, r1, 0x60
+                lwz     r12, -8(r1)
+                mtlr    r12
+        done:   lwz     r4, 0x3c(r31)
+                blr
+        '''
+    [[patch.asm]]
+        at = "movie_rgb"
+        expect = "lwz r4, 0x3c(r31)"
+        code = '''
+                bl      cave_82b36a80+0x500
+        '''
+    [[patch.asm]]
+        at = "movie_yuv"
+        expect = "lwz r4, 0x3c(r31)"
+        code = '''
+                bl      cave_82b36a80+0x500
+        '''
     # World camera, two projections built from the same scales: x scale * 1/kh
     [[patch.asm]]
         at = "cave_82b36a80+0x20"
@@ -200,7 +242,7 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
                 fabs    f8, f6
                 fabs    f9, f7
                 fadds   f8, f8, f9
-                lfs     f9, 0x6a88(r11)                  # lfs 9,{lo:ux}(11)
+                lfs     f9, lo(cave_82b36a80+0x8)(r11)                  # lfs 9,{lo:ux}(11)
                 fcmpu   cr6, f8, f9                      # fcmpu 6,8,9
                 blt     cr6, l2                          # blt 6,own
                 fmr     f4, f6
@@ -215,8 +257,8 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
                 fsubs   f4, f4, f4
                 fsubs   f5, f5, f5
                 li      r10, 0
-        l3:     lfs     f12, 0x6a98(r11)                 # lfs 12,{lo:tx}(11)
-                lfs     f13, 0x6a9c(r11)                 # lfs 13,{lo:ty}(11)
+        l3:     lfs     f12, lo(cave_82b36a80+0x18)(r11)                 # lfs 12,{lo:tx}(11)
+                lfs     f13, lo(cave_82b36a80+0x1c)(r11)                 # lfs 13,{lo:ty}(11)
                 fsubs   f10, f2, f2
                 fsubs   f6, f4, f12
                 fsel    f6, f6, f2, f10
@@ -235,18 +277,18 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
                 fsel    f7, f7, f3, f10
                 fadds   f3, f3, f6
                 fsubs   f3, f3, f7
-                lfs     f12, 0x6a88(r11)                 # lfs 12,{lo:ux}(11)
-                lfs     f13, 0x6a8c(r11)                 # lfs 13,{lo:uy}(11)
+                lfs     f12, lo(cave_82b36a80+0x8)(r11)                 # lfs 12,{lo:ux}(11)
+                lfs     f13, lo(cave_82b36a80+0xc)(r11)                 # lfs 13,{lo:uy}(11)
                 lfs     f6, 0(r3)
                 fabs    f6, f6
-                lfs     f7, 0x6a90(r11)                  # lfs 7,{lo:c320}(11)
-                lfs     f9, 0x6a94(r11)                  # lfs 9,{lo:c240}(11)
+                lfs     f7, lo(cave_82b36a80+0x10)(r11)                  # lfs 7,{lo:c320}(11)
+                lfs     f9, lo(cave_82b36a80+0x14)(r11)                  # lfs 9,{lo:c240}(11)
                 fadds   f9, f9, f7
                 fcmpu   cr6, f6, f9                      # fcmpu 6,6,9
                 blt     cr6, l4                          # blt 6,part
                 lfs     f6, 0x14(r3)
                 fabs    f6, f6
-                lfs     f9, 0x6a9c(r11)                  # lfs 9,{lo:ty}(11)
+                lfs     f9, lo(cave_82b36a80+0x1c)(r11)                  # lfs 9,{lo:ty}(11)
                 fadds   f9, f9, f7
                 fcmpu   cr6, f6, f9                      # fcmpu 6,6,9
                 blt     cr6, l4                          # blt 6,part
@@ -261,18 +303,18 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
                 lfs     f7, 0x10(r3)
                 fabs    f7, f7
                 fadds   f6, f6, f7
-                lfs     f9, 0x6a90(r11)                  # lfs 9,{lo:c320}(11)
+                lfs     f9, lo(cave_82b36a80+0x10)(r11)                  # lfs 9,{lo:c320}(11)
                 fcmpu   cr6, f6, f9                      # fcmpu 6,6,9
                 blt     cr6, l5                          # blt 6,inx
                 fadds   f6, f6, f6
-                lfs     f7, 0x6a90(r11)                  # lfs 7,{lo:c320}(11)
+                lfs     f7, lo(cave_82b36a80+0x10)(r11)                  # lfs 7,{lo:c320}(11)
                 fsubs   f8, f0, f7
                 fabs    f8, f8
                 fadds   f8, f8, f8
                 fadds   f8, f8, f8
                 fadds   f6, f6, f8
-                lfs     f9, 0x6a94(r11)                  # lfs 9,{lo:c240}(11)
-                lfs     f7, 0x6a9c(r11)                  # lfs 7,{lo:ty}(11)
+                lfs     f9, lo(cave_82b36a80+0x14)(r11)                  # lfs 9,{lo:c240}(11)
+                lfs     f7, lo(cave_82b36a80+0x1c)(r11)                  # lfs 7,{lo:ty}(11)
                 fadds   f9, f9, f7
                 fadds   f9, f9, f9
                 fadds   f9, f9, f9
@@ -284,30 +326,30 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
                 lfs     f7, 0x14(r3)
                 fabs    f7, f7
                 fadds   f6, f6, f7
-                lfs     f9, 0x6a98(r11)                  # lfs 9,{lo:tx}(11)
+                lfs     f9, lo(cave_82b36a80+0x18)(r11)                  # lfs 9,{lo:tx}(11)
                 fcmpu   cr6, f6, f9                      # fcmpu 6,6,9
                 blt     cr6, l6                          # blt 6,iny
                 fadds   f6, f6, f6
-                lfs     f7, 0x6a94(r11)                  # lfs 7,{lo:c240}(11)
+                lfs     f7, lo(cave_82b36a80+0x14)(r11)                  # lfs 7,{lo:c240}(11)
                 fsubs   f8, f1, f7
                 fabs    f8, f8
                 fadds   f8, f8, f8
                 fadds   f8, f8, f8
                 fadds   f6, f6, f8
-                lfs     f9, 0x6a90(r11)                  # lfs 9,{lo:c320}(11)
+                lfs     f9, lo(cave_82b36a80+0x10)(r11)                  # lfs 9,{lo:c320}(11)
                 fadds   f9, f9, f9
                 fadds   f9, f9, f9
                 fcmpu   cr6, f6, f9                      # fcmpu 6,6,9
                 blt     cr6, l6                          # blt 6,iny
                 fdivs   f13, f13, f13
-        l6:     lfs     f9, 0x6a94(r11)                  # lfs 9,{lo:c240}(11)
+        l6:     lfs     f9, lo(cave_82b36a80+0x14)(r11)                  # lfs 9,{lo:c240}(11)
                 fsubs   f7, f1, f9
                 fabs    f7, f7
-                lfs     f6, 0x6a9c(r11)                  # lfs 6,{lo:ty}(11)
+                lfs     f6, lo(cave_82b36a80+0x1c)(r11)                  # lfs 6,{lo:ty}(11)
                 fadds   f9, f9, f6
                 fcmpu   cr6, f7, f9                      # fcmpu 6,7,9
                 bgt     cr6, l7                          # bgt 6,parked
-                lfs     f9, 0x6a94(r11)                  # lfs 9,{lo:c240}(11)
+                lfs     f9, lo(cave_82b36a80+0x14)(r11)                  # lfs 9,{lo:c240}(11)
                 fsubs   f7, f1, f9
                 fabs    f7, f7
                 fadds   f7, f7, f7
@@ -320,7 +362,7 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
                 fadds   f9, f9, f9
                 fcmpu   cr6, f7, f9                      # fcmpu 6,7,9
                 bgt     cr6, l7                          # bgt 6,parked
-                lfs     f9, 0x6a90(r11)                  # lfs 9,{lo:c320}(11)
+                lfs     f9, lo(cave_82b36a80+0x10)(r11)                  # lfs 9,{lo:c320}(11)
                 fsubs   f7, f0, f9
                 fabs    f7, f7
                 fadds   f7, f7, f7
@@ -421,7 +463,7 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
                 b       l2                                  # b y
         l1:     fsubs   f1, f1, f0
                 fmadds  f1, f1, f12, f0
-        l2:     lfs     f12, 0x6a8c(r11)                    # lfs 12,{lo:uy}(11)
+        l2:     lfs     f12, lo(cave_82b36a80+0xc)(r11)                    # lfs 12,{lo:uy}(11)
                 fmuls   f4, f4, f12
                 fcmpu   cr6, f2, f0                         # fcmpu 6,2,0
                 blt     cr6, l3                             # blt 6,low
@@ -499,8 +541,8 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
                 fsel    f7, f7, f3, f10
                 fadds   f3, f3, f6
                 fsubs   f3, f3, f7
-                lfs     f12, 0x6a88(r11)                  # lfs 12,{lo:ux}(11)
-                lfs     f13, 0x6a8c(r11)                  # lfs 13,{lo:uy}(11)
+                lfs     f12, lo(cave_82b36a80+0x8)(r11)                  # lfs 12,{lo:ux}(11)
+                lfs     f13, lo(cave_82b36a80+0xc)(r11)                  # lfs 13,{lo:uy}(11)
                 blr
                 mflr    r12
                 bl      l1                                # bl @ranchor
@@ -943,9 +985,11 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
     [[patch.be32]]
         address = "cave_82b36a80+0x1668"
         value = 0x431C0F54  # surface: mode 2 surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x166c"
         value = 0x431C0F84  # surface: mode 2 surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x1670"
         value = 0x030006BC  # size: width
@@ -957,9 +1001,11 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
     [[patch.be32]]
         address = "cave_82b36a80+0x1678"
         value = 0x43101054  # surface: surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x167c"
         value = 0x43101084  # surface: surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x1680"
         value = 0x0303085C  # size: half width
@@ -971,9 +1017,11 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
     [[patch.be32]]
         address = "cave_82b36a80+0x1688"
         value = 0x431310D4  # surface: half surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x168c"
         value = 0x43131104  # surface: half surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x1690"
         value = 0x03030B9C  # size: half width
@@ -985,9 +1033,11 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
     [[patch.be32]]
         address = "cave_82b36a80+0x1698"
         value = 0x431F11D4  # surface: rounded half surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x169c"
         value = 0x431F1204  # surface: rounded half surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x16a0"
         value = 0x030003A8  # size: width
@@ -1020,9 +1070,11 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
     [[patch.be32]]
         address = "cave_82b36a80+0x16d0"
         value = 0x41100314  # surface: surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x16d4"
         value = 0x41130308  # surface: half surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x16d8"
         value = 0x81080318  # texture: half texture
@@ -1030,6 +1082,7 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
     [[patch.be32]]
         address = "cave_82b36a80+0x16dc"
         value = 0x4116030C  # surface: quarter surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x16e0"
         value = 0x810A031C  # texture: quarter texture
@@ -1037,6 +1090,7 @@ cave_8301dd60_9 = { pattern = "55 6B 20 3E  7D 6A 58 50  3D 40 ?? ??  7D 6B 1A 1
     [[patch.be32]]
         address = "cave_82b36a80+0x16e4"
         value = 0x41190310  # surface: eighth surface
+        expect = 0x00000000
     [[patch.be32]]
         address = "cave_82b36a80+0x16e8"
         value = 0x810C0320  # texture: eighth texture
