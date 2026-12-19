@@ -10,40 +10,51 @@ stock = { hash = "7F840B8DEFDB5C5E" }
 #media_id = "00000000"
 
 [symbols]
-s1 = { rev1 = 0x825159CE, tu1 = 0x82515617, stock = 0x82502197 }
-s2 = { rev1 = 0x822BC710, tu1 = 0x822BC710, stock = 0x822A9DF8 }
-s3 = { rev1 = 0x821B52A7, tu1 = 0x821B52A7, stock = 0x821B52D3 }
-s4 = { rev1 = 0x82F5F2A0, tu1 = 0x82F5C9B0, stock = 0x82F4B960 }
-s5 = { rev1 = 0x82C346D0, tu1 = 0x82C346D0, stock = 0x82C24698 }
-s6 = { rev1 = 0x82F5F1B2, tu1 = 0x82F5C8C2, stock = 0x82F4B872 }
-s7 = { rev1 = 0x82F5F1DA, tu1 = 0x82F5C8EA, stock = 0x82F4B89A }
-s8 = { rev1 = 0x82F5F202, tu1 = 0x82F5C912, stock = 0x82F4B8C2 }
-s9 = { rev1 = 0x82F5F22A, tu1 = 0x82F5C93A, stock = 0x82F4B8EA }
-s10 = { rev1 = 0x82F5F252, tu1 = 0x82F5C962, stock = 0x82F4B912 }
-s11 = { rev1 = 0x82F5F27A, tu1 = 0x82F5C98A, stock = 0x82F4B93A }
-s12 = { rev1 = 0x822BD124, tu1 = 0x822BD124, stock = 0x822AA800 }
-s13 = { rev1 = 0x82C34758, tu1 = 0x82C34758, stock = 0x82C24720 }
-s14 = { rev1 = 0x82C34768, tu1 = 0x82C34768, stock = 0x82C24730 }
-s15 = { rev1 = 0x82C34769, tu1 = 0x82C34769, stock = 0x82C24731 }
-s16 = { rev1 = 0x82C347F0, tu1 = 0x82C347F0, stock = 0x82C247B8 }
-s17 = { rev1 = 0x82C32AF9, tu1 = 0x82C32AF9, stock = 0x82C22AC9 }
-s18 = { rev1 = 0x82C32B09, tu1 = 0x82C32B09, stock = 0x82C22AD9 }
-s19 = { rev1 = 0x82C32B19, tu1 = 0x82C32B19, stock = 0x82C22AE9 }
-s20 = { rev1 = 0x82C32B29, tu1 = 0x82C32B29, stock = 0x82C22AF9 }
-s21 = { rev1 = 0x82C32B39, tu1 = 0x82C32B39, stock = 0x82C22B09 }
-s22 = { rev1 = 0x82C32B49, tu1 = 0x82C32B49, stock = 0x82C22B19 }
-s23 = { rev1 = 0x82C32B59, tu1 = 0x82C32B59, stock = 0x82C22B29 }
-s24 = { rev1 = 0x82C32B69, tu1 = 0x82C32B69, stock = 0x82C22B39 }
-s25 = { rev1 = 0x82C32B79, tu1 = 0x82C32B79, stock = 0x82C22B49 }
-s26 = { rev1 = 0x82C32B89, tu1 = 0x82C32B89, stock = 0x82C22B59 }
-s27 = { rev1 = 0x82C32B99, tu1 = 0x82C32B99, stock = 0x82C22B69 }
-s28 = { rev1 = 0x82C32BA9, tu1 = 0x82C32BA9, stock = 0x82C22B79 }
-s29 = { rev1 = 0x82C32BB9, tu1 = 0x82C32BB9, stock = 0x82C22B89 }
-s30 = { rev1 = 0x82C32BC9, tu1 = 0x82C32BC9, stock = 0x82C22B99 }
-s31 = { rev1 = 0x82C32BD9, tu1 = 0x82C32BD9, stock = 0x82C22BA9 }
-s32 = { rev1 = 0x82C32BE9, tu1 = 0x82C32BE9, stock = 0x82C22BB9 }
-s33 = { rev1 = 0x82C32BF9, tu1 = 0x82C32BF9, stock = 0x82C22BC9 }
-s34 = { rev1 = 0x82C32AF7, tu1 = 0x82C32AF7, stock = 0x82C22AC7 }
+alpha_select = { pattern = "01 01 01 01 01 01 01 01 00 44 2A 00 00 44 48 00 00 42 44 9B A6 43 96 00 00 40 80 00 00 03 00 00", at = 8 }
+alpha_entry = { pattern = "00 06 00 4A 00 00 00 00 FF 01 01 01 00 06 00 11 00 06 00 11 00 06 00 11 00 06 00 11 00 06 00 B8", at = 8 }
+alpha_alternate = { pattern = "00 06 00 3B 00 00 00 00 FE 00 00 00 00 06 00 12 00 06 00 12 00 06 00 12 00 06 00 12 00 06 00 B9", at = 8 }
+code_82502197 = { pattern = "88 BB ?? ??  2B 05 00 01  40 9A ?? ??  88 9B ?? ??  2B 04 00 1E  40 98 ?? ??  88 7C ?? ??  2B 03 00 0C  40 9A", at = 19 }
+data_822a9df8 = { pattern = "ED A0 00 32  3D 00 ?? ??  39 29 ?? ??  39 6A ?? ??  C1 08 ?? ??  C1 89 ?? ??  ED 60 03 32  ED 4D 03 32  EC 0D 00 32", at = 16, ea = true }
+roster = { pattern = "07 01 00 01 00 06 00 0D 00 06 00 0D 00 06 00 27 00 06 00 27 00 06 00 B4 00 06 00 B4 00 06 00 5B 00 06 00 43 00 00 00 00 03 00 00 00 00 06 00 10 00 06 00 10 00 06 00 2A" }
+costumes_82c24720 = { pattern = "05 01 02 00 06 00 00 00 02 01 00 03 00 01 02 03 00 04 06 05 07 0A 0B 00" }
+costumes_82c24730 = { pattern = "00 04 06 05 07 0A 0B 00 00 03 02 01 00 03 04 02 06 0F 13 06 18 1C 20 24" }
+costumes_82c247b0 = { pattern = "04 05 06 00 03 01 02 00 00 06 01 04 03 01 08 00 09 02 05 07 06 06 07 00" }
+tag_stages = { pattern = "00 00 00 FF 00 00 00 14 25 01 00 00 00 08 00 09 00 08 00 23 00 00 00 00 15 00 00 00 00 08 00 0D" }
+s1 = { rev1 = 0x825159CE, tu1 = 0x82515617 }
+s2 = { rev1 = 0x822BC710, tu1 = 0x822BC710 }
+s3 = { rev1 = 0x821B52A7, tu1 = 0x821B52A7 }
+s4 = { rev1 = 0x82F5F2A0, tu1 = 0x82F5C9B0 }
+s5 = { rev1 = 0x82C346D0, tu1 = 0x82C346D0 }
+s6 = { rev1 = 0x82F5F1B2, tu1 = 0x82F5C8C2 }
+s7 = { rev1 = 0x82F5F1DA, tu1 = 0x82F5C8EA }
+s8 = { rev1 = 0x82F5F202, tu1 = 0x82F5C912 }
+s9 = { rev1 = 0x82F5F22A, tu1 = 0x82F5C93A }
+s10 = { rev1 = 0x82F5F252, tu1 = 0x82F5C962 }
+s11 = { rev1 = 0x82F5F27A, tu1 = 0x82F5C98A }
+s12 = { rev1 = 0x822BD124, tu1 = 0x822BD124 }
+s13 = { rev1 = 0x82C34758, tu1 = 0x82C34758 }
+s14 = { rev1 = 0x82C34768, tu1 = 0x82C34768 }
+s15 = { rev1 = 0x82C34769, tu1 = 0x82C34769 }
+s16 = { rev1 = 0x82C347F0, tu1 = 0x82C347F0 }
+s17 = { rev1 = 0x82C32AF9, tu1 = 0x82C32AF9 }
+s18 = { rev1 = 0x82C32B09, tu1 = 0x82C32B09 }
+s19 = { rev1 = 0x82C32B19, tu1 = 0x82C32B19 }
+s20 = { rev1 = 0x82C32B29, tu1 = 0x82C32B29 }
+s21 = { rev1 = 0x82C32B39, tu1 = 0x82C32B39 }
+s22 = { rev1 = 0x82C32B49, tu1 = 0x82C32B49 }
+s23 = { rev1 = 0x82C32B59, tu1 = 0x82C32B59 }
+s24 = { rev1 = 0x82C32B69, tu1 = 0x82C32B69 }
+s25 = { rev1 = 0x82C32B79, tu1 = 0x82C32B79 }
+s26 = { rev1 = 0x82C32B89, tu1 = 0x82C32B89 }
+s27 = { rev1 = 0x82C32B99, tu1 = 0x82C32B99 }
+s28 = { rev1 = 0x82C32BA9, tu1 = 0x82C32BA9 }
+s29 = { rev1 = 0x82C32BB9, tu1 = 0x82C32BB9 }
+s30 = { rev1 = 0x82C32BC9, tu1 = 0x82C32BC9 }
+s31 = { rev1 = 0x82C32BD9, tu1 = 0x82C32BD9 }
+s32 = { rev1 = 0x82C32BE9, tu1 = 0x82C32BE9 }
+s33 = { rev1 = 0x82C32BF9, tu1 = 0x82C32BF9 }
+s34 = { rev1 = 0x82C32AF7, tu1 = 0x82C32AF7 }
+data_822aa800 = { pattern = "FC 00 08 18  3D 60 ?? ??  D0 1F ?? ??  7F E3 FB 78  C1 AB ?? ??  ED A0 03 72  D1 BF ?? ??  FC 00 00 50  D0 1F", at = 16, ea = true }
 
 [[patch]]
     name = "Unlock All Menus"
@@ -119,7 +130,19 @@ s34 = { rev1 = 0x82C32AF7, tu1 = 0x82C32AF7, stock = 0x82C22AC7 }
     desc = "Increases the combo limit from 30 to 255"
     author = "ryu_highabusa"
     is_enabled = false
-    builds = ["rev1", "tu1", "stock"]
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "code_82502197"
+        expect = 0x1E
+        value = 0xFF
+
+[[patch]]
+    name = "255-hit Combo Limit"
+    desc = "Increases the combo limit from 30 to 255"
+    author = "ryu_highabusa"
+    is_enabled = false
+    builds = ["rev1", "tu1"]
 
     [[patch.be8]]
         address = "s1"
@@ -130,7 +153,19 @@ s34 = { rev1 = 0x82C32AF7, tu1 = 0x82C32AF7, stock = 0x82C22AC7 }
     desc = "Increases the maximum distance between characters from 6.0f to 12.0f. Please note this breaks some animations."
     author = "ryu_highabusa"
     is_enabled = false
-    builds = ["rev1", "tu1", "stock"]
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "data_822a9df8"
+        expect = 0x40C00000
+        value = 0x41400000
+
+[[patch]]
+    name = "Increased Max Character Distance"
+    desc = "Increases the maximum distance between characters from 6.0f to 12.0f. Please note this breaks some animations."
+    author = "ryu_highabusa"
+    is_enabled = false
+    builds = ["rev1", "tu1"]
 
     [[patch.be32]]
         address = "s2"
@@ -140,7 +175,28 @@ s34 = { rev1 = 0x82C32AF7, tu1 = 0x82C32AF7, stock = 0x82C22AC7 }
     name = "Alpha-152 can now be selected!"
     author = "ryu_highabusa"
     is_enabled = false
-    builds = ["rev1", "tu1", "stock"]
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "alpha_select"
+        expect = 0x00
+        value = 0x01
+
+    [[patch.array]]
+        address = "alpha_entry"
+        expect = "FF 01 01 01 00 06 00 11 00 06 00 11 00 06 00 11 00 06 00 11 00 06 00 B8 00 06 00 B8 00 06 00 3E 00 06 00 6E 00 00 00 00"
+        value = "1001010100060018000600180006003200060032000600b9000600b9000600610006004900000000"
+
+    [[patch.array]]
+        address = "alpha_alternate"
+        expect = "FE 00 00 00 00 06 00 12 00 06 00 12 00 06 00 12 00 06 00 12 00 06 00 B9 00 06 00 B9 FF FF FF FF FF FF FF FF 00 00 00 01"
+        value = "ff01010100060011000600110006001100060011000600b8000600b80006003e0006006e00000000"
+
+[[patch]]
+    name = "Alpha-152 can now be selected!"
+    author = "ryu_highabusa"
+    is_enabled = false
+    builds = ["rev1", "tu1"]
 
     [[patch.be8]]
         address = "s3"
@@ -159,7 +215,44 @@ s34 = { rev1 = 0x82C32AF7, tu1 = 0x82C32AF7, stock = 0x82C22AC7 }
     desc = "Multiplayer Modes Only. Story Mode Unaffected."
     author = "ryu_highabusa"
     is_enabled = false
-    builds = ["rev1", "tu1", "stock"]
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "roster+0x2"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "roster+0x2a"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "roster+0x52"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "roster+0x7a"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "roster+0xa2"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "roster+0xca"
+        expect = 0x00
+        value = 0x1
+
+[[patch]]
+    name = "All Characters Unlocked"
+    desc = "Multiplayer Modes Only. Story Mode Unaffected."
+    author = "ryu_highabusa"
+    is_enabled = false
+    builds = ["rev1", "tu1"]
 
     [[patch.be8]]
         address = "s6"
@@ -189,7 +282,18 @@ s34 = { rev1 = 0x82C32AF7, tu1 = 0x82C32AF7, stock = 0x82C22AC7 }
     name = "21:9 Ultrawide Aspect Ratio"
     author = "ryu_highabusa"
     is_enabled = false
-    builds = ["rev1", "tu1", "stock"]
+    builds = ["stock"]
+
+    [[patch.be32]]
+        address = "data_822aa800"
+        value = 0x3ED80000
+        expect = 0x3F100000
+
+[[patch]]
+    name = "21:9 Ultrawide Aspect Ratio"
+    author = "ryu_highabusa"
+    is_enabled = false
+    builds = ["rev1", "tu1"]
 
     [[patch.be32]]
         address = "s12"
@@ -199,7 +303,18 @@ s34 = { rev1 = 0x82C32AF7, tu1 = 0x82C32AF7, stock = 0x82C22AC7 }
     name = "Cutscene-Only Helena 'Opera' Costume on Slot 1"
     author = "ryu_highabusa"
     is_enabled = false
-    builds = ["rev1", "tu1", "stock"]
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "costumes_82c24720"
+        expect = 0x05
+        value = 0x3
+
+[[patch]]
+    name = "Cutscene-Only Helena 'Opera' Costume on Slot 1"
+    author = "ryu_highabusa"
+    is_enabled = false
+    builds = ["rev1", "tu1"]
 
     [[patch.be8]]
         address = "s13"
@@ -209,7 +324,23 @@ s34 = { rev1 = 0x82C32AF7, tu1 = 0x82C32AF7, stock = 0x82C22AC7 }
     name = "Unused Kokoro 'Kimono' Costumes on Slots 1 & 2"
     author = "ryu_highabusa"
     is_enabled = false
-    builds = ["rev1", "tu1", "stock"]
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "costumes_82c24730"
+        expect = 0x00
+        value = 0x8
+
+    [[patch.be8]]
+        address = "costumes_82c24730+0x1"
+        expect = 0x04
+        value = 0x3
+
+[[patch]]
+    name = "Unused Kokoro 'Kimono' Costumes on Slots 1 & 2"
+    author = "ryu_highabusa"
+    is_enabled = false
+    builds = ["rev1", "tu1"]
 
     [[patch.be8]]
         address = "s14"
@@ -223,7 +354,18 @@ s34 = { rev1 = 0x82C32AF7, tu1 = 0x82C32AF7, stock = 0x82C22AC7 }
     name = "Cutscene-Only Christie Costume on Slot 1"
     author = "ryu_highabusa"
     is_enabled = false
-    builds = ["rev1", "tu1", "stock"]
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "costumes_82c247b0+0x8"
+        expect = 0x00
+        value = 0x5
+
+[[patch]]
+    name = "Cutscene-Only Christie Costume on Slot 1"
+    author = "ryu_highabusa"
+    is_enabled = false
+    builds = ["rev1", "tu1"]
 
     [[patch.be8]]
         address = "s16"
@@ -233,7 +375,103 @@ s34 = { rev1 = 0x82C32AF7, tu1 = 0x82C32AF7, stock = 0x82C22AC7 }
     name = "All Stages Available in Tag Mode"
     author = "ryu_highabusa"
     is_enabled = false
-    builds = ["rev1", "tu1", "stock"]
+    builds = ["stock"]
+
+    [[patch.be8]]
+        address = "tag_stages+0x9"
+        expect = 0x01
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0x19"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0x29"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0x39"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0x49"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0x59"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0x69"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0x79"
+        expect = 0x01
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0x89"
+        expect = 0x01
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0x99"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0xa9"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0xb9"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0xc9"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0xd9"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0xe9"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0xf9"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0x109"
+        expect = 0x00
+        value = 0x1
+
+    [[patch.be8]]
+        address = "tag_stages+0x7"
+        expect = 0x14
+        value = 0xFF
+
+[[patch]]
+    name = "All Stages Available in Tag Mode"
+    author = "ryu_highabusa"
+    is_enabled = false
+    builds = ["rev1", "tu1"]
 
     [[patch.be8]]
         address = "s17"
