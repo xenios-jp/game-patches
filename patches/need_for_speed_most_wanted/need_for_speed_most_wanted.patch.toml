@@ -19,13 +19,22 @@ hashes = [ # default.xex
     "FB9D1825EAC7AA75"  # NTSC-U
 ]
 
+# Where the patches below write, found by pattern in the game's code: the
+# address each was written for is after it.
+[symbols]
+code_8222442c = { pattern = "D0 01 00 50  ?? ?? ?? ??  3D 60 ?? ??  81 5F ?? ??  38 A1 00 50  80 7F ?? ??  89 2B ?? ??  80 8A ?? ??  91 21 00 50", at = 24 }  # 8222442C
+code_82224710 = { pattern = "CB C1 FF C0  CB E1 FF C8  ?? ?? ?? ??  00 00 00 00  4E 80 00 20  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 40  3D 60 ?? ??  7C 7E 1B 78  7C 9D 23 78  7C BC 2B 78  7C DB 33 78  89 4B ?? ??  3D 60", at = 56 }  # 82224710
+code_825e1d3c = { pattern = "40 9A ?? ??  7E DE B3 78  92 DF ?? ??  ?? ?? ?? ??  54 E9 50 2A  7D 0B 4B 96  0C C9 00 00" }  # 825E1D3C
+data_82a2ce04 = { pattern = "3F A0 ?? ??  3F E0 ?? ??  89 7D ?? ??  2B 0B 00 00  3D 60 ?? ??  3B CB ?? ??  40 9A ?? ??  7F C4 F3 78  80 7F ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  80 FF ?? ??  7C 64 1B 78  38 A0 ?? ??  7C E3 3B 78", at = 8, ea = true }  # 82A2CE02
+
 [[patch]]
     name = "Black Edition content"
     author = "tuhana"
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x82a2ce04
+        address = "data_82a2ce04+0x2"
+        expect = 0x00000000
         value = 0x00000100
 
 [[patch]]
@@ -34,10 +43,12 @@ hashes = [ # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x82224710
+        address = "code_82224710"
+        expect = "89 4B ?? ??"
         value = 0x39400000
     [[patch.be32]]
-        address = 0x8222442c
+        address = "code_8222442c"
+        expect = "89 2B ?? ??"
         value = 0x39200000
 
 [[patch]]
@@ -46,8 +57,10 @@ hashes = [ # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x825e1d3c
+        address = "code_825e1d3c"
+        expect = 0x409A0010
         value = 0x2f050001
     [[patch.be32]]
-        address = 0x825e1d40
+        address = "code_825e1d3c+0x4"
+        expect = 0x7EDEB378
         value = 0x419a0010
