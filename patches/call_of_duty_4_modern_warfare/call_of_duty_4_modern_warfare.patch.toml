@@ -94,7 +94,6 @@ data_83793550_2 = { pattern = "4C 99 00 20  3D 60 ?? ??  39 6B ?? ??  39 0B ?? ?
     edram = "extended"
     metalfx = true
     size_request = "cave_82345800+0x9b7c"
-    builds = ["tu4"]
 
     [[patch.asm]]
         at = "code_822e15f4"
@@ -284,8 +283,12 @@ data_83793550_2 = { pattern = "4C 99 00 20  3D 60 ?? ??  39 6B ?? ??  39 0B ?? ?
         at = "code_8231e870"
         expect = "lis r11, 0x8207"
         code = '''
-                lis     r11, 0x8234
+                lis     r11, ha(cave_82345800+0x1898)
         '''
+    [[patch.expect_hash]]
+        at = "code_8231e870+0x10"
+        size = 4
+        sha256 = ["b65ee69ff75f10427d70434f477c698674a229675a179af7b539ff1b03c6a710"]
 
     [[patch.asm]]
         at = "code_8231e870+0x10"
@@ -467,13 +470,13 @@ data_83793550_2 = { pattern = "4C 99 00 20  3D 60 ?? ??  39 6B ?? ??  39 0B ?? ?
                 ble     cr6, l3
         l2:     li      r4, 0
                 li      r5, 0
-                lis     r11, 0x824f
+                lis     r11, ha(data_824e9fa0_3+0x1a8)
                 lwz     r6, lo(data_824e9fa0_3+0x1a8)(r11)
                 lwz     r7, lo(data_824e9fa0_4+0x1ac)(r11)
                 lis     r3, ha(data_82587168)
                 addi    r3, r3, lo(data_82587168)
                 bl      code_822c31b8
-                lis     r11, 0x824f
+                lis     r11, ha(data_824e9fa0_7+0x1a8)
                 lwz     r6, lo(data_824e9fa0_7+0x1a8)(r11)
                 lwz     r7, lo(data_824e9fa0_8+0x1ac)(r11)
                 extsw   r6, r6
@@ -492,7 +495,7 @@ data_83793550_2 = { pattern = "4C 99 00 20  3D 60 ?? ??  39 6B ?? ??  39 0B ?? ?
                 lis     r3, ha(data_82587120)
                 addi    r3, r3, lo(data_82587120)
                 bl      code_822c3080
-                lis     r11, 0x824f
+                lis     r11, ha(data_824e9fa0_11+0x1a8)
                 lwz     r6, lo(data_824e9fa0_11+0x1a8)(r11)
                 lwz     r7, lo(data_824e9fa0_12+0x1ac)(r11)
                 extsw   r6, r6
@@ -2584,7 +2587,6 @@ data_83793550_2 = { pattern = "4C 99 00 20  3D 60 ?? ??  39 6B ?? ??  39 0B ?? ?
     desc = "Keeps surfaces seen at a slant sharp into the distance: every texture is filtered with 16 samples along the slant."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["tu4"]
 
     [[patch.asm]]
         at = "code_8230b9f8"
@@ -2598,7 +2600,6 @@ data_83793550_2 = { pattern = "4C 99 00 20  3D 60 ?? ??  39 6B ?? ??  39 0B ?? ?
     desc = "Turns off the blur of near and far things, also when aiming."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["tu4"]
 
     [[patch.asm]]
         at = "code_8230ded8"
@@ -2613,7 +2614,6 @@ data_83793550_2 = { pattern = "4C 99 00 20  3D 60 ?? ??  39 6B ?? ??  39 0B ?? ?
     author = "xenios-jp"
     is_enabled = true
     refresh_cap = false
-    builds = ["tu4"]
 
     [[patch.asm]]
         at = "code_8230c7cc"
