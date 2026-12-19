@@ -1475,3 +1475,5 @@ kernel void v_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finish
     is_enabled = false
     builds = ["disc", "disc_b"]
     effect = "hdr"
+    # On unlisted versions, identify the render target allocation and world rendering paths.
+    effect_requires = ["grow_back", "world_back"]
