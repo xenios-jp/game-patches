@@ -37,6 +37,7 @@ code_82357a18 = { pattern = "C0 1F ?? ??  ED 60 60 2A  C1 BF ?? ??  D1 7F ?? ?? 
 code_82363c10 = { pattern = "FD 20 50 1E  7D 20 3F AE  80 61 FF F0  4E 80 00 20  3D 60 ?? ??  81 4B", at = 16 }  # 82363C10
 code_8236bfe0 = { pattern = "FC A0 40 18  EC 80 38 24  EC 66 00 32  EC 44 19 7A  D0 43", at = 16 }  # 8236BFE0
 code_82388a04 = { pattern = "41 9A ?? ??  81 7F ?? ??  2B 0B 00 00  41 9A ?? ??  81 7F ?? ??  81 5F ?? ??  7F 0B 50 40  40 99 ?? ??  ?? ?? ?? ??  7C 6B 1B 78  39 40 05 79  39 20 00 01  3D 00 ?? ??  38 E0 00 01  61 1E 3C 00" }  # 82388A04
+code_824810d4 = { pattern = "FB CB 00 00  FB CB 00 08  ?? ?? ?? ??  81 41 00 60  81 01 00 64  80 E1 00 7C", at = 12 }  # 824810D4
 code_82481110 = { pattern = "FD 60 6E 9C  FD A0 60 18  D1 BF ?? ??  FD 80 58 18  D1 9F ?? ??  41 9A ?? ??  3D 60", at = 24 }  # 82481110
 code_82482680 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 40  7C 7F 1B 78  3D 40 ?? ??  39 7F ?? ??  3D 20 ?? ??  3D 00 ?? ??  3C E0 ?? ??  3C C0" }  # 82482680
 cave_825c7d80 = { pattern = "00 42 97 98  00 42 96 88  00 42 97 D0  00 42 98 18", at = 32 }  # 825C7D80
@@ -104,6 +105,9 @@ cave_82d480ac_6 = { pattern = "3D 60 ?? ??  7C 6A 1B 78  80 6B ?? ??  91 4B ?? ?
 cave_82d480ac_7 = { pattern = "3D 60 ?? ??  7C 6A 1B 78  80 6B ?? ??  91 4B ?? ??  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 9E 23 78  2B 1E 00 06  40 98", at = 8, ea = true }  # 82D480AC
 cave_82d480ac_8 = { pattern = "3D 60 ?? ??  7C 6A 1B 78  80 6B ?? ??  91 4B ?? ??  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 9E 23 78  2B 1E 00 06  40 98", at = 8, ea = true }  # 82D480AC
 cave_82d480ac_9 = { pattern = "3D 60 ?? ??  7C 6A 1B 78  80 6B ?? ??  91 4B ?? ??  4E 80 00 20  00 00 00 00  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 90  7C 9E 23 78  2B 1E 00 06  40 98", at = 8, ea = true }  # 82D480AC
+code_821436f7 = { pattern = "7D 6A 07 34  2F 0A 00 00  41 99 ?? ??  38 60 00 00  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  54 69 06 3E  2B 09 00 00  40 9A ?? ??  A1 7F ?? ??  38 EB", at = 12 }  # 821436F4
+code_821439e8 = { pattern = "38 60 00 1F  4E 80 00 20  38 60 00 1B  4E 80 00 20  80 61 FF F0  4E 80 00 20  3D 60 ?? ??  39 23 ?? ??  39 4B", at = 24 }  # 821439E8
+code_82173190 = { pattern = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  80 63 ?? ??  3D 60 ?? ??  38 C0 00 6D  38 AB ?? ??  38 80 00 5C  81 63 ?? ??  81 4B ?? ??  7D 49 03 A6  4E 80 04 21  7C 7F 1B 78  2B 1F 00 00  41 9A ?? ??  3D 60 ?? ??  39 20 00 00  39 6B ?? ??  55 68 00 3E" }  # 82173190
 
 [[patch]]
     name = "Fill Screen"
@@ -1244,8 +1248,29 @@ cave_82d480ac_9 = { pattern = "3D 60 ?? ??  7C 6A 1B 78  80 6B ?? ??  91 4B ?? ?
         code = '''
                 bl      cave_825dd7e8+0x770       # bl @dh
         '''
+    # The movie player lays its picture out on the display's size and draws it into a surface of the film's size, so on
+    # a bigger display only the film's top left part reached that surface. Lay it out on 1280x720.
+    [[patch.asm]]
+        at = "cave_825dd7e8+0x8a0"
+        expect = "zeros"
+        code = '''
+                lwz     r10, 0x60(r1)
+                cmpwi   cr6, r10, 0x500
+                blelr   cr6
+                li      r10, 0x500
+                li      r8, 0x2d0
+                stw     r8, 0x64(r1)
+                blr
+        '''
+    # was lwz r10,0x60(r1): the display's width, the height follows
+    [[patch.asm]]
+        at = "code_824810d4"
+        expect = "lwz r10, 0x60(r1)"
+        code = '''
+                bl      cave_825dd7e8+0x8a0
+        '''
 
-# From Xenia Canary's game-patches, unchanged.
+# From Xenia Canary's game-patches, with pattern symbols and original byte checks.
 
 [[patch]]
     name = "Disable Sky Bloom and Low-Resolution Gaussian Blur"
@@ -1254,14 +1279,17 @@ cave_82d480ac_9 = { pattern = "3D 60 ?? ??  7C 6A 1B 78  80 6B ?? ??  91 4B ?? ?
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x821439e8
+        address = "code_821439e8"
         value = 0x4e800020
+        expect = 0x3D608282
     [[patch.be32]]
-        address = 0x82173190
+        address = "code_82173190"
         value = 0x4e800020
+        expect = 0x7D8802A6
     [[patch.be32]]
-        address = 0x8215b068
+        address = "code_8215b068"
         value = 0x4e800020
+        expect = 0x7D8802A6
 
 [[patch]]
     name = "Disable Motion Blur and Radial Blur"
@@ -1270,8 +1298,9 @@ cave_82d480ac_9 = { pattern = "3D 60 ?? ??  7C 6A 1B 78  80 6B ?? ??  91 4B ?? ?
     is_enabled = false
 
     [[patch.be8]]
-        address = 0x821436f7
+        address = "code_821436f7+0x3"
         value = 0x01
+        expect = 0x00
 
 [[patch]]
     name = "Uncapped frame rate"
