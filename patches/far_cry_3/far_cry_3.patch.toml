@@ -23,6 +23,10 @@ code_8332c80c = { pattern = "90 FE ?? ??  93 9E ?? ??  90 BE ?? ??  93 9E ?? ?? 
 code_8332cedc = { pattern = "FF E0 10 90  7C BF 2B 78  7C DE 33 78  C0 0B ?? ??  EC 21 00 32  ?? ?? ?? ??  FC 00 08 18  D0 1F ?? ??  EC 00 F8 24  D0 1E ?? ??  38 21 00 70  81 81 FF F8  7D 88 03 A6  CB E1 FF E0  EB C1 FF E8  EB E1 FF F0  4E 80 00 20  7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  DB E1 FF E0  94 21 FF 90  7C BF 2B 78  7C DE 33 78  ?? ?? ?? ??  C0 3F ?? ??  ?? ?? ?? ??  FC 00 08 18  3D 60 ?? ??  C3 EB", at = 32 }  # 8332CEDC
 code_83657484 = { pattern = "2B 0B 08 00  40 99 ?? ??  7F C4 F3 78  ?? ?? ?? ??  ?? ?? ?? ??  81 7F ?? ??  2F 1D 00 00  65 6B 80 00  91 7F ?? ??  41 9A ?? ??  81 5F ?? ??  3D 60 ?? ??  51 43 00 26  90 7F" }  # 83657484
 cave_83df2b00 = { pattern = "7D 6C 42 E6  55 6A 00 3E  7D 3E 50 50  7F 09 F8 40", at = 80 }  # 83DF2B00
+code_825f74f8 = { pattern = "FD A0 08 50  C0 1F ?? ??  FD AD 0F EE  D1 BF ?? ??  FF 0D 00 00  41 9A ?? ??  9B 7F ?? ??  89 7F", at = 12 }  # 825F74F8
+code_825f778c = { pattern = "C0 1F ?? ??  C1 BF ?? ??  D0 1F ?? ??  D1 BF ?? ??  38 21 00 C0  CB A1 FF B0  CB C1 FF B8", at = 8 }  # 825F778C
+code_82fbf3ac = { pattern = "81 69 ?? ??  39 40 00 01  99 4B ?? ??  39 60 00 00  91 69 ?? ??  ?? ?? ?? ??  7D 44 58 50  7F 0A 58 00  41 9A ?? ??  81 69 ?? ??  39 00 00 01  99 0B ?? ??  91 49", at = 24 }  # 82FBF3AC
+code_8300451c = { pattern = "7D 44 48 50  6D 69 80 00  7D 6B 50 50  7D 6B 48 14  7D 6B 59 10  7D 6B 50 38" }  # 8300451C
 
 [[patch]]
     name = "Fill Screen"
@@ -301,11 +305,13 @@ cave_83df2b00 = { pattern = "7D 6C 42 E6  55 6A 00 3E  7D 3E 50 50  7F 09 F8 40"
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x825f778c
+        address = "code_825f778c"
         value = 0xd01f0124
+        expect = 0xD01F0124
     [[patch.be32]]
-        address = 0x825f74f8
+        address = "code_825f74f8"
         value = 0xd1bf0120
+        expect = 0xD1BF0120
 
 [[patch]]
     name = "No Reload"
@@ -313,8 +319,9 @@ cave_83df2b00 = { pattern = "7D 6C 42 E6  55 6A 00 3E  7D 3E 50 50  7F 09 F8 40"
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x82fbf3ac
+        address = "code_82fbf3ac"
         value = 0x00003960
+        expect = 0x7D445850
 
 [[patch]]
     name = "Max Money on Spend"
@@ -322,8 +329,9 @@ cave_83df2b00 = { pattern = "7D 6C 42 E6  55 6A 00 3E  7D 3E 50 50  7F 09 F8 40"
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x8300451c
+        address = "code_8300451c"
         value = 0x39407530
+        expect = 0x7D444850
 
 [[patch]]
     name = "$0 on Spend (For selling loot)"
@@ -331,5 +339,6 @@ cave_83df2b00 = { pattern = "7D 6C 42 E6  55 6A 00 3E  7D 3E 50 50  7F 09 F8 40"
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x8300451c
+        address = "code_8300451c"
         value = 0x3940ffff # 4 byte array
+        expect = 0x7D444850
