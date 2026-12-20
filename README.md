@@ -18,6 +18,10 @@ refreshes before showing each frame, and now waits none.
 
 ## Use a patch
 
+Use the patches bundled with your app when running XeniOS 2.4.4 or earlier.
+Older versions may ignore `read` and `null_terminated` or reject relative symbols.
+Copying newer files into those versions can write the wrong value.
+
 Each game has a folder in the app's **patches folder**, named like its folder here
 (`patches/halo_3/`), holding its patch file (`halo_3.patch.toml`).
 
@@ -452,6 +456,44 @@ check. If two variants of the same switch match, the loader skips both.
 | `name = { stock = 0x82123456, tu1 = 0x82123500 }` | An address per build, where no pattern is safe. |
 | `name = { pattern = "...", at = 4, ea = true }` | The place the instruction there refers to: a `b`/`bl` target, or the address a `lis` and a load, store or `addi` make. |
 
+### Reading a field at load time
+
+A symbol with `read` captures a value from the original module before any patch writes.
+For example, a PowerPC `lwz` instruction can keep the same registers across title updates
+while its signed displacement changes. Match the surrounding bytes and read the displacement.
+
+```toml
+[symbols]
+player_function = { pattern = "80 7F ?? ?? 2F 83 00 00" }
+health_offset = { base = "player_function", at = 2, read = "s16" }
+
+[[patch]]
+name = "Use the current field"
+    [[patch.asm]]
+    at = "player_function+8"
+    expect = "nop"
+    code = "lwz r4, lo(health_offset)(r31)"
+```
+
+This is a synthetic example. Verify the pattern, registers and instruction being replaced for
+your game. The displacement is the last two bytes of the first instruction. A load of
+`0x0128(r31)` produces `0x0128`, and `0xFFFC(r31)` produces `-4`.
+
+* All reads are big-endian. Use `be8`, `be16`, `be32`, `be64` for unsigned integers,
+  `s8`, `s16`, `s32`, `s64` for signed integers, or `f32`, `f64` for floating point.
+* Use `base` with an address symbol, put `read` on the pattern itself, or supply the exact
+  read address per build, e.g. `speed = { stock = 0x82001000, read = "f32" }`.
+  `at` offsets the base or match. Per-build addresses already include that offset.
+  Keep `ea` on a separate address symbol. A capture cannot serve as another read's base.
+* Use `value = "health_offset"` in an integer entry, `value = "health_offset+4"` for the
+  next field, or `address = "data+health_offset"` to offset a known address. Integer
+  terms must fit a signed or unsigned 32-bit word. A direct `be64` copy preserves all
+  64 bits. A float goes in a matching float entry, e.g. `value = "speed"` in `patch.f32`.
+  Symbolic values cannot also have relocations, aspect scaling or picture-size overrides.
+* The whole dependent patch is skipped for missing or ambiguous matches, reads outside
+  the module, incompatible types and out-of-range writes. Captures stay fixed for that
+  module load. They do not follow pointers or track live game state.
+
 ### `[[patch]]`
 
 | Key | Type | Default | Example and meaning |
@@ -483,6 +525,7 @@ everything but `effect`.
 | --- | --- | --- |
 | `address` | place | `0x82000ec8`, `"cave"`, `"cave+0x7b0"` |
 | `value` | per type | `value = 0`, `1.7777778`, `"text"`, `"60000000"` (array: hex). A table is one value per build: `value = { stock = 1, tu1 = 2 }`. Required also with `b`/`bl`/`ha`/`lo`. |
+| `null_terminated` | boolean | For `string` and `u16string`, `true` appends a zero byte or UTF-16 zero code unit unless already present. Off by default. Include the terminator in any `expect` and reserve space for it. |
 | `expect` | number or hex | `expect = 2`, `expect = "39 60 00 01"`; `??` is a byte that may be anything (not only `??`) |
 | `builds` | list | the entry only for these builds |
 | `b`, `bl` | place | the word becomes a branch (and link) from here to there |

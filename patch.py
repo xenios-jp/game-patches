@@ -701,6 +701,79 @@ def valid_module_path(name):
     return True
 
 
+READ_TYPES = set(SIZES) | {"s8", "s16", "s32", "s64"}
+
+
+def symbol_problems(symbols):
+    for name, d in symbols.items():
+        if not isinstance(d, dict):
+            yield f"{name}: expected a symbol table"
+            continue
+        if not ({"base", "read"} & d.keys()):
+            continue
+        if "read" in d and (not isinstance(d["read"], str) or d["read"] not in READ_TYPES):
+            yield f"{name}: unknown read type"
+        if "ea" in d and ("read" in d or type(d["ea"]) is not bool):
+            yield f"{name}: invalid ea"
+        if type(d.get("at", 0)) is not int or abs(d.get("at", 0)) > 0xffffffff:
+            yield f"{name}: invalid at"
+        relative = "base" in d and type(d["base"]) is not int
+        addresses = set(d) - {"read", "at", "pattern", "ea"}
+        if relative:
+            addresses.discard("base")
+        if any(type(d[b]) is not int or not 0 <= d[b] <= 0xffffffff for b in addresses):
+            yield f"{name}: invalid build address"
+        if relative:
+            if addresses or "pattern" in d:
+                yield f"{name}: base conflicts with a pattern or build address"
+            seen, current = {name}, d
+            while "base" in current and type(current["base"]) is not int:
+                base = current["base"]
+                if not isinstance(base, str) or base in seen or not isinstance(symbols.get(base), dict):
+                    yield f"{name}: missing or circular base"
+                    break
+                seen.add(base)
+                current = symbols[base]
+                if "read" in current:
+                    yield f"{name}: base must be an address"
+                    break
+        elif not addresses and "pattern" not in d:
+            yield f"{name}: read needs a pattern, base or build address"
+
+
+TEXT_ENCODINGS = {"string": "utf-8", "u16string": "utf-16-le"}
+VALUE_MODIFIERS = {"ha", "lo", "b", "bl", "addr32", "aspect", "value_medium", "value_original"}
+SYMBOL_NAME = r"[A-Za-z_][A-Za-z_0-9.]*"
+EXPRESSION = re.compile(rf"{SYMBOL_NAME}(?:\s*[+-]\s*(?:{SYMBOL_NAME}|0[xX][0-9a-fA-F]+|[0-9]+))*")
+
+
+def entry_problem(kind, entry, value, symbols):
+    if "null_terminated" in entry:
+        if kind not in TEXT_ENCODINGS or type(entry["null_terminated"]) is not bool or not isinstance(value, str):
+            return "null_terminated requires text and a boolean"
+        expect = entry.get("expect")
+        if entry["null_terminated"] and isinstance(expect, str):
+            terminated = value if value.endswith("\0") else value + "\0"
+            size = len(terminated.encode(TEXT_ENCODINGS[kind]))
+            if len("".join(expect.split())) != 2 * size:
+                return f"expect must cover the terminated string ({size} bytes)"
+    if kind not in SIZES or not isinstance(value, str):
+        return
+    if VALUE_MODIFIERS.intersection(entry):
+        return "conflicting symbolic value"
+    if not EXPRESSION.fullmatch(value):
+        return "invalid symbolic value"
+    if kind.startswith("f"):
+        source = symbols.get(value)
+        if not isinstance(source, dict) or source.get("read") != kind:
+            return f"expected a {kind} capture"
+    else:
+        for term in re.split(r"\s*[+-]\s*", value):
+            source = symbols.get(term)
+            if isinstance(source, dict) and source.get("read") in ("f32", "f64"):
+                return f"{term} is a float in an integer expression"
+
+
 def check_file(path, r, explicit=False):
     """Every check of one game's file and its folder."""
     folder, file = os.path.split(path)
@@ -726,10 +799,9 @@ def check_file(path, r, explicit=False):
     if not d.get("title_name") or not d.get("title_ids") or not d.get("builds"):
         r.add(path, "", "", "the file needs title_name, title_ids and [builds] at the top",
               "python3 patch.py new <game> writes a file that has them.")
-    for name, v in d.get("symbols", {}).items():
-        if not isinstance(v, dict) or isinstance(v.get("base"), str):
-            r.add(path, "", "", f"symbol {name}: a symbol is a table with a pattern or an address per build",
-                  f'write {name} = {{ pattern = "7D 88 02 A6", at = 0 }} or {name} = {{ stock = 0x82123456 }}')
+    symbols = d.get("symbols", {})
+    for issue in symbol_problems(symbols):
+        r.add(path, "", "", f"symbol {issue}", "Use a pattern, an address per build or a base symbol.")
     builds = set(d.get("builds", {}))
     patches = d.get("patch", [])
     modules = {b for b, v in d.get("builds", {}).items() if "module" in v}
@@ -746,8 +818,15 @@ def check_file(path, r, explicit=False):
         r.add(path, "", "", f"{game} needs nothing more for live picture sizes: take it off LIVE_SIZE_TODO in patch.py")
     for x in patches:
         name = x.get("name")
-        for kind in SIZES:
+        for kind in VALUE_TYPES:
             for e in x.get(kind, []):
+                v = e.get("value")
+                for value in v.values() if isinstance(v, dict) else [v]:
+                    issue = entry_problem(kind, e, value, symbols)
+                    if issue:
+                        r.add(path, text, name, f"{addr(e.get('address'))}: {issue}")
+                if kind not in SIZES:
+                    continue
                 if "expect" in e and not checks_something(e["expect"]):
                     r.add(path, text, name, f"the expect at {addr(e.get('address'))} is only ?? and checks nothing",
                           "Fix one byte, or check the range with [[patch.expect_hash]].")
@@ -1176,6 +1255,20 @@ stock = {{ hash = "{version}" }}
 
 def test():
     bad = []
+    symbols = {"load": {"base": 0x82000000}, "field": {"base": "load", "at": 2, "read": "s16"},
+               "scale": {"stock": 0x82000004, "read": "f32"}}
+    bad.extend(symbol_problems(symbols))
+    for invalid in ({"base": "x"}, {"read": "be24", "stock": 1}, {"base": "field", "read": "be8"}):
+        if not list(symbol_problems({**symbols, "x": invalid})):
+            bad.append(f"accepted invalid symbol {invalid}")
+    for kind, value, fields, valid in (
+        ("be16", "field+4", {}, True), ("be16", "field+scale", {}, False),
+        ("f32", "scale", {}, True), ("f64", "scale", {}, False),
+        ("string", "A", {"null_terminated": True, "expect": "41 00"}, True),
+        ("u16string", "A", {"null_terminated": True, "expect": "41 00"}, False),
+    ):
+        if bool(entry_problem(kind, fields, value, symbols)) == valid:
+            bad.append(f"wrong validation for {kind} {value!r}")
     for name in ("BF.Main.xex", "hl2/bin/Client_360.dll", r"bin\client.dll"):
         if not valid_module_path(name):
             bad.append(f"rejected module {name}")
