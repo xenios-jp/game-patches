@@ -614,12 +614,21 @@ metalfx = true
     author = "Luctaris"
     is_enabled = false
 
+    # Check the whole buffer so editing the arguments doesn't change the check.
+    [[patch.expect_hash]]
+        at = 0x820011a8
+        size = 248
+        sha256 = "4D2A5A2C1DF6DB99D7127B829879CE18843B6302C11EBF2D5BCA213B693DBA7E"
+
     [[patch.string]]
-        address = 0x820011a8 # 248 chars available, be wary of limit!
-        value = "default.xex -game tf " # add space char on end! (null-terminated)
+        address = 0x820011a8 # Up to 247 bytes plus the terminator.
+        value = "default.xex -game tf "
+        null_terminated = true
+
     [[patch.be16]]
         address = 0x8201076a
-        value = 0x11a8 # 0x0618 [char* 0x82000618 ("default.xex -dvd")]
+        value = 0x11a8
+        expect = 0x0618 # default.xex -dvd
 
 [[patch]]
     builds = ["engine_360_dll"]

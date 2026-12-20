@@ -83,10 +83,10 @@ data_83bfd6d4 = { pattern = "81 2D ?? ??  38 C0 00 EC  3D 60 ?? ??  3D 40 ?? ?? 
 data_83c5d0d0 = { pattern = "ED 1E 68 28  78 8A 00 20  3B E5 ?? ??  ED 5F D0 24  3C C0", at = 8, ea = true }  # 83C5D0D0
 cave_83cd7804 = { pattern = "2B 0A 00 0E  41 99 ?? ??  38 A0 ?? ??  ?? ?? ?? ??  7C 20 04 AC  ?? ?? ?? ??  3D 40 ?? ??  81 4A", at = 28, ea = true }  # 83CD7804
 # Where the live size code (patches/grand_theft_auto_v/stubs.S) goes back to after each hook
-grow_back = { pattern = "89 0B ?? ??  99 01 00 80  99 21 00 88  38 60 ?? ??  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  39 21 00 50  7F 48 D3 78", at = 32 }
-record_back = { pattern = "89 0B ?? ??  99 01 00 80  99 21 00 88  38 60 ?? ??  ?? ?? ?? ??  2B 03 00 00  41 9A ?? ??  39 21 00 50  7F 48 D3 78", at = 60 }
-frame_back = { pattern = "7D 4B 38 96  55 49 0F FE  7D 4A 4A 14  55 49 08 3C  7C CA 4A 14  7D 66 58 50  91 7E ?? ??  38 21 00 80", at = 32 }
-world_back = { pattern = "3F E0 ?? ??  3D 60 ?? ??  3F C0 ?? ??  3B AB ?? ??  39 20 00 00  80 7F ?? ??  39 00 00 01  80 AB ?? ??  38 E0 00 00  38 80 00 00  80 DE ?? ??  81 43 ?? ??  81 6A ?? ??  7D 69 03 A6  4E 80 04 21  80 7F", at = 8 }
+grow_back = { base = "code_8323f664", at = 4 }
+record_back = { base = "code_8323f664", at = 32 }
+frame_back = { base = "code_8251dbf8", at = 4 }
+world_back = { base = "code_824abda8", at = 4 }
 
 # The live size code of Fill Screen, compiled from patches/grand_theft_auto_v/ (xenios/compiled.py)
 [code]
@@ -1480,4 +1480,4 @@ metalfx = true
     builds = ["disc", "disc_b"]
     effect = "hdr"
     # On unlisted versions, identify the render target allocation and world rendering paths.
-    effect_requires = ["grow_back", "world_back"]
+    effect_requires = ["code_8323f664", "code_824abda8"]

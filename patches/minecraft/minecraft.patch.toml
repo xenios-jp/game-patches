@@ -79,6 +79,8 @@ kernel void mc_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finis
         write = ["hdr_gain"]
 
 [symbols]
+# The menu setup loads the background from r30. The pause shade is four pointers later.
+menu_background = { pattern = "38 A0 0B B8  38 80 00 00  80 7F 00 04  ?? ?? ?? ??  3F ?? ?? ??  38 81 ?? ??  83 ?? ?? ??  39 7E ?? ??  80 7E ?? ??  ?? ?? ?? ??  3C C0", at = 34, read = "s16" }
 camera_init = { pattern = "D3 FF ?? ??  9B DF ?? ??  D3 FF ?? ??  93 DF ?? ??  D3 FF ?? ??  3B 3F ?? ??  C0 0B ?? ??  3D 60 ?? ??  D3 FF ?? ??  9B DF ?? ??  D0 1F ?? ??  3A E0 00 04", at = 24 }
 ninety_degrees = { pattern = "3D 00 ?? ??  C0 FF ?? ??  C0 09 ?? ??  FC C1 00 32  C0 08 ?? ??  FC A0 30 18  EC 85 00 28  EC 24 38 28", at = 16, ea = true }
 # Each renderer matches as a unit. The two sets of padding begin at
@@ -359,15 +361,11 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 beq     cave_early+0x2e4
         '''
 
-    [[patch.be32]]
-        address = "cave_early+0x28c"
-        value = 0x806B012C
-        expect = 0x00000000
-
     [[patch.asm]]
-        at = "cave_early+0x290"
+        at = "cave_early+0x28c"
         expect = "zeros"
         code = '''
+                lwz     r3, lo(menu_background)(r11)
                 cmpwi   r3, 0
                 beq     l1
                 stw     r3, 0x50(r1)
@@ -382,15 +380,11 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 beq     cave_early+0x2e4
         '''
 
-    [[patch.be32]]
-        address = "cave_early+0x2c0"
-        value = 0x806B013C
-        expect = 0x00000000
-
     [[patch.asm]]
-        at = "cave_early+0x2c4"
+        at = "cave_early+0x2c0"
         expect = "zeros"
         code = '''
+                lwz     r3, lo(menu_background+0x10)(r11)
                 cmpwi   r3, 0
                 beq     l1
                 stw     r3, 0x50(r1)
@@ -1018,15 +1012,11 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 beq     cave_early+0x2e4
         '''
 
-    [[patch.be32]]
-        address = "cave_early+0x28c"
-        value = 0x806B024C
-        expect = 0x00000000
-
     [[patch.asm]]
-        at = "cave_early+0x290"
+        at = "cave_early+0x28c"
         expect = "zeros"
         code = '''
+                lwz     r3, lo(menu_background)(r11)
                 cmpwi   r3, 0
                 beq     l1
                 stw     r3, 0x50(r1)
@@ -1041,15 +1031,11 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 beq     cave_early+0x2e4
         '''
 
-    [[patch.be32]]
-        address = "cave_early+0x2c0"
-        value = 0x806B025C
-        expect = 0x00000000
-
     [[patch.asm]]
-        at = "cave_early+0x2c4"
+        at = "cave_early+0x2c0"
         expect = "zeros"
         code = '''
+                lwz     r3, lo(menu_background+0x10)(r11)
                 cmpwi   r3, 0
                 beq     l1
                 stw     r3, 0x50(r1)
@@ -1705,15 +1691,11 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 beq     cave_late+0x2e4
         '''
 
-    [[patch.be32]]
-        address = "cave_late+0x28c"
-        value = 0x806B0284
-        expect = 0x00000000
-
     [[patch.asm]]
-        at = "cave_late+0x290"
+        at = "cave_late+0x28c"
         expect = "zeros"
         code = '''
+                lwz     r3, lo(menu_background)(r11)
                 cmpwi   r3, 0
                 beq     l1
                 stw     r3, 0x50(r1)
@@ -1728,15 +1710,11 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 beq     cave_late+0x2e4
         '''
 
-    [[patch.be32]]
-        address = "cave_late+0x2c0"
-        value = 0x806B0294
-        expect = 0x00000000
-
     [[patch.asm]]
-        at = "cave_late+0x2c4"
+        at = "cave_late+0x2c0"
         expect = "zeros"
         code = '''
+                lwz     r3, lo(menu_background+0x10)(r11)
                 cmpwi   r3, 0
                 beq     l1
                 stw     r3, 0x50(r1)
@@ -2426,15 +2404,11 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 beq     cave_late+0x2e4
         '''
 
-    [[patch.be32]]
-        address = "cave_late+0x28c"
-        value = 0x806B02CC
-        expect = 0x00000000
-
     [[patch.asm]]
-        at = "cave_late+0x290"
+        at = "cave_late+0x28c"
         expect = "zeros"
         code = '''
+                lwz     r3, lo(menu_background)(r11)
                 cmpwi   r3, 0
                 beq     l1
                 stw     r3, 0x50(r1)
@@ -2449,15 +2423,11 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 beq     cave_late+0x2e4
         '''
 
-    [[patch.be32]]
-        address = "cave_late+0x2c0"
-        value = 0x806B02DC
-        expect = 0x00000000
-
     [[patch.asm]]
-        at = "cave_late+0x2c4"
+        at = "cave_late+0x2c0"
         expect = "zeros"
         code = '''
+                lwz     r3, lo(menu_background+0x10)(r11)
                 cmpwi   r3, 0
                 beq     l1
                 stw     r3, 0x50(r1)
