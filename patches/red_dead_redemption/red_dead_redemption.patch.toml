@@ -170,7 +170,7 @@ metalfx = true
                 fabs    f9, f9
                 fcmpu   cr6, f9, f12
                 bgt     cr6, l2
-                lfs     f8, 0x6810(r11)
+                lfs     f8, lo(cave_82f66800+0x10)(r11)
                 fmuls   f8, f8, f0
                 fsubs   f8, f8, f0
                 fmuls   f8, f8, f13
@@ -191,7 +191,7 @@ metalfx = true
                 fabs    f9, f9
                 fcmpu   cr6, f9, f12
                 bgt     cr6, l2
-                lfs     f8, 0x6814(r11)
+                lfs     f8, lo(cave_82f66800+0x14)(r11)
                 fmuls   f8, f8, f0
                 fsubs   f8, f8, f0
                 fmuls   f8, f8, f13
