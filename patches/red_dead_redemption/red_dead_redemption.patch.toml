@@ -411,7 +411,7 @@ metalfx = true
     name = "Uncapped frame rate"
     desc = "Lifts the limit of 30 frames a second. The game keeps its normal speed: its clock follows the real time of each frame."
     author = "xenios-jp"
-    is_enabled = false
+    is_enabled = true
     refresh_cap = false
 
     [[patch.asm]]
