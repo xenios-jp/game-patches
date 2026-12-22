@@ -219,7 +219,7 @@ call_guest:
   MID mid_sight_aim, uncap_sight_aim, 0x91610068
   MID mid_head_offset, uncap_head_offset, 0xc01f0000
   MID mid_head_sideways, uncap_head_sideways, 0xed290032
-  MID mid_camera_cut, uncap_camera_cut, 0x39400003
+  MID mid_scripted_camera, uncap_scripted_camera, 0x39400003
   .section .text.stubs, "ax"
 
 #ifdef UNCAP_DIAG

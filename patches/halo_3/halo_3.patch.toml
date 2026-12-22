@@ -543,7 +543,7 @@ at_pre_fp_node_copy = { pattern = "38 A0 00 34  7D 6B 52 14  7C EA 3B 78  39 6B 
 at_pre_fp_node_multiply = { pattern = "7C EA 3B 78  1D 63 11 BC  1D 4A 00 34  7D 6B 52 14  38 68 ?? ??  7D 6B 42 14  38 8B", at = 28 }  # 8223B020
 at_mid_effect_node_1 = { pattern = "38 C3 ?? ??  55 4B 23 36  7C EA 07 34  7D 28 48 2E  1D 4A 00 34  81 29 ?? ??  7D 6B 4A 14  81 6B", at = 28 }  # 8223B0D4
 at_mid_effect_node_2 = { pattern = "38 A0 00 34  55 4B 23 36  7C EA 07 34  7D 28 48 2E  1D 4A 00 34  81 29 ?? ??  7D 6B 4A 14  81 6B", at = 28 }  # 8223B150
-at_mid_camera_cut = { pattern = "9A 6B ?? ??  9A 6B ?? ??  7D 75 90 2E  39 40 00 03  7F E3 FB 78  9A 6B ?? ??  D3 5F", at = 12 }  # 822928FC
+at_mid_scripted_camera = { pattern = "9A 6B ?? ??  9A 6B ?? ??  7D 75 90 2E  39 40 00 03  7F E3 FB 78  9A 6B ?? ??  D3 5F", at = 12 }  # 822928FC
 at_mid_node_camera_1 = { pattern = "39 6B ?? ??  81 4B ?? ??  91 49 ?? ??  81 4B ?? ??  91 49 ?? ??  81 6B ?? ??  91 69 ?? ??  80 7F ?? ??  ?? ?? ?? ??  C0 1F ?? ??  C1 BE ?? ??  EC 00 68 2A  D0 1E" }  # 8229650C
 at_mid_node_dead_camera = { pattern = "C1 AB ?? ??  EC 0D 00 28  D0 03 ?? ??  C1 BF ?? ??  C0 0B ?? ??  EC 00 68 28  D0 03 ?? ??  C0 0B ?? ??  C1 BF ?? ??  EC 00 68 28  D0 03" }  # 822979F8
 at_mid_node_camera_2 = { pattern = "39 6B ?? ??  81 4B ?? ??  91 5E ?? ??  81 4B ?? ??  91 5E ?? ??  81 6B ?? ??  91 7E ?? ??  3D 60 ?? ??  C1 BE ?? ??  3B AB ?? ??  C0 1D ?? ??  EC 0D 00 2A  D0 1E" }  # 82297AB0
@@ -3567,10 +3567,10 @@ metalfx = true
                 bl      mid_effect_node
         '''
     [[patch.asm]]
-        at = "at_mid_camera_cut"
+        at = "at_mid_scripted_camera"
         expect = "li r10, 3"
         code = '''
-                bl      mid_camera_cut
+                bl      mid_scripted_camera
         '''
     [[patch.asm]]
         at = "at_mid_node_camera_1"

@@ -119,6 +119,14 @@ typedef struct {
   float fp_scalar[MAX_USERS];
 } Snapshot;
 
+// The parts of the scripted camera's command that place it: the field of view, axes
+// and position as a matrix, the offset and distance, and the matrix they are in.
+typedef struct {
+  float view[MATRIX];
+  float offset[4];
+  float parent[MATRIX];
+} ScriptedCamera;
+
 // A consistent view of the ring for a lookup.
 typedef struct {
   u8 current, previous, recording, pad;
@@ -171,6 +179,10 @@ typedef struct {
   u32 published_pending;        // a published state the render thread hasn't taken
   float period;                 // the usual time between frames
   float owed;                   // time passed that the game hasn't moved on by yet
+  ScriptedCamera scripted[2];   // the scripted camera at the last two ticks
+  s32 scripted_time;            // the game time, mode and parent object of the newer one
+  u32 scripted_mode;
+  u32 scripted_parent;
 } State;
 
 State* volatile uncap_state;
@@ -391,6 +403,17 @@ CAVE2 static void quaternion_from_matrix(const float* m, float* q) {
     q[1] = -q[1];
     q[2] = -q[2];
   }
+}
+
+// A matrix of scale 1 from its forward and up axes and its position.
+CAVE2 static void axes_matrix(const float* f, const float* u, const float* position, float* m) {
+  m[0] = 1.0f;
+  copy_words((u32*)(m + 1), (const u32*)f, 3);
+  m[4] = f[2] * u[1] - u[2] * f[1];
+  m[5] = u[2] * f[0] - f[2] * u[0];
+  m[6] = f[1] * u[0] - u[1] * f[0];
+  copy_words((u32*)(m + 7), (const u32*)u, 3);
+  copy_words((u32*)(m + 10), (const u32*)position, 3);
 }
 
 // MCC halo_interpolation_lerp_matrix: sign-corrected linear
@@ -1047,14 +1070,74 @@ CAVE10 void uncap_head_sideways(Reg* regs) {
   }
 }
 
-// Mid-hook at 0x822928FC, the end of the scripted camera update 0x82291B40
-//, where r11 = the scripted camera's globals: when their
-// "camera changed" byte is set (a cut), MCC empties the snapshot store as its
-// reset does, so nothing is blended across the cut. The code then clears
-// the byte.
-CAVE7 void uncap_camera_cut(Reg* regs) {
+// Mid-hook at 0x822928FC, the end of the scripted camera update 0x82291B40, where
+// r11 = the scripted camera's globals (+1 "camera changed", +2 mode) and r31 = the
+// command it built for the observer. On a cut MCC empties the snapshot store as its
+// reset does, so nothing is blended across the cut. The code then clears the byte.
+//
+// Not in MCC: the command is blended too. Cutscenes and scripted cameras hold a new
+// place for each tick only, so with everything else blended, whatever flies along
+// with the camera shook by a tick's travel, such as the Pelican the player rides at
+// the start of The Covenant. Mode 4 follows a unit and moves every frame already.
+CAVE7 void uncap_scripted_camera(Reg* regs) {
   State* st = get_state();
-  if (st && L8(R(regs, 11) + 1)) reset(st);
+  if (!st) return;
+  u32 globals = R(regs, 11), r13 = R(regs, 13);
+  float* command = (float*)R(regs, 31);
+  int cut = L8(globals + 1);
+  if (cut) reset(st);
+  u32 mode = L16(globals + 2), parent = L32((u32)command + 132);
+  u32 gt = tls_global(r13, 0xBC);
+  s32 time = gt ? (s32)L32(gt + 0xC) : 0, ticks = time - st->scripted_time;
+  int same = !cut && mode == st->scripted_mode && parent == st->scripted_parent;
+  st->scripted_mode = mode;
+  st->scripted_parent = parent;
+  st->scripted_time = time;
+  if (mode == 4) return;
+
+  ScriptedCamera now, out;
+  ScriptedCamera* previous = &st->scripted[0];
+  ScriptedCamera* current = &st->scripted[1];
+  axes_matrix(command + 11, command + 14, command + 1, now.view);
+  now.view[0] = command[10];  // field of view
+  copy_words((u32*)now.offset, (const u32*)(command + 4), 3);
+  now.offset[3] = command[9];  // distance
+  copy_words((u32*)now.parent, (const u32*)(command + 20), MATRIX);
+  if (!same || ticks < 0 || ticks > 4) {
+    copy_words((u32*)current, (const u32*)&now, sizeof(now) / 4);
+    ticks = 1;
+  }
+  if (ticks) {
+    // After a frame of several ticks: where it was about one tick ago.
+    for (u32 i = 0; i < sizeof(now) / 4; ++i) {
+      float n = ((const float*)&now)[i];
+      ((float*)previous)[i] = n + (((const float*)current)[i] - n) / (float)ticks;
+    }
+  }
+  copy_words((u32*)current, (const u32*)&now, sizeof(now) / 4);
+
+  const View* view = pair_view(st, r13);
+  if (!view) return;
+  const float* p = previous->view;
+  const float* c = now.view;
+  float dx = c[10] - p[10], dy = c[11] - p[11], dz = c[12] - p[12];
+  if (!(dx * dx + dy * dy + dz * dz < 900.0f) ||
+      !(c[1] * p[1] + c[2] * p[2] + c[3] * p[3] > 0.5f)) {
+    return;
+  }
+  float t = view->fraction;
+  lerp_matrix(p, c, t, out.view);
+  command[10] = out.view[0];
+  copy_words((u32*)(command + 11), (const u32*)(out.view + 1), 3);
+  copy_words((u32*)(command + 14), (const u32*)(out.view + 7), 3);
+  copy_words((u32*)(command + 1), (const u32*)(out.view + 10), 3);
+  for (int i = 0; i < 4; ++i) {
+    float value = previous->offset[i] + (now.offset[i] - previous->offset[i]) * t;
+    command[i < 3 ? 4 + i : 9] = value;
+  }
+  if (L32((u32)command) & 0x100) {
+    lerp_matrix(previous->parent, now.parent, t, command + 20);
+  }
 }
 
 // MCC: unit length, unless the vector is shorter than 0.0001.
@@ -1169,15 +1252,7 @@ CAVE6 void uncap_record_light(Reg* regs) {
 
 // MCC: scale 1, forward, left = up x forward, up, position.
 CAVE6 static void light_matrix(const u32* light, float* m) {
-  const float* f = (const float*)(light + 4);
-  const float* u = f + 3;
-  m[0] = 1.0f;
-  copy_words((u32*)(m + 1), (const u32*)f, 3);
-  m[4] = f[2] * u[1] - u[2] * f[1];
-  m[5] = u[2] * f[0] - f[2] * u[0];
-  m[6] = f[1] * u[0] - u[1] * f[0];
-  copy_words((u32*)(m + 7), (const u32*)u, 3);
-  copy_words((u32*)(m + 10), light + 1, 3);
+  axes_matrix((const float*)(light + 4), (const float*)(light + 7), (const float*)(light + 1), m);
 }
 
 // Mid-hook at 0x8245D658 in the view's light callback 0x8245D5B8 (MCC
