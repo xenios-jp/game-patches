@@ -272,27 +272,19 @@ CAVE2_OR_DIAG static void diag_print(State* st) {
 // Not in MCC. Frames are shown for equally long, but the main loop comes round a
 // little early or late, by a fifth of a frame. Moving the game on by just that
 // time makes even motion uneven, so it goes by the usual time instead, with what
-// that leaves over added little by little. A frame that really took longer, or a
-// new rate, is followed at once.
+// that leaves over added little by little. The game is never let further than
+// three quarters of a frame from the real time, so a frame that took longer, or a
+// new rate, is followed at once and nothing has to be made up for afterwards.
 static float even_step(State* st, float dt) {
-  float period = st->period;
-  float owed = st->owed;
-  float step;
-  if (period == 0.0f || dt > 0.05f || dt > 2.0f * period + 0.004f) {
-    step = dt + owed;
-    owed = 0.0f;
-    if (dt <= 0.05f) period = dt;
-  } else {
-    period += 0.05f * (dt - period);
-    step = period + 0.08f * owed;
-    owed += dt - step;
-    float most = 1.5f * period;
-    if (owed > most || owed < -most) {
-      step += owed;
-      owed = 0.0f;
-      period = dt;
-    }
-  }
+  float period = st->period == 0.0f ? dt : st->period;
+  // One long frame hardly counts towards the usual time.
+  period += 0.05f * ((dt < 2.0f * period ? dt : 2.0f * period) - period);
+  float step = period + 0.08f * st->owed;
+  float owed = st->owed + dt - step;
+  float most = 0.75f * period;
+  float over = owed > most ? owed - most : owed < -most ? owed + most : 0.0f;
+  step += over;
+  owed -= over;
   if (step < 0.001f) {
     owed += step - 0.001f;
     step = 0.001f;
