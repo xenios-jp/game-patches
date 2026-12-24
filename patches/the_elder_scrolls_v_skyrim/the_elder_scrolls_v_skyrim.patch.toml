@@ -56,6 +56,7 @@ data_83659034 = { pattern = "80 6B ?? ??  ?? ?? ?? ??  38 80 ?? ??  38 60 ?? ?? 
 data_8365d870 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ??  93 41 00 7C  38 81 00 7C", ea = true }  # 8365D870
 data_8365d870_2 = { pattern = "39 4B ?? ??  38 61 00 84  C3 8A ?? ??  ?? ?? ?? ??  93 41 00 7C  38 81 00 7C", ea = true }  # 8365D870
 code_822b7643 = { pattern = "39 60 00 02  ?? ?? ?? ??  39 60 00 01  81 5F ?? ??  55 6B 40 2E  80 9F ?? ??  55 4A 4E 7E  81 3F ?? ??  7D 4B 5B 78" }  # 822B7640
+worker_join = { pattern = "81 5E 00 00  2B 0A 00 00  41 9A 00 14  7F 84 E3 78  80 6A 00 38  ?? ?? ?? ??  81 7F FF FC  3B BD 00 01  3B DE 00 04  7F 1D 58 40  41 98 FF D8  39 60 00 00  91 7F 00 00", at = 44 }  # 823674F8
 
 [picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
 screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
@@ -1038,3 +1039,33 @@ metalfx = true
         address = "code_822b7643+0x3"
         value = 0x01
         expect = 0x02
+
+[[patch]]
+    name = "Fix worker deadlock"
+    desc = "Wait for all workers to leave the frame's job list before reusing it. Prevents a freeze during the opening cart ride."
+    author = "xenios-jp"
+    is_enabled = true
+
+    # The two regular workers have finished. In mode 1 a third worker can
+    # still be leaving the final barrier. Let it drop its active count before
+    # the next frame resets the job index, or it can take another frame's work.
+    [[patch.asm]]
+        at = "worker_join"
+        expect = "li r11, 0"
+        code = '''
+                b       cave_83350800+0x900
+        '''
+    [[patch.asm]]
+        at = "cave_83350800+0x900"
+        expect = "zeros"
+        code = '''
+                lwz     r11, 0(r31)
+                cmpwi   cr6, r11, 1
+                bne     cr6, done
+        wait:   lwz     r11, 20(r31)
+                cmpwi   cr6, r11, 0
+                bne     cr6, wait
+                isync
+        done:   li      r11, 0
+                b       worker_join+4
+        '''
