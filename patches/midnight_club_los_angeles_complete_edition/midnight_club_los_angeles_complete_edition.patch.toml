@@ -993,7 +993,7 @@ alternatives = ["1920x1080 Resolution"]  # set the size themselves: never with o
                 lwz     r0, 0x2b4(r3)
                 cmplw   r12, r0
                 bne     l2
-        l1:     b       cave_827c3600+0x90
+        l1:     b       cave_827c3600+0x9a0
         l2:     stwu    r1, -0x200(r1)
                 mflr    r0
                 std     r0, 0x100(r1)
@@ -1678,6 +1678,28 @@ alternatives = ["1920x1080 Resolution"]  # set the size themselves: never with o
                 .long   0x06400460
                 .long   0x05a00400
                 .long   0x050002d0
+        '''
+
+    # After a start at Original or Medium the HUD's view still has High's flat range, 0 to 1600, though its size is right:
+    # let the code above scale it too, or the HUD is drawn small, towards the top left.
+    [[patch.asm]]
+        at = "cave_827c3600+0x9a0"
+        expect = "zeros"
+        code = '''
+                cmplwi  r3, 0
+                beq     l1
+                lbz     r0, 0x2f0(r3)
+                cmplwi  r0, 0
+                bne     l1
+                lwz     r12, 0x2b0(r3)
+                cmplwi  r12, 0x640
+                beq     l1
+                lwz     r0, 0x2e4(r3)
+                lis     r12, 0x44c8                # 1600.0
+                cmplw   r0, r12
+                beq     l2
+        l1:     b       cave_827c3600+0x90
+        l2:     b       cave_827c3600+0xcd8
         '''
 
     [[patch.asm]]
