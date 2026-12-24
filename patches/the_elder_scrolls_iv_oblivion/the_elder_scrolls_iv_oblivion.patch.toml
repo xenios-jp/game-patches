@@ -594,6 +594,15 @@ alternatives = ["1280x720 resolution", "960x540 resolution"]  # set the size the
                 cmplwi  cr6, r11, 0x1800          # what its tile map holds
         '''
 
+    # MSAA is off at High and Medium: the bigger picture makes up for it. Original keeps the game's own.
+    [[patch.be32]]
+        address = "code_821c966f"
+        value = 0x39600000  # sample type none
+        expect = 0x39600002
+        edram = "extended"
+        value_medium = 0x39600000
+        value_original = 0x39600002
+
     # the world keeps being drawn behind menus, so it follows a change of shape while paused (bStaticMenuBackground off)
     [[patch.asm]]
         at = "code_8211797c"
@@ -1025,7 +1034,7 @@ alternatives = ["1280x720 resolution", "960x540 resolution"]  # set the size the
     name = "No MSAA"
     replaces = ["Disable MSAA (Multi-Sample Anti-Aliasing)"]
     author = "Margen67"
-    is_enabled = true
+    is_enabled = false
 
     [[patch.be8]]
         address = "code_821c966f+0x3"
