@@ -815,6 +815,22 @@ metalfx = true
                 cmplwi  cr6, r11, 0x1800          # what its tile map holds
         '''
 
+    # MSAA is off at High and Medium: the bigger picture makes up for it. Original keeps the game's own 4x.
+    [[patch.be32]]
+        address = "code_82acd8d8"
+        value = 0x3be00000  # sample type none (was 4x)
+        expect = 0x3BE00002
+        edram = "extended"
+        value_medium = 0x3be00000
+        value_original = 0x3be00002
+    [[patch.be32]]
+        address = "code_82acd8d8+0x8"
+        value = 0x3be00000  # sample type none (was 2x)
+        expect = 0x3BE00001
+        edram = "extended"
+        value_medium = 0x3be00000
+        value_original = 0x3be00001
+
     # the world keeps being drawn behind menus, so it follows a change of shape while paused (no menu freezes the frame)
     [[patch.asm]]
         at = "code_829e6f28"
@@ -950,7 +966,7 @@ metalfx = true
     name = "No MSAA"
     desc = "Turns off the 4x edge smoothing. Less graphics work, rougher edges."
     author = "xenios-jp"
-    is_enabled = true
+    is_enabled = false
     [[patch.be32]]
         address = "code_82acd8d8"
         value = 0x3be00000  # sample type none
