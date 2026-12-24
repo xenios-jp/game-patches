@@ -1944,7 +1944,24 @@ metalfx = true
         l16:    lwz     r4, 0(r6)
                 cmplwi  r4, 0
                 beq     l18
-                lwz     r4, 0(r6)
+                cmplwi  r8, 0                     # a G-buffer drawn in one band is as large as the picture and got the
+                bne     l46                       # memory of the whole High size: count one High band, or the four of them,
+                lwz     r4, -0x24(r6)             # placed one after the other, pass 4096 tiles and overlap
+                lwz     r5, 4(r6)
+                cmplw   r4, r5
+                bne     l46
+                lwz     r7, 0x40(r3)
+                andis.  r4, r7, 0xc000
+                beq     l46
+                lwz     r4, 0x18(r7)
+                rlwinm  r4, r4, 0x10, 0x1e, 0x1f
+                cmplwi  r4, 1
+                bne     l46
+                lwz     r4, 0x2c(r7)
+                lwz     r5, 0xb8(r6)
+                divwu   r4, r4, r5
+                stw     r4, 0x2c(r7)
+        l46:    lwz     r4, 0(r6)
                 lwz     r5, 4(r6)
                 srw     r4, r4, r8
                 srw     r5, r5, r8
