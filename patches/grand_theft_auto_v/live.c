@@ -46,11 +46,24 @@ static void surface(u32 s, u32 w, u32 h) {
   W(s + 36) = (w - 1) << 18 | (h - 1) << 3 | (W(s + 36) & 7);
   // +44, its bytes of EDRAM, stays that of the High size: the game places the next surface after it.
 }
+// The lower half of the G-buffer's third color isn't copied out of EDRAM while the sun casts shadows: the game goes on drawing on it as the lower part of
+// a whole picture that starts where the fourth color does. So the third, the last of the G-buffer there, has to start right below the fourth's upper half.
+#define TILES(w, h) (((w) + 79) / 80 * (((h) + 15) / 16))   // EDRAM tiles of 4 bytes a pixel
+#define FOURTH (3 * TILES(HI_W, HI_H / 2))                  // after the depth and two colors
+static void third(u32 o, u32 w, u32 h) {
+  u32 s;
+  if (!OK(o) || W(o) != VTABLE || !OK(s = W(o + 76)) || (W(s + 28) & 0x1FFF) <= FOURTH) return;
+  W(s + 28) = (W(s + 28) & ~0x1FFFu) | (FOURTH + TILES(w, half(h)));
+}
 static void target(u32 o, u32 wh) {
   u32 w = wh >> 16, h = wh & 0xFFFF;
   if (!OK(o) || W(o) != VTABLE) return;
   W(o + 64) = wh;
   texture(W(o + 88), w, h); surface(W(o + 76), w, h);
+}
+static void fit(u32 o, u32 k, u32 w, u32 h) {
+  target(o, size(k, w, h));
+  if (k == 6) third(o, w, h);
 }
 void record(u32 obj, u32 w, u32 h) {  // after the constructor
   u32 k, i, n = W(COUNT), slot = n;
@@ -61,7 +74,7 @@ void record(u32 obj, u32 w, u32 h) {  // after the constructor
   if ((k = part(w, h, HI_W, HI_H)) == NONE || slot == MAXN) return;
   t[2 * slot] = obj; t[2 * slot + 1] = k;
   if (slot == n) W(COUNT) = n + 1;
-  if (W(CUR)) target(obj, size(k, W(CUR), W(CUR + 4)));
+  if (W(CUR)) fit(obj, k, W(CUR), W(CUR + 4));
 }
 static u32 place(u32 x, u32 y, u32 w, u32 l) {  // a pixel's place in a tiled picture w wide of 1 << l bytes a pixel
   u32 m = (x & 7) + ((y & 6) << 2);
@@ -109,7 +122,7 @@ void frame_end(void) {
   volatile u32* t = TABLE;
   for (i = W(COUNT); i; i--, t += 2) {
     u32 o = t[0], k = t[1];
-    if (OK(o) && W(o) == VTABLE && W(o + 64) == size(k, pw, ph)) target(o, size(k, w, h));
+    if (OK(o) && W(o) == VTABLE && W(o + 64) == size(k, pw, ph)) fit(o, k, w, h);
     else t[0] = 0;                       // gone since, its memory is something else's now
   }
   u32 f = W(A(data_83bfbe8c));               // the factory's own targets: the device's buffers
