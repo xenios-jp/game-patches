@@ -546,7 +546,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 bl      cave_early+0x300
         '''
 
-    # 40 MB EDRAM: the picture is 1920x1344, and 1920x1280 in the 2016 build, which keeps more in EDRAM
+    # 40 MB EDRAM: 1920x1248 leaves 352 tiles for the surfaces of the save picture, 324. Without them saving crashes
     [[patch.asm]]
         at = "edram_limit_tu0"
         edram = "extended"
@@ -568,7 +568,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38A003F0
         value_original = 0x38A002D0
         address = "window_size_tu0+0x4"
-        value = 0x38A00540
+        value = 0x38A004E0
         expect = 0x38A002D0
 
     [[patch.be32]]
@@ -576,7 +576,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x388003F0
         value_original = 0x388002D0
         address = "picture_texture_tu0"
-        value = 0x38800540
+        value = 0x388004E0
         expect = 0x388002D0
 
     [[patch.be32]]
@@ -592,7 +592,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E003F0
         value_original = 0x38E002D0
         address = "picture_save_tu0"
-        value = 0x38E00540
+        value = 0x38E004E0
         expect = 0x38E002D0
 
     [[patch.be32]]
@@ -616,7 +616,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E003F0
         value_original = 0x38E002D0
         address = "view_sizes_tu0+0x4"
-        value = 0x38E00540
+        value = 0x38E004E0
         expect = 0x38E002D0
 
     [[patch.be32]]
@@ -632,7 +632,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x394001F8
         value_original = 0x39400168
         address = "view_sizes_tu0+0x68"
-        value = 0x394002A0
+        value = 0x39400270
         expect = 0x39400168
 
     [[patch.be32]]
@@ -648,7 +648,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x396001F8
         value_original = 0x39600168
         address = "view_sizes_tu0+0xcc"
-        value = 0x396002A0
+        value = 0x39600270
         expect = 0x39600168
 
     [[patch.be32]]
@@ -656,7 +656,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x394003F0
         value_original = 0x394002D0
         address = "view_sizes_tu0+0xdc"
-        value = 0x39400540
+        value = 0x394004E0
         expect = 0x394002D0
 
     [[patch.be32]]
@@ -688,7 +688,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38C003F0
         value_original = 0x38C002D0
         address = "view_sizes_tu0+0x174"
-        value = 0x38C00540
+        value = 0x38C004E0
         expect = 0x38C002D0
 
     [[patch.be32]]
@@ -704,7 +704,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E001F8
         value_original = 0x38E00168
         address = "view_sizes_tu0+0x1d8"
-        value = 0x38E002A0
+        value = 0x38E00270
         expect = 0x38E00168
 
     [[patch.be32]]
@@ -728,7 +728,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x394001F8
         value_original = 0x39400168
         address = "view_sizes_tu0+0x238"
-        value = 0x394002A0
+        value = 0x39400270
         expect = 0x39400168
 
     [[patch.be32]]
@@ -744,7 +744,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x396003F0
         value_original = 0x396002D0
         address = "view_sizes_tu0+0x2b0"
-        value = 0x39600540
+        value = 0x396004E0
         expect = 0x396002D0
 
     [[patch.be32]]
@@ -752,7 +752,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E001F8
         value_original = 0x38E00168
         address = "view_sizes_tu0+0x2b8"
-        value = 0x38E002A0
+        value = 0x38E00270
         expect = 0x38E00168
 
     [[patch.be32]]
@@ -844,7 +844,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 1.4
         value_original = 1.0
         address = "cave_early+0x214"
-        value = 1.8666667
+        value = 1.7333333
         expect = 0x00000000
 
 [[patch]]
@@ -1218,7 +1218,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 bl      cave_early+0x300
         '''
 
-    # 40 MB EDRAM: the picture is 1920x1344, and 1920x1280 in the 2016 build, which keeps more in EDRAM
+    # 40 MB EDRAM: 1920x1248 leaves 352 tiles for the surfaces of the save picture, 324. Without them saving crashes
     [[patch.asm]]
         at = "edram_limit_tu0"
         edram = "extended"
@@ -1240,7 +1240,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38A003F0
         value_original = 0x38A002D0
         address = "window_size_tu0+0x4"
-        value = 0x38A00540
+        value = 0x38A004E0
         expect = 0x38A002D0
 
     [[patch.be32]]
@@ -1248,7 +1248,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x388003F0
         value_original = 0x388002D0
         address = "picture_texture_tu0"
-        value = 0x38800540
+        value = 0x388004E0
         expect = 0x388002D0
 
     [[patch.be32]]
@@ -1264,7 +1264,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E003F0
         value_original = 0x38E002D0
         address = "picture_save_tu0"
-        value = 0x38E00540
+        value = 0x38E004E0
         expect = 0x38E002D0
 
     [[patch.be32]]
@@ -1288,7 +1288,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E003F0
         value_original = 0x38E002D0
         address = "view_sizes_tu0+0x4"
-        value = 0x38E00540
+        value = 0x38E004E0
         expect = 0x38E002D0
 
     [[patch.be32]]
@@ -1304,7 +1304,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x394001F8
         value_original = 0x39400168
         address = "view_sizes_tu0+0x68"
-        value = 0x394002A0
+        value = 0x39400270
         expect = 0x39400168
 
     [[patch.be32]]
@@ -1320,7 +1320,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x396001F8
         value_original = 0x39600168
         address = "view_sizes_tu0+0xcc"
-        value = 0x396002A0
+        value = 0x39600270
         expect = 0x39600168
 
     [[patch.be32]]
@@ -1328,7 +1328,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x394003F0
         value_original = 0x394002D0
         address = "view_sizes_tu0+0xdc"
-        value = 0x39400540
+        value = 0x394004E0
         expect = 0x394002D0
 
     [[patch.be32]]
@@ -1360,7 +1360,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38C003F0
         value_original = 0x38C002D0
         address = "view_sizes_tu0+0x174"
-        value = 0x38C00540
+        value = 0x38C004E0
         expect = 0x38C002D0
 
     [[patch.be32]]
@@ -1376,7 +1376,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E001F8
         value_original = 0x38E00168
         address = "view_sizes_tu0+0x1d8"
-        value = 0x38E002A0
+        value = 0x38E00270
         expect = 0x38E00168
 
     [[patch.be32]]
@@ -1400,7 +1400,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x394001F8
         value_original = 0x39400168
         address = "view_sizes_tu0+0x238"
-        value = 0x394002A0
+        value = 0x39400270
         expect = 0x39400168
 
     [[patch.be32]]
@@ -1416,7 +1416,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x396003F0
         value_original = 0x396002D0
         address = "view_sizes_tu0+0x2b0"
-        value = 0x39600540
+        value = 0x396004E0
         expect = 0x396002D0
 
     [[patch.be32]]
@@ -1424,7 +1424,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E001F8
         value_original = 0x38E00168
         address = "view_sizes_tu0+0x2b8"
-        value = 0x38E002A0
+        value = 0x38E00270
         expect = 0x38E00168
 
     [[patch.be32]]
@@ -1516,7 +1516,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 1.4
         value_original = 1.0
         address = "cave_early+0x214"
-        value = 1.8666667
+        value = 1.7333333
         expect = 0x00000000
 
 [[patch]]
@@ -1939,7 +1939,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 bl      cave_late+0x300
         '''
 
-    # 40 MB EDRAM: the picture is 1920x1344, and 1920x1280 in the 2016 build, which keeps more in EDRAM
+    # 40 MB EDRAM: 1920x1248 leaves 352 tiles for the surfaces of the save picture, 324. Without them saving crashes
     [[patch.asm]]
         at = "edram_limit_tu0"
         edram = "extended"
@@ -1961,7 +1961,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38A003F0
         value_original = 0x38A002D0
         address = "window_size_tu0+0x4"
-        value = 0x38A00540
+        value = 0x38A004E0
         expect = 0x38A002D0
 
     [[patch.be32]]
@@ -1969,7 +1969,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x388003F0
         value_original = 0x388002D0
         address = "picture_texture_apr2013"
-        value = 0x38800540
+        value = 0x388004E0
         expect = 0x388002D0
 
     [[patch.be32]]
@@ -1985,7 +1985,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E003F0
         value_original = 0x38E002D0
         address = "picture_save_apr2013"
-        value = 0x38E00540
+        value = 0x38E004E0
         expect = 0x38E002D0
 
     [[patch.be32]]
@@ -2009,7 +2009,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x390003F0
         value_original = 0x390002D0
         address = "view_sizes_apr2013+0x4"
-        value = 0x39000540
+        value = 0x390004E0
         expect = 0x390002D0
 
     [[patch.be32]]
@@ -2025,7 +2025,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E001F8
         value_original = 0x38E00168
         address = "view_sizes_apr2013+0x74"
-        value = 0x38E002A0
+        value = 0x38E00270
         expect = 0x38E00168
 
     [[patch.be32]]
@@ -2033,7 +2033,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38A001F8
         value_original = 0x38A00168
         address = "view_sizes_apr2013+0x124"
-        value = 0x38A002A0
+        value = 0x38A00270
         expect = 0x38A00168
 
     [[patch.be32]]
@@ -2049,7 +2049,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x390003F0
         value_original = 0x390002D0
         address = "view_sizes_apr2013+0x164"
-        value = 0x39000540
+        value = 0x390004E0
         expect = 0x390002D0
 
     [[patch.be32]]
@@ -2065,7 +2065,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E003F0
         value_original = 0x38E002D0
         address = "view_sizes_apr2013+0x1d4"
-        value = 0x38E00540
+        value = 0x38E004E0
         expect = 0x38E002D0
 
     [[patch.be32]]
@@ -2089,7 +2089,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x38E001F8
         value_original = 0x38E00168
         address = "view_sizes_apr2013+0x2ec"
-        value = 0x38E002A0
+        value = 0x38E00270
         expect = 0x38E00168
 
     [[patch.be32]]
@@ -2097,7 +2097,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x390001F8
         value_original = 0x39000168
         address = "view_sizes_apr2013+0x360"
-        value = 0x390002A0
+        value = 0x39000270
         expect = 0x39000168
 
     [[patch.be32]]
@@ -2113,7 +2113,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x396001F8
         value_original = 0x39600168
         address = "view_sizes_apr2013+0x3e4"
-        value = 0x396002A0
+        value = 0x39600270
         expect = 0x39600168
 
     [[patch.be32]]
@@ -2121,7 +2121,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x390003F0
         value_original = 0x390002D0
         address = "view_sizes_apr2013+0x3e8"
-        value = 0x39000540
+        value = 0x390004E0
         expect = 0x390002D0
 
     [[patch.be32]]
@@ -2129,7 +2129,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x396001F8
         value_original = 0x39600168
         address = "view_sizes_apr2013+0x448"
-        value = 0x396002A0
+        value = 0x39600270
         expect = 0x39600168
 
     [[patch.be32]]
@@ -2137,7 +2137,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 0x390003F0
         value_original = 0x390002D0
         address = "view_sizes_apr2013+0x450"
-        value = 0x39000540
+        value = 0x390004E0
         expect = 0x390002D0
 
     [[patch.be32]]
@@ -2229,7 +2229,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value_medium = 1.4
         value_original = 1.0
         address = "cave_late+0x214"
-        value = 1.8666667
+        value = 1.7333333
         expect = 0x00000000
 
 [[patch]]
