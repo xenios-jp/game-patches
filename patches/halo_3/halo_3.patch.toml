@@ -626,6 +626,8 @@ fill_824541c0 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  39 81 ?? ??  ?? ?? ?? ?? 
 ea_82454208 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  39 81 ?? ??  ?? ?? ?? ??  94 21 ?? ??  3D 60 ?? ??  3D 00 ?? ??  39 6B", at = 72, ea = true }  # 82454208
 fill_82447330 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 ?? ??  3B 00 ?? ??  3F E0 ?? ??  38 C0" }  # 82447330
 ea_82447394 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 ?? ??  3B 00 ?? ??  3F E0 ?? ??  38 C0", at = 100, ea = true }  # 82447394
+split_views = { pattern = "A0 E1 00 52  3D 60 ?? ??  7C E6 07 34  39 2B ?? ??  81 63 ?? ??  F9 41 00 58  F9 01 00 60", at = 12, ea = true }  # 82730BB8
+split_bars = { pattern = "2F 0B 00 00  41 9A ?? ??  2F ?? 00 02  40 9A ?? ??  7F ?? 07 B4", at = 4 }  # 8247C5C0
 cave = { pattern = "FB C1 FF F0  FB E1 FF F8  89 44 00 00  7C 6B 1B 78  89 24 ?? ??  55 4A 10 3E" }  # 82699510
 fill_821665f8 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  39 81 ?? ??  ?? ?? ?? ??  94 21 ?? ??  3D 60 ?? ??  7C 7C 1B 78  7C B6 2B 78" }  # 821665F8
 fill_82130f10 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 ?? ??  7C 7E 1B 78  ?? ?? ?? ??  81 63 00 0C  7D 6B 00 34  55 6B DF FE  69 7D 00 01" }  # 82130F10
@@ -3361,6 +3363,81 @@ metalfx = true
         at = "fill_8268a580"
         size = 172
         sha256 = ["5c6396b6e20d26b453ed01346bafdcb37a99c6dfccb41b0eb8b8621b70f7d592", "98e809bac37e2bc1f54135e47173db2722aea55a0b6d799609995fc45c567e49"]
+
+[[patch]]
+    name = "Full-width split screen"
+    desc = "With two players each view goes from edge to edge of the screen, as does the upper one with three, in place of the black bars at the sides."
+    author = "xenios-jp"
+    is_enabled = true
+
+    # The game has its views in parts of the screen, a table for 4:3 and one for
+    # wide screens. This gives the wide one the full width the first one has.
+    [[patch.f32]]
+        address = "split_views+0x190"
+        expect = 0x3e000000
+        value = 0.0  # two players, above: from the left edge
+    [[patch.f32]]
+        address = "split_views+0x198"
+        expect = 0x3f600000
+        value = 1.0  # to the right edge
+    [[patch.be32]]
+        address = "split_views+0x1a0"
+        expect = 0x00000003
+        value = 1  # its surfaces: as wide as the screen (was 8:3)
+    [[patch.f32]]
+        address = "split_views+0x1a4"
+        expect = 0x3e000000
+        value = 0.0  # two players, below: from the left edge
+    [[patch.f32]]
+        address = "split_views+0x1ac"
+        expect = 0x3f600000
+        value = 1.0  # to the right edge
+    [[patch.be32]]
+        address = "split_views+0x1b4"
+        expect = 0x00000003
+        value = 1  # its surfaces: as wide as the screen (was 8:3)
+    [[patch.f32]]
+        address = "split_views+0x1e0"
+        expect = 0x3e000000
+        value = 0.0  # three players, above: from the left edge
+    [[patch.f32]]
+        address = "split_views+0x1e8"
+        expect = 0x3f600000
+        value = 1.0  # to the right edge
+    [[patch.be32]]
+        address = "split_views+0x1f0"
+        expect = 0x00000003
+        value = 1  # its surfaces: as wide as the screen (was 8:3)
+    [[patch.be16]]
+        address = "split_bars"
+        expect = 0x419A
+        value = 0x4800  # no black bars over the sides (was beq)
+    # The HUD is laid out for 8:3: a third wider in the same shape.
+    [[patch.f32]]
+        address = "cave+0x340"
+        value = 1.3333334
+    [[patch.asm]]
+        at = "cave+0x344"
+        code = '''
+                lwz     r11, 0(r3)                # HUD canvas: is it the wide layout for half the screen?
+                cmplwi  cr6, r11, 2
+                bne     cr6, l1
+                lis     r11, ha(cave+0x340)
+                lfs     f5, lo(cave+0x340)(r11)
+                fmuls   f10, f10, f5
+        l1:     stfs    f10, 0x88(r31)
+                b       fill_821665f8+0x6ec
+        '''
+    [[patch.asm]]
+        at = "fill_821665f8+0x6e8"
+        expect = "stfs f10, 0x88(r31)"
+        code = '''
+                b       cave+0x344                # HUD canvas width: to the cave
+        '''
+    [[patch.expect_hash]]
+        at = "cave+0x340"
+        size = 36
+        sha256 = "081b8727dd2c5db88753daed498c322a9546938e784c7da3942f083c1cf75a1b"
 
 # MCC-style frame pacing and tick interpolation in guest code. The game still
 # simulates at 30 ticks per second; frames are drawn as fast as the host allows
