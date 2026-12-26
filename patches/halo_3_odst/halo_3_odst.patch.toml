@@ -60,6 +60,8 @@ code_82529de0 = { pattern = "80 67 ?? ??  ?? ?? ?? ??  54 66 06 3E  2B 06 00 00 
 code_825a4ee8 = { pattern = "7F A3 EB 78  ?? ?? ?? ??  57 CB 10 3A  3D 40 ?? ??  7D 3E 5A 14  39 6A ?? ??  55 2A 20 36", at = -4 }  # 825A4EE8
 code_825e4c7c = { pattern = "55 6B 83 DE  55 2A 05 3E  2F 18 FF FF  7D 6B 53 78", at = 4 }  # 825E4C7C
 code_825e4d20 = { pattern = "51 0B 25 B6  55 2A 05 3E  55 6B 81 9E  7D 6B 53 78", at = 4 }  # 825E4D20
+split_views = { pattern = "7D 6B E2 14  F8 C1 00 58  C9 61 00 58", at = -12, ea = true }  # 82793150
+split_bars = { pattern = "2F 0B 00 00  41 9A ?? ??  2F ?? 00 02  40 9A ?? ??  7F ?? 07 B4", at = 4 }  # 82544480
 cave_82762e00 = { pattern = "7D 08 32 14  99 0A ?? ??  89 0B ?? ??  7D 08 3A 14  99 0A ?? ??  89 6B", at = 5516 }  # 82762E00
 data_827b6d1c = { pattern = "3D 20 ?? ??  39 60 04 80  39 09 ?? ??  39 40 02 80  91 61 00 50  91 61 00 B8", at = 8, ea = true }  # 827B6D1C
 data_827bc7b8 = { pattern = "39 4A ?? ??  39 20 00 00  39 4A ?? ??  7D 69 03 A6  95 2A ?? ??  42 00 ?? ??  3D 40 ?? ??  3D 60 ?? ??  3B 4A ?? ??  3B 8B ?? ??  7F 5F D3 78", at = 32, ea = true }  # 827BC738
@@ -1646,6 +1648,129 @@ metalfx = true
         '''
 
 # Other options
+[[patch]]
+    name = "Full-width split screen"
+    desc = "With two players each view goes from edge to edge of the screen, in place of the black bars at the sides."
+    author = "xenios-jp"
+    is_enabled = true
+
+    # The game has its views in parts of the screen, a table for 4:3 and one for
+    # wide screens. This gives the wide one the full width the first one has.
+    [[patch.f32]]
+        address = "split_views+0x190"
+        expect = 0x3e000000
+        value = 0.0  # two players, above: from the left edge
+    [[patch.f32]]
+        address = "split_views+0x198"
+        expect = 0x3f600000
+        value = 1.0  # to the right edge
+    [[patch.be32]]
+        address = "split_views+0x1a0"
+        expect = 0x00000003
+        value = 1  # its surfaces: as wide as the screen (was 8:3)
+    [[patch.f32]]
+        address = "split_views+0x1a4"
+        expect = 0x3e000000
+        value = 0.0  # two players, below: from the left edge
+    [[patch.f32]]
+        address = "split_views+0x1ac"
+        expect = 0x3f600000
+        value = 1.0  # to the right edge
+    [[patch.be32]]
+        address = "split_views+0x1b4"
+        expect = 0x00000003
+        value = 1  # its surfaces: as wide as the screen (was 8:3)
+    [[patch.be16]]
+        address = "split_bars"
+        expect = 0x419A
+        value = 0x4800  # no black bars over the sides (was beq)
+    # The HUD is laid out for 8:3: a third wider in the same shape.
+    [[patch.f32]]
+        address = "cave_82762e00+0x400"
+        expect = 0x00000000
+        value = 1.3333334
+    [[patch.asm]]
+        at = "cave_82762e00+0x404"
+        expect = "zeros"
+        code = '''
+                frsp    f7, f6
+                lwz     r9, 0(r3)                          # HUD canvas: is it the wide layout for half the screen?
+                lis     r8, ha(cave_82762e00+0x42c)
+                xori    r9, r9, 2
+                stw     r9, lo(cave_82762e00+0x42c)(r8)    # 0 if so, for the visor below
+                cmpwi   cr6, r9, 0
+                bnelr   cr6
+                lfs     f6, lo(cave_82762e00+0x400)(r8)
+                fmuls   f7, f7, f6
+                blr
+        '''
+    [[patch.f32]]
+        address = "cave_82762e00+0x430"
+        expect = 0x00000000
+        value = 0.9  # of the HUD canvas
+    [[patch.f32]]
+        address = "cave_82762e00+0x434"
+        expect = 0x00000000
+        value = 0.5
+    [[patch.asm]]
+        at = "cave_82762e00+0x438"
+        expect = "zeros"
+        code = '''
+                mr      r28, r5                            # HUD pieces that were as wide as the view and are low (the visor band) still reach its edges
+                lis     r12, ha(cave_82762e00+0x42c)
+                lwz     r11, lo(cave_82762e00+0x42c)(r12)
+                cmpwi   r11, 0
+                bnelr
+                lfs     f0, lo(cave_82762e00+0x400)(r12)
+                lfs     f13, lo(cave_82762e00+0x108)(r12)  # Fill Screen's widening, 0 without it
+                fsubs   f12, f13, f13
+                fcmpu   cr0, f13, f12
+                beq     l1
+                fmuls   f0, f0, f13
+        l1:     lfs     f12, 0xc(r3)
+                fmuls   f0, f0, f12
+                lfs     f13, 0x34(r3)
+                lfs     f12, 0x38(r3)
+                fsubs   f13, f12, f13
+                fmuls   f13, f13, f0
+                fabs    f13, f13
+                lfs     f12, 0x3c(r3)
+                lfs     f11, 0x40(r3)
+                fsubs   f11, f11, f12
+                lfs     f12, 0x10(r3)
+                fmuls   f11, f11, f12
+                fabs    f11, f11
+                clrlwi  r0, r5, 0x18
+                cmpwi   r0, 0
+                beq     l2
+                fadds   f13, f13, f13
+        l2:     lis     r11, ha(data_82924ad0_3+0x88)
+                lfs     f10, lo(data_82924ad0_3+0x88)(r11)
+                lfs     f9, lo(cave_82762e00+0x430)(r12)
+                fmuls   f10, f10, f9
+                fcmpu   cr0, f13, f10
+                bltlr
+                lfs     f10, lo(data_82924ad0_3+0x8c)(r11)
+                lfs     f9, lo(cave_82762e00+0x434)(r12)
+                fmuls   f10, f10, f9
+                fcmpu   cr0, f11, f10
+                bgtlr
+                stfs    f0, 0xc(r3)
+                blr
+        '''
+    [[patch.asm]]
+        at = "code_8251b0f0+0x20"
+        expect = "mr r28, r5"
+        code = '''
+                bl      cave_82762e00+0x438                # HUD piece: to the visor's cave
+        '''
+    [[patch.asm]]
+        at = "code_82170104-0x4"
+        expect = "frsp f7, f6"
+        code = '''
+                bl      cave_82762e00+0x404                # HUD canvas width: to the cave
+        '''
+
 [[patch]]
     name = "No motion blur"
     desc = "Turns off the blur when the camera turns. Less graphics work while turning."
