@@ -82,6 +82,7 @@ kernel void mc_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finis
 fill = { file = "fill.code.toml", sources = ["fill.S"] }
 fill_menus = { file = "fill_menus.code.toml", sources = ["fill_menus.S"] }
 fill_views = { file = "fill_views.code.toml", sources = ["fill_views.S"] }
+hdr = { file = "hdr.code.toml", sources = ["hdr.S"] }
 
 [symbols]
 # Fill Screen: every version with the first menus has these places
@@ -164,6 +165,8 @@ d3d_viewport = { pattern = "7D 88 02 A6  91 81 FF F8  94 21 FF 90  81 24 00 0C  
 
 # HDR: where the world is drawn and the hand isn't yet, and a load of the picture the game finishes
 hand = { pattern = "38 80 00 10  48 ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  FC 20 F8 90  4B ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  2B ?? 00 00", at = 16 }
+hand_tu75 = { pattern = "80 7D 4D 40  38 A0 00 00  38 80 00 01  81 23 00 00  81 09 00 44  7D 09 03 A6  4E 80 04 21  ?? ?? ?? ??  FC 20 F8 90", at = 32 }
+finished_picture = { pattern = "3B C0 00 00  80 7F 00 ??  39 40 00 00  80 DF ?? ??  39 20 00 00  93 C1 00 64  39 00 00 00  93 C1 00 5C  C3 EB", at = 12 }
 hdr_gl = { pattern = "38 21 00 80  ?? ?? ?? ??  00 00 00 00  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  00 00 00 00  3D 60 ?? ??  38 6B", at = 16, ea = true }
 d3d_resolve = { pattern = "38 21 01 80  CB E1 FF 60  ?? ?? ?? ??  00 00 00 00  7D 88 02 A6  ?? ?? ?? ??  94 21 FF 60  83 C1 01 04  7D 5F 53 78", at = 16 }
 thumbnail_load = { pattern = "7F A3 EB 78  ?? ?? ?? ??  38 E0 00 00  38 C0 00 00  80 7F ?? ??  38 A1 00 70  38 80 ?? ??  ?? ?? ?? ??  38 E0 02 D0", at = 16 }
@@ -182,9 +185,6 @@ data_82106e8f = { pattern = "81 44 ?? ??  81 2A ?? ??  7D 29 03 A6  4E 80 04 21 
 data_8298ee80 = { pattern = "39 4B ?? ??  80 8A ?? ??  ?? ?? ?? ??  7F A3 EB 78  ?? ?? ?? ??  7C 64 1B 78  38 DF ?? ??  7F 65 DB 78  38 7F ?? ??  ?? ?? ?? ??  2F 03 00 00  40 98 ?? ??  7F 43 D3 78  ?? ?? ?? ??  57 9C 10 3A  81 7F ?? ??  3B BA ?? ??  80 BF ?? ??  55 66 06 3E  38 80 ?? ??  7C 7C E8 2E  ?? ?? ?? ??  2F 03 00 00  40 98 ?? ??  3D 60 ?? ??  7F 43 D3 78  38 8B ?? ??  ?? ?? ?? ??  80 7F ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  81 7F ?? ??  ?? ?? ?? ??  2B 0B 00 00", ea = true }  # 8298EE40
 
 # The thread that builds the world's chunks: how each version ends a round
-draw_tu0 = { pattern = "7E 05 83 78  7F A3 EB 78  FC 20 F8 90  ?? ?? ?? ??  81 7D ?? ??  81 4B ?? ??  89 2A ?? ??  2B 09 00 00", at = 12 }
-draw_apr2013 = { pattern = "7E 85 A3 78  7F C3 F3 78  FC 20 F8 90  ?? ?? ?? ??  81 7E ?? ??  81 4B ?? ??  89 2A ?? ??  2B 09 00 00", at = 12 }
-draw_jun2016 = { pattern = "7F A3 EB 78  80 A1 01 4C  FC 20 F8 90  ?? ?? ?? ??  7F A3 EB 78  FC 20 F8 90  ?? ?? ?? ??  2B 1A 00 00", at = 12 }
 
 [picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
 screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
@@ -1889,68 +1889,31 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
     desc = "On a screen that can show brighter than white: the sun, lava, torches and other bright parts of the world shine. The HUD, the menus and the rest of the picture stay as they are."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["tu0"]
+    builds = ["tu0", "jun2016"]
+    code = "hdr"
     effect = "hdr"
 
-    [[patch.expect_hash]]
-        at = "thumbnail_load"
-        size = 12
-        sha256 = "d4fa7f962ea95efa9eeeb20110e346a52201984149068eac5f750c6e99c8f277"
-
     [[patch.asm]]
-        at = "hdr_padding+0x58c"
+        at = "hdr_padding+0x584"
         expect = "zeros"
         code = '''
-                mflr    r12
-                stw     r12, -8(r1)
-                stwu    r1, -0xa0(r1)
-                stw     r3, 0x80(r1)
-                stw     r4, 0x84(r1)
-                stw     r5, 0x88(r1)
-                stfs    f1, 0x8c(r1)
-                li      r8, 0
-                stw     r8, 0x70(r1)
-                stw     r8, 0x74(r1)
-                li      r9, 8
-                stw     r9, 0x78(r1)
-                stw     r9, 0x7c(r1)
-                li      r4, 4
-                addi    r5, r1, 0x70
-            resolve:
-                li      r8, 0
-                stw     r8, 0x54(r1)
-                stw     r8, 0x5c(r1)
-                stw     r8, 0x64(r1)
-                stw     r5, 0x6c(r1)
                 lis     r11, ha(hdr_gl)
                 addi    r11, r11, lo(hdr_gl)
-                lwz     r3, 0(r11)
-                addis   r6, r11, 0
-                lwz     r6, 0x1174(r6)
-                li      r7, 0
-                li      r9, 0
-                li      r10, 0
-                bl      d3d_resolve
-                lwz     r5, 0x6c(r1)
-                cmpwi   r5, 0
-                li      r4, 0
-                li      r5, 0
-                bne     resolve
-                lwz     r3, 0x80(r1)
-                lwz     r4, 0x84(r1)
-                lwz     r5, 0x88(r1)
-                lfs     f1, 0x8c(r1)
-                addi    r1, r1, 0xa0
-                lwz     r12, -8(r1)
-                mtlr    r12
-                b       draw_tu0-0xf6c
+                lis     r6, ha(finished_picture)
+                lha     r6, lo(finished_picture+2)(r6)   # where the renderer keeps it
+                lwzx    r6, r11, r6
+                lwz     r7, 0(r11)
+                lis     r12, ha(hdr_copy)
+                addi    r12, r12, lo(hdr_copy)
+                mtctr   r12
+                bctr
         '''
 
     [[patch.asm]]
-        at = "draw_tu0"
-        expect = "bl draw_tu0-0xf6c"
+        at = "hand"
+        expect = "fmr f1, f31"
         code = '''
-                bl      hdr_padding+0x58c
+                bl      hdr_padding+0x584
         '''
 
 [[patch]]
@@ -1959,6 +1922,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
     author = "xenios-jp"
     is_enabled = false
     builds = ["tu1"]
+    code = "hdr"
     effect = "hdr"
 
     [[patch.expect_hash]]
@@ -1967,59 +1931,24 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         sha256 = "d4fa7f962ea95efa9eeeb20110e346a52201984149068eac5f750c6e99c8f277"
 
     [[patch.asm]]
-        at = "hdr_padding+0x58c"
+        at = "hdr_padding+0x584"
         expect = "zeros"
         code = '''
-                mflr    r12
-                stw     r12, -8(r1)
-                stwu    r1, -0xa0(r1)
-                stw     r3, 0x80(r1)
-                stw     r4, 0x84(r1)
-                stw     r5, 0x88(r1)
-                stfs    f1, 0x8c(r1)
-                li      r8, 0
-                stw     r8, 0x70(r1)
-                stw     r8, 0x74(r1)
-                li      r9, 8
-                stw     r9, 0x78(r1)
-                stw     r9, 0x7c(r1)
-                li      r4, 4
-                addi    r5, r1, 0x70
-            resolve:
-                li      r8, 0
-                stw     r8, 0x54(r1)
-                stw     r8, 0x5c(r1)
-                stw     r8, 0x64(r1)
-                stw     r5, 0x6c(r1)
                 lis     r11, ha(hdr_gl)
                 addi    r11, r11, lo(hdr_gl)
-                lwz     r3, 0(r11)
-                addis   r6, r11, 0
-                lwz     r6, 0x1174(r6)
-                li      r7, 0
-                li      r9, 0
-                li      r10, 0
-                bl      d3d_resolve
-                lwz     r5, 0x6c(r1)
-                cmpwi   r5, 0
-                li      r4, 0
-                li      r5, 0
-                bne     resolve
-                lwz     r3, 0x80(r1)
-                lwz     r4, 0x84(r1)
-                lwz     r5, 0x88(r1)
-                lfs     f1, 0x8c(r1)
-                addi    r1, r1, 0xa0
-                lwz     r12, -8(r1)
-                mtlr    r12
-                b       draw_tu1-0xec0
+                lwz     r6, 0x1174(r11)
+                lwz     r7, 0(r11)
+                lis     r12, ha(hdr_copy)
+                addi    r12, r12, lo(hdr_copy)
+                mtctr   r12
+                bctr
         '''
 
     [[patch.asm]]
-        at = "draw_tu1"
-        expect = "bl draw_tu1-0xec0"
+        at = "draw_tu1-4"
+        expect = "fmr f1, f31"
         code = '''
-                bl      hdr_padding+0x58c
+                bl      hdr_padding+0x584
         '''
 
 [[patch]]
@@ -2028,6 +1957,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
     author = "xenios-jp"
     is_enabled = false
     builds = ["apr2013"]
+    code = "hdr"
     effect = "hdr"
 
     [[patch.expect_hash]]
@@ -2039,54 +1969,20 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         at = "hdr_padding+0x584"
         expect = "zeros"
         code = '''
-                mflr    r12
-                stw     r12, -8(r1)
-                stwu    r1, -0xa0(r1)
-                stw     r3, 0x80(r1)
-                stw     r4, 0x84(r1)
-                stw     r5, 0x88(r1)
-                stfs    f1, 0x8c(r1)
-                li      r8, 0
-                stw     r8, 0x70(r1)
-                stw     r8, 0x74(r1)
-                li      r9, 8
-                stw     r9, 0x78(r1)
-                stw     r9, 0x7c(r1)
-                li      r4, 4
-                addi    r5, r1, 0x70
-            resolve:
-                li      r8, 0
-                stw     r8, 0x54(r1)
-                stw     r8, 0x5c(r1)
-                stw     r8, 0x64(r1)
-                stw     r5, 0x6c(r1)
                 lis     r11, ha(hdr_gl)
                 addi    r11, r11, lo(hdr_gl)
-                lwz     r3, 0(r11)
                 addis   r6, r11, 1
                 lwz     r6, -0x6f8c(r6)
-                li      r7, 0
-                li      r9, 0
-                li      r10, 0
-                bl      d3d_resolve
-                lwz     r5, 0x6c(r1)
-                cmpwi   r5, 0
-                li      r4, 0
-                li      r5, 0
-                bne     resolve
-                lwz     r3, 0x80(r1)
-                lwz     r4, 0x84(r1)
-                lwz     r5, 0x88(r1)
-                lfs     f1, 0x8c(r1)
-                addi    r1, r1, 0xa0
-                lwz     r12, -8(r1)
-                mtlr    r12
-                b       draw_apr2013-0x1904
+                lwz     r7, 0(r11)
+                lis     r12, ha(hdr_copy)
+                addi    r12, r12, lo(hdr_copy)
+                mtctr   r12
+                bctr
         '''
 
     [[patch.asm]]
-        at = "draw_apr2013"
-        expect = "bl draw_apr2013-0x1904"
+        at = "hand"
+        expect = "fmr f1, f31"
         code = '''
                 bl      hdr_padding+0x584
         '''
@@ -2096,66 +1992,28 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
     desc = "On a screen that can show brighter than white: the sun, lava, torches and other bright parts of the world shine. The HUD, the menus and the rest of the picture stay as they are."
     author = "xenios-jp"
     is_enabled = false
-    builds = ["jun2016"]
+    builds = ["tu75"]
+    code = "hdr"
     effect = "hdr"
-
-    [[patch.expect_hash]]
-        at = "thumbnail_load"
-        size = 12
-        sha256 = "2965d8ea471d203579ab2d042976ea88d783f66d6d6688223f7e7d598f020fc9"
 
     [[patch.asm]]
         at = "hdr_padding+0x584"
         expect = "zeros"
         code = '''
-                mflr    r12
-                stw     r12, -8(r1)
-                stwu    r1, -0xa0(r1)
-                stw     r3, 0x80(r1)
-                stw     r4, 0x84(r1)
-                stw     r5, 0x88(r1)
-                stfs    f1, 0x8c(r1)
-                li      r8, 0
-                stw     r8, 0x70(r1)
-                stw     r8, 0x74(r1)
-                li      r9, 8
-                stw     r9, 0x78(r1)
-                stw     r9, 0x7c(r1)
-                li      r4, 4
-                addi    r5, r1, 0x70
-            resolve:
-                li      r8, 0
-                stw     r8, 0x54(r1)
-                stw     r8, 0x5c(r1)
-                stw     r8, 0x64(r1)
-                stw     r5, 0x6c(r1)
-                lis     r11, ha(hdr_gl)
-                addi    r11, r11, lo(hdr_gl)
-                lwz     r3, 0(r11)
-                addis   r6, r11, 0
-                lwz     r6, 0x408c(r6)
-                li      r7, 0
-                li      r9, 0
-                li      r10, 0
-                bl      d3d_resolve
-                lwz     r5, 0x6c(r1)
-                cmpwi   r5, 0
-                li      r4, 0
-                li      r5, 0
-                bne     resolve
-                lwz     r3, 0x80(r1)
-                lwz     r4, 0x84(r1)
-                lwz     r5, 0x88(r1)
-                lfs     f1, 0x8c(r1)
-                addi    r1, r1, 0xa0
-                lwz     r12, -8(r1)
-                mtlr    r12
-                b       draw_jun2016-0x2388
+                lwz     r11, 0x4D40(r29)
+                lis     r6, ha(finished_picture)
+                lha     r6, lo(finished_picture+2)(r6)   # where the renderer keeps it
+                lwzx    r6, r11, r6
+                lwz     r7, 4(r11)
+                lis     r12, ha(hdr_copy)
+                addi    r12, r12, lo(hdr_copy)
+                mtctr   r12
+                bctr
         '''
 
     [[patch.asm]]
-        at = "draw_jun2016"
-        expect = "bl draw_jun2016-0x2388"
+        at = "hand_tu75"
+        expect = "fmr f1, f31"
         code = '''
                 bl      hdr_padding+0x584
         '''
