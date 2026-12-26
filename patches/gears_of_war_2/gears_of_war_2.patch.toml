@@ -102,6 +102,7 @@ data_821767a8 = { pattern = "93 E5 ?? ??  93 E5 ?? ??  93 E5 ?? ??  55 49 10 3A 
 code_82639480 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  39 81 FF C0  ?? ?? ?? ??  94 21 FE F0  81 61 01 6C  39 41 00 60  7C 7F 1B 78  83 A1 01 74  FF A0 08 90" }  # 82639480
 code_826e5128 = { pattern = "C1 8B ?? ??  ED 6C 00 32  D1 7F ?? ??  C1 4B ?? ??  ED 2A 03 72  D1 3F ?? ??  38 21 00 70  ?? ?? ?? ??  7F A3 EB 78  38 21 00 70  ?? ?? ?? ??  7D 88 02 A6", at = 44 }  # 826E5128
 code_82731e50 = { pattern = "55 68 F0 BE  91 7F ?? ??  39 20 00 04  90 DF ?? ??  54 C7 F0 BE" }  # 82731E50
+code_82802128 = { pattern = "57 E5 06 FE  7F E4 FB 78  7C 7E E8 50  2B 05 00 00", at = 12 }  # 82802128
 code_82808fe8 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 70  3D 60 ?? ??  3D 20 ?? ??  3D 40 ?? ??  38 89 ?? ??  39 00 00 50  81 6B ?? ??  3B E0 14 00  7C 7E 1B 78  7D 67 0E 70" }  # 82808FE8
 code_82976b20 = { pattern = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  7C 7F 1B 78  39 7F ?? ??  7D 20 00 A6  7D A1 01 64  7D 40 58 28  39 4A ?? ??  7D 40 59 2D  7D 21 01 64" }  # 82976B20
 code_8297c298 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 20  7C 7C 1B 78  7C 9B 23 78  3B E0 00 00  3C 80 ?? ??  38 60 00 34  7C BA 2B 78  7C D9 33 78  7C FE 3B 78  7D 18 43 78" }  # 8297C298
@@ -1730,17 +1731,17 @@ metalfx = true
                 lwz     r4, 0x74(r1)
                 lis     r11, ha(data_830c9420)
                 stw     r3, lo(data_830c9420)(r11)
-                lis     r11, ha(data_830c9424)
                 stw     r4, lo(data_830c9424)(r11)
                 lis     r11, 0x8209
                 stw     r3, lo(data_82094010_4+0x38)(r11)
                 stw     r4, lo(data_8209404c+0x3c)(r11)
                 stw     r3, lo(data_82094010_5+0xc8)(r11)
                 stw     r4, lo(data_82094010_6+0xcc)(r11)
+                stw     r3, lo(data_82094010_5+0x48)(r11)   # split screen: both views together
+                stw     r4, lo(data_82094010_6+0x4c)(r11)
                 li      r0, 0
                 lis     r11, ha(data_8313fdb0)
                 stw     r0, lo(data_8313fdb0)(r11)
-                li      r0, 0
                 stw     r0, 0x54(r1)
                 stw     r0, 0x58(r1)
                 stw     r0, 0x5c(r1)
@@ -1976,6 +1977,15 @@ metalfx = true
                 stw     r0, 0xc(r11)
                 mr      r11, r31
                 blr
+        '''
+
+    # Split screen: the lower view starts at the top of its tile, at any height of the picture.
+    # The game forgets that when half the height is a multiple of 32.
+    [[patch.asm]]
+        at = "code_82802128"
+        expect = "cmplwi cr6, r5, 0"
+        code = '''
+                cmplwi  cr6, r31, 0
         '''
 
     [[patch.asm]]
