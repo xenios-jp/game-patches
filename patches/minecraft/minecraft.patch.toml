@@ -81,6 +81,7 @@ kernel void mc_hdr(texture2d<float> world [[texture(0)]], texture2d<float> finis
 [code]
 fill = { file = "fill.code.toml", sources = ["fill.S"] }
 fill_menus = { file = "fill_menus.code.toml", sources = ["fill_menus.S"] }
+fill_views = { file = "fill_views.code.toml", sources = ["fill_views.S"] }
 
 [symbols]
 # Fill Screen: every version with the first menus has these places
@@ -150,6 +151,16 @@ xui_set_position_tu1 = { pattern = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21
 xui_set_scale_tu1 = { pattern = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  3D 60 ?? ??  7C 9F 23 78  80 8B ?? ??  ?? ?? ?? ??  28 03 00 00  40 82 00 10  3C 60 80 30  60 63 00 16  48 00 00 0C  7F E4 FB 78  48 02 03 E1" }
 
 # Fill Screen where each menu is drawn by itself: the calls that set the view of the HUD and of a menu, and the clear before the hand
+hud_ortho_tu75 = { pattern = "FC 60 60 18  FC 40 58 18  7D 49 03 A6  4E 80 04 21", at = 12 }
+menu_ortho_tu75 = { pattern = "FC 20 20 90  C0 A5 ?? ??  81 64 00 20  7D 69 03 A6  4E 80 04 21", at = 16 }
+world_end_tu75 = { pattern = "80 7D 4D 40  38 A0 00 00  38 80 00 01  81 23 00 00  81 09 00 44  7D 09 03 A6  4E 80 04 21", at = 24 }
+menu_panorama = { pattern = "7D 88 02 A6  48 ?? ?? ??  DB E1 FF D0  94 21 FF 70  7C 7D 1B 78  7C 9C 23 78  7C DE 33 78  2F 06 00 01" }
+menu_shade = { pattern = "7D 88 03 A6  EB E1 FF F0  4E 80 00 20  00 00 00 00  7D 88 02 A6  48 ?? ?? ??  94 21 FF 60  89 63 ?? ??  7C 7A 1B 78  7C 9C 23 78  7C BB 2B 78  7C DE 33 78", at = 16 }
+d3d_cut_on = { pattern = "90 83 30 00  38 83 32 FC  4B FF" }
+menu_cut_full = { pattern = "2B 1A 02 D0  40 9A 00 18  38 80 00 00  80 63 00 00", at = 4 }
+menu_cut = { pattern = "91 41 00 5C  80 7F 00 00  48 ?? ?? ??  38 80 00 01  80 7F 00 00  48", at = 8 }
+d3d_scissor = { pattern = "91 41 00 5C  80 7F 00 00  48 ?? ?? ??  38 80 00 01  80 7F 00 00  48", at = 8, ea = true }
+d3d_viewport = { pattern = "7D 88 02 A6  91 81 FF F8  94 21 FF 90  81 24 00 0C  39 40 00 00  81 64 00 00  C0 C4 00 14" }
 
 # HDR: where the world is drawn and the hand isn't yet, and a load of the picture the game finishes
 hand = { pattern = "38 80 00 10  48 ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  FC 20 F8 90  4B ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  2B ?? 00 00", at = 16 }
@@ -1075,6 +1086,327 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         expect = "mflr r12"
         code = '''
                 b       hdr_padding+0x8e0
+        '''
+
+    [[patch.asm]]
+        at = "edram_limit_tu0"
+        edram = "extended"
+        expect = "cmplwi cr6, r11, 0x800"
+        code = '''
+                cmplwi  cr6, r11, 0x1000
+        '''
+
+    [[patch.be32]]
+        edram = "extended"
+        value = 0x38E00500
+        value_medium = 0x38E003C0
+        value_original = 0x38E002D0
+        address = "picture_save"
+        expect = 0x38E002D0
+
+    [[patch.be32]]
+        edram = "extended"
+        value = 0x38C00780
+        value_medium = 0x38C005A0
+        value_original = 0x38C00500
+        address = "picture_save+0x4"
+        expect = 0x38C00500
+
+    [[patch.be32]]
+        edram = "standard"
+        value = 1280
+        address = "hdr_padding+0x914"  # width
+        expect = 0
+
+    [[patch.be32]]
+        edram = "extended"
+        value = 1920
+        value_medium = 1440
+        value_original = 1280
+        address = "hdr_padding+0x914"  # width
+        expect = 0
+
+    [[patch.be32]]
+        edram = "standard"
+        value = 720
+        address = "hdr_padding+0x918"  # height
+        expect = 0
+
+    [[patch.be32]]
+        edram = "extended"
+        value = 1280
+        value_medium = 960
+        value_original = 720
+        address = "hdr_padding+0x918"  # height
+        expect = 0
+
+    [[patch.be32]]
+        edram = "standard"
+        value = 720
+        address = "hdr_padding+0x91c"  # tiles
+        expect = 0
+
+    [[patch.be32]]
+        edram = "extended"
+        value = 1920
+        value_medium = 1080
+        value_original = 720
+        address = "hdr_padding+0x91c"  # tiles
+        expect = 0
+
+    [[patch.f32]]
+        edram = "standard"
+        value = 1.0
+        address = "hdr_padding+0x920"  # picture_x
+        expect = 0
+
+    [[patch.f32]]
+        edram = "extended"
+        value = 1.5
+        value_medium = 1.125
+        value_original = 1.0
+        address = "hdr_padding+0x920"  # picture_x
+        expect = 0
+
+    [[patch.f32]]
+        edram = "standard"
+        value = 1.0
+        address = "hdr_padding+0x924"  # picture_y
+        expect = 0
+
+    [[patch.f32]]
+        edram = "extended"
+        value = 1.7777778
+        value_medium = 1.3333333
+        value_original = 1.0
+        address = "hdr_padding+0x924"  # picture_y
+        expect = 0
+
+    # How much the picture is scaled. The world: more at the sides when wide, more above and below when narrower than 1.25
+    [[patch.f32]]
+        aspect = "inverse"
+        aspect_lo = 1.25
+        aspect_side = "fit"
+        value = 1.0
+        address = "hdr_padding+0x90c"  # world_x
+        expect = 0
+
+    [[patch.f32]]
+        aspect = "scale"
+        aspect_hi = 1.25
+        aspect_side = "fit"
+        value = 1.4222222
+        address = "hdr_padding+0x910"  # world_y
+        expect = 0
+
+    [[patch.f32]]
+        aspect = "inverse"
+        aspect_lo = 1.7777778
+        aspect_side = "fit"
+        value = 1.0
+        address = "hdr_padding+0x904"  # menu_x
+        expect = 0
+
+    [[patch.f32]]
+        aspect = "scale"
+        aspect_hi = 1.7777778
+        aspect_side = "fit"
+        value = 1.0
+        address = "hdr_padding+0x908"  # menu_y
+        expect = 0
+
+[[patch]]
+    name = "Fill Screen"
+    replaces = ["Resolution"]
+    desc = "Fills screens of any shape, such as iPhones and iPads, upright too. The world shows more; the hotbar and menus keep their shape. Turns on by itself."
+    author = "xenios-jp"
+    is_enabled = false
+    aspect_auto = true
+    aspect_min = 0.45
+    builds = ["tu75"]
+    code = ["fill", "fill_views"]
+
+    # Where the device keeps whether it cuts
+    [[patch.expect_hash]]
+        at = "d3d_cut_on"
+        size = 4
+        sha256 = "f87893ac8d6b203902791ea38eb9f4a5c4ecec84d605734d8e8eed151108490e"
+
+    # The game reaches the code from here, in the order of the places below
+    [[patch.asm]]
+        at = "hdr_padding+0x800"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(fill_perspective)
+                addi    r12, r12, lo(fill_perspective)
+                mtctr   r12
+                bctr
+                lis     r12, ha(fill_view_hud)
+                addi    r12, r12, lo(fill_view_hud)
+                mtctr   r12
+                bctr
+                mfctr   r11     # the function the game calls
+                lis     r12, ha(fill_view_world_end)
+                addi    r12, r12, lo(fill_view_world_end)
+                mtctr   r12
+                bctr
+                lis     r12, ha(fill_view_menu)
+                addi    r12, r12, lo(fill_view_menu)
+                mtctr   r12
+                bctr
+                lis     r12, ha(fill_view_panorama)
+                addi    r12, r12, lo(fill_view_panorama)
+                mtctr   r12
+                bctr
+                lis     r12, ha(fill_view_shade)
+                addi    r12, r12, lo(fill_view_shade)
+                mtctr   r12
+                bctr
+                lis     r12, ha(fill_view_cut)
+                addi    r12, r12, lo(fill_view_cut)
+                mtctr   r12
+                bctr
+                lis     r12, ha(fill_clear)
+                addi    r12, r12, lo(fill_clear)
+                mtctr   r12
+                bctr
+                lis     r12, ha(fill_device)
+                addi    r12, r12, lo(fill_device)
+                mtctr   r12
+                bctr
+                lis     r12, ha(fill_texture)
+                addi    r12, r12, lo(fill_texture)
+                mtctr   r12
+                bctr
+                lis     r12, ha(fill_surface)
+                addi    r12, r12, lo(fill_surface)
+                mtctr   r12
+                bctr
+                lis     r12, ha(fill_view_part)
+                addi    r12, r12, lo(fill_view_part)
+                mtctr   r12
+                bctr
+        '''
+
+    # fill.S reads these behind the screen's shape and the picture's size
+    [[patch.asm]]
+        at = "hdr_padding+0x928"
+        expect = "zeros"
+        code = '''
+                .float  1.0, 1280.0, 720.0
+        '''
+
+    # The world, the hand and the hotbar. fill.S says what each does
+    [[patch.asm]]
+        at = "gl_perspective"
+        expect = "mflr r12"
+        code = '''
+                b       hdr_padding+0x800
+        '''
+
+    [[patch.asm]]
+        at = "hud_ortho_tu75"
+        expect = "bctrl"
+        code = '''
+                bl      hdr_padding+0x810
+        '''
+
+    [[patch.asm]]
+        at = "world_end_tu75"
+        expect = "bctrl"
+        code = '''
+                bl      hdr_padding+0x820
+        '''
+
+    # Each menu, those that cover all of a view, and what is cut off of them
+    [[patch.asm]]
+        at = "menu_ortho_tu75"
+        expect = "bctrl"
+        code = '''
+                bl      hdr_padding+0x834
+        '''
+
+    [[patch.asm]]
+        at = "menu_panorama"
+        expect = "mflr r12"
+        code = '''
+                b       hdr_padding+0x844
+        '''
+
+    [[patch.asm]]
+        at = "menu_shade"
+        expect = "mflr r12"
+        code = '''
+                b       hdr_padding+0x854
+        '''
+
+    [[patch.asm]]
+        at = "menu_cut"
+        expect = "48 ?? ?? ??"
+        code = '''
+                bl      hdr_padding+0x864
+        '''
+
+    # The game doesn't cut a menu as large as the picture, but here it covers less
+    [[patch.asm]]
+        at = "menu_cut_full"
+        expect = "40 9A 00 18"
+        code = '''
+                b       menu_cut_full+0x18
+        '''
+
+    # Each player's part of the screen
+    [[patch.asm]]
+        at = "d3d_viewport"
+        expect = "mflr r12"
+        code = '''
+                b       hdr_padding+0x8b4
+        '''
+
+    # The picture's size. 40 MB EDRAM: 1920x1280, the most that fits with what the later versions keep there.
+    [[patch.asm]]
+        at = "hdr_padding+0x7f0"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(fill_resolve)
+                addi    r12, r12, lo(fill_resolve)
+                mtctr   r12
+                bctr
+        '''
+
+    [[patch.asm]]
+        at = "d3d_resolve"
+        expect = "mflr r12"
+        code = '''
+                b       hdr_padding+0x7f0
+        '''
+
+    [[patch.asm]]
+        at = "d3d_clear"
+        expect = "mflr r12"
+        code = '''
+                b       hdr_padding+0x874
+        '''
+
+    [[patch.asm]]
+        at = "d3d_device"
+        expect = "mflr r12"
+        code = '''
+                b       hdr_padding+0x884
+        '''
+
+    [[patch.asm]]
+        at = "d3d_texture"
+        expect = "mflr r12"
+        code = '''
+                b       hdr_padding+0x894
+        '''
+
+    [[patch.asm]]
+        at = "d3d_surface"
+        expect = "mflr r12"
+        code = '''
+                b       hdr_padding+0x8a4
         '''
 
     [[patch.asm]]
