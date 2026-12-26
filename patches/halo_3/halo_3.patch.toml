@@ -1011,7 +1011,7 @@ metalfx = true
         value = 1.0480
     [[patch.f32]]
         address = "cave+0x3c"
-        value = 1.03
+        value = 1.35
     [[patch.f32]]
         address = "cave+0x24"
         value = 0.5
@@ -1080,7 +1080,7 @@ metalfx = true
         value = 2.1
     [[patch.f32]]
         address = "cave+0xc"
-        value = 2.4
+        value = 2.5
     [[patch.asm]]
         at = "fill_8268a580+0xc"
         code = '''
@@ -3186,13 +3186,13 @@ metalfx = true
     [[patch.f32]]
         address = "cave+0x6d0"
         edram = "extended"
-        value = -1.4
+        value = -1.7
 
     [[patch.f32]]
         address = "cave+0x6d0"
         aspect_side = "fit"
         edram = "standard"
-        value = -1.4  # backdrops to the screen edges: with 10 MB on the fit side
+        value = -1.7  # backdrops to the screen edges: with 10 MB on the fit side
 
     [[patch.f32]]
         address = "cave+0x6d0"
