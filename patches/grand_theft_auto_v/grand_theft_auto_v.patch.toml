@@ -804,10 +804,60 @@ metalfx = true
                 mtlr    r12
                 blr
         '''
+    # A movie drawn into a target of its own (the phone's screen) keeps the place it has there on a 1280x720 screen
+    [[patch.asm]]
+        at = "cave_837687f8+0x4e0"
+        expect = "zeros"
+        code = '''
+                lis     r11, ha(data_83bfd6d4)
+                lwz     r10, lo(data_83bfd6d4)(r11)  # the target's width
+                lwz     r9, 0(r4)
+                cmpw    cr6, r10, r9
+                beq     cr6, cave_837687f8+0x48
+                mflr    r12
+                stwu    r1, -0x60(r1)
+                stw     r12, 0x40(r1)
+                bl      code_836233c0
+                lwz     r9, 0x40(r31)
+                lwz     r8, 0x44(r31)
+                srwi    r7, r9, 1
+                srwi    r6, r8, 1
+                li      r5, 0x500
+                li      r4, 0x2d0
+                lwz     r10, 0x48(r31)
+                mullw   r10, r10, r5
+                add     r10, r10, r7
+                divw    r10, r10, r9
+                stw     r10, 0x48(r31)
+                lwz     r10, 0x50(r31)
+                mullw   r10, r10, r5
+                add     r10, r10, r7
+                divw    r10, r10, r9
+                stw     r10, 0x50(r31)
+                lwz     r10, 0x4c(r31)
+                mullw   r10, r10, r4
+                add     r10, r10, r6
+                divw    r10, r10, r8
+                stw     r10, 0x4c(r31)
+                lwz     r10, 0x54(r31)
+                mullw   r10, r10, r4
+                add     r10, r10, r6
+                divw    r10, r10, r8
+                stw     r10, 0x54(r31)
+                stw     r5, 0x40(r31)
+                stw     r4, 0x44(r31)
+                lis     r11, ha(cave_837687f8+0xc)
+                lfs     f0, lo(cave_837687f8+0xc)(r11)
+                stfs    f0, 0x6c(r31)
+                lwz     r12, 0x40(r1)
+                addi    r1, r1, 0x60
+                mtlr    r12
+                blr
+        '''
     [[patch.asm]]
         at = "code_822b2344"
         code = '''
-                bl      cave_837687f8+0x48
+                bl      cave_837687f8+0x4e0
         '''
     [[patch.expect_hash]]
         at = "code_822b2344"
