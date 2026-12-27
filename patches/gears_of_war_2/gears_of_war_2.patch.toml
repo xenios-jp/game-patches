@@ -99,6 +99,7 @@ data_82094010_5 = { pattern = "3A 80 00 00  3B 6B ?? ??  39 60 00 01  FA 89 ?? ?
 data_82094010_6 = { pattern = "3A 80 00 00  3B 6B ?? ??  39 60 00 01  FA 89 ?? ??  3D 00 ?? ??  FA 89 ?? ??  3D 20 ?? ??  91 6A", at = 4, ea = true }  # 82094010
 data_8215c7f4 = { pattern = "39 00 00 09  80 FD ?? ??  39 2A ?? ??  80 BF ?? ??  55 66 06 3E  80 9F", at = 8, ea = true }  # 8215C7F4
 data_821767a8 = { pattern = "93 E5 ?? ??  93 E5 ?? ??  93 E5 ?? ??  55 49 10 3A  38 6B ?? ??  7C 89 DB 96", at = 16, ea = true }  # 821767A8
+code_82636124 = { pattern = "93 E3 01 54  93 E3 01 58  48 00 00 08  7F FE FB 78  3D 60 ?? ??  C3 A1 00 F0  3D 40 ?? ??  C3 81 00 F4", at = 20 }  # 82636124
 code_82639480 = { pattern = "7D 88 02 A6  ?? ?? ?? ??  39 81 FF C0  ?? ?? ?? ??  94 21 FE F0  81 61 01 6C  39 41 00 60  7C 7F 1B 78  83 A1 01 74  FF A0 08 90" }  # 82639480
 code_826e5128 = { pattern = "C1 8B ?? ??  ED 6C 00 32  D1 7F ?? ??  C1 4B ?? ??  ED 2A 03 72  D1 3F ?? ??  38 21 00 70  ?? ?? ?? ??  7F A3 EB 78  38 21 00 70  ?? ?? ?? ??  7D 88 02 A6", at = 44 }  # 826E5128
 code_82731e50 = { pattern = "55 68 F0 BE  91 7F ?? ??  39 20 00 04  90 DF ?? ??  54 C7 F0 BE" }  # 82731E50
@@ -1977,6 +1978,70 @@ metalfx = true
                 stw     r0, 0xc(r11)
                 mr      r11, r31
                 blr
+        '''
+
+    # Split screen: a player's menus are cut to their part of the 16:9 middle.
+    # At the outer edges of the middle the part goes on to the edge of the screen.
+    [[patch.f32]]
+        address = "cave_82f5da00+0x2500"
+        value = 4096.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_82f5da00+0x2504"
+        value = 1.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_82f5da00+0x2508"
+        value = 1279.0
+        expect = 0x00000000
+
+    [[patch.f32]]
+        address = "cave_82f5da00+0x250c"
+        value = 719.0
+        expect = 0x00000000
+
+    [[patch.asm]]
+        at = "cave_82f5da00+0x2510"
+        expect = "zeros"
+        code = '''
+                lis     r9, ha(cave_82f5da00+0x2500)
+                lfs     f0, lo(cave_82f5da00+0x2500)(r9)
+                lfs     f12, lo(cave_82f5da00+0x2504)(r9)
+                lfs     f29, 0xf0(r1)             # left
+                lfs     f13, 0xf8(r1)             # width
+                lfs     f11, lo(cave_82f5da00+0x2508)(r9)
+                fadds   f10, f29, f13
+                fcmpu   cr6, f10, f11
+                blt     cr6, l1
+                fadds   f13, f13, f0
+        l1:     fcmpu   cr6, f29, f12
+                bgt     cr6, l2
+                fsubs   f29, f29, f0
+                fadds   f13, f13, f0
+        l2:     stfs    f13, 0xf8(r1)
+                lfs     f9, 0xf4(r1)              # top
+                lfs     f13, 0xfc(r1)             # height
+                lfs     f11, lo(cave_82f5da00+0x250c)(r9)
+                fadds   f10, f9, f13
+                fcmpu   cr6, f10, f11
+                blt     cr6, l3
+                fadds   f13, f13, f0
+        l3:     fcmpu   cr6, f9, f12
+                bgt     cr6, l4
+                fsubs   f9, f9, f0
+                fadds   f13, f13, f0
+        l4:     stfs    f9, 0xf4(r1)
+                stfs    f13, 0xfc(r1)
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "code_82636124"
+        expect = "lfs f29, 0xf0(r1)"
+        code = '''
+                bl      cave_82f5da00+0x2510
         '''
 
     # Split screen: the lower view starts at the top of its tile, at any height of the picture.
