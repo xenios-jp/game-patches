@@ -83,6 +83,7 @@ fill = { file = "fill.code.toml", sources = ["fill.S"] }
 fill_menus = { file = "fill_menus.code.toml", sources = ["fill_menus.S"] }
 fill_views = { file = "fill_views.code.toml", sources = ["fill_views.S"] }
 hdr = { file = "hdr.code.toml", sources = ["hdr.S"] }
+chunks = { file = "chunks.code.toml", sources = ["chunks.S"] }
 
 [symbols]
 # Fill Screen: every version with the first menus has these places
@@ -185,6 +186,53 @@ data_82106e8f = { pattern = "81 44 ?? ??  81 2A ?? ??  7D 29 03 A6  4E 80 04 21 
 data_8298ee80 = { pattern = "39 4B ?? ??  80 8A ?? ??  ?? ?? ?? ??  7F A3 EB 78  ?? ?? ?? ??  7C 64 1B 78  38 DF ?? ??  7F 65 DB 78  38 7F ?? ??  ?? ?? ?? ??  2F 03 00 00  40 98 ?? ??  7F 43 D3 78  ?? ?? ?? ??  57 9C 10 3A  81 7F ?? ??  3B BA ?? ??  80 BF ?? ??  55 66 06 3E  38 80 ?? ??  7C 7C E8 2E  ?? ?? ?? ??  2F 03 00 00  40 98 ?? ??  3D 60 ?? ??  7F 43 D3 78  38 8B ?? ??  ?? ?? ?? ??  80 7F ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  81 7F ?? ??  ?? ?? ?? ??  2B 0B 00 00", ea = true }  # 8298EE40
 
 # The thread that builds the world's chunks: how each version ends a round
+chunk_round = { pattern = "7E A3 AB 78  48 ?? ?? ??  4B FF ?? ??  7D 88 02 A6", at = 8 }
+chunk_next = { pattern = "7E A3 AB 78  48 ?? ?? ??  4B FF ?? ??  7D 88 02 A6", at = 8, ea = true }
+chunk_list = { pattern = "80 76 00 24  3B FF 00 01  48 ?? ?? ??  54 6B 06 3E" }
+chunk_left = { pattern = "89 70 02 31  2B 0B 00 00  40 9A 00 10  89 70 02 30" }
+chunk_round_2016 = { pattern = "81 75 ?? ??  81 6B 00 08  80 6B 00 04  48 ?? ?? ??  4B FF", at = 16 }
+chunk_next_2016 = { pattern = "81 75 ?? ??  81 6B 00 08  80 6B 00 04  48 ?? ?? ??  4B FF", at = 16, ea = true }
+chunk_left_2016 = { pattern = "89 7E 02 54  2B 0B 00 00  41 9A ?? ??  4B ?? ?? ??  21 7E FF C0" }
+chunk_list_2016 = { pattern = "7E DF B3 78  80 71 00 2C  3B FF 00 01  48 ?? ?? ??  54 6B 06 3E", at = 4 }
+chunk_round_tu75 = { pattern = "38 60 00 05  4B ?? ?? ??  54 69 06 3E  2B 09 00 00  40 9A FC" }
+chunk_left_tu75 = { pattern = "89 7D 02 88  2B 0B 00 00  41 9A ?? ??  4B ?? ?? ??  21 7D FF 80" }
+chunk_list_tu75 = { pattern = "7E 24 8B 78  80 74 00 30  3B FF 00 01", at = 4 }
+queue_added = { pattern = "7F E3 FB 78  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  54 6B 04 3E  65 7F 80 07" }
+create_event = { pattern = "7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 70  7C 9F 23 78  7C BE 2B 78  2B 06 00 00  41 9A 00 1C  7C C5 33 78  38 81 00 58  38 61 00 60  48 ?? ?? ??  7C 64 1B 78  48 00 00 08  38 80 00 00  7F EB 00 34" }
+set_event = { pattern = "40 9A 00 0C  80 7F 02 64  ?? ?? ?? ??  38 21 00 90", at = 8, ea = true }
+wait_for_event = { pattern = "7D 88 02 A6  48 ?? ?? ??  94 21 FF 80  7C 7F 1B 78  38 61 00 50  7C BC 2B 78  48 ?? ?? ??  7C 7E 1B 78  57 9D 06 3E" }
+
+# A block that is no part of the world: where the shape of the first of its six sides is sent
+block_sides = { pattern = "7F E3 FB 78  4B ?? ?? ??  56 F7 06 3E  2B 17 00 00  41 9A 00 94" }
+block_sides_base = { pattern = "4B ?? ?? ??  7F E3 FB 78  4B ?? ?? ??  39 20 7F 00  9B 9F 00 3C  7F 05 C3 78", at = 4 }
+block_sides_2016 = { pattern = "2B 1A 00 00  41 9A 00 0C  7F E3 FB 78  4B ?? ?? ??  56 94 06 3E  2B 14 00 00  41 9A 00 AC" }
+shape_end = { pattern = "7F E3 FB 78  4B ?? ?? ??  56 F7 06 3E  2B 17 00 00  41 9A 00 94", at = 4, ea = true }
+shape_end_2016 = { pattern = "2B 1A 00 00  41 9A 00 0C  7F E3 FB 78  4B ?? ?? ??  56 94 06 3E  2B 14 00 00  41 9A 00 AC", at = 12, ea = true }
+
+# Shapes the game sends piece by piece, though nothing changes between the pieces
+sky_tile_tu0 = { pattern = "7F C3 F3 78  48 ?? ?? ??  2F 1B 01 80  40 99 FF 54  7E EB BB 78  2F 17 01 80  40 99 FF 18" }
+shape_end_tu0 = { pattern = "7F C3 F3 78  48 ?? ?? ??  2F 1B 01 80  40 99 FF 54  7E EB BB 78  2F 17 01 80  40 99 FF 18", at = 4, ea = true }
+sky_tile_tu1 = { pattern = "7F C3 F3 78  48 ?? ?? ??  2F 1A 01 80  40 99 FF 50  7E EB BB 78  2F 17 01 80  40 99 FF 14" }
+sky_tile_2016 = { pattern = "7F C3 F3 78  4B ?? ?? ??  2F 1A 01 80  40 99 FF 30  7E CB B3 78  2F 16 01 80  40 99 FE F4" }
+sky_tile_tu75 = { pattern = "7F A3 EB 78  4B ?? ?? ??  2F 1C 01 80  40 99 FF 70  7F 6B DB 78  2F 1B 01 80  40 99 FF 34" }
+shape_end_tu75 = { pattern = "7F A3 EB 78  4B ?? ?? ??  2F 1C 01 80  40 99 FF 70  7F 6B DB 78  2F 1B 01 80  40 99 FF 34", at = 4, ea = true }
+cloud_side_tu0 = { pattern = "7F E3 FB 78  48 ?? ?? ??  2F 15 00 01  41 9A 00 0C  2F 15 00 06  40 9A 01 2C" }
+cloud_side_tu1 = { pattern = "7F E3 FB 78  48 ?? ?? ??  2F 14 00 01  41 9A 00 0C  2F 14 00 06  40 9A 01 30" }
+cloud_side_2016 = { pattern = "7F E3 FB 78  4B ?? ?? ??  2F 16 00 01  41 9A 00 0C  2F 16 00 06  40 9A 01 48" }
+cloud_side_tu75 = { pattern = "7F E3 FB 78  4B ?? ?? ??  2F 1C 00 01  41 9A 00 0C  2F 1C 00 06  40 9A 01 10" }
+box_side_tu1 = { pattern = "7F E3 FB 78  48 ?? ?? ??  81 79 00 0C  3B 18 00 01  3B 5A 00 04  7F 18 58 40  41 98 FE 70" }
+box_side_tu0 = { pattern = "C9 89 00 10  C9 69 00 08  FD 4C 07 F2  C9 29 00 00  9B 9F 00 15  D1 BF 00 08  FD 0B 07 F2  D0 1F 00 0C  FC FF 02 72  FC 60 50 18  FC 40 40 18  FC 20 38 18  48 ?? ?? ??  3B DE 00 04  2F 1E 00 10  41 98 FF AC  7F E3 FB 78  48 ?? ?? ??  38 21 00 90", at = 64 }
+
+# Chunks that were in view: the test against the view waits for the turn of each
+view_again = { pattern = "81 7C 01 68  7D 6B F2 14  55 6A 07 3E  2B 0A 00 00", at = 8 }
+
+# The box of a chunk for the test against the view: 6 blocks around it
+chunk_box_tu0 = { pattern = "FC C0 4E 9C  FD 80 28 18  FD 60 20 18  C0 08 02 FC  FC 20 38 18  FD 40 18 18  FD 20 10 18  FD A0 30 18" }
+chunk_box_new_tu0 = { pattern = "39 09 E1 30  FD 20 56 9C  C0 08 02 FC  FC C0 46 9C  FC 20 38 18" }
+chunk_box_tu1 = { pattern = "FC C0 4E 9C  FD 80 28 18  FD 60 20 18  C0 08 03 B8  FC 20 38 18  FD 40 18 18  FD 20 10 18  FD A0 30 18" }
+chunk_box_new_tu1 = { pattern = "39 09 CE 40  FD 20 56 9C  C0 08 03 B8  FC C0 46 9C  FC 20 38 18" }
+chunk_box_2016 = { pattern = "C8 CA 07 58  C8 6A 07 50  FC A0 30 90  FC 40 18 90  FC 80 30 90  FC 20 18 90" }
+chunk_box_tu75 = { pattern = "C8 CB C0 20  C8 6A 5C 90  FC A0 30 90  FC 40 18 90  FC 80 30 90  FC 20 18 90" }
 
 [picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
 screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
@@ -1882,8 +1930,983 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 li      r11, 0
         '''
 
+[[patch]]
+    name = "Performance"
+    desc = "The same picture with less work for the device, most of all in split screen."
+    author = "xenios-jp"
+    is_enabled = true
+
+    builds = ["tu0"]
+
+    # Each side adds to the shape of the one before; only the last is followed by the drawing
+    [[patch.asm]]
+        at = "block_sides_base"
+        expect = "7F E3 FB 78  4B ?? ?? ??  39 20 7F 00  9B 9F 00 3C  7F 05 C3 78  93 DF 00 04"
+        code = '''
+                li      r9, 0x7f00
+                mr      r5, r24
+                li      r4, 1
+                mr      r3, r29
+                stw     r9, 0x38(r31)
+                b       block_sides_base+0x40
+        '''
+
+    [[patch.asm]]
+        at = "block_sides_base+0x6c"
+        expect = "7F E3 FB 78  4B ?? ?? ??  9B 9F 00 3C  93 DF 00 04  3C C0 00 81  93 DF 00 18"
+        code = '''
+                lis     r6, 0x81
+                mr      r5, r24
+                li      r4, 2
+                mr      r3, r29
+                stw     r6, 0x38(r31)
+                b       block_sides_base+0xa8
+        '''
+
+    [[patch.asm]]
+        at = "block_sides_base+0xd8"
+        expect = "7F E3 FB 78  4B ?? ?? ??  9B 9F 00 3C  93 DF 00 04  3D 20 00 7F  93 DF 00 18"
+        code = '''
+                lis     r9, 0x7f
+                mr      r5, r24
+                li      r4, 3
+                mr      r3, r29
+                stw     r9, 0x38(r31)
+                b       block_sides_base+0x118
+        '''
+
+    [[patch.asm]]
+        at = "block_sides_base+0x144"
+        expect = "7F E3 FB 78  4B ?? ?? ??  3B 20 00 80  9B 9F 00 3C  7F 05 C3 78  93 DF 00 04"
+        code = '''
+                li      r25, 0x80
+                mr      r5, r24
+                li      r4, 4
+                mr      r3, r29
+                stw     r25, 0x38(r31)
+                b       block_sides_base+0x184
+        '''
+
+    [[patch.asm]]
+        at = "block_sides_base+0x1b0"
+        expect = "7F E3 FB 78  4B ?? ?? ??  9B 9F 00 3C  93 DF 00 04  7F 05 C3 78"
+        code = '''
+                mr      r5, r24
+                li      r4, 5
+                mr      r3, r29
+                stw     r25, 0x38(r31)
+                b       block_sides_base+0x1ec
+        '''
+
+    # The game sends each of the 169 tiles by itself, though the sky below is one shape. The end of
+    # a shape leaves its counts at 0, so they needn't be cleared for every tile
+    [[patch.asm]]
+        at = "sky_tile_tu0-0x98"
+        expect = "93 BE 00 04"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "sky_tile_tu0-0x84"
+        expect = "93 BE 00 18"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "sky_tile_tu0-0x80"
+        expect = "93 BE 00 20"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "sky_tile_tu0"
+        expect = "7F C3 F3 78  48 ?? ?? ??  2F 1B 01 80  40 99 FF 54  7E EB BB 78  2F 17 01 80  40 99 FF 18"
+        code = '''
+                cmpwi   cr6, r27, 0x180
+                ble     cr6, sky_tile_tu0-0xa0
+                mr      r11, r23
+                cmpwi   cr6, r23, 0x180
+                ble     cr6, sky_tile_tu0-0xd0
+                mr      r3, r30
+                bl      shape_end_tu0
+        '''
+
+    # The list that is drawn, number 6, holds all six kinds of sides. There a kind adds to the
+    # shape of the one before; in the lists of one kind nothing changes
+    [[patch.asm]]
+        at = "cloud_side_tu0"
+        expect = "7F E3 FB 78  48 ?? ?? ??  2F 15 00 01  41 9A 00 0C  2F 15 00 06  40 9A 01 2C  9B DF 00 3C  7F 7C DB 78  93 7F 00 04  93 7F 00 18  93 7F 00 20"
+        code = '''
+                cmpwi   cr6, r21, 6
+                beq     cr6, cloud_side_tu0+0x28
+                mr      r3, r31
+                bl      shape_end_tu0
+                cmpwi   cr6, r21, 1
+                bne     cr6, cloud_side_tu0+0x148
+                stb     r30, 0x3c(r31)
+                stw     r27, 0x4(r31)
+                stw     r27, 0x18(r31)
+                stw     r27, 0x20(r31)
+                mr      r28, r27
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu0+0x138"
+        expect = "7F E3 FB 78  48 ?? ?? ??  2F 15 00 02  41 9A 00 0C  2F 15 00 06  40 9A 01 28  9B DF 00 3C  7F 7C DB 78  93 7F 00 04  93 7F 00 18  93 7F 00 20"
+        code = '''
+                cmpwi   cr6, r21, 6
+                beq     cr6, cloud_side_tu0+0x160
+                mr      r3, r31
+                bl      shape_end_tu0
+                cmpwi   cr6, r21, 2
+                bne     cr6, cloud_side_tu0+0x27c
+                stb     r30, 0x3c(r31)
+                stw     r27, 0x4(r31)
+                stw     r27, 0x18(r31)
+                stw     r27, 0x20(r31)
+                mr      r28, r27
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu0+0x26c"
+        expect = "7F E3 FB 78  48 ?? ?? ??  2F 15 00 03  41 9A 00 0C  2F 15 00 06  40 9A 01 2C  9B DF 00 3C  7F 7C DB 78  93 7F 00 04  93 7F 00 18  93 7F 00 20"
+        code = '''
+                cmpwi   cr6, r21, 6
+                beq     cr6, cloud_side_tu0+0x294
+                mr      r3, r31
+                bl      shape_end_tu0
+                cmpwi   cr6, r21, 3
+                bne     cr6, cloud_side_tu0+0x3b4
+                stb     r30, 0x3c(r31)
+                stw     r27, 0x4(r31)
+                stw     r27, 0x18(r31)
+                stw     r27, 0x20(r31)
+                mr      r28, r27
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu0+0x3a4"
+        expect = "7F E3 FB 78  48 ?? ?? ??  2F 15 00 04  41 9A 00 0C  2F 15 00 06  40 9A 01 28  9B DF 00 3C  7F 7C DB 78  93 7F 00 04  93 7F 00 18  93 7F 00 20"
+        code = '''
+                cmpwi   cr6, r21, 6
+                beq     cr6, cloud_side_tu0+0x3cc
+                mr      r3, r31
+                bl      shape_end_tu0
+                cmpwi   cr6, r21, 4
+                bne     cr6, cloud_side_tu0+0x4e8
+                stb     r30, 0x3c(r31)
+                stw     r27, 0x4(r31)
+                stw     r27, 0x18(r31)
+                stw     r27, 0x20(r31)
+                mr      r28, r27
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu0+0x4d8"
+        expect = "7F E3 FB 78  48 ?? ?? ??  2F 15 00 05  41 9A 00 0C  2F 15 00 06  40 9A 01 2C  9B DF 00 3C  7F 7C DB 78  93 7F 00 04  93 7F 00 18  93 7F 00 20"
+        code = '''
+                cmpwi   cr6, r21, 6
+                beq     cr6, cloud_side_tu0+0x500
+                mr      r3, r31
+                bl      shape_end_tu0
+                cmpwi   cr6, r21, 5
+                bne     cr6, cloud_side_tu0+0x618
+                stb     r30, 0x3c(r31)
+                stw     r27, 0x4(r31)
+                stw     r27, 0x18(r31)
+                stw     r27, 0x20(r31)
+                mr      r28, r27
+        '''
+
+    # The six sides of a box become one shape. The end of a shape leaves its counts at 0
+    [[patch.asm]]
+        at = "box_side_tu0-0x134"
+        expect = "93 DF 00 04"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "box_side_tu0-0x128"
+        expect = "93 DF 00 18"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "box_side_tu0-0x120"
+        expect = "93 DF 00 20"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "box_side_tu0"
+        expect = "7F E3 FB 78"
+        code = '''
+                b       hdr_padding+0x7C0
+        '''
+
+    # Every caller goes through a box with the box in r31, the side's number in r30 and how many
+    # there are at 0xC: only the last side ends the shape
+    [[patch.asm]]
+        at = "hdr_padding+0x7C0"
+        expect = "zeros"
+        code = '''
+                lwz     r11, 0x84(r1)
+                lwz     r10, 0x7C(r1)
+                lwz     r11, 0xC(r11)
+                addi    r10, r10, 1
+                cmplw   cr6, r10, r11
+                blt     cr6, l1
+                mr      r3, r31
+                bl      shape_end_tu0
+                l1:     b       box_side_tu0+8
+        '''
+
+    # A chunk in view is tested again when the last four bits of a count and its number together are
+    # 0. The count rises with each player's view, not each frame: with 2 or 4 players a half or
+    # three quarters of the chunks never have their turn and are drawn until they are unloaded.
+    # Without the last two bits each has its turn within 4 frames with 4 players, 13 with one
+    [[patch.be32]]
+        address = "view_again"
+        value = 0x556A073A    # rlwinm r10, r11, 0, 28, 29
+        expect = 0x556A073E
+
+    # The box that is tested reaches 6 blocks beyond a chunk on every side. What a chunk draws
+    # stays within half a block of it, and the test uses the view that is drawn: 2 are enough
+    [[patch.be32]]
+        address = "chunk_box_tu0+0xc"
+        value = 0xC0080214
+        expect = 0xC00802FC
+
+    [[patch.be32]]
+        address = "chunk_box_new_tu0+0x8"
+        value = 0xC0080214
+        expect = 0xC00802FC
+
+[[patch]]
+    name = "Performance"
+    desc = "The same picture with less work for the device, most of all in split screen."
+    author = "xenios-jp"
+    is_enabled = true
+
+    builds = ["apr2013"]
+    code = "chunks"
+
+    # Where the list of chunks is, and where it notes that some are left
+    [[patch.expect_hash]]
+        at = "chunk_list"
+        size = 4
+        sha256 = "0695711bc48956225178e79eae9d7fc48171ca380e703d8f3971c625afa00383"
+
+    [[patch.expect_hash]]
+        at = "chunk_left"
+        size = 16
+        sha256 = "81e2861d4fbc697f89b79d53f89bd6e79e6d53b14f489135a7ea68774d3183a8"
+
+    [[patch.asm]]
+        at = "queue_added"
+        expect = "mr r3, r31"
+        code = '''
+                bl      hdr_padding+0x740
+        '''
+
+    # The game reaches the code from here
+    [[patch.asm]]
+        at = "hdr_padding+0x740"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(chunk_queued)
+                addi    r12, r12, lo(chunk_queued)
+                mtctr   r12
+                bctr
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0x700"
+        expect = "zeros"
+        code = '''
+                lwz     r3, 0x24(r22)
+                lhz     r4, 0x230(r3)
+                addi    r3, r3, 0x230
+                lis     r12, ha(chunk_rest)
+                addi    r12, r12, lo(chunk_rest)
+                mtctr   r12
+                bctrl
+                b       chunk_next
+        '''
+
+    [[patch.asm]]
+        at = "chunk_round"
+        expect = "4B FF ?? ??"
+        code = '''
+                b       hdr_padding+0x700
+        '''
+
+    # Each side adds to the shape of the one before. Only grass, whose top has a colour of its
+    # own, is still drawn before and after that side
+    [[patch.asm]]
+        at = "block_sides"
+        expect = "7F E3 FB 78  4B ?? ?? ??  56 F7 06 3E  2B 17 00 00  41 9A 00 94"
+        code = '''
+                clrlwi  r23, r23, 24
+                cmplwi  cr6, r23, 0
+                beq     cr6, block_sides+0xA4
+                mr      r3, r31
+                bl      shape_end
+        '''
+
+    [[patch.asm]]
+        at = "block_sides+0xa4"
+        expect = "9B 9F 00 40  39 60 7F 00  93 DF 00 04  7F 05 C3 78  93 DF 00 1C  38 80 00 01  93 5F 00 2C"
+        code = '''
+                li      r11, 0x7f00
+                stb     r28, 0x40(r31)
+                mr      r5, r24
+                li      r4, 1
+                mr      r3, r29
+                stw     r11, 0x3C(r31)
+                b       block_sides+0xe0
+        '''
+
+    [[patch.asm]]
+        at = "block_sides+0x10C"
+        expect = "7F E3 FB 78  4B ?? ?? ??  2B 17 00 00  41 9A 00 28"
+        code = '''
+                cmplwi  cr6, r23, 0
+                beq     cr6, block_sides+0x140
+                mr      r3, r31
+                bl      shape_end
+        '''
+
+    [[patch.asm]]
+        at = "block_sides+0x140"
+        expect = "3D 60 00 81  9B 9F 00 40  93 DF 00 04  7F 05 C3 78  93 DF 00 1C  38 80 00 02  93 DF 00 24"
+        code = '''
+                lis     r11, 0x81
+                stb     r28, 0x40(r31)
+                mr      r5, r24
+                li      r4, 2
+                mr      r3, r29
+                stw     r11, 0x3C(r31)
+                b       block_sides+0x17c
+        '''
+
+    [[patch.asm]]
+        at = "block_sides+0x1a8"
+        expect = "7F E3 FB 78  4B ?? ?? ??  9B 9F 00 40  93 DF 00 04  3D 00 00 7F  93 DF 00 1C"
+        code = '''
+                lis     r8, 0x7f
+                mr      r5, r24
+                li      r4, 3
+                mr      r3, r29
+                stw     r8, 0x3C(r31)
+                b       block_sides+0x1ec
+        '''
+
+    [[patch.asm]]
+        at = "block_sides+0x218"
+        expect = "7F E3 FB 78  4B ?? ?? ??  39 60 00 81  9B 9F 00 40  7F 05 C3 78  93 DF 00 04"
+        code = '''
+                li      r11, 0x81
+                mr      r5, r24
+                li      r4, 4
+                mr      r3, r29
+                stw     r11, 0x3C(r31)
+                b       block_sides+0x25c
+        '''
+
+    [[patch.asm]]
+        at = "block_sides+0x288"
+        expect = "7F E3 FB 78  4B ?? ?? ??  39 00 00 7F  9B 9F 00 40  7F 05 C3 78  93 DF 00 1C"
+        code = '''
+                li      r8, 0x7f
+                mr      r5, r24
+                li      r4, 5
+                mr      r3, r29
+                stw     r8, 0x3C(r31)
+                b       block_sides+0x2cc
+        '''
+
+    # The game sends each of the 169 tiles by itself, though the sky below is one shape. The end of
+    # a shape leaves its counts at 0, so they needn't be cleared for every tile
+    [[patch.asm]]
+        at = "sky_tile_tu1-0x9c"
+        expect = "93 BE 00 04"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "sky_tile_tu1-0x88"
+        expect = "93 BE 00 1C"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "sky_tile_tu1-0x84"
+        expect = "93 BE 00 24"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "sky_tile_tu1"
+        expect = "7F C3 F3 78  48 ?? ?? ??  2F 1A 01 80  40 99 FF 50  7E EB BB 78  2F 17 01 80  40 99 FF 14"
+        code = '''
+                cmpwi   cr6, r26, 0x180
+                ble     cr6, sky_tile_tu1-0xa4
+                mr      r11, r23
+                cmpwi   cr6, r23, 0x180
+                ble     cr6, sky_tile_tu1-0xd4
+                mr      r3, r30
+                bl      shape_end
+        '''
+
+    # The list that is drawn, number 6, holds all six kinds of sides. There a kind adds to the
+    # shape of the one before; in the lists of one kind nothing changes
+    [[patch.asm]]
+        at = "cloud_side_tu1"
+        expect = "7F E3 FB 78  48 ?? ?? ??  2F 14 00 01  41 9A 00 0C  2F 14 00 06  40 9A 01 30  9B DF 00 40  7F 9B E3 78  93 9F 00 04  93 9F 00 1C  93 9F 00 24"
+        code = '''
+                cmpwi   cr6, r20, 6
+                beq     cr6, cloud_side_tu1+0x28
+                mr      r3, r31
+                bl      shape_end
+                cmpwi   cr6, r20, 1
+                bne     cr6, cloud_side_tu1+0x14c
+                stb     r30, 0x40(r31)
+                stw     r28, 0x4(r31)
+                stw     r28, 0x1c(r31)
+                stw     r28, 0x24(r31)
+                mr      r27, r28
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu1+0x13c"
+        expect = "7F E3 FB 78  48 ?? ?? ??  2F 14 00 02  41 9A 00 0C  2F 14 00 06  40 9A 01 2C  9B DF 00 40  7F 9B E3 78  93 9F 00 04  93 9F 00 1C  93 9F 00 24"
+        code = '''
+                cmpwi   cr6, r20, 6
+                beq     cr6, cloud_side_tu1+0x164
+                mr      r3, r31
+                bl      shape_end
+                cmpwi   cr6, r20, 2
+                bne     cr6, cloud_side_tu1+0x284
+                stb     r30, 0x40(r31)
+                stw     r28, 0x4(r31)
+                stw     r28, 0x1c(r31)
+                stw     r28, 0x24(r31)
+                mr      r27, r28
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu1+0x274"
+        expect = "7F E3 FB 78  48 ?? ?? ??  2F 14 00 03  41 9A 00 0C  2F 14 00 06  40 9A 01 30  9B DF 00 40  7F 9B E3 78  93 9F 00 04  93 9F 00 1C  93 9F 00 24"
+        code = '''
+                cmpwi   cr6, r20, 6
+                beq     cr6, cloud_side_tu1+0x29c
+                mr      r3, r31
+                bl      shape_end
+                cmpwi   cr6, r20, 3
+                bne     cr6, cloud_side_tu1+0x3c0
+                stb     r30, 0x40(r31)
+                stw     r28, 0x4(r31)
+                stw     r28, 0x1c(r31)
+                stw     r28, 0x24(r31)
+                mr      r27, r28
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu1+0x3b0"
+        expect = "7F E3 FB 78  48 ?? ?? ??  2F 14 00 04  41 9A 00 0C  2F 14 00 06  40 9A 01 2C  9B DF 00 40  7F 9B E3 78  93 9F 00 04  93 9F 00 1C  93 9F 00 24"
+        code = '''
+                cmpwi   cr6, r20, 6
+                beq     cr6, cloud_side_tu1+0x3d8
+                mr      r3, r31
+                bl      shape_end
+                cmpwi   cr6, r20, 4
+                bne     cr6, cloud_side_tu1+0x4f8
+                stb     r30, 0x40(r31)
+                stw     r28, 0x4(r31)
+                stw     r28, 0x1c(r31)
+                stw     r28, 0x24(r31)
+                mr      r27, r28
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu1+0x4e8"
+        expect = "7F E3 FB 78  48 ?? ?? ??  2F 14 00 05  41 9A 00 0C  2F 14 00 06  40 9A 01 30  9B DF 00 40  7F 9B E3 78  93 9F 00 04  93 9F 00 1C  93 9F 00 24"
+        code = '''
+                cmpwi   cr6, r20, 6
+                beq     cr6, cloud_side_tu1+0x510
+                mr      r3, r31
+                bl      shape_end
+                cmpwi   cr6, r20, 5
+                bne     cr6, cloud_side_tu1+0x62c
+                stb     r30, 0x40(r31)
+                stw     r28, 0x4(r31)
+                stw     r28, 0x1c(r31)
+                stw     r28, 0x24(r31)
+                mr      r27, r28
+        '''
+
+    # The six sides of a box become one shape. The end of a shape leaves its counts at 0
+    [[patch.asm]]
+        at = "box_side_tu1-0x128"
+        expect = "93 DF 00 04  93 DF 00 1C  93 DF 00 24"
+        code = '''
+                nop
+                nop
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "box_side_tu1"
+        expect = "7F E3 FB 78  48 ?? ?? ??  81 79 00 0C  3B 18 00 01  3B 5A 00 04  7F 18 58 40  41 98 FE 70"
+        code = '''
+                lwz     r11, 0xC(r25)
+                addi    r24, r24, 1
+                addi    r26, r26, 4
+                cmplw   cr6, r24, r11
+                blt     cr6, box_side_tu1-0x178
+                mr      r3, r31
+                bl      shape_end
+        '''
+
+    # A chunk in view is tested again when the last four bits of a count and its number together are
+    # 0. The count rises with each player's view, not each frame: with 2 or 4 players a half or
+    # three quarters of the chunks never have their turn and are drawn until they are unloaded.
+    # Without the last two bits each has its turn within 4 frames with 4 players, 13 with one
+    [[patch.be32]]
+        address = "view_again"
+        value = 0x556A073A    # rlwinm r10, r11, 0, 28, 29
+        expect = 0x556A073E
+
+    # The box that is tested reaches 6 blocks beyond a chunk on every side. What a chunk draws
+    # stays within half a block of it, and the test uses the view that is drawn: 2 are enough
+    [[patch.be32]]
+        address = "chunk_box_tu1+0xc"
+        value = 0xC008029C
+        expect = 0xC00803B8
+
+    [[patch.be32]]
+        address = "chunk_box_new_tu1+0x8"
+        value = 0xC008029C
+        expect = 0xC00803B8
+
+[[patch]]
+    name = "Performance"
+    desc = "The same picture with less work for the device, most of all in split screen."
+    author = "xenios-jp"
+    is_enabled = true
+
+    builds = ["jun2016"]
+    code = "chunks"
+
+    # Where the list of chunks is, and where it notes that some are left
+    [[patch.expect_hash]]
+        at = "chunk_list_2016"
+        size = 4
+        sha256 = "71b2a413014db8bfe99849c1ed25df2e4c6227e72601d39e36e427ce15d7dfc9"
+
+    [[patch.expect_hash]]
+        at = "chunk_left_2016"
+        size = 4
+        sha256 = "2db884e3cc13e7754f19636a06e5d558517aa011cb4b9f9a2b0b75226a7d8dcf"
+
+    [[patch.asm]]
+        at = "queue_added"
+        expect = "mr r3, r31"
+        code = '''
+                bl      hdr_padding+0x740
+        '''
+
+    # The game reaches the code from here
+    [[patch.asm]]
+        at = "hdr_padding+0x740"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(chunk_queued)
+                addi    r12, r12, lo(chunk_queued)
+                mtctr   r12
+                bctr
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0x700"
+        expect = "zeros"
+        code = '''
+                lwz     r3, 0x2C(r17)
+                lbz     r4, 0x254(r3)
+                addi    r3, r3, 0x254
+                lis     r12, ha(chunk_rest)
+                addi    r12, r12, lo(chunk_rest)
+                mtctr   r12
+                bctrl
+                b       chunk_next_2016
+        '''
+
+    [[patch.asm]]
+        at = "chunk_round_2016"
+        expect = "4B FF ?? ??"
+        code = '''
+                b       hdr_padding+0x700
+        '''
+
+    # Each side adds to the shape of the one before. Only grass, whose sides have colours of
+    # their own, is still drawn side by side
+    [[patch.asm]]
+        at = "block_sides_2016"
+        expect = "2B 1A 00 00  41 9A 00 0C  7F E3 FB 78  4B ?? ?? ??  56 94 06 3E  2B 14 00 00  41 9A 00 AC"
+        code = '''
+                clrlwi  r20, r20, 24
+                cmplwi  cr6, r20, 0
+                beq     cr6, block_sides_2016+0x114
+                cmplwi  cr6, r26, 0
+                beq     cr6, block_sides_2016+0x1c
+                mr      r3, r31
+                bl      shape_end_2016
+        '''
+
+    [[patch.asm]]
+        at = "block_sides_2016+0x148"
+        expect = "2B 1A 00 00  41 9A 00 0C  7F E3 FB 78  4B ?? ?? ??  2B 14 00 00  41 9A 00 3C"
+        code = '''
+                cmplwi  cr6, r20, 0
+                beq     cr6, block_sides_2016+0x1e8
+                cmplwi  cr6, r26, 0
+                beq     cr6, block_sides_2016+0x160
+                mr      r3, r31
+                bl      shape_end_2016
+        '''
+
+    [[patch.asm]]
+        at = "block_sides_2016+0x220"
+        expect = "2B 1A 00 00  41 9A 00 0C  7F E3 FB 78  4B ?? ?? ??  2B 14 00 00  41 9A 01 60"
+        code = '''
+                cmplwi  cr6, r20, 0
+                beq     cr6, block_sides_2016+0x3e4
+                cmplwi  cr6, r26, 0
+                beq     cr6, block_sides_2016+0x238
+                mr      r3, r31
+                bl      shape_end_2016
+        '''
+
+    [[patch.asm]]
+        at = "block_sides_2016+0x418"
+        expect = "2B 1A 00 00  41 9A 00 0C  7F E3 FB 78  4B ?? ?? ??  2B 14 00 00  41 9A 01 5C"
+        code = '''
+                cmplwi  cr6, r20, 0
+                beq     cr6, block_sides_2016+0x5d8
+                cmplwi  cr6, r26, 0
+                beq     cr6, block_sides_2016+0x430
+                mr      r3, r31
+                bl      shape_end_2016
+        '''
+
+    [[patch.asm]]
+        at = "block_sides_2016+0x610"
+        expect = "2B 1A 00 00  41 9A 00 0C  7F E3 FB 78  4B ?? ?? ??  2B 14 00 00  41 9A 01 5C"
+        code = '''
+                cmplwi  cr6, r20, 0
+                beq     cr6, block_sides_2016+0x7d0
+                cmplwi  cr6, r26, 0
+                beq     cr6, block_sides_2016+0x628
+                mr      r3, r31
+                bl      shape_end_2016
+        '''
+
+    # The game sends each of the 169 tiles by itself, though the sky below is one shape. The end of
+    # a shape leaves its counts at 0, so they needn't be cleared for every tile
+    [[patch.asm]]
+        at = "sky_tile_2016-0xb4"
+        expect = "93 FE 00 04"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "sky_tile_2016-0xac"
+        expect = "93 FE 00 1C"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "sky_tile_2016-0xa4"
+        expect = "93 FE 00 24"
+        code = '''
+                nop
+        '''
+
+    [[patch.asm]]
+        at = "sky_tile_2016"
+        expect = "7F C3 F3 78  4B ?? ?? ??  2F 1A 01 80  40 99 FF 30  7E CB B3 78  2F 16 01 80  40 99 FE F4"
+        code = '''
+                cmpwi   cr6, r26, 0x180
+                ble     cr6, sky_tile_2016-0xc4
+                mr      r11, r22
+                cmpwi   cr6, r22, 0x180
+                ble     cr6, sky_tile_2016-0xf4
+                mr      r3, r30
+                bl      shape_end_2016
+        '''
+
+    # The list that is drawn, number 6, holds all six kinds of sides. There a kind adds to the
+    # shape of the one before; in the lists of one kind nothing changes
+    [[patch.asm]]
+        at = "cloud_side_2016"
+        expect = "7F E3 FB 78  4B ?? ?? ??  2F 16 00 01  41 9A 00 0C  2F 16 00 06  40 9A 01 48  9B DF 00 4C  7F BB EB 78  93 BF 00 04  93 BF 00 1C  93 BF 00 24"
+        code = '''
+                cmpwi   cr6, r22, 6
+                beq     cr6, cloud_side_2016+0x28
+                mr      r3, r31
+                bl      shape_end_2016
+                cmpwi   cr6, r22, 1
+                bne     cr6, cloud_side_2016+0x164
+                stb     r30, 0x4c(r31)
+                stw     r29, 0x4(r31)
+                stw     r29, 0x1c(r31)
+                stw     r29, 0x24(r31)
+                mr      r27, r29
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_2016+0x154"
+        expect = "7F E3 FB 78  4B ?? ?? ??  2F 16 00 02  41 9A 00 0C  2F 16 00 06  40 9A 01 44  9B DF 00 4C  7F BB EB 78  93 BF 00 04  93 BF 00 1C  93 BF 00 24"
+        code = '''
+                cmpwi   cr6, r22, 6
+                beq     cr6, cloud_side_2016+0x17c
+                mr      r3, r31
+                bl      shape_end_2016
+                cmpwi   cr6, r22, 2
+                bne     cr6, cloud_side_2016+0x2b4
+                stb     r30, 0x4c(r31)
+                stw     r29, 0x4(r31)
+                stw     r29, 0x1c(r31)
+                stw     r29, 0x24(r31)
+                mr      r27, r29
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_2016+0x2a4"
+        expect = "7F E3 FB 78  4B ?? ?? ??  2F 16 00 03  41 9A 00 0C  2F 16 00 06  40 9A 01 48  9B DF 00 4C  7F BB EB 78  93 BF 00 04  93 BF 00 1C  93 BF 00 24"
+        code = '''
+                cmpwi   cr6, r22, 6
+                beq     cr6, cloud_side_2016+0x2cc
+                mr      r3, r31
+                bl      shape_end_2016
+                cmpwi   cr6, r22, 3
+                bne     cr6, cloud_side_2016+0x408
+                stb     r30, 0x4c(r31)
+                stw     r29, 0x4(r31)
+                stw     r29, 0x1c(r31)
+                stw     r29, 0x24(r31)
+                mr      r27, r29
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_2016+0x3f8"
+        expect = "7F E3 FB 78  4B ?? ?? ??  2F 16 00 04  41 9A 00 0C  2F 16 00 06  40 9A 01 44  9B DF 00 4C  7F BB EB 78  93 BF 00 04  93 BF 00 1C  93 BF 00 24"
+        code = '''
+                cmpwi   cr6, r22, 6
+                beq     cr6, cloud_side_2016+0x420
+                mr      r3, r31
+                bl      shape_end_2016
+                cmpwi   cr6, r22, 4
+                bne     cr6, cloud_side_2016+0x558
+                stb     r30, 0x4c(r31)
+                stw     r29, 0x4(r31)
+                stw     r29, 0x1c(r31)
+                stw     r29, 0x24(r31)
+                mr      r27, r29
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_2016+0x548"
+        expect = "7F E3 FB 78  4B ?? ?? ??  2F 16 00 05  41 9A 00 0C  2F 16 00 06  40 9A 01 48  9B DF 00 4C  7F BB EB 78  93 BF 00 04  93 BF 00 1C  93 BF 00 24"
+        code = '''
+                cmpwi   cr6, r22, 6
+                beq     cr6, cloud_side_2016+0x570
+                mr      r3, r31
+                bl      shape_end_2016
+                cmpwi   cr6, r22, 5
+                bne     cr6, cloud_side_2016+0x6a4
+                stb     r30, 0x4c(r31)
+                stw     r29, 0x4(r31)
+                stw     r29, 0x1c(r31)
+                stw     r29, 0x24(r31)
+                mr      r27, r29
+        '''
+
+    # The box that is tested reaches 6 blocks beyond a chunk on every side. What a chunk draws
+    # stays within half a block of it, and the test uses the view that is drawn: 2 are enough
+    [[patch.be32]]
+        address = "chunk_box_2016"
+        value = 0xC0CA0C94
+        expect = 0xC8CA0758
+
+    [[patch.be32]]
+        address = "chunk_box_2016+0x4"
+        value = 0xC06A009C
+        expect = 0xC86A0750
+
+[[patch]]
+    name = "Performance"
+    desc = "The same picture with less work for the device, most of all in split screen."
+    author = "xenios-jp"
+    is_enabled = true
+
+    builds = ["tu75"]
+    code = "chunks"
+
+    # Where the list of chunks is, and where it notes that some are left
+    [[patch.expect_hash]]
+        at = "chunk_list_tu75"
+        size = 4
+        sha256 = "c52f5545d52512cf0914e3cd9598a75428f07c5245a619462c8b6df5a39cd521"
+
+    [[patch.expect_hash]]
+        at = "chunk_left_tu75"
+        size = 4
+        sha256 = "71a71dd11d723e8235875b82443cbe6c02a9fc73f4e23df483ef3b4af8125531"
+
+    [[patch.asm]]
+        at = "queue_added"
+        expect = "mr r3, r31"
+        code = '''
+                bl      hdr_padding+0x740
+        '''
+
+    # The game reaches the code from here
+    [[patch.asm]]
+        at = "hdr_padding+0x740"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(chunk_queued)
+                addi    r12, r12, lo(chunk_queued)
+                mtctr   r12
+                bctr
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0x700"
+        expect = "zeros"
+        code = '''
+                lwz     r3, 0x30(r20)
+                lbz     r4, 0x288(r3)
+                addi    r3, r3, 0x288
+                lis     r12, ha(chunk_rest)
+                addi    r12, r12, lo(chunk_rest)
+                mtctr   r12
+                bctrl
+                li      r3, 5
+                b       chunk_round_tu75+4
+        '''
+
+    [[patch.asm]]
+        at = "chunk_round_tu75"
+        expect = "li r3, 5"
+        code = '''
+                b       hdr_padding+0x700
+        '''
+
+    # The game sends each of the 169 tiles by itself. Here a row of 13 is one shape
+    [[patch.asm]]
+        at = "sky_tile_tu75"
+        expect = "7F A3 EB 78  4B ?? ?? ??  2F 1C 01 80  40 99 FF 70  7F 6B DB 78  2F 1B 01 80  40 99 FF 34"
+        code = '''
+                cmpwi   cr6, r28, 0x180
+                ble     cr6, sky_tile_tu75-0x7c
+                mr      r3, r29
+                bl      shape_end_tu75
+                mr      r11, r27
+                cmpwi   cr6, r27, 0x180
+                ble     cr6, sky_tile_tu75-0xb4
+        '''
+
+    # The list that is drawn, number 6, holds all six kinds of sides. There a kind adds to the
+    # shape of the one before; in the lists of one kind nothing changes
+    [[patch.asm]]
+        at = "cloud_side_tu75"
+        expect = "7F E3 FB 78  4B ?? ?? ??  2F 1C 00 01  41 9A 00 0C  2F 1C 00 06  40 9A 01 10"
+        code = '''
+                cmpwi   cr6, r28, 6
+                beq     cr6, cloud_side_tu75+0x20
+                mr      r3, r31
+                bl      shape_end_tu75
+                cmpwi   cr6, r28, 1
+                bne     cr6, cloud_side_tu75+0x12c
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu75+0x11c"
+        expect = "7F E3 FB 78  4B ?? ?? ??  2F 1C 00 02  41 9A 00 0C  2F 1C 00 06  40 9A 01 0C"
+        code = '''
+                cmpwi   cr6, r28, 6
+                beq     cr6, cloud_side_tu75+0x13c
+                mr      r3, r31
+                bl      shape_end_tu75
+                cmpwi   cr6, r28, 2
+                bne     cr6, cloud_side_tu75+0x244
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu75+0x234"
+        expect = "7F E3 FB 78  4B ?? ?? ??  2F 1C 00 03  41 9A 00 0C  2F 1C 00 06  40 9A 01 10"
+        code = '''
+                cmpwi   cr6, r28, 6
+                beq     cr6, cloud_side_tu75+0x254
+                mr      r3, r31
+                bl      shape_end_tu75
+                cmpwi   cr6, r28, 3
+                bne     cr6, cloud_side_tu75+0x360
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu75+0x350"
+        expect = "7F E3 FB 78  4B ?? ?? ??  2F 1C 00 04  41 9A 00 0C  2F 1C 00 06  40 9A 01 0C"
+        code = '''
+                cmpwi   cr6, r28, 6
+                beq     cr6, cloud_side_tu75+0x370
+                mr      r3, r31
+                bl      shape_end_tu75
+                cmpwi   cr6, r28, 4
+                bne     cr6, cloud_side_tu75+0x478
+        '''
+
+    [[patch.asm]]
+        at = "cloud_side_tu75+0x468"
+        expect = "7F E3 FB 78  4B ?? ?? ??  2F 1C 00 05  41 9A 00 0C  2F 1C 00 06  40 9A 01 10"
+        code = '''
+                cmpwi   cr6, r28, 6
+                beq     cr6, cloud_side_tu75+0x488
+                mr      r3, r31
+                bl      shape_end_tu75
+                cmpwi   cr6, r28, 5
+                bne     cr6, cloud_side_tu75+0x58c
+        '''
+
+    # The box that is tested reaches 6 blocks beyond a chunk on every side. What a chunk draws
+    # stays within half a block of it, and the test uses the view that is drawn: 2 are enough
+    [[patch.be32]]
+        address = "chunk_box_tu75"
+        value = 0xC0CB6D5C
+        expect = 0xC8CBC020
+
+    [[patch.be32]]
+        address = "chunk_box_tu75+0x4"
+        value = 0xC06A5378
+        expect = 0xC86A5C90
+
 # Each renderer has its own hand call and thumbnail member. Verify both
 # before copying the 8x8 depth marker and then the colour for HDR.
+
 [[patch]]
     name = "HDR"
     desc = "On a screen that can show brighter than white: the sun, lava, torches and other bright parts of the world shine. The HUD, the menus and the rest of the picture stay as they are."
