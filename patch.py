@@ -856,6 +856,9 @@ def check_file(path, r, explicit=False):
         if modules and modules != builds and "builds" not in x:
             r.add(path, text, name, "a file with DLL builds (module = ...) gives every patch `builds`")
     for name in dict.fromkeys(x.get("name") for x in patches):
+        same = [x for x in patches if x.get("name") == name]
+        if len(same) > 1 and not any("builds" in x for x in same):
+            continue  # the app tries them in turn and takes the first that fits
         sets = [set(x.get("builds", builds)) for x in patches if x.get("name") == name]
         if sum(len(s) for s in sets) != len(set().union(*sets)):
             r.add(path, text, name, "two patches of this name can apply to one build",
