@@ -83,9 +83,25 @@ fill = { file = "fill.code.toml", sources = ["fill.S"] }
 fill_menus = { file = "fill_menus.code.toml", sources = ["fill_menus.S"] }
 fill_views = { file = "fill_views.code.toml", sources = ["fill_views.S"] }
 hdr = { file = "hdr.code.toml", sources = ["hdr.S"] }
+elements = { file = "elements.code.toml", sources = ["elements.S"] }
+panels = { file = "panels.code.toml", sources = ["panels.S"] }
 chunks = { file = "chunks.code.toml", sources = ["chunks.S"] }
 
 [symbols]
+panel_find = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  81 63 00 E4  7C 9C 23 78" }
+panel_path = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  89 64 00 00  7C 7E 1B 78" }
+panel_name = { pattern = "7C 8B 23 78  7C 89 23 78  39 43 00 80  89 0A 00 00  88 E9 00 00" }
+panel_box = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 70  81 63 00 E4  7C 7D 1B 78" }
+panel_place = { pattern = "C0 03 00 70  C1 A3 00 1C  C1 83 00 2C  ED 60 63 7A  D1 64 00 00  C1 43 00 74  C1 23 00 1C  C1 03 00 2C  EC EA 42 7A  D0 E4 00 04  C0 C3 00 78  C0 A3 00 28  C0 83 00 30" }
+element_table = { base = "element_object", at = 40, ea = true }
+element_part_of = { pattern = "41 9A ?? ??  ?? ?? ?? ??  28 03 00 00  41 82 ?? ??  39 60 00 00  38 81 00 50", at = -24 }
+menu_place = { pattern = "C0 04 00 00  D0 03 00 30  C0 04 00 04  D0 03 00 34  C0 04 00 08  D0 03 00 38  81 63 00 28" }
+menu_place_mark = { pattern = "61 6B 00 02  91 63 00 F0  4B ?? ?? ??  38 60 00 00  38 21 00 60" }
+menu_scale = { pattern = "81 23 00 E8  7C 6B 1B 78  80 C3 00 F0  71 27 00 0A" }
+menu_scale_mark = { pattern = "60 CA 00 02  38 60 00 00  91 4B 00 F0  4E 80 00 20" }
+menu_pivot = { pattern = "7C 6B 1B 78  C0 04 00 00  38 60 00 00  D0 0B 00 58  C0 04 00 04  D0 0B 00 5C  C0 04 00 08  D0 0B 00 60" }
+menu_world = { pattern = "38 7F 00 A4  38 AB 00 A4  7F C4 F3 78" }
+menu_multiply = { base = "menu_world", at = 12, ea = true }
 # Fill Screen: every version with the first menus has these places
 gl_object = { pattern = "38 21 00 80  ?? ?? ?? ??  00 00 00 00  3D 60 ?? ??  38 6B ?? ??  ?? ?? ?? ??  00 00 00 00  3D 60 ?? ??  38 6B", at = 16, ea = true }
 gl_perspective = { pattern = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  DB A1 FF D8  DB C1 FF E0  DB E1 FF E8  39 81 FF D0" }
@@ -189,13 +205,10 @@ data_8298ee80 = { pattern = "39 4B ?? ??  80 8A ?? ??  ?? ?? ?? ??  7F A3 EB 78 
 chunk_round = { pattern = "7E A3 AB 78  48 ?? ?? ??  4B FF ?? ??  7D 88 02 A6", at = 8 }
 chunk_next = { pattern = "7E A3 AB 78  48 ?? ?? ??  4B FF ?? ??  7D 88 02 A6", at = 8, ea = true }
 chunk_list = { pattern = "80 76 00 24  3B FF 00 01  48 ?? ?? ??  54 6B 06 3E" }
-chunk_left = { pattern = "89 70 02 31  2B 0B 00 00  40 9A 00 10  89 70 02 30" }
 chunk_round_2016 = { pattern = "81 75 ?? ??  81 6B 00 08  80 6B 00 04  48 ?? ?? ??  4B FF", at = 16 }
 chunk_next_2016 = { pattern = "81 75 ?? ??  81 6B 00 08  80 6B 00 04  48 ?? ?? ??  4B FF", at = 16, ea = true }
-chunk_left_2016 = { pattern = "89 7E 02 54  2B 0B 00 00  41 9A ?? ??  4B ?? ?? ??  21 7E FF C0" }
 chunk_list_2016 = { pattern = "7E DF B3 78  80 71 00 2C  3B FF 00 01  48 ?? ?? ??  54 6B 06 3E", at = 4 }
 chunk_round_tu75 = { pattern = "38 60 00 05  4B ?? ?? ??  54 69 06 3E  2B 09 00 00  40 9A FC" }
-chunk_left_tu75 = { pattern = "89 7D 02 88  2B 0B 00 00  41 9A ?? ??  4B ?? ?? ??  21 7D FF 80" }
 chunk_list_tu75 = { pattern = "7E 24 8B 78  80 74 00 30  3B FF 00 01", at = 4 }
 queue_added = { pattern = "7F E3 FB 78  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20  54 6B 04 3E  65 7F 80 07" }
 create_event = { pattern = "7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 70  7C 9F 23 78  7C BE 2B 78  2B 06 00 00  41 9A 00 1C  7C C5 33 78  38 81 00 58  38 61 00 60  48 ?? ?? ??  7C 64 1B 78  48 00 00 08  38 80 00 00  7F EB 00 34" }
@@ -227,12 +240,62 @@ box_side_tu0 = { pattern = "C9 89 00 10  C9 69 00 08  FD 4C 07 F2  C9 29 00 00  
 view_again = { pattern = "81 7C 01 68  7D 6B F2 14  55 6A 07 3E  2B 0A 00 00", at = 8 }
 
 # The box of a chunk for the test against the view: 6 blocks around it
-chunk_box_tu0 = { pattern = "FC C0 4E 9C  FD 80 28 18  FD 60 20 18  C0 08 02 FC  FC 20 38 18  FD 40 18 18  FD 20 10 18  FD A0 30 18" }
-chunk_box_new_tu0 = { pattern = "39 09 E1 30  FD 20 56 9C  C0 08 02 FC  FC C0 46 9C  FC 20 38 18" }
-chunk_box_tu1 = { pattern = "FC C0 4E 9C  FD 80 28 18  FD 60 20 18  C0 08 03 B8  FC 20 38 18  FD 40 18 18  FD 20 10 18  FD A0 30 18" }
-chunk_box_new_tu1 = { pattern = "39 09 CE 40  FD 20 56 9C  C0 08 03 B8  FC C0 46 9C  FC 20 38 18" }
-chunk_box_2016 = { pattern = "C8 CA 07 58  C8 6A 07 50  FC A0 30 90  FC 40 18 90  FC 80 30 90  FC 20 18 90" }
-chunk_box_tu75 = { pattern = "C8 CB C0 20  C8 6A 5C 90  FC A0 30 90  FC 40 18 90  FC 80 30 90  FC 20 18 90" }
+chunk_box_tu0 = { pattern = "FC C0 4E 9C  FD 80 28 18  FD 60 20 18  C0 08 ?? ??  FC 20 38 18  FD 40 18 18  FD 20 10 18  FD A0 30 18" }
+chunk_box_new_tu0 = { pattern = "39 09 ?? ??  FD 20 56 9C  C0 08 ?? ??  FC C0 46 9C  FC 20 38 18" }
+chunk_box_tu1 = { pattern = "FC C0 4E 9C  FD 80 28 18  FD 60 20 18  C0 08 ?? ??  FC 20 38 18  FD 40 18 18  FD 20 10 18  FD A0 30 18" }
+chunk_box_new_tu1 = { pattern = "39 09 ?? ??  FD 20 56 9C  C0 08 ?? ??  FC C0 46 9C  FC 20 38 18" }
+chunk_box_2016 = { pattern = "C8 CA ?? ??  C8 6A ?? ??  FC A0 30 90  FC 40 18 90  FC 80 30 90  FC 20 18 90  ?? ?? ?? ??  90 7F 00 34" }
+chunk_box_tu75 = { pattern = "C8 CB ?? ??  C8 6A ?? ??  FC A0 30 90  FC 40 18 90  FC 80 30 90  FC 20 18 90  ?? ?? ?? ??  90 7F 00 34" }
+# Places that follow from others: what a call goes to, and what an instruction refers to
+box_two_tu0 = { pattern = "40 00 00 00  3F EB 33 33  33 33 33 33  42 10 00 00  44 A0 00 00" }
+box_two_tu1 = { pattern = "40 00 00 00  3F A0 00 00  BE A0 D9 7C  3E 80 00 00  41 10 00 00" }
+box_high_2016 = { pattern = "41 90 00 00  40 B0 00 00  BD C1 04 FB  BF 86 0A 92" }
+box_low_2016 = { pattern = "C0 00 00 00  3F 84 7A E1  40 00 00 00  3F B9 99 99  99 99 99 9A" }
+box_high_tu75 = { pattern = "3F F8 00 00  00 00 00 00  3F 4C CC CD  41 90 00 00", at = 12 }
+box_low_tu75 = { pattern = "C0 00 00 00  41 B0 00 00  00 67 00 75  00 69 00 2E" }
+chunk_box_pool_tu0 = { base = "chunk_box_tu0", at = -8, ea = true }
+chunk_box_six_tu0 = { base = "chunk_box_tu0", at = 14, read = "s16" }
+chunk_box_pool_new_tu0 = { base = "chunk_box_new_tu0", ea = true }
+chunk_box_six_new_tu0 = { base = "chunk_box_new_tu0", at = 10, read = "s16" }
+chunk_box_pool_tu1 = { base = "chunk_box_tu1", at = -8, ea = true }
+chunk_box_six_tu1 = { base = "chunk_box_tu1", at = 14, read = "s16" }
+chunk_box_pool_new_tu1 = { base = "chunk_box_new_tu1", ea = true }
+chunk_box_six_new_tu1 = { base = "chunk_box_new_tu1", at = 10, read = "s16" }
+chunk_box_pool_2016 = { base = "chunk_box_2016", at = -4, ea = true }
+chunk_box_high_2016 = { base = "chunk_box_2016", at = 2, read = "s16" }
+chunk_box_high_tu75 = { base = "chunk_box_tu75", ea = true }
+chunk_box_low_2016 = { base = "chunk_box_2016", at = 6, read = "s16" }
+chunk_box_low_tu75 = { base = "chunk_box_tu75", at = 4, ea = true }
+chunk_build = { base = "chunk_list", at = 8, ea = true }
+chunk_build_2016 = { base = "chunk_list_2016", at = 8, ea = true }
+chunk_build_tu75 = { base = "chunk_list_tu75", at = 8, ea = true }
+chunk_take = { base = "chunk_build", at = 164, ea = true }
+queue_pop = { base = "chunk_take", at = 112, ea = true }
+chunk_take_2016 = { base = "chunk_build_2016", at = 196, ea = true }
+queue_pop_2016 = { base = "chunk_take_2016", at = 112, ea = true }
+chunk_take_tu75 = { base = "chunk_build_tu75", at = 248, ea = true }
+queue_pop_tu75 = { base = "chunk_take_tu75", at = 112, ea = true }
+queue_push = { base = "queue_added", at = -32, ea = true }
+block_end_tu0 = { base = "block_sides_base", at = 4, ea = true }
+cloud_end_tu0 = { base = "cloud_side_tu0", at = 4, ea = true }
+box_end_tu0 = { base = "box_side_tu0", at = 4, ea = true }
+sky_end_tu1 = { base = "sky_tile_tu1", at = 4, ea = true }
+cloud_end_tu1 = { base = "cloud_side_tu1", at = 4, ea = true }
+box_end_tu1 = { base = "box_side_tu1", at = 4, ea = true }
+sky_end_2016 = { base = "sky_tile_2016", at = 4, ea = true }
+cloud_end_2016 = { base = "cloud_side_2016", at = 4, ea = true }
+cloud_end_tu75 = { base = "cloud_side_tu75", at = 4, ea = true }
+shape_begin_tu75 = { base = "sky_tile_tu75", at = -128, ea = true }
+cloud_begin_tu75 = { base = "cloud_side_tu75", at = 28, ea = true }
+box_save_tu0 = { base = "box_side_tu0", at = -412, ea = true }
+box_call_a_tu0 = { pattern = "3B 6A AA 90  3B 4B E1 30  83 F8 00 00", at = 212 }
+box_call_b_tu0 = { pattern = "7C BD 2B 78  2B 0B 00 00  40 9A 03 00", at = 216 }
+box_call_c_tu0 = { pattern = "3D 60 ?? ??  3D 40 ?? ??  3A FF 00 10  3A C0 00 09", at = 232 }
+box_call_d_tu0 = { pattern = "C0 1A 00 A8  3B 6B AA 90  EC 00 18 28", at = 220 }
+box_call_e_tu0 = { pattern = "3D 60 ?? ??  3D 40 ?? ??  3A FF 00 10  3A C0 00 08", at = 232 }
+element_object = { base = "element_part_of", at = 28, ea = true }
+element_data = { base = "element_part_of", at = 52, ea = true }
+panel_any = { base = "panel_name", at = 60, ea = true }
 
 [picture_setting]  # the game's Picture setting: Screen, Quality and MetalFX (README.md)
 screen = "Fill Screen"  # Screen: Fill. This patch is part of the setting, not a switch
@@ -1932,11 +1995,12 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
 
 [[patch]]
     name = "Performance"
-    desc = "The same picture with less work for the device, most of all in split screen."
+    desc = "Runs faster and smoother, with the same picture."
     author = "xenios-jp"
     is_enabled = true
+    # The first versions: a corner of the land has 12 bytes
 
-    builds = ["tu0"]
+    code = ["elements"]
 
     # Each side adds to the shape of the one before; only the last is followed by the drawing
     [[patch.asm]]
@@ -2178,35 +2242,465 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
 
     # The box that is tested reaches 6 blocks beyond a chunk on every side. What a chunk draws
     # stays within half a block of it, and the test uses the view that is drawn: 2 are enough
-    [[patch.be32]]
+    [[patch.be16]]
         address = "chunk_box_tu0+0xc"
-        value = 0xC0080214
-        expect = 0xC00802FC
+        value = 0xC008
+        expect = 0xC008
+
+    [[patch.be16]]
+        address = "chunk_box_tu0+0xe"
+        value = "box_two_tu0-chunk_box_pool_tu0"
+        expect = "?? ??  FC 20 38 18"
+
+    [[patch.be16]]
+        address = "chunk_box_new_tu0+0x8"
+        value = 0xC008
+        expect = 0xC008
+
+    [[patch.be16]]
+        address = "chunk_box_new_tu0+0xa"
+        value = "box_two_tu0-chunk_box_pool_new_tu0"
+        expect = "?? ??  FC C0 46 9C"
+
+    # The menus' elements are found in one step, see elements.S
+    [[patch.asm]]
+        at = "element_part_of"
+        expect = "7D 88 02 A6  91 81 FF F8  94 21 FF A0  2B 03 00 00"
+        code = '''
+                lis     r12, ha(element_part)
+                addi    r12, r12, lo(element_part)
+                mtctr   r12
+                bctr
+        '''
+
+    # The game sets place, scale and pivot of the HUD's elements again in every frame, and each time everything below an element
+    # was placed anew. Now only a value that differs from the one before counts as a change
+    [[patch.asm]]
+        at = "menu_place"
+        expect = "lfs f0, 0(r4)"
+        code = '''
+                bl      hdr_padding+0xA00
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA00"
+        expect = "zeros"
+        code = '''
+                lfs     f9, 0x30(r3)
+                lfs     f10, 0x34(r3)
+                lfs     f11, 0x38(r3)
+                lfs     f0, 0(r4)
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "menu_place_mark"
+        expect = "ori r11, r11, 2"
+        code = '''
+                bl      hdr_padding+0xA20
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA20"
+        expect = "zeros"
+        code = '''
+                lfs     f0, 0x30(r3)
+                fcmpu   cr6, f0, f9
+                bne     cr6, changed
+                lfs     f0, 0x34(r3)
+                fcmpu   cr6, f0, f10
+                bne     cr6, changed
+                lfs     f0, 0x38(r3)
+                fcmpu   cr6, f0, f11
+                bne     cr6, changed
+                blr
+        changed:
+                ori     r11, r11, 2
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "menu_scale"
+        expect = "lwz r9, 0xE8(r3)"
+        code = '''
+                b       hdr_padding+0xA60
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA60"
+        expect = "zeros"
+        code = '''
+                lfs     f9, 0x3c(r3)
+                lfs     f10, 0x40(r3)
+                lfs     f11, 0x44(r3)
+                lwz     r9, 0xE8(r3)
+                b       menu_scale+4
+        '''
+
+    [[patch.asm]]
+        at = "menu_scale_mark"
+        expect = "ori r10, r6, 2"
+        code = '''
+                b       hdr_padding+0xA80
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA80"
+        expect = "zeros"
+        code = '''
+                lfs     f0, 0x3c(r11)
+                fcmpu   cr6, f0, f9
+                bne     cr6, changed
+                lfs     f0, 0x40(r11)
+                fcmpu   cr6, f0, f10
+                bne     cr6, changed
+                lfs     f0, 0x44(r11)
+                fcmpu   cr6, f0, f11
+                bne     cr6, changed
+                mr      r10, r6
+                b       menu_scale_mark+4
+        changed:
+                ori     r10, r6, 2
+                b       menu_scale_mark+4
+        '''
+
+    [[patch.asm]]
+        at = "menu_pivot"
+        expect = "mr r11, r3"
+        code = '''
+                b       hdr_padding+0xAC0
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xAC0"
+        expect = "zeros"
+        code = '''
+                lfs     f9, 0x58(r3)
+                lfs     f10, 0x5c(r3)
+                lfs     f11, 0x60(r3)
+                mr      r11, r3
+                b       menu_pivot+4
+        '''
+
+    [[patch.asm]]
+        at = "menu_pivot+0x24"
+        expect = "ori r10, r10, 2"
+        code = '''
+                b       hdr_padding+0xAE0
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xAE0"
+        expect = "zeros"
+        code = '''
+                lfs     f0, 0x58(r11)
+                fcmpu   cr6, f0, f9
+                bne     cr6, changed
+                lfs     f0, 0x5c(r11)
+                fcmpu   cr6, f0, f10
+                bne     cr6, changed
+                lfs     f0, 0x60(r11)
+                fcmpu   cr6, f0, f11
+                bne     cr6, changed
+                b       menu_pivot+0x28
+        changed:
+                ori     r10, r10, 2
+                b       menu_pivot+0x28
+        '''
+
+    # An element's new place goes beside the old one first. When both are the same, only what is itself marked below it is placed
+    [[patch.asm]]
+        at = "menu_world"
+        expect = "addi r3, r31, 0xA4"
+        code = '''
+                b       hdr_padding+0xB60
+        '''
+
+    [[patch.asm]]
+        at = "menu_world+0x14"
+        expect = "lfs f0, 0(r30)"
+        code = '''
+                b       hdr_padding+0xB74
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xB60"
+        expect = "zeros"
+        code = '''
+                addi    r3, r1, 0x90
+                addi    r5, r11, 0xA4
+                mr      r4, r30
+                bl      menu_multiply
+                addi    r30, r1, 0x90
+                li      r0, 16
+                mtctr   r0
+                addi    r4, r30, -4
+                addi    r5, r31, 0xA0
+                li      r6, 0
+        each:
+                lwzu    r7, 4(r4)
+                lwzu    r8, 4(r5)
+                xor     r8, r7, r8
+                or      r6, r6, r8
+                stw     r7, 0(r5)
+                bdnz    each
+                cmpwi   r6, 0
+                beq     same
+                b       menu_world+0x94
+        same:
+                lwz     r31, 0x18(r31)
+        below:
+                cmplwi  r31, 0
+                beq     done
+                lwz     r11, 0xF0(r31)
+                andi.   r11, r11, 2
+                beq     next
+                mr      r3, r31
+                bl      menu_world-0xF8
+        next:
+                lwz     r31, 0x20(r31)
+                b       below
+        done:
+                b       menu_world+0xBC
+        '''
+
+    # What our code relies on in the game. These entries change nothing: they keep the patch off a version where it differs
+    [[patch.be32]]
+        address = "chunk_box_pool_tu0+chunk_box_six_tu0"
+        value = 0x40C00000
+        expect = 0x40C00000
 
     [[patch.be32]]
-        address = "chunk_box_new_tu0+0x8"
-        value = 0xC0080214
-        expect = 0xC00802FC
+        address = "chunk_box_pool_new_tu0+chunk_box_six_new_tu0"
+        value = 0x40C00000
+        expect = 0x40C00000
+
+    [[patch.be32]]
+        address = "box_two_tu0"
+        value = 0x40000000
+        expect = 0x40000000
+
+    [[patch.be32]]
+        address = "chunk_box_tu0-0x10"
+        value = 0xFCE0469C
+        expect = "FC E0 46 9C  FC 60 66 9C  39 0A ?? ??  FC 40 5E 9C  FC C0 4E 9C  FD 80 28 18  FD 60 20 18  C0 08 ?? ??  FC 20 38 18  FD 40 18 18  FD 20 10 18  FD A0 30 18  EC CC 00 2A  EC 6B 00 28  EC 81 00 2A  EC 4A 00 28  EC 29 00 28  EC AD 00 2A  48 ?? ?? ??  90 7F 00 48  48 ?? ?? ??  7D 68 07 B4  F8 E1 00 60  7D 25 07 B4  C9 A1 00 60  F9 01 00 68  C8 01 00 68  F8 A1 00 68"
+
+    [[patch.be32]]
+        address = "chunk_box_new_tu0-0xc"
+        value = 0xF8C10058
+        expect = "F8 C1 00 58  C9 81 00 58  FC 60 66 9C  39 09 E1 30  FD 20 56 9C  C0 08 ?? ??  FC C0 46 9C  FC 20 38 18  FD 80 28 18  FD 60 20 18  FD 40 18 18  FC 40 48 18  FD A0 30 18  EC 81 00 2A  EC 6C 00 28  EC CB 00 2A  EC 2A 00 28  EC 42 00 28  EC AD 00 2A"
+
+    # The end of a shape leaves its counts at 0, and between the sides nothing else is set
+    [[patch.be32]]
+        address = "shape_end_tu0+0x14"
+        value = 0x81430004
+        expect = "81 43 00 04  3B C0 00 00  7C 7F 1B 78  9B C3 00 3C  2F 0A 00 00  40 99 00 88"
+
+    [[patch.be32]]
+        address = "shape_end_tu0+0xb0"
+        value = 0x93DF0004
+        expect = "93 DF 00 04  93 DF 00 18  93 DF 00 20"
+
+    [[patch.be32]]
+        address = "block_end_tu0+0x14"
+        value = 0x81430004
+        expect = "81 43 00 04  3B C0 00 00  7C 7F 1B 78  9B C3 00 3C  2F 0A 00 00  40 99 00 88"
+
+    [[patch.be32]]
+        address = "block_end_tu0+0xb0"
+        value = 0x93DF0004
+        expect = "93 DF 00 04  93 DF 00 18  93 DF 00 20"
+
+    [[patch.be32]]
+        address = "cloud_end_tu0+0x14"
+        value = 0x81430004
+        expect = "81 43 00 04  3B C0 00 00  7C 7F 1B 78  9B C3 00 3C  2F 0A 00 00  40 99 00 88"
+
+    [[patch.be32]]
+        address = "cloud_end_tu0+0xb0"
+        value = 0x93DF0004
+        expect = "93 DF 00 04  93 DF 00 18  93 DF 00 20"
+
+    [[patch.be32]]
+        address = "box_end_tu0+0x14"
+        value = 0x81430004
+        expect = "81 43 00 04  3B C0 00 00  7C 7F 1B 78  9B C3 00 3C  2F 0A 00 00  40 99 00 88"
+
+    [[patch.be32]]
+        address = "box_end_tu0+0xb0"
+        value = 0x93DF0004
+        expect = "93 DF 00 04  93 DF 00 18  93 DF 00 20"
+
+    [[patch.be32]]
+        address = "block_sides_base+0x18"
+        value = 0x38800001
+        expect = "38 80 00 01  93 DF 00 18  7F A3 EB 78  93 DF 00 20  93 7F 00 28  9B DF 00 14  9B DF 00 15  9B DF 00 24  9B 9F 00 16  91 3F 00 38  81 1D 00 00"
+
+    [[patch.be32]]
+        address = "block_sides_base+0x84"
+        value = 0x93DF0020
+        expect = "93 DF 00 20  93 7F 00 28  9B DF 00 14  9B DF 00 15  9B DF 00 24  9B 9F 00 16  7F 05 C3 78  90 DF 00 38  38 80 00 02  81 7D 00 00"
+
+    [[patch.be32]]
+        address = "block_sides_base+0xf0"
+        value = 0x7F05C378
+        expect = "7F 05 C3 78  93 DF 00 20  38 80 00 03  93 7F 00 28  7F A3 EB 78  9B DF 00 14  9B DF 00 15  9B DF 00 24  9B 9F 00 16  91 3F 00 38  81 1D 00 00"
+
+    [[patch.be32]]
+        address = "block_sides_base+0x15c"
+        value = 0x38800004
+        expect = "38 80 00 04  93 DF 00 18  7F A3 EB 78  93 DF 00 20  93 7F 00 28  9B DF 00 14  9B DF 00 15  9B DF 00 24  9B 9F 00 16  93 3F 00 38  80 DD 00 00"
+
+    [[patch.be32]]
+        address = "block_sides_base+0x1c4"
+        value = 0x93DF0018
+        expect = "93 DF 00 18  93 DF 00 20  93 7F 00 28  9B DF 00 14  9B DF 00 15  9B DF 00 24  9B 9F 00 16  38 80 00 05  93 3F 00 38  7F A3 EB 78  81 5D 00 00"
+
+    [[patch.be32]]
+        address = "sky_tile_tu0-0xa0"
+        value = 0x7F6B07B4
+        expect = "7F 6B 07 B4  9B 1E 00 3C  93 BE 00 04  7F C3 F3 78  F9 7F 00 60  C8 1F 00 60  FD A0 06 9C  93 BE 00 18  93 BE 00 20  FF 80 68 18  93 3E 00 28  FC 40 F8 90  9B BE 00 16  FC 20 F0 90  9B BE 00 14  9B BE 00 15  9B BE 00 24"
+
+    # The callers of a box keep it in r31 and the side in r30, which the function saves at 0x80 and 0x78
+    [[patch.be32]]
+        address = "box_side_tu0-0x1a0"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  48 ?? ?? ??  DB E1 FF D0  94 21 FF 70"
+
+    [[patch.be32]]
+        address = "box_save_tu0+0x8"
+        value = 0xFBC1FFE8
+        expect = "FB C1 FF E8  FB E1 FF F0  91 81 FF F8  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "box_call_a_tu0-0x10"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 6B E8 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_a_tu0+0x74"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 6B E8 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_a_tu0+0x1c8"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 6B E8 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_b_tu0-0x10"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 7D 58 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_b_tu0+0x88"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 7D 58 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_b_tu0+0x200"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 7D 58 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_b_tu0+0x3a0"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 6B E8 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_b_tu0+0x5f0"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 64 DB 78  FC 20 F8 90  7C 7D 58 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_c_tu0-0x10"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 6B E8 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_c_tu0+0x74"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 6B E8 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_c_tu0+0x1c8"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 6B E8 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_d_tu0-0x10"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 7D 58 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_d_tu0+0x74"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 7D 58 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_d_tu0+0x1c8"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 7D 58 2E  48 ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_e_tu0-0x10"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 6B E8 2E  4B ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_e_tu0+0x74"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 6B E8 2E  4B ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    [[patch.be32]]
+        address = "box_call_e_tu0+0x1c8"
+        value = 0x817F0008
+        expect = "81 7F 00 08  7F 84 E3 78  FC 20 F8 90  7C 6B E8 2E  4B ?? ?? ??  81 5F 00 0C  3B DE 00 01  3B BD 00 04  7F 1E 50 40  41 98 FF DC"
+
+    # The table of the menus' elements, a class chain and what an element keeps where
+    [[patch.be32]]
+        address = "element_part_of+0x14"
+        value = 0x2B040000
+        expect = "2B 04 00 00  41 9A 00 34  ?? ?? ?? ??  28 03 00 00  41 82 00 28  39 60 00 00  38 81 00 50  91 61 00 50  ?? ?? ?? ??  54 6B 0F FE  81 41 00 50  39 6B FF FF  7D 63 50 38  48 ?? ?? ??  38 60 00 00  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "element_object"
+        value = 0x2B040000
+        expect = "2B 04 00 00  40 9A 00 0C  38 60 00 00  4E 80 00 20  39 00 00 00  54 6B 04 3E  2B 03 00 00  41 9A 00 54  3D 40 ?? ??  55 6B 04 3E  39 4A ?? ??  81 2A 02 20  7F 0B 48 40  40 98 00 3C  55 67 C9 FA  55 6B 05 FE  1D 2B 00 0C  7D 67 50 2E  7D 6B 4A 14  A1 4B 00 02  55 4A 07 FE  2B 0A 00 01  40 9A 00 18  A1 4B 00 00  54 69 84 3E  7F 0A 48 40  40 9A 00 08  81 0B 00 04  7D 0B 43 78  2B 08 00 00  41 9A FF 90  81 4B 00 18  7F 0A 20 40  41 9A 00 10  81 6B 00 04  2B 0B 00 00  4B ?? ?? ??  80 6B 00 00  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "element_data"
+        value = 0x2B040000
+        expect = "2B 04 00 00  40 9A 00 10  3C 60 80 07  60 63 00 57  4E 80 00 20  39 40 00 00  54 6B 04 3E  91 44 00 00  2B 03 00 00  41 9A 00 5C  3D 40 ?? ??  55 6B 04 3E  39 4A ?? ??  81 2A 02 20  7F 0B 48 40  40 98 00 44  55 68 C9 FA  55 6B 05 FE  1D 2B 00 0C  7D 68 50 2E  7D 6B 4A 14  A1 4B 00 02  55 4A 07 FE  2B 0A 00 01  40 9A 00 20  A1 4B 00 00  54 69 84 3E  7F 0A 48 40  40 9A 00 10  81 6B 00 04  2B 0B 00 00  40 9A 00 10  3C 60 80 30  60 63 00 0A  4E 80 00 20  81 6B 00 20  2B 0B 00 00  41 9A FF EC  91 64 00 00  38 60 00 00  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "menu_place-0xc"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  94 21 FF A0  C0 04 00 00  D0 03 00 30  C0 04 00 04  D0 03 00 34  C0 04 00 08  D0 03 00 38  81 63 00 28  2B 0B 00 00  41 9A 00 44  81 4B 00 F0  55 4A 06 B4  2B 0A 00 20  40 9A 00 34  C1 AB 01 04  C0 0B 00 0C  EC 00 68 24  C1 A3 00 30  C1 83 00 34  EC 00 03 72  D0 03 00 30  C0 0B 01 08  C1 AB 00 10  EC 0D 00 24  EC 00 03 32  D0 03 00 34  81 63 00 F0  C0 43 00 10  C0 23 00 0C  61 6B 00 02  91 63 00 F0  4B ?? ?? ??  38 60 00 00  38 21 00 60"
+
+    [[patch.be32]]
+        address = "menu_scale+0x4"
+        value = 0x7C6B1B78
+        expect = "7C 6B 1B 78  80 C3 00 F0  71 27 00 0A  39 07 FF F6  54 CA E7 FF  7D 08 00 34  55 08 DF FE  40 82 00 18  71 25 00 05  2B 05 00 05  40 9A 00 0C  55 25 06 73  40 82 00 0C  C0 04 00 00  D0 0B 00 3C  2B 0A 00 00  40 9A 00 14  55 0A 06 3F  41 82 00 0C  55 2A 06 31  40 82 00 0C  C0 04 00 04  D0 0B 00 40  81 4B 00 28  C0 04 00 08  D0 0B 00 44  2B 0A 00 00  41 9A 00 64  54 C8 06 F6  2B 08 00 10  41 9A 00 58  81 0A 00 F0  55 08 06 B4  2B 08 00 20  40 9A 00 48  71 29 00 05  2B 09 00 05  40 9A 00 1C  C1 AA 00 0C  C0 0A 01 04  EC 00 68 24  C1 AB 00 3C  EC 00 03 72  D0 0B 00 3C  2B 07 00 0A  40 9A 00 1C  C1 AA 00 10  C0 0A 01 08  EC 00 68 24  C1 AB 00 40  EC 00 03 72  D0 0B 00 40  60 CA 00 02  38 60 00 00  91 4B 00 F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "menu_pivot+0x4"
+        value = 0xC0040000
+        expect = "C0 04 00 00  38 60 00 00  D0 0B 00 58  C0 04 00 04  D0 0B 00 5C  C0 04 00 08  D0 0B 00 60  81 4B 00 F0  61 4A 00 02  91 4B 00 F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "menu_world-0xf8"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FE 50  3D 60 ?? ??  81 43 00 F0  7C 7F 1B 78  55 4A 07 BC  2B 0A 00 02  81 6B ?? ??  91 61 01 90  40 9A 01 84  38 61 00 90  C0 7F 00 44  C0 5F 00 40  C0 3F 00 3C  48 ?? ?? ??  38 9F 00 48  38 61 00 50  48 ?? ?? ??  C0 1F 00 60  FC 60 00 50  C1 BF 00 5C  38 61 01 10  FC 40 68 50  C0 1F 00 58  FC 20 00 50  48 ?? ?? ??  38 61 00 D0  C0 7F 00 60  C0 5F 00 5C  C0 3F 00 58  48 ?? ?? ??  38 61 01 50  C0 7F 00 38  C0 5F 00 34  C0 3F 00 30  48 ?? ?? ??  3B DF 00 64  38 A1 00 90  7F C3 F3 78  38 81 01 10  48 ?? ?? ??  7F C4 F3 78  7F C3 F3 78  38 A1 00 50  48 ?? ?? ??  7F C4 F3 78  7F C3 F3 78  38 A1 00 D0  48 ?? ?? ??  7F C4 F3 78  38 A1 01 50  7F C3 F3 78  48 ?? ?? ??  81 5F 00 F0  81 7F 00 28  55 4A 07 FA  2B 0B 00 00  91 5F 00 F0  41 9A 00 18  38 7F 00 A4  38 AB 00 A4  7F C4 F3 78  48 ?? ?? ??  48 ?? ?? ??  C0 1E 00 00  D0 1F 00 A4  C0 1E 00 04  D0 1F 00 A8  C0 1E 00 08  D0 1F 00 AC  C0 1E 00 0C  D0 1F 00 B0  C0 1E 00 10  D0 1F 00 B4  C0 1E 00 14  D0 1F 00 B8  C0 1E 00 18  D0 1F 00 BC  C0 1E 00 1C  D0 1F 00 C0  C0 1E 00 20  D0 1F 00 C4  C0 1E 00 24  D0 1F 00 C8  C0 1E 00 28  D0 1F 00 CC  C0 1E 00 2C  D0 1F 00 D0  C0 1E 00 30  D0 1F 00 D4  C0 1E 00 34  D0 1F 00 D8  C0 1E 00 38  D0 1F 00 DC  C0 1E 00 3C  D0 1F 00 E0  83 FF 00 18  48 ?? ?? ??  81 7F 00 F0  7F E3 FB 78  61 6B 00 02  91 7F 00 F0  4B ?? ?? ??  83 FF 00 20  2B 1F 00 00  40 9A FF E4  80 61 01 90  48 ?? ?? ??  38 21 01 B0  81 81 FF F8  7D 88 03 A6  EB C1 FF E8  EB E1 FF F0"
 
 [[patch]]
     name = "Performance"
-    desc = "The same picture with less work for the device, most of all in split screen."
+    desc = "Runs faster and smoother, with the same picture."
     author = "xenios-jp"
     is_enabled = true
+    # Since 2013 a corner has 8 bytes, and a thread goes through the list of chunks
 
-    builds = ["apr2013"]
-    code = "chunks"
-
-    # Where the list of chunks is, and where it notes that some are left
-    [[patch.expect_hash]]
-        at = "chunk_list"
-        size = 4
-        sha256 = "0695711bc48956225178e79eae9d7fc48171ca380e703d8f3971c625afa00383"
-
-    [[patch.expect_hash]]
-        at = "chunk_left"
-        size = 16
-        sha256 = "81e2861d4fbc697f89b79d53f89bd6e79e6d53b14f489135a7ea68774d3183a8"
+    code = ["chunks", "elements"]
 
     [[patch.asm]]
         at = "queue_added"
@@ -2489,35 +2983,440 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
 
     # The box that is tested reaches 6 blocks beyond a chunk on every side. What a chunk draws
     # stays within half a block of it, and the test uses the view that is drawn: 2 are enough
-    [[patch.be32]]
+    [[patch.be16]]
         address = "chunk_box_tu1+0xc"
-        value = 0xC008029C
-        expect = 0xC00803B8
+        value = 0xC008
+        expect = 0xC008
+
+    [[patch.be16]]
+        address = "chunk_box_tu1+0xe"
+        value = "box_two_tu1-chunk_box_pool_tu1"
+        expect = "?? ??  FC 20 38 18"
+
+    [[patch.be16]]
+        address = "chunk_box_new_tu1+0x8"
+        value = 0xC008
+        expect = 0xC008
+
+    [[patch.be16]]
+        address = "chunk_box_new_tu1+0xa"
+        value = "box_two_tu1-chunk_box_pool_new_tu1"
+        expect = "?? ??  FC C0 46 9C"
+
+    # The menus' elements are found in one step, see elements.S
+    [[patch.asm]]
+        at = "element_part_of"
+        expect = "7D 88 02 A6  91 81 FF F8  94 21 FF A0  2B 03 00 00"
+        code = '''
+                lis     r12, ha(element_part)
+                addi    r12, r12, lo(element_part)
+                mtctr   r12
+                bctr
+        '''
+
+    # The game sets place, scale and pivot of the HUD's elements again in every frame, and each time everything below an element
+    # was placed anew. Now only a value that differs from the one before counts as a change
+    [[patch.asm]]
+        at = "menu_place"
+        expect = "lfs f0, 0(r4)"
+        code = '''
+                bl      hdr_padding+0xA00
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA00"
+        expect = "zeros"
+        code = '''
+                lfs     f9, 0x30(r3)
+                lfs     f10, 0x34(r3)
+                lfs     f11, 0x38(r3)
+                lfs     f0, 0(r4)
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "menu_place_mark"
+        expect = "ori r11, r11, 2"
+        code = '''
+                bl      hdr_padding+0xA20
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA20"
+        expect = "zeros"
+        code = '''
+                lfs     f0, 0x30(r3)
+                fcmpu   cr6, f0, f9
+                bne     cr6, changed
+                lfs     f0, 0x34(r3)
+                fcmpu   cr6, f0, f10
+                bne     cr6, changed
+                lfs     f0, 0x38(r3)
+                fcmpu   cr6, f0, f11
+                bne     cr6, changed
+                blr
+        changed:
+                ori     r11, r11, 2
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "menu_scale"
+        expect = "lwz r9, 0xE8(r3)"
+        code = '''
+                b       hdr_padding+0xA60
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA60"
+        expect = "zeros"
+        code = '''
+                lfs     f9, 0x3c(r3)
+                lfs     f10, 0x40(r3)
+                lfs     f11, 0x44(r3)
+                lwz     r9, 0xE8(r3)
+                b       menu_scale+4
+        '''
+
+    [[patch.asm]]
+        at = "menu_scale_mark"
+        expect = "ori r10, r6, 2"
+        code = '''
+                b       hdr_padding+0xA80
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA80"
+        expect = "zeros"
+        code = '''
+                lfs     f0, 0x3c(r11)
+                fcmpu   cr6, f0, f9
+                bne     cr6, changed
+                lfs     f0, 0x40(r11)
+                fcmpu   cr6, f0, f10
+                bne     cr6, changed
+                lfs     f0, 0x44(r11)
+                fcmpu   cr6, f0, f11
+                bne     cr6, changed
+                mr      r10, r6
+                b       menu_scale_mark+4
+        changed:
+                ori     r10, r6, 2
+                b       menu_scale_mark+4
+        '''
+
+    [[patch.asm]]
+        at = "menu_pivot"
+        expect = "mr r11, r3"
+        code = '''
+                b       hdr_padding+0xAC0
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xAC0"
+        expect = "zeros"
+        code = '''
+                lfs     f9, 0x58(r3)
+                lfs     f10, 0x5c(r3)
+                lfs     f11, 0x60(r3)
+                mr      r11, r3
+                b       menu_pivot+4
+        '''
+
+    [[patch.asm]]
+        at = "menu_pivot+0x24"
+        expect = "ori r10, r10, 2"
+        code = '''
+                b       hdr_padding+0xAE0
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xAE0"
+        expect = "zeros"
+        code = '''
+                lfs     f0, 0x58(r11)
+                fcmpu   cr6, f0, f9
+                bne     cr6, changed
+                lfs     f0, 0x5c(r11)
+                fcmpu   cr6, f0, f10
+                bne     cr6, changed
+                lfs     f0, 0x60(r11)
+                fcmpu   cr6, f0, f11
+                bne     cr6, changed
+                b       menu_pivot+0x28
+        changed:
+                ori     r10, r10, 2
+                b       menu_pivot+0x28
+        '''
+
+    # An element's new place goes beside the old one first. When both are the same, only what is itself marked below it is placed
+    [[patch.asm]]
+        at = "menu_world"
+        expect = "addi r3, r31, 0xA4"
+        code = '''
+                b       hdr_padding+0xB60
+        '''
+
+    [[patch.asm]]
+        at = "menu_world+0x14"
+        expect = "lfs f0, 0(r30)"
+        code = '''
+                b       hdr_padding+0xB74
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xB60"
+        expect = "zeros"
+        code = '''
+                addi    r3, r1, 0x90
+                addi    r5, r11, 0xA4
+                mr      r4, r30
+                bl      menu_multiply
+                addi    r30, r1, 0x90
+                li      r0, 16
+                mtctr   r0
+                addi    r4, r30, -4
+                addi    r5, r31, 0xA0
+                li      r6, 0
+        each:
+                lwzu    r7, 4(r4)
+                lwzu    r8, 4(r5)
+                xor     r8, r7, r8
+                or      r6, r6, r8
+                stw     r7, 0(r5)
+                bdnz    each
+                cmpwi   r6, 0
+                beq     same
+                b       menu_world+0x94
+        same:
+                lwz     r31, 0x18(r31)
+        below:
+                cmplwi  r31, 0
+                beq     done
+                lwz     r11, 0xF0(r31)
+                andi.   r11, r11, 2
+                beq     next
+                mr      r3, r31
+                bl      menu_world-0xF8
+        next:
+                lwz     r31, 0x20(r31)
+                b       below
+        done:
+                b       menu_world+0xBC
+        '''
+
+    # What our code relies on in the game. These entries change nothing: they keep the patch off a version where it differs
+    [[patch.be32]]
+        address = "chunk_box_pool_tu1+chunk_box_six_tu1"
+        value = 0x40C00000
+        expect = 0x40C00000
 
     [[patch.be32]]
-        address = "chunk_box_new_tu1+0x8"
-        value = 0xC008029C
-        expect = 0xC00803B8
+        address = "chunk_box_pool_new_tu1+chunk_box_six_new_tu1"
+        value = 0x40C00000
+        expect = 0x40C00000
+
+    [[patch.be32]]
+        address = "box_two_tu1"
+        value = 0x40000000
+        expect = 0x40000000
+
+    [[patch.be32]]
+        address = "chunk_box_tu1-0x10"
+        value = 0xFCE0469C
+        expect = "FC E0 46 9C  FC 60 66 9C  39 0A ?? ??  FC 40 5E 9C  FC C0 4E 9C  FD 80 28 18  FD 60 20 18  C0 08 ?? ??  FC 20 38 18  FD 40 18 18  FD 20 10 18  FD A0 30 18  EC CC 00 2A  EC 6B 00 28  EC 81 00 2A  EC 4A 00 28  EC 29 00 28  EC AD 00 2A  48 ?? ?? ??  90 7F 00 48  48 ?? ?? ??  7D 68 07 B4  F8 E1 00 60  7D 25 07 B4  C9 A1 00 60  F9 01 00 68  C8 01 00 68  F8 A1 00 68"
+
+    [[patch.be32]]
+        address = "chunk_box_new_tu1-0xc"
+        value = 0xF8C10058
+        expect = "F8 C1 00 58  C9 81 00 58  FC 60 66 9C  39 09 CE 40  FD 20 56 9C  C0 08 ?? ??  FC C0 46 9C  FC 20 38 18  FD 80 28 18  FD 60 20 18  FD 40 18 18  FC 40 48 18  FD A0 30 18  EC 81 00 2A  EC 6C 00 28  EC CB 00 2A  EC 2A 00 28  EC 42 00 28  EC AD 00 2A"
+
+    # The list of chunks, its queue of changed chunks and the notes that some are left
+    [[patch.be32]]
+        address = "chunk_next"
+        value = 0x7EA3AB78
+        expect = "7E A3 AB 78  48 ?? ?? ??  3B E0 00 00  80 76 00 24  3B FF 00 01  48 ?? ?? ??  54 6B 06 3E"
+
+    [[patch.be32]]
+        address = "chunk_build+0x14"
+        value = 0x7C701B78
+        expect = "7C 70 1B 78"
+
+    [[patch.be32]]
+        address = "chunk_build+0xa0"
+        value = 0x8070022C
+        expect = "80 70 02 2C  48 ?? ?? ??  2F 03 00 00  41 98 00 48  81 7F 00 60  7D 69 5B 78  2F 0B 00 01  40 9A 00 0C  9B D0 02 30  4B ?? ?? ??  40 99 00 24  39 6B FF FE  2F 0B FF FF  41 9A 00 14  81 50 02 28  7D 0A 58 AE  61 07 00 02  7C EA 59 AE  9B D0 02 31  2F 09 00 00  40 9A FF A8  89 70 02 31  2B 0B 00 00  40 9A 00 10  89 70 02 30  2B 0B 00 00  41 9A 03 E4  39 60 00 38  3A 70 00 50"
+
+    [[patch.be32]]
+        address = "chunk_take+0x1c"
+        value = 0x2B030000
+        expect = "2B 03 00 00  93 E1 00 50  41 9A 00 B4  3D 60 4C 66  81 43 00 38  61 69 53 74  7F 0A 48 00  40 9A 00 A0  81 63 00 44  2B 0B 00 00  41 9A 00 78  81 4B 00 00  55 49 07 38  2B 09 00 00  41 9A 00 68  55 49 CF FE  81 0B 00 10  55 47 DF FE  80 CB 00 18  38 81 00 50"
+
+    [[patch.be32]]
+        address = "queue_pop+0x38"
+        value = 0x39030008
+        expect = "39 03 00 08  E9 68 00 00  F9 61 00 50  81 41 00 50  7D 47 53 78  2B 0A 00 00  41 9A 00 58"
+
+    [[patch.be32]]
+        address = "queue_pop+0xa8"
+        value = 0x38600102
+        expect = "38 60 01 02"
+
+    [[patch.be32]]
+        address = "queue_added-0x80"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  3B E0 00 00  2B 03 00 00  41 9A 00 B4  3D 60 4C 66  81 43 00 38  61 69 53 74  7F 0A 48 00  40 9A 00 A0  81 63 00 44  2B 0B 00 00  41 9A 00 6C  81 4B 00 00  55 49 07 7A  2B 09 00 00  41 9A 00 5C  55 49 D7 FE  81 0B 00 0C  55 47 E7 FE  80 CB 00 14  80 AB 00 04  4B ?? ?? ??  2B 03 00 00  41 9A 00 18  2B 03 01 02  41 9A 00 40  2F 03 00 00  41 99 00 20  7C 7F 1B 78  7F E3 FB 78  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "queue_push+0x8"
+        value = 0x9421FF50
+        expect = "94 21 FF 50  81 63 00 14  7C 7F 1B 78"
+
+    [[patch.be32]]
+        address = "queue_push+0xa0"
+        value = 0x92E30004
+        expect = "92 E3 00 04  78 68 07 C6  39 5F 00 08  E9 6A 00 00  F9 61 00 50  81 21 00 50  91 23 00 00  7C 20 04 AC  38 EB 00 01  78 E9 00 60  7C 89 42 14  7C A0 00 A6  7D A1 01 64  7C C0 50 A8  7F 26 58 00  40 9A 02 AC  7C 80 51 AD  7C A1 01 64  40 82 FF E4"
+
+    [[patch.be32]]
+        address = "create_event"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 70  7C 9F 23 78  7C BE 2B 78  2B 06 00 00  41 9A 00 1C  7C C5 33 78  38 81 00 58  38 61 00 60  48 ?? ?? ??  7C 64 1B 78  48 ?? ?? ??  38 80 00 00  7F EB 00 34  57 C6 06 3E  55 65 DF FE  38 61 00 50  48 ?? ?? ??  2C 03 00 00  41 80 00 24  3D 60 40 00  7F 03 58 00  38 60 00 B7  41 9A 00 08  38 60 00 00  48 ?? ?? ??  80 61 00 50  48 ?? ?? ??  48 ?? ?? ??  38 60 00 00  38 21 00 90  81 81 FF F8  7D 88 03 A6  EB C1 FF E8  EB E1 FF F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "set_event"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  94 21 FF A0  38 80 00 00  48 ?? ?? ??  2C 03 00 00  41 80 00 0C  38 60 00 01  48 ?? ?? ??  48 ?? ?? ??  38 60 00 00  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "wait_for_event"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  48 ?? ?? ??  94 21 FF 80  7C 7F 1B 78  38 61 00 50  7C BC 2B 78  48 ?? ?? ??  7C 7E 1B 78  57 9D 06 3E  7F C6 F3 78  7F A5 EB 78  38 80 00 01  7F E3 FB 78  48 ?? ?? ??  2C 03 00 00  41 80 00 18  2F 1C 00 00  41 9A 00 18  2F 03 01 01  41 9A FF D8  48 ?? ?? ??  ?? ?? ?? ??  38 60 FF FF  38 21 00 80  48 ?? ?? ??  00 00 00 00"
+
+    # The end of a shape leaves its counts at 0, and between the sides nothing else is set
+    [[patch.be32]]
+        address = "shape_end+0x14"
+        value = 0x81430004
+        expect = "81 43 00 04  3B C0 00 00  7C 7F 1B 78  9B C3 00 40  2F 0A 00 00  40 99 00 EC"
+
+    [[patch.be32]]
+        address = "shape_end+0x114"
+        value = 0x93DF0004
+        expect = "93 DF 00 04  93 DF 00 1C  93 DF 00 24"
+
+    [[patch.be32]]
+        address = "sky_end_tu1+0x14"
+        value = 0x81430004
+        expect = "81 43 00 04  3B C0 00 00  7C 7F 1B 78  9B C3 00 40  2F 0A 00 00  40 99 00 EC"
+
+    [[patch.be32]]
+        address = "sky_end_tu1+0x114"
+        value = 0x93DF0004
+        expect = "93 DF 00 04  93 DF 00 1C  93 DF 00 24"
+
+    [[patch.be32]]
+        address = "cloud_end_tu1+0x14"
+        value = 0x81430004
+        expect = "81 43 00 04  3B C0 00 00  7C 7F 1B 78  9B C3 00 40  2F 0A 00 00  40 99 00 EC"
+
+    [[patch.be32]]
+        address = "cloud_end_tu1+0x114"
+        value = 0x93DF0004
+        expect = "93 DF 00 04  93 DF 00 1C  93 DF 00 24"
+
+    [[patch.be32]]
+        address = "box_end_tu1+0x14"
+        value = 0x81430004
+        expect = "81 43 00 04  3B C0 00 00  7C 7F 1B 78  9B C3 00 40  2F 0A 00 00  40 99 00 EC"
+
+    [[patch.be32]]
+        address = "box_end_tu1+0x114"
+        value = 0x93DF0004
+        expect = "93 DF 00 04  93 DF 00 1C  93 DF 00 24"
+
+    [[patch.be32]]
+        address = "block_sides+0x14"
+        value = 0x897B000A
+        expect = "89 7B 00 0A"
+
+    [[patch.be32]]
+        address = "block_sides+0xc0"
+        value = 0x7FA3EB78
+        expect = "7F A3 EB 78  9B DF 00 18  9B DF 00 19  9B DF 00 1A  9B DF 00 28  9B 9F 00 1B  93 DF 00 24  91 7F 00 3C  81 5D 00 00"
+
+    [[patch.be32]]
+        address = "block_sides+0x11c"
+        value = 0x897B000A
+        expect = "89 7B 00 0A"
+
+    [[patch.be32]]
+        address = "block_sides+0x15c"
+        value = 0x7FA3EB78
+        expect = "7F A3 EB 78  93 5F 00 2C  9B DF 00 18  9B DF 00 19  9B DF 00 1A  9B DF 00 28  9B 9F 00 1B  91 7F 00 3C  81 5D 00 00"
+
+    [[patch.be32]]
+        address = "block_sides+0x1c0"
+        value = 0x7F05C378
+        expect = "7F 05 C3 78  93 5F 00 2C  38 80 00 03  9B DF 00 18  7F A3 EB 78  9B DF 00 19  9B 9F 00 1B  93 DF 00 24  9B DF 00 1A  9B DF 00 28  91 1F 00 3C  80 FD 00 00"
+
+    [[patch.be32]]
+        address = "block_sides+0x230"
+        value = 0x38800004
+        expect = "38 80 00 04  93 DF 00 1C  7F A3 EB 78  93 DF 00 24  93 5F 00 2C  9B DF 00 18  9B DF 00 19  9B DF 00 1A  9B DF 00 28  9B 9F 00 1B  91 7F 00 3C  81 5D 00 00"
+
+    [[patch.be32]]
+        address = "block_sides+0x2a0"
+        value = 0x38800005
+        expect = "38 80 00 05  93 DF 00 24  7F A3 EB 78  93 5F 00 2C  9B DF 00 18  9B DF 00 19  9B DF 00 1A  9B DF 00 28  9B 9F 00 1B  91 1F 00 3C  93 DF 00 04  80 FD 00 00"
+
+    [[patch.be32]]
+        address = "sky_tile_tu1-0xa4"
+        value = 0x7F4B07B4
+        expect = "7F 4B 07 B4  9B 1E 00 40  93 BE 00 04  7F C3 F3 78  F9 7F 00 60  C8 1F 00 60  FD A0 06 9C  93 BE 00 1C  93 BE 00 24  FF 80 68 18  93 3E 00 2C  FC 40 F8 90  9B BE 00 1B  FC 20 F0 90  9B BE 00 18  9B BE 00 19  9B BE 00 1A  9B BE 00 28"
+
+    # The table of the menus' elements, a class chain and what an element keeps where
+    [[patch.be32]]
+        address = "element_part_of+0x14"
+        value = 0x2B040000
+        expect = "2B 04 00 00  41 9A 00 34  ?? ?? ?? ??  28 03 00 00  41 82 00 28  39 60 00 00  38 81 00 50  91 61 00 50  ?? ?? ?? ??  54 6B 0F FE  81 41 00 50  39 6B FF FF  7D 63 50 38  48 ?? ?? ??  38 60 00 00  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "element_object"
+        value = 0x2B040000
+        expect = "2B 04 00 00  40 9A 00 0C  38 60 00 00  4E 80 00 20  39 00 00 00  54 6B 04 3E  2B 03 00 00  41 9A 00 54  3D 40 ?? ??  55 6B 04 3E  39 4A ?? ??  81 2A 02 20  7F 0B 48 40  40 98 00 3C  55 67 C9 FA  55 6B 05 FE  1D 2B 00 0C  7D 67 50 2E  7D 6B 4A 14  A1 4B 00 02  55 4A 07 FE  2B 0A 00 01  40 9A 00 18  A1 4B 00 00  54 69 84 3E  7F 0A 48 40  40 9A 00 08  81 0B 00 04  7D 0B 43 78  2B 08 00 00  41 9A FF 90  81 4B 00 18  7F 0A 20 40  41 9A 00 10  81 6B 00 04  2B 0B 00 00  4B ?? ?? ??  80 6B 00 00  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "element_data"
+        value = 0x2B040000
+        expect = "2B 04 00 00  40 9A 00 10  3C 60 80 07  60 63 00 57  4E 80 00 20  39 40 00 00  54 6B 04 3E  91 44 00 00  2B 03 00 00  41 9A 00 5C  3D 40 ?? ??  55 6B 04 3E  39 4A ?? ??  81 2A 02 20  7F 0B 48 40  40 98 00 44  55 68 C9 FA  55 6B 05 FE  1D 2B 00 0C  7D 68 50 2E  7D 6B 4A 14  A1 4B 00 02  55 4A 07 FE  2B 0A 00 01  40 9A 00 20  A1 4B 00 00  54 69 84 3E  7F 0A 48 40  40 9A 00 10  81 6B 00 04  2B 0B 00 00  40 9A 00 10  3C 60 80 30  60 63 00 0A  4E 80 00 20  81 6B 00 20  2B 0B 00 00  41 9A FF EC  91 64 00 00  38 60 00 00  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "menu_place-0xc"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  94 21 FF A0  C0 04 00 00  D0 03 00 30  C0 04 00 04  D0 03 00 34  C0 04 00 08  D0 03 00 38  81 63 00 28  2B 0B 00 00  41 9A 00 44  81 4B 00 F0  55 4A 06 B4  2B 0A 00 20  40 9A 00 34  C1 AB 01 04  C0 0B 00 0C  EC 00 68 24  C1 A3 00 30  C1 83 00 34  EC 00 03 72  D0 03 00 30  C0 0B 01 08  C1 AB 00 10  EC 0D 00 24  EC 00 03 32  D0 03 00 34  81 63 00 F0  C0 43 00 10  C0 23 00 0C  61 6B 00 02  91 63 00 F0  4B ?? ?? ??  38 60 00 00  38 21 00 60"
+
+    [[patch.be32]]
+        address = "menu_scale+0x4"
+        value = 0x7C6B1B78
+        expect = "7C 6B 1B 78  80 C3 00 F0  71 27 00 0A  39 07 FF F6  54 CA E7 FF  7D 08 00 34  55 08 DF FE  40 82 00 18  71 25 00 05  2B 05 00 05  40 9A 00 0C  55 25 06 73  40 82 00 0C  C0 04 00 00  D0 0B 00 3C  2B 0A 00 00  40 9A 00 14  55 0A 06 3F  41 82 00 0C  55 2A 06 31  40 82 00 0C  C0 04 00 04  D0 0B 00 40  81 4B 00 28  C0 04 00 08  D0 0B 00 44  2B 0A 00 00  41 9A 00 64  54 C8 06 F6  2B 08 00 10  41 9A 00 58  81 0A 00 F0  55 08 06 B4  2B 08 00 20  40 9A 00 48  71 29 00 05  2B 09 00 05  40 9A 00 1C  C1 AA 00 0C  C0 0A 01 04  EC 00 68 24  C1 AB 00 3C  EC 00 03 72  D0 0B 00 3C  2B 07 00 0A  40 9A 00 1C  C1 AA 00 10  C0 0A 01 08  EC 00 68 24  C1 AB 00 40  EC 00 03 72  D0 0B 00 40  60 CA 00 02  38 60 00 00  91 4B 00 F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "menu_pivot+0x4"
+        value = 0xC0040000
+        expect = "C0 04 00 00  38 60 00 00  D0 0B 00 58  C0 04 00 04  D0 0B 00 5C  C0 04 00 08  D0 0B 00 60  81 4B 00 F0  61 4A 00 02  91 4B 00 F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "menu_world-0xf8"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FE 50  3D 60 ?? ??  81 43 00 F0  7C 7F 1B 78  55 4A 07 BC  2B 0A 00 02  81 6B ?? ??  91 61 01 90  40 9A 01 84  38 61 00 90  C0 7F 00 44  C0 5F 00 40  C0 3F 00 3C  48 ?? ?? ??  38 9F 00 48  38 61 00 50  48 ?? ?? ??  C0 1F 00 60  FC 60 00 50  C1 BF 00 5C  38 61 01 10  FC 40 68 50  C0 1F 00 58  FC 20 00 50  48 ?? ?? ??  38 61 00 D0  C0 7F 00 60  C0 5F 00 5C  C0 3F 00 58  48 ?? ?? ??  38 61 01 50  C0 7F 00 38  C0 5F 00 34  C0 3F 00 30  48 ?? ?? ??  3B DF 00 64  38 A1 00 90  7F C3 F3 78  38 81 01 10  48 ?? ?? ??  7F C4 F3 78  7F C3 F3 78  38 A1 00 50  48 ?? ?? ??  7F C4 F3 78  7F C3 F3 78  38 A1 00 D0  48 ?? ?? ??  7F C4 F3 78  38 A1 01 50  7F C3 F3 78  48 ?? ?? ??  81 5F 00 F0  81 7F 00 28  55 4A 07 FA  2B 0B 00 00  91 5F 00 F0  41 9A 00 18  38 7F 00 A4  38 AB 00 A4  7F C4 F3 78  48 ?? ?? ??  48 ?? ?? ??  C0 1E 00 00  D0 1F 00 A4  C0 1E 00 04  D0 1F 00 A8  C0 1E 00 08  D0 1F 00 AC  C0 1E 00 0C  D0 1F 00 B0  C0 1E 00 10  D0 1F 00 B4  C0 1E 00 14  D0 1F 00 B8  C0 1E 00 18  D0 1F 00 BC  C0 1E 00 1C  D0 1F 00 C0  C0 1E 00 20  D0 1F 00 C4  C0 1E 00 24  D0 1F 00 C8  C0 1E 00 28  D0 1F 00 CC  C0 1E 00 2C  D0 1F 00 D0  C0 1E 00 30  D0 1F 00 D4  C0 1E 00 34  D0 1F 00 D8  C0 1E 00 38  D0 1F 00 DC  C0 1E 00 3C  D0 1F 00 E0  83 FF 00 18  48 ?? ?? ??  81 7F 00 F0  7F E3 FB 78  61 6B 00 02  91 7F 00 F0  4B ?? ?? ??  83 FF 00 20  2B 1F 00 00  40 9A FF E4  80 61 01 90  48 ?? ?? ??  38 21 01 B0  81 81 FF F8  7D 88 03 A6  EB C1 FF E8  EB E1 FF F0"
 
 [[patch]]
     name = "Performance"
-    desc = "The same picture with less work for the device, most of all in split screen."
+    desc = "Runs faster and smoother, with the same picture."
     author = "xenios-jp"
     is_enabled = true
+    # Since 2016 there is a table of the chunks around each player, and lists come from more than one thread
 
-    builds = ["jun2016"]
-    code = "chunks"
-
-    # Where the list of chunks is, and where it notes that some are left
-    [[patch.expect_hash]]
-        at = "chunk_list_2016"
-        size = 4
-        sha256 = "71b2a413014db8bfe99849c1ed25df2e4c6227e72601d39e36e427ce15d7dfc9"
-
-    [[patch.expect_hash]]
-        at = "chunk_left_2016"
-        size = 4
-        sha256 = "2db884e3cc13e7754f19636a06e5d558517aa011cb4b9f9a2b0b75226a7d8dcf"
+    code = ["chunks", "elements"]
 
     [[patch.asm]]
         at = "queue_added"
@@ -2746,35 +3645,420 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
 
     # The box that is tested reaches 6 blocks beyond a chunk on every side. What a chunk draws
     # stays within half a block of it, and the test uses the view that is drawn: 2 are enough
-    [[patch.be32]]
+    [[patch.be16]]
         address = "chunk_box_2016"
-        value = 0xC0CA0C94
-        expect = 0xC8CA0758
+        value = 0xC0CA
+        expect = 0xC8CA
+
+    [[patch.be16]]
+        address = "chunk_box_2016+0x2"
+        value = "box_high_2016-chunk_box_pool_2016"
+        expect = "?? ??  C8 6A"
+
+    [[patch.be16]]
+        address = "chunk_box_2016+0x4"
+        value = 0xC06A
+        expect = 0xC86A
+
+    [[patch.be16]]
+        address = "chunk_box_2016+0x6"
+        value = "box_low_2016-chunk_box_pool_2016"
+        expect = "?? ??  FC A0 30 90"
+
+    # The menus' elements are found in one step, see elements.S
+    [[patch.asm]]
+        at = "element_part_of"
+        expect = "7D 88 02 A6  91 81 FF F8  94 21 FF A0  2B 03 00 00"
+        code = '''
+                lis     r12, ha(element_part)
+                addi    r12, r12, lo(element_part)
+                mtctr   r12
+                bctr
+        '''
+
+    # The game sets place, scale and pivot of the HUD's elements again in every frame, and each time everything below an element
+    # was placed anew. Now only a value that differs from the one before counts as a change
+    [[patch.asm]]
+        at = "menu_place"
+        expect = "lfs f0, 0(r4)"
+        code = '''
+                bl      hdr_padding+0xA00
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA00"
+        expect = "zeros"
+        code = '''
+                lfs     f9, 0x30(r3)
+                lfs     f10, 0x34(r3)
+                lfs     f11, 0x38(r3)
+                lfs     f0, 0(r4)
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "menu_place_mark"
+        expect = "ori r11, r11, 2"
+        code = '''
+                bl      hdr_padding+0xA20
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA20"
+        expect = "zeros"
+        code = '''
+                lfs     f0, 0x30(r3)
+                fcmpu   cr6, f0, f9
+                bne     cr6, changed
+                lfs     f0, 0x34(r3)
+                fcmpu   cr6, f0, f10
+                bne     cr6, changed
+                lfs     f0, 0x38(r3)
+                fcmpu   cr6, f0, f11
+                bne     cr6, changed
+                blr
+        changed:
+                ori     r11, r11, 2
+                blr
+        '''
+
+    [[patch.asm]]
+        at = "menu_scale"
+        expect = "lwz r9, 0xE8(r3)"
+        code = '''
+                b       hdr_padding+0xA60
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA60"
+        expect = "zeros"
+        code = '''
+                lfs     f9, 0x3c(r3)
+                lfs     f10, 0x40(r3)
+                lfs     f11, 0x44(r3)
+                lwz     r9, 0xE8(r3)
+                b       menu_scale+4
+        '''
+
+    [[patch.asm]]
+        at = "menu_scale_mark"
+        expect = "ori r10, r6, 2"
+        code = '''
+                b       hdr_padding+0xA80
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xA80"
+        expect = "zeros"
+        code = '''
+                lfs     f0, 0x3c(r11)
+                fcmpu   cr6, f0, f9
+                bne     cr6, changed
+                lfs     f0, 0x40(r11)
+                fcmpu   cr6, f0, f10
+                bne     cr6, changed
+                lfs     f0, 0x44(r11)
+                fcmpu   cr6, f0, f11
+                bne     cr6, changed
+                mr      r10, r6
+                b       menu_scale_mark+4
+        changed:
+                ori     r10, r6, 2
+                b       menu_scale_mark+4
+        '''
+
+    [[patch.asm]]
+        at = "menu_pivot"
+        expect = "mr r11, r3"
+        code = '''
+                b       hdr_padding+0xAC0
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xAC0"
+        expect = "zeros"
+        code = '''
+                lfs     f9, 0x58(r3)
+                lfs     f10, 0x5c(r3)
+                lfs     f11, 0x60(r3)
+                mr      r11, r3
+                b       menu_pivot+4
+        '''
+
+    [[patch.asm]]
+        at = "menu_pivot+0x24"
+        expect = "ori r10, r10, 2"
+        code = '''
+                b       hdr_padding+0xAE0
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xAE0"
+        expect = "zeros"
+        code = '''
+                lfs     f0, 0x58(r11)
+                fcmpu   cr6, f0, f9
+                bne     cr6, changed
+                lfs     f0, 0x5c(r11)
+                fcmpu   cr6, f0, f10
+                bne     cr6, changed
+                lfs     f0, 0x60(r11)
+                fcmpu   cr6, f0, f11
+                bne     cr6, changed
+                b       menu_pivot+0x28
+        changed:
+                ori     r10, r10, 2
+                b       menu_pivot+0x28
+        '''
+
+    # An element's new place goes beside the old one first. When both are the same, only what is itself marked below it is placed
+    [[patch.asm]]
+        at = "menu_world"
+        expect = "addi r3, r31, 0xA4"
+        code = '''
+                b       hdr_padding+0xB60
+        '''
+
+    [[patch.asm]]
+        at = "menu_world+0x14"
+        expect = "lfs f0, 0(r30)"
+        code = '''
+                b       hdr_padding+0xB74
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xB60"
+        expect = "zeros"
+        code = '''
+                addi    r3, r1, 0x90
+                addi    r5, r11, 0xA4
+                mr      r4, r30
+                bl      menu_multiply
+                addi    r30, r1, 0x90
+                li      r0, 16
+                mtctr   r0
+                addi    r4, r30, -4
+                addi    r5, r31, 0xA0
+                li      r6, 0
+        each:
+                lwzu    r7, 4(r4)
+                lwzu    r8, 4(r5)
+                xor     r8, r7, r8
+                or      r6, r6, r8
+                stw     r7, 0(r5)
+                bdnz    each
+                cmpwi   r6, 0
+                beq     same
+                b       menu_world+0x94
+        same:
+                lwz     r31, 0x18(r31)
+        below:
+                cmplwi  r31, 0
+                beq     done
+                lwz     r11, 0xF0(r31)
+                andi.   r11, r11, 2
+                beq     next
+                mr      r3, r31
+                bl      menu_world-0xF8
+        next:
+                lwz     r31, 0x20(r31)
+                b       below
+        done:
+                b       menu_world+0xBC
+        '''
+
+    # What our code relies on in the game. These entries change nothing: they keep the patch off a version where it differs
+    [[patch.be32]]
+        address = "chunk_box_pool_2016+chunk_box_high_2016"
+        value = 0x40360000
+        expect = "40 36 00 00  00 00 00 00"
 
     [[patch.be32]]
-        address = "chunk_box_2016+0x4"
-        value = 0xC06A009C
-        expect = 0xC86A0750
+        address = "chunk_box_pool_2016+chunk_box_low_2016"
+        value = 0xC0180000
+        expect = "C0 18 00 00  00 00 00 00"
+
+    [[patch.be32]]
+        address = "box_high_2016"
+        value = 0x41900000
+        expect = 0x41900000
+
+    [[patch.be32]]
+        address = "box_low_2016"
+        value = 0xC0000000
+        expect = 0xC0000000
+
+    [[patch.be32]]
+        address = "chunk_box_2016-0x10"
+        value = 0x937F0018
+        expect = "93 7F 00 18  40 9A 00 2C  3D 60 ?? ??  39 4B ?? ??  C8 CA ?? ??  C8 6A ?? ??  FC A0 30 90  FC 40 18 90  FC 80 30 90  FC 20 18 90  4B ?? ?? ??  90 7F 00 34"
+
+    # The list of chunks, its queue of changed chunks and the notes that some are left
+    [[patch.be32]]
+        address = "chunk_next_2016+0x4"
+        value = 0x7E068378
+        expect = "7E 06 83 78  38 A0 00 01  80 8B 00 08  80 6B 00 00  48 ?? ?? ??  81 75 ?? ??  81 6B 00 08  80 6B 00 00  48 ?? ?? ??  7E DF B3 78  80 71 00 2C  3B FF 00 01  48 ?? ?? ??  54 6B 06 3E"
+
+    [[patch.be32]]
+        address = "chunk_build_2016+0x10"
+        value = 0x7C7E1B78
+        expect = "7C 7E 1B 78"
+
+    [[patch.be32]]
+        address = "chunk_build_2016+0xc0"
+        value = 0x807E0250
+        expect = "80 7E 02 50  48 ?? ?? ??  2F 03 00 00  41 98 00 4C  81 61 00 58  7D 69 5B 78  2F 0B 00 01  40 9A 00 0C  99 7E 02 54  4B ?? ?? ??  40 99 00 28  39 6B FF FE  2F 0B FF FF  41 9A 00 14  81 5E 02 4C  7D 0A 58 AE  61 07 00 02  7C EA 59 AE  39 60 00 01  99 7E 02 54  2F 09 00 00  40 9A FF A4  89 7E 02 54  2B 0B 00 00  41 9A 04 F8  4B ?? ?? ??  21 7E FF C0"
+
+    [[patch.be32]]
+        address = "chunk_take_2016+0x1c"
+        value = 0x2B030000
+        expect = "2B 03 00 00  93 E1 00 50  41 9A 00 B4  3D 60 4C 66  81 43 00 38  61 69 53 74  7F 0A 48 00  40 9A 00 A0  81 63 00 44  2B 0B 00 00  41 9A 00 78  81 4B 00 00  55 49 07 38  2B 09 00 00  41 9A 00 68  55 49 CF FE  81 0B 00 10  55 47 DF FE  80 CB 00 18  38 81 00 50"
+
+    [[patch.be32]]
+        address = "queue_pop_2016+0x38"
+        value = 0x39030008
+        expect = "39 03 00 08  E9 68 00 00  F9 61 00 50  81 41 00 50  7D 47 53 78  2B 0A 00 00  41 9A 00 58"
+
+    [[patch.be32]]
+        address = "queue_pop_2016+0xa8"
+        value = 0x38600102
+        expect = "38 60 01 02"
+
+    [[patch.be32]]
+        address = "queue_added-0x80"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  3B E0 00 00  2B 03 00 00  41 9A 00 B4  3D 60 4C 66  81 43 00 38  61 69 53 74  7F 0A 48 00  40 9A 00 A0  81 63 00 44  2B 0B 00 00  41 9A 00 6C  81 4B 00 00  55 49 07 7A  2B 09 00 00  41 9A 00 5C  55 49 D7 FE  81 0B 00 0C  55 47 E7 FE  80 CB 00 14  80 AB 00 04  4B ?? ?? ??  2B 03 00 00  41 9A 00 18  2B 03 01 02  41 9A 00 40  2F 03 00 00  41 99 00 20  7C 7F 1B 78  7F E3 FB 78  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "queue_push+0x8"
+        value = 0x9421FF50
+        expect = "94 21 FF 50  81 63 00 14  7C 7F 1B 78"
+
+    [[patch.be32]]
+        address = "queue_push+0xa0"
+        value = 0x92E30004
+        expect = "92 E3 00 04  78 68 07 C6  39 5F 00 08  E9 6A 00 00  F9 61 00 50  81 21 00 50  91 23 00 00  7C 20 04 AC  38 EB 00 01  78 E9 00 60  7C 89 42 14  7C A0 00 A6  7D A1 01 64  7C C0 50 A8  7F 26 58 00  40 9A 02 AC  7C 80 51 AD  7C A1 01 64  40 82 FF E4"
+
+    [[patch.be32]]
+        address = "create_event"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 70  7C 9F 23 78  7C BE 2B 78  2B 06 00 00  41 9A 00 1C  7C C5 33 78  38 81 00 58  38 61 00 60  48 ?? ?? ??  7C 64 1B 78  48 ?? ?? ??  38 80 00 00  7F EB 00 34  57 C6 06 3E  55 65 DF FE  38 61 00 50  48 ?? ?? ??  2C 03 00 00  41 80 00 24  3D 60 40 00  7F 03 58 00  38 60 00 B7  41 9A 00 08  38 60 00 00  48 ?? ?? ??  80 61 00 50  48 ?? ?? ??  48 ?? ?? ??  38 60 00 00  38 21 00 90  81 81 FF F8  7D 88 03 A6  EB C1 FF E8  EB E1 FF F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "set_event"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  94 21 FF A0  38 80 00 00  48 ?? ?? ??  2C 03 00 00  41 80 00 0C  38 60 00 01  48 ?? ?? ??  48 ?? ?? ??  38 60 00 00  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "wait_for_event"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  48 ?? ?? ??  94 21 FF 80  7C 7F 1B 78  38 61 00 50  7C BC 2B 78  48 ?? ?? ??  7C 7E 1B 78  57 9D 06 3E  7F C6 F3 78  7F A5 EB 78  38 80 00 01  7F E3 FB 78  48 ?? ?? ??  2C 03 00 00  41 80 00 18  2F 1C 00 00  41 9A 00 18  2F 03 01 01  41 9A FF D8  48 ?? ?? ??  ?? ?? ?? ??  38 60 FF FF  38 21 00 80  48 ?? ?? ??  00 00 00 00"
+
+    # The end of a shape leaves its counts at 0, and between the sides nothing else is set
+    [[patch.be32]]
+        address = "shape_end_2016+0x14"
+        value = 0x81430004
+        expect = "81 43 00 04  3B C0 00 00  7C 7F 1B 78  9B C3 00 4C  2F 0A 00 00  40 99 00 FC"
+
+    [[patch.be32]]
+        address = "shape_end_2016+0x124"
+        value = 0x93DF0004
+        expect = "93 DF 00 04  93 DF 00 1C  93 DF 00 24"
+
+    [[patch.be32]]
+        address = "sky_end_2016+0x14"
+        value = 0x81430004
+        expect = "81 43 00 04  3B C0 00 00  7C 7F 1B 78  9B C3 00 4C  2F 0A 00 00  40 99 00 FC"
+
+    [[patch.be32]]
+        address = "sky_end_2016+0x124"
+        value = 0x93DF0004
+        expect = "93 DF 00 04  93 DF 00 1C  93 DF 00 24"
+
+    [[patch.be32]]
+        address = "cloud_end_2016+0x14"
+        value = 0x81430004
+        expect = "81 43 00 04  3B C0 00 00  7C 7F 1B 78  9B C3 00 4C  2F 0A 00 00  40 99 00 FC"
+
+    [[patch.be32]]
+        address = "cloud_end_2016+0x124"
+        value = 0x93DF0004
+        expect = "93 DF 00 04  93 DF 00 1C  93 DF 00 24"
+
+    [[patch.be32]]
+        address = "block_sides_2016+0xc4"
+        value = 0x2B1A0000
+        expect = "2B 1A 00 00  41 9A 00 4C  C0 1D 01 50  9B 7F 00 4C  C1 BD 01 58  93 DF 00 04  93 DF 00 1C  93 DF 00 24  93 1F 00 2C  9B DF 00 1B  9B DF 00 18  9B DF 00 19  9B DF 00 1A  9B DF 00 28  D0 1F 00 D0  D0 1F 00 D4  D0 1F 00 D8  D1 BF 00 DC  D1 BF 00 E0  D1 BF 00 E4  39 60 7F 00  9B 7F 00 1B"
+
+    [[patch.be32]]
+        address = "block_sides_2016+0x198"
+        value = 0x2B1A0000
+        expect = "2B 1A 00 00  41 9A 00 4C  C0 1D 01 50  9B 7F 00 4C  C1 BD 01 58  93 DF 00 04  93 DF 00 1C  93 DF 00 24  93 1F 00 2C  9B DF 00 1B  9B DF 00 18  9B DF 00 19  9B DF 00 1A  9B DF 00 28  D0 1F 00 D0  D0 1F 00 D4  D0 1F 00 D8  D1 BF 00 DC  D1 BF 00 E0  D1 BF 00 E4  3E 20 00 81  9B 7F 00 1B"
+
+    [[patch.be32]]
+        address = "block_sides_2016+0x394"
+        value = 0x2B1A0000
+        expect = "2B 1A 00 00  41 9A 00 4C  C0 1D 01 50  9B 7F 00 4C  C1 BD 01 58  93 DF 00 04  93 DF 00 1C  93 DF 00 24  93 1F 00 2C  9B DF 00 1B  9B DF 00 18  9B DF 00 19  9B DF 00 1A  9B DF 00 28  D0 1F 00 D0  D0 1F 00 D4  D0 1F 00 D8  D1 BF 00 DC  D1 BF 00 E0  D1 BF 00 E4  3E 60 00 7F  9B 7F 00 1B"
+
+    [[patch.be32]]
+        address = "block_sides_2016+0x588"
+        value = 0x2B1A0000
+        expect = "2B 1A 00 00  41 9A 00 4C  C0 1D 01 50  9B 7F 00 4C  C1 BD 01 58  93 DF 00 04  93 DF 00 1C  93 DF 00 24  93 1F 00 2C  9B DF 00 1B  9B DF 00 18  9B DF 00 19  9B DF 00 1A  9B DF 00 28  D0 1F 00 D0  D0 1F 00 D4  D0 1F 00 D8  D1 BF 00 DC  D1 BF 00 E0  D1 BF 00 E4  3A 40 00 81  9B 7F 00 1B"
+
+    [[patch.be32]]
+        address = "block_sides_2016+0x780"
+        value = 0x2B1A0000
+        expect = "2B 1A 00 00  41 9A 00 4C  C0 1D 01 50  9B 7F 00 4C  C1 BD 01 58  93 DF 00 04  93 DF 00 1C  93 DF 00 24  93 1F 00 2C  9B DF 00 1B  9B DF 00 18  9B DF 00 19  9B DF 00 1A  9B DF 00 28  D0 1F 00 D0  D0 1F 00 D4  D0 1F 00 D8  D1 BF 00 DC  D1 BF 00 E0  D1 BF 00 E4  39 E0 00 7F  9B 7F 00 1B"
+
+    [[patch.be32]]
+        address = "sky_tile_2016-0xc4"
+        value = 0x7F4B07B4
+        expect = "7F 4B 07 B4  C0 1C 01 50  9A FE 00 4C  C1 BC 01 58  93 FE 00 04  7F C3 F3 78  93 FE 00 1C  C0 5C 00 18  93 FE 00 24  FC 20 F8 90  93 1E 00 2C  9B FE 00 1B  9B FE 00 18  9B FE 00 19  9B FE 00 1A  9B FE 00 28"
+
+    # The table of the menus' elements, a class chain and what an element keeps where
+    [[patch.be32]]
+        address = "element_part_of+0x14"
+        value = 0x2B040000
+        expect = "2B 04 00 00  41 9A 00 34  ?? ?? ?? ??  28 03 00 00  41 82 00 28  39 60 00 00  38 81 00 50  91 61 00 50  ?? ?? ?? ??  54 6B 0F FE  81 41 00 50  39 6B FF FF  7D 63 50 38  48 ?? ?? ??  38 60 00 00  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "element_object"
+        value = 0x2B040000
+        expect = "2B 04 00 00  40 9A 00 0C  38 60 00 00  4E 80 00 20  39 00 00 00  54 6B 04 3E  2B 03 00 00  41 9A 00 54  3D 40 ?? ??  55 6B 04 3E  39 4A ?? ??  81 2A 02 20  7F 0B 48 40  40 98 00 3C  55 67 C9 FA  55 6B 05 FE  1D 2B 00 0C  7D 67 50 2E  7D 6B 4A 14  A1 4B 00 02  55 4A 07 FE  2B 0A 00 01  40 9A 00 18  A1 4B 00 00  54 69 84 3E  7F 0A 48 40  40 9A 00 08  81 0B 00 04  7D 0B 43 78  2B 08 00 00  41 9A FF 90  81 4B 00 18  7F 0A 20 40  41 9A 00 10  81 6B 00 04  2B 0B 00 00  4B ?? ?? ??  80 6B 00 00  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "element_data"
+        value = 0x2B040000
+        expect = "2B 04 00 00  40 9A 00 10  3C 60 80 07  60 63 00 57  4E 80 00 20  39 40 00 00  54 6B 04 3E  91 44 00 00  2B 03 00 00  41 9A 00 5C  3D 40 ?? ??  55 6B 04 3E  39 4A ?? ??  81 2A 02 20  7F 0B 48 40  40 98 00 44  55 68 C9 FA  55 6B 05 FE  1D 2B 00 0C  7D 68 50 2E  7D 6B 4A 14  A1 4B 00 02  55 4A 07 FE  2B 0A 00 01  40 9A 00 20  A1 4B 00 00  54 69 84 3E  7F 0A 48 40  40 9A 00 10  81 6B 00 04  2B 0B 00 00  40 9A 00 10  3C 60 80 30  60 63 00 0A  4E 80 00 20  81 6B 00 20  2B 0B 00 00  41 9A FF EC  91 64 00 00  38 60 00 00  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "menu_place-0xc"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  94 21 FF A0  C0 04 00 00  D0 03 00 30  C0 04 00 04  D0 03 00 34  C0 04 00 08  D0 03 00 38  81 63 00 28  2B 0B 00 00  41 9A 00 44  81 4B 00 F0  55 4A 06 B4  2B 0A 00 20  40 9A 00 34  C1 AB 01 04  C0 0B 00 0C  EC 00 68 24  C1 A3 00 30  C1 83 00 34  EC 00 03 72  D0 03 00 30  C0 0B 01 08  C1 AB 00 10  EC 0D 00 24  EC 00 03 32  D0 03 00 34  81 63 00 F0  C0 43 00 10  C0 23 00 0C  61 6B 00 02  91 63 00 F0  4B ?? ?? ??  38 60 00 00  38 21 00 60"
+
+    [[patch.be32]]
+        address = "menu_scale+0x4"
+        value = 0x7C6B1B78
+        expect = "7C 6B 1B 78  80 C3 00 F0  71 27 00 0A  39 07 FF F6  54 CA E7 FF  7D 08 00 34  55 08 DF FE  40 82 00 18  71 25 00 05  2B 05 00 05  40 9A 00 0C  55 25 06 73  40 82 00 0C  C0 04 00 00  D0 0B 00 3C  2B 0A 00 00  40 9A 00 14  55 0A 06 3F  41 82 00 0C  55 2A 06 31  40 82 00 0C  C0 04 00 04  D0 0B 00 40  81 4B 00 28  C0 04 00 08  D0 0B 00 44  2B 0A 00 00  41 9A 00 64  54 C8 06 F6  2B 08 00 10  41 9A 00 58  81 0A 00 F0  55 08 06 B4  2B 08 00 20  40 9A 00 48  71 29 00 05  2B 09 00 05  40 9A 00 1C  C1 AA 00 0C  C0 0A 01 04  EC 00 68 24  C1 AB 00 3C  EC 00 03 72  D0 0B 00 3C  2B 07 00 0A  40 9A 00 1C  C1 AA 00 10  C0 0A 01 08  EC 00 68 24  C1 AB 00 40  EC 00 03 72  D0 0B 00 40  60 CA 00 02  38 60 00 00  91 4B 00 F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "menu_pivot+0x4"
+        value = 0xC0040000
+        expect = "C0 04 00 00  38 60 00 00  D0 0B 00 58  C0 04 00 04  D0 0B 00 5C  C0 04 00 08  D0 0B 00 60  81 4B 00 F0  61 4A 00 02  91 4B 00 F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "menu_world-0xf8"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FE 50  3D 60 ?? ??  81 43 00 F0  7C 7F 1B 78  55 4A 07 BC  2B 0A 00 02  81 6B ?? ??  91 61 01 90  40 9A 01 84  38 61 00 90  C0 7F 00 44  C0 5F 00 40  C0 3F 00 3C  48 ?? ?? ??  38 9F 00 48  38 61 00 50  48 ?? ?? ??  C0 1F 00 60  FC 60 00 50  C1 BF 00 5C  38 61 01 10  FC 40 68 50  C0 1F 00 58  FC 20 00 50  48 ?? ?? ??  38 61 00 D0  C0 7F 00 60  C0 5F 00 5C  C0 3F 00 58  48 ?? ?? ??  38 61 01 50  C0 7F 00 38  C0 5F 00 34  C0 3F 00 30  48 ?? ?? ??  3B DF 00 64  38 A1 00 90  7F C3 F3 78  38 81 01 10  48 ?? ?? ??  7F C4 F3 78  7F C3 F3 78  38 A1 00 50  48 ?? ?? ??  7F C4 F3 78  7F C3 F3 78  38 A1 00 D0  48 ?? ?? ??  7F C4 F3 78  38 A1 01 50  7F C3 F3 78  48 ?? ?? ??  81 5F 00 F0  81 7F 00 28  55 4A 07 FA  2B 0B 00 00  91 5F 00 F0  41 9A 00 18  38 7F 00 A4  38 AB 00 A4  7F C4 F3 78  48 ?? ?? ??  48 ?? ?? ??  C0 1E 00 00  D0 1F 00 A4  C0 1E 00 04  D0 1F 00 A8  C0 1E 00 08  D0 1F 00 AC  C0 1E 00 0C  D0 1F 00 B0  C0 1E 00 10  D0 1F 00 B4  C0 1E 00 14  D0 1F 00 B8  C0 1E 00 18  D0 1F 00 BC  C0 1E 00 1C  D0 1F 00 C0  C0 1E 00 20  D0 1F 00 C4  C0 1E 00 24  D0 1F 00 C8  C0 1E 00 28  D0 1F 00 CC  C0 1E 00 2C  D0 1F 00 D0  C0 1E 00 30  D0 1F 00 D4  C0 1E 00 34  D0 1F 00 D8  C0 1E 00 38  D0 1F 00 DC  C0 1E 00 3C  D0 1F 00 E0  83 FF 00 18  48 ?? ?? ??  81 7F 00 F0  7F E3 FB 78  61 6B 00 02  91 7F 00 F0  4B ?? ?? ??  83 FF 00 20  2B 1F 00 00  40 9A FF E4  80 61 01 90  48 ?? ?? ??  38 21 01 B0  81 81 FF F8  7D 88 03 A6  EB C1 FF E8  EB E1 FF F0"
 
 [[patch]]
     name = "Performance"
-    desc = "The same picture with less work for the device, most of all in split screen."
+    desc = "Runs faster and smoother, with the same picture."
     author = "xenios-jp"
     is_enabled = true
+    # Since update 75 the menus are others, and the sides of a chunk are in order of where they look
 
-    builds = ["tu75"]
-    code = "chunks"
-
-    # Where the list of chunks is, and where it notes that some are left
-    [[patch.expect_hash]]
-        at = "chunk_list_tu75"
-        size = 4
-        sha256 = "c52f5545d52512cf0914e3cd9598a75428f07c5245a619462c8b6df5a39cd521"
-
-    [[patch.expect_hash]]
-        at = "chunk_left_tu75"
-        size = 4
-        sha256 = "71a71dd11d723e8235875b82443cbe6c02a9fc73f4e23df483ef3b4af8125531"
+    code = ["chunks", "panels"]
 
     [[patch.asm]]
         at = "queue_added"
@@ -2894,18 +4178,262 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
 
     # The box that is tested reaches 6 blocks beyond a chunk on every side. What a chunk draws
     # stays within half a block of it, and the test uses the view that is drawn: 2 are enough
-    [[patch.be32]]
-        address = "chunk_box_tu75"
-        value = 0xC0CB6D5C
-        expect = 0xC8CBC020
+    [[patch.be16]]
+        address = "chunk_box_tu75-0x6"
+        value = 0
+        ha = "box_high_tu75"
+        expect = "?? ??  3D 40"
 
-    [[patch.be32]]
+    [[patch.be16]]
+        address = "chunk_box_tu75"
+        value = 0xC0CB
+        expect = 0xC8CB
+
+    [[patch.be16]]
+        address = "chunk_box_tu75+0x2"
+        value = 0
+        lo = "box_high_tu75"
+        expect = "?? ??  C8 6A"
+
+    [[patch.be16]]
+        address = "chunk_box_tu75-0x2"
+        value = 0
+        ha = "box_low_tu75"
+        expect = "?? ??  C8 CB"
+
+    [[patch.be16]]
         address = "chunk_box_tu75+0x4"
-        value = 0xC06A5378
-        expect = 0xC86A5C90
+        value = 0xC06A
+        expect = 0xC86A
+
+    [[patch.be16]]
+        address = "chunk_box_tu75+0x6"
+        value = 0
+        lo = "box_low_tu75"
+        expect = "?? ??  FC A0 30 90"
 
 # Each renderer has its own hand call and thumbnail member. Verify both
 # before copying the 8x8 depth marker and then the colour for HDR.
+
+    # An element of a menu is found by its name without a call for each of its neighbours, see panels.S
+    [[patch.asm]]
+        at = "panel_find"
+        expect = "7D 88 02 A6"
+        code = '''
+                b       hdr_padding+0x1300
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0x1300"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(panel_child)
+                addi    r12, r12, lo(panel_child)
+                mtctr   r12
+                bctr
+        '''
+
+    # So is the box around the elements of a group
+    [[patch.asm]]
+        at = "panel_box"
+        expect = "7D 88 02 A6"
+        code = '''
+                b       hdr_padding+0x1310
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0x1310"
+        expect = "zeros"
+        code = '''
+                lis     r12, ha(panel_group)
+                addi    r12, r12, lo(panel_group)
+                mtctr   r12
+                bctr
+        '''
+
+    # What our code relies on in the game. These entries change nothing: they keep the patch off a version where it differs
+    [[patch.be32]]
+        address = "chunk_box_high_tu75"
+        value = 0x40360000
+        expect = "40 36 00 00  00 00 00 00"
+
+    [[patch.be32]]
+        address = "chunk_box_low_tu75"
+        value = 0xC0180000
+        expect = "C0 18 00 00  00 00 00 00"
+
+    [[patch.be32]]
+        address = "box_high_tu75"
+        value = 0x41900000
+        expect = 0x41900000
+
+    [[patch.be32]]
+        address = "box_low_tu75"
+        value = 0xC0000000
+        expect = 0xC0000000
+
+    [[patch.be32]]
+        address = "chunk_box_tu75-0x14"
+        value = 0x917F0014
+        expect = "91 7F 00 14  91 7F 00 18  40 9A 00 2C  3D 60 ?? ??  3D 40 ?? ??  C8 CB ?? ??  C8 6A ?? ??  FC A0 30 90  FC 40 18 90  FC 80 30 90  FC 20 18 90  4B ?? ?? ??  90 7F 00 34"
+
+    # The list of chunks, its queue of changed chunks and the notes that some are left
+    [[patch.be32]]
+        address = "chunk_round_tu75+0x8"
+        value = 0x5469063E
+        expect = "54 69 06 3E  2B 09 00 00  40 9A FC 34  38 60 00 05"
+
+    [[patch.be32]]
+        address = "chunk_list_tu75-0x48"
+        value = 0x3880FFFF
+        expect = "38 80 FF FF  81 63 00 00  81 4B 00 14  7D 49 03 A6  4E 80 04 21  38 60 00 05  4B ?? ?? ??  54 69 06 3E  2B 09 00 00  41 9A 03 A8  80 72 ?? ??  38 80 00 00  81 63 00 00  81 4B 00 04  7D 49 03 A6  4E 80 04 21  3B E0 00 00  7E 24 8B 78  80 74 00 30  3B FF 00 01  48 ?? ?? ??  54 6B 06 3E  2B 0B 00 00  41 9A 00 0C"
+
+    [[patch.be32]]
+        address = "chunk_build_tu75+0x18"
+        value = 0x7C7D1B78
+        expect = "7C 7D 1B 78"
+
+    [[patch.be32]]
+        address = "chunk_build_tu75+0xf4"
+        value = 0x807D0284
+        expect = "80 7D 02 84  48 ?? ?? ??  2F 03 00 00  41 98 00 48  81 61 00 58  7D 69 5B 78  2F 0B 00 01  40 9A 00 0C  9B 7D 02 88  4B ?? ?? ??  40 99 00 24  39 6B FF FE  2F 0B FF FF  41 9A 00 14  81 5D 02 80  7D 0A 58 AE  61 07 00 02  7C EA 59 AE  9B 7D 02 88  2F 09 00 00  40 9A FF A8  89 7D 02 88  2B 0B 00 00  41 9A 04 A4  4B ?? ?? ??  21 7D FF 80  3B C0 00 04"
+
+    [[patch.be32]]
+        address = "chunk_take_tu75+0x1c"
+        value = 0x2B030000
+        expect = "2B 03 00 00  93 E1 00 50  41 9A 00 B4  3D 60 4C 66  81 43 00 38  61 69 53 74  7F 0A 48 00  40 9A 00 A0  81 63 00 44  2B 0B 00 00  41 9A 00 78  81 4B 00 00  55 49 07 38  2B 09 00 00  41 9A 00 68  55 49 CF FE  81 0B 00 10  55 47 DF FE  80 CB 00 18  38 81 00 50"
+
+    [[patch.be32]]
+        address = "queue_pop_tu75+0x38"
+        value = 0x39030008
+        expect = "39 03 00 08  E9 68 00 00  F9 61 00 50  81 41 00 50  7D 47 53 78  2B 0A 00 00  41 9A 00 58"
+
+    [[patch.be32]]
+        address = "queue_pop_tu75+0xa8"
+        value = 0x38600102
+        expect = "38 60 01 02"
+
+    [[patch.be32]]
+        address = "queue_added-0x80"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  FB E1 FF F0  94 21 FF A0  3B E0 00 00  2B 03 00 00  41 9A 00 B4  3D 60 4C 66  81 43 00 38  61 69 53 74  7F 0A 48 00  40 9A 00 A0  81 63 00 44  2B 0B 00 00  41 9A 00 6C  81 4B 00 00  55 49 07 7A  2B 09 00 00  41 9A 00 5C  55 49 D7 FE  81 0B 00 0C  55 47 E7 FE  80 CB 00 14  80 AB 00 04  4B ?? ?? ??  2B 03 00 00  41 9A 00 18  2B 03 01 02  41 9A 00 40  2F 03 00 00  41 99 00 20  7C 7F 1B 78  7F E3 FB 78  38 21 00 60  81 81 FF F8  7D 88 03 A6  EB E1 FF F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "queue_push+0x8"
+        value = 0x9421FF50
+        expect = "94 21 FF 50  81 63 00 14  7C 7F 1B 78"
+
+    [[patch.be32]]
+        address = "queue_push+0xa0"
+        value = 0x92E30004
+        expect = "92 E3 00 04  78 68 07 C6  39 5F 00 08  E9 6A 00 00  F9 61 00 50  81 21 00 50  91 23 00 00  7C 20 04 AC  38 EB 00 01  78 E9 00 60  7C 89 42 14  7C A0 00 A6  7D A1 01 64  7C C0 50 A8  7F 26 58 00  40 9A 02 AC  7C 80 51 AD  7C A1 01 64  40 82 FF E4"
+
+    [[patch.be32]]
+        address = "create_event"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  FB C1 FF E8  FB E1 FF F0  94 21 FF 70  7C 9F 23 78  7C BE 2B 78  2B 06 00 00  41 9A 00 1C  7C C5 33 78  38 81 00 58  38 61 00 60  48 ?? ?? ??  7C 64 1B 78  48 ?? ?? ??  38 80 00 00  7F EB 00 34  57 C6 06 3E  55 65 DF FE  38 61 00 50  48 ?? ?? ??  2C 03 00 00  41 80 00 24  3D 60 40 00  7F 03 58 00  38 60 00 B7  41 9A 00 08  38 60 00 00  48 ?? ?? ??  80 61 00 50  48 ?? ?? ??  48 ?? ?? ??  38 60 00 00  38 21 00 90  81 81 FF F8  7D 88 03 A6  EB C1 FF E8  EB E1 FF F0  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "set_event"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  91 81 FF F8  94 21 FF A0  38 80 00 00  48 ?? ?? ??  2C 03 00 00  41 80 00 0C  38 60 00 01  48 ?? ?? ??  48 ?? ?? ??  38 60 00 00  38 21 00 60  81 81 FF F8  7D 88 03 A6  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "wait_for_event"
+        value = 0x7D8802A6
+        expect = "7D 88 02 A6  48 ?? ?? ??  94 21 FF 80  7C 7F 1B 78  38 61 00 50  7C BC 2B 78  48 ?? ?? ??  7C 7E 1B 78  57 9D 06 3E  7F C6 F3 78  7F A5 EB 78  38 80 00 01  7F E3 FB 78  48 ?? ?? ??  2C 03 00 00  41 80 00 18  2F 1C 00 00  41 9A 00 18  2F 03 01 01  41 9A FF D8  48 ?? ?? ??  ?? ?? ?? ??  38 60 FF FF  38 21 00 80  48 ?? ?? ??  00 00 00 00"
+
+    # The end of a shape leaves its counts at 0, and between the sides nothing else is set
+    [[patch.be32]]
+        address = "shape_end_tu75+0x14"
+        value = 0x89630031
+        expect = "89 63 00 31  3B C0 00 00  7C 7F 1B 78  9B C3 00 64  2B 0B 00 00  40 9A 00 08  4B ?? ?? ??  81 5F 00 08  2F 0A 00 00  40 99 00 D8  89 7F 00 1C  2B 0B 00 00  40 9A 00 38  81 3F 00 00  2F 0A 00 00  7F CB F3 78"
+
+    [[patch.be32]]
+        address = "shape_end_tu75+0x110"
+        value = 0x93DF0008
+        expect = "93 DF 00 08  93 DF 00 20  93 DF 00 34"
+
+    [[patch.be32]]
+        address = "cloud_end_tu75+0x14"
+        value = 0x89630031
+        expect = "89 63 00 31  3B C0 00 00  7C 7F 1B 78  9B C3 00 64  2B 0B 00 00  40 9A 00 08  4B ?? ?? ??  81 5F 00 08  2F 0A 00 00  40 99 00 D8  89 7F 00 1C  2B 0B 00 00  40 9A 00 38  81 3F 00 00  2F 0A 00 00  7F CB F3 78"
+
+    [[patch.be32]]
+        address = "cloud_end_tu75+0x110"
+        value = 0x93DF0008
+        expect = "93 DF 00 08  93 DF 00 20  93 DF 00 34"
+
+    [[patch.be32]]
+        address = "sky_tile_tu75-0x84"
+        value = 0x7FA3EB78
+        expect = "7F A3 EB 78  4B ?? ?? ??  7F 8B 07 B4"
+
+    [[patch.be32]]
+        address = "shape_begin_tu75+0x8"
+        value = 0x39600000
+        expect = "39 60 00 00  39 00 00 01  38 E0 00 0D  91 63 00 08  C0 0A 01 D0  99 03 00 64  C1 A9 55 AC  91 63 00 20  91 63 00 34  90 E3 00 3C  99 63 00 1F  99 63 00 1C  99 63 00 1D  99 63 00 1E  99 63 00 38  99 63 00 30  D0 03 00 EC  D0 03 00 F0  D0 03 00 F4  D1 A3 00 F8  D1 A3 00 FC  D1 A3 01 00  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "cloud_begin_tu75+0x8"
+        value = 0x39600000
+        expect = "39 60 00 00  39 00 00 01  38 E0 00 0D  91 63 00 08  C0 0A 01 D0  99 03 00 64  C1 A9 55 AC  91 63 00 20  91 63 00 34  90 E3 00 3C  99 63 00 1F  99 63 00 1C  99 63 00 1D  99 63 00 1E  99 63 00 38  99 63 00 30  D0 03 00 EC  D0 03 00 F0  D0 03 00 F4  D1 A3 00 F8  D1 A3 00 FC  D1 A3 01 00  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "cloud_side_tu75+0x18"
+        value = 0x7FE3FB78
+        expect = "7F E3 FB 78  4B ?? ?? ??  3B A0 00 00"
+
+    [[patch.be32]]
+        address = "cloud_side_tu75+0x134"
+        value = 0x7FE3FB78
+        expect = "7F E3 FB 78  4B ?? ?? ??  3B A0 00 00"
+
+    [[patch.be32]]
+        address = "cloud_side_tu75+0x24c"
+        value = 0x7FE3FB78
+        expect = "7F E3 FB 78  4B ?? ?? ??  3B A0 00 00"
+
+    [[patch.be32]]
+        address = "cloud_side_tu75+0x368"
+        value = 0x7FE3FB78
+        expect = "7F E3 FB 78  4B ?? ?? ??  3B A0 00 00"
+
+    [[patch.be32]]
+        address = "cloud_side_tu75+0x480"
+        value = 0x7FE3FB78
+        expect = "7F E3 FB 78  4B ?? ?? ??  3B A0 00 00"
+
+    # What an element keeps where, its class, and how the game finds a child and works out a box
+    [[patch.be32]]
+        address = "panel_find+0x8"
+        value = 0x9421FF80
+        expect = "94 21 FF 80  81 63 00 E4  7C 9C 23 78  81 43 00 E8  3B E3 00 E4  3B A0 00 00  7D 2B 50 50  7D 28 16 71  41 82 00 4C  3B C0 00 00  81 7F 00 00  7F 84 E3 78  7C 7E 58 2E  81 43 00 00  81 2A 00 1C  7D 29 03 A6  4E 80 04 21  2B 03 00 00  40 9A 00 28  81 7F 00 04  3B BD 00 01  81 5F 00 00  3B DE 00 04  7D 2A 58 50  7D 28 16 70  7F 1D 40 40  41 98 FF C0  38 60 00 00  38 21 00 80"
+
+    [[patch.be32]]
+        address = "panel_path+0x8"
+        value = 0x9421FF80
+        expect = "94 21 FF 80  89 64 00 00  7C 7E 1B 78  7C 9F 23 78  7D 6B 07 74  2F 0B 00 00  41 9A 00 1C  2F 0B 00 2E  41 9A 00 14  8D 7F 00 01  7D 6B 07 74  2F 0B 00 00  40 9A FF EC  89 7F 00 00  2B 0B 00 00  40 9A 00 14  7F C3 F3 78  4B ?? ?? ??  38 21 00 80  48 ?? ?? ??  7C A4 F8 50  38 7E 00 80  48 ?? ?? ??  2F 03 00 00  40 9A 00 68  3B DE 00 E4  3B A0 00 00  81 7E 00 00  81 5E 00 04  7D 2B 50 50  7D 28 16 71  41 82 00 4C  3B 9F 00 01  3B E0 00 00  7C 7F 58 2E  7F 84 E3 78  81 63 00 00  81 4B 00 1C  7D 49 03 A6  4E 80 04 21  2B 03 00 00  40 9A 00 28  81 7E 00 00  3B BD 00 01  81 5E 00 04  3B FF 00 04  7D 2B 50 50  7D 28 16 70  7F 1D 40 40  41 98 FF C4  38 60 00 00  38 21 00 80"
+
+    [[patch.be32]]
+        address = "panel_name"
+        value = 0x7C8B2378
+        expect = "7C 8B 23 78  7C 89 23 78  39 43 00 80  89 0A 00 00  88 E9 00 00  2F 08 00 00  7D 07 40 50  41 9A 00 14  39 4A 00 01  39 29 00 01  2F 08 00 00  41 9A FF E0  2F 08 00 00  4D 9A 00 20  3D 40 ?? ??  39 4A ?? ??  89 2B 00 00  89 0A 00 00  2F 09 00 00  7D 28 48 50  41 9A 00 14  39 6B 00 01  39 4A 00 01  2F 09 00 00  41 9A FF E0  31 69 FF FF  7D 2A 51 10  7D 23 18 38  4E 80 00 20"
+
+    [[patch.be32]]
+        address = "panel_box+0x8"
+        value = 0x9421FF70
+        expect = "94 21 FF 70  81 63 00 E4  7C 7D 1B 78  81 43 00 E8  3B C3 00 E4  3B E0 00 00  7D 2B 50 50  7D 28 16 71  41 82 00 D8  3B 83 00 70  57 EB 10 3A  81 5E 00 00  38 81 00 50  7C 6B 50 2E  81 23 00 00  81 09 00 3C  7D 09 03 A6  4E 80 04 21  2B 1F 00 00  40 9A 00 2C  39 61 00 50  81 4B 00 00  81 2B 00 04  81 0B 00 08  80 EB 00 0C  91 5C 00 00  91 3C 00 04  91 1C 00 08  90 FC 00 0C  48 ?? ?? ??  C0 1C 00 00  C1 A1 00 50  FF 00 68 00  41 98 00 08  FC 00 68 90  D0 1C 00 00  C1 A1 00 54  C0 1D 00 74  FF 00 68 00  41 99 00 08  FC 00 68 90  D0 1D 00 74  C1 A1 00 58  C0 1D 00 78  FF 00 68 00  41 98 00 08  FC 00 68 90  D0 1D 00 78  C1 A1 00 5C  C0 1D 00 7C  FF 00 68 00  41 99 00 08  FC 00 68 90  D0 1D 00 7C  81 5E 00 04  3B FF 00 01  81 3E 00 00  57 EB 10 3A  7D 09 50 50  7D 07 16 70  7F 1F 38 40"
+
+    [[patch.be32]]
+        address = "panel_place"
+        value = 0xC0030070
+        expect = "C0 03 00 70  C1 A3 00 1C  C1 83 00 2C  ED 60 63 7A  D1 64 00 00  C1 43 00 74  C1 23 00 1C  C1 03 00 2C  EC EA 42 7A  D0 E4 00 04  C0 C3 00 78  C0 A3 00 28  C0 83 00 30  EC 66 21 7A  D0 64 00 08  C0 43 00 7C  C0 23 00 28  C0 03 00 30  ED A2 00 7A  D1 A4 00 0C"
+
+    [[patch.be16]]
+        address = "panel_any"
+        value = 0x3F00
+        expect = 0x3F00
 
 [[patch]]
     name = "HDR"
