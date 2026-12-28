@@ -102,8 +102,7 @@ typedef struct {
   u32 list, sides;
 } Part;
 
-// The tables a view fills, one kind for the sides without holes, one for the
-// rest
+// The tables a view fills
 typedef struct {
   f32 (*row)[4];
   u32 rows, n;
@@ -196,7 +195,7 @@ typedef struct {
   Seen seen_by[4];
   Mesh meshes_of[MOST_LISTS];
   Room rooms[2];
-  Fill whole, holes;
+  Fill fill;
   struct {
     Part of;
     u32 from;

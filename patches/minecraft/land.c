@@ -326,12 +326,6 @@ static u32 sort_list(const List *l, int builder) {
   return n;
 }
 
-static void sort_first(u32 list) {
-  int k = number_of(list);
-  if (k >= 0 && all_lists.types[k] == 1 && (more_lists.prims[k] & 0x3F) == 13)
-    sort_list(all_lists.lists[k], 0);
-}
-
 // How many corners of a list with one draw, from its first on, need no test
 static u32 solid(u32 list) {
   List *l;
@@ -682,15 +676,14 @@ static int possible(Many *m) {
 
 // All of LISTS that can go this way; the others go the game's. LOW is where
 // the corners of this layer began the last time. Returns 0 if nothing was sent.
-static int many(u32 *d, const u32 *load, const Part *lists, u32 n, int split,
-                u32 *low) {
+static int many(u32 *d, const u32 *load, const Part *lists, u32 n, u32 *low) {
   Many m = {d, {load[0], load[1], load[2]}, 0};
   if (!possible(&m)) return 0;
-  u32 way = 0x50A10000 + land_tiles_changed + (!split << 24), count = 0, other = 0, end = 0,
+  u32 way = 0x51A10000 + land_tiles_changed, count = 0, other = 0, end = 0,
       base = *low, lowest = ~0u, used = AT(0x2B1C, u32);
   if (!used) return 0;
-  land_big->whole.n = land_big->holes.n = 0;
-  land_big->whole.rows = land_big->holes.rows = ROWS;  // no room: the first row takes a table
+  Fill *f = &land_big->fill;
+  f->n = 0, f->rows = ROWS;  // no room: the first row takes a table
   for (u32 i = 0; i < n; i++) {
     int k = number_of(lists[i].list);
     u32 *corners;
@@ -702,7 +695,7 @@ static int many(u32 *d, const u32 *load, const Part *lists, u32 n, int split,
     Mesh *r = &land_big->meshes_of[k];
     if ((r->list != l || r->vertices != corners || r->mark != way ||
          !r->vertices[2]) &&
-        !note(r, lists[i].list, way, split)) {
+        !note(r, lists[i].list, way, 0)) {
       r->list = 0;
       land_big->others[other++] = lists[i];
       continue;
@@ -717,9 +710,7 @@ static int many(u32 *d, const u32 *load, const Part *lists, u32 n, int split,
     // No table is free: all of them the game's way
     for (u32 row = 0, next; (row = next_row(r, lists[i].sides, row, &next));
          row = next)
-      if (!fill(d, solid_row(r, row, next) ? &land_big->whole : &land_big->holes,
-                r, row, next, base))
-        return 0;
+      if (!fill(d, f, r, row, next, base)) return 0;
     r->vertices[2] = used;
     land_big->used_by[count++] = r->vertices;
   }
@@ -728,12 +719,7 @@ static int many(u32 *d, const u32 *load, const Part *lists, u32 n, int split,
   for (u32 i = 0; i < other; i++) send(d, land_big->others[i], 0);
   if (!count) return 1;
   many_begin(&m);
-  if (land_big->whole.n) {
-    put(d, 0x2202, COLOR_CONTROL & ~ALPHA_TEST);
-    draw_tables(d, &land_big->whole, base, end);
-    put(d, 0x2202, COLOR_CONTROL);
-  }
-  draw_tables(d, &land_big->holes, base, end);
+  draw_tables(d, f, base, end);
   many_end(&m);
   // The game waits for this number before it uses the memory again
   u32 now = AT(0x2B1C, u32);
@@ -744,19 +730,15 @@ static int many(u32 *d, const u32 *load, const Part *lists, u32 n, int split,
 
 // LISTS in as few draws as can be: the first the game's way, with the shader
 // sent again, the rest in one go. Returns how many were sent.
-static u32 together(u32 *d, const Part *lists, u32 n, int split, u32 *low,
-                    u32 *first) {
+static u32 together(u32 *d, const Part *lists, u32 n, u32 *low, u32 *first) {
   if (n < 2) return 0;
   AT(20, u32) |= 0x80000;
   const u32 *from = room(d), *end = AT(0x38, u32 *);
   // Nothing of one may be to be seen
   u32 i = 0;
-  while (i < n && *first) {
-    if (split) sort_first(lists[i].list);
-    *first = send(d, lists[i++], *first);
-  }
+  while (i < n && *first) *first = send(d, lists[i++], *first);
   const u32 *load = load_since(d, from, end);
-  return load && !*first && many(d, load, lists + i, n - i, split, low) ? n : i;
+  return load && !*first && many(d, load, lists + i, n - i, low) ? n : i;
 }
 
 // Where the corners of each player's layers began the last time
@@ -1132,8 +1114,10 @@ int land_layer(u8 *world, View *table, u32 count, u32 player, u32 bit, u32 layer
       land_big->seen_lists[sent++] =
           (Part){land_game.layers * v->chunk + lists, sides_of(v, land_eye)};
   }
-  u32 first = 1, i = together(d, land_big->seen_lists, sent, split,
-                              &lows[player][layer & 1], &first);
+  // Going through the sides of all of them costs more than sending them, so land
+  // the kept rows can't take goes list by list
+  u32 first = 1, i = split ? 0 : together(d, land_big->seen_lists, sent,
+                                          &lows[player][layer & 1], &first);
   for (; i < sent; i++) {
     Part of = land_big->seen_lists[i];
     u32 list = of.list, n = split ? solid(list) : 0;
