@@ -702,6 +702,8 @@ def valid_module_path(name):
 
 
 READ_TYPES = set(SIZES) | {"s8", "s16", "s32", "s64"}
+HEX = r"[0-9a-fA-F]{2}"
+PATTERN = re.compile(rf"[ \t\r\n]*{HEX}(?:(?:[ \t\r\n]*(?:{HEX}|\?\?))*[ \t\r\n]*{HEX})?[ \t\r\n]*")
 
 
 def symbol_problems(symbols):
@@ -709,6 +711,8 @@ def symbol_problems(symbols):
         if not isinstance(d, dict):
             yield f"{name}: expected a symbol table"
             continue
+        if "pattern" in d and not (isinstance(d["pattern"], str) and PATTERN.fullmatch(d["pattern"])):
+            yield f"{name}: a pattern is whole bytes and ??, and starts and ends with a fixed byte"
         if not ({"base", "read"} & d.keys()):
             continue
         if "read" in d and (not isinstance(d["read"], str) or d["read"] not in READ_TYPES):
@@ -1264,6 +1268,10 @@ def test():
     for invalid in ({"base": "x"}, {"read": "be24", "stock": 1}, {"base": "field", "read": "be8"}):
         if not list(symbol_problems({**symbols, "x": invalid})):
             bad.append(f"accepted invalid symbol {invalid}")
+    for pattern, valid in (("7D 88 ?? ??  39", True), ("7D", True), ("7D ??", False), ("?? 7D", False), ("7D 8", False),
+                           ("7D ?8 39", False), ("7 D", False), ("", False), (7, False)):
+        if bool(list(symbol_problems({"x": {"pattern": pattern}}))) == valid:
+            bad.append(f"wrong validation for pattern {pattern!r}")
     for kind, value, fields, valid in (
         ("be16", "field+4", {}, True), ("be16", "field+scale", {}, False),
         ("f32", "scale", {}, True), ("f64", "scale", {}, False),
