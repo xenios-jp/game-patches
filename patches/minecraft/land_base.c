@@ -90,7 +90,7 @@ static int is_shown(const Table *t, Chunk *const *c, u32 n) {
 int land_base_layer(u8 *world, u32 player, u32 layer) {
   u32 n;
   Chunk **c = chunks_of(world, player, &n);
-  if (!land_big || layer) return -1;
+  if (!land_big) return -1;
   if (n <= MOST_BASE && table_of[player] && land_laid(world, player))
     table(world, player, c, n);
   Table *t = table_of[player];

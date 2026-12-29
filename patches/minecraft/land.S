@@ -66,11 +66,12 @@
   GAME land_lock, lists_lock
   GAME land_unlock, lists_unlock
   GAME land_context, lists_context
-  CALL land_list, 0x40
+  CALL land_list, 0x54
+  CALL land_offset, 0x58
   GAME land_room, command_room
   GAME land_physical, memory_take
   GAME land_pages, take_pages
-  CALL land_chunk, 0x44
+  CALL land_chunk, 0x5c
 
 .macro PART name, do
   .globl \name
@@ -82,6 +83,7 @@
 .endm
 
   PART land_solid_hook, land_layer
+  PART land_water_hook, land_water
   PART land_view_hook, land_view
   PART land_ready_hook, land_chunks_ready
   PART land_base_view_hook, land_base_view

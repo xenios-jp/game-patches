@@ -112,6 +112,8 @@ all_lists = { pattern = "91 7E 00 00  3B FF 00 01  3B DE 00 04", at = 36, ea = t
 all_lists_at = { pattern = "7D 29 03 A6  4E 80 04 21  90 7F 00 3C  3D 00", at = -12, ea = true }
 chunk_number_old = { pattern = "81 ?? ?? ??  81 4B 02 ??  7F 4A 19 AE  38 6B 02 00", at = -12, ea = true }
 command_room = { pattern = "FB E1 FF F0  94 21 FF 90  81 63 2B 10", at = -12 }
+depth_offset = { base = "water_loop", at = 212, ea = true }
+depth_offset_tu75 = { base = "water_loop_tu75", at = 196, ea = true }
 layer_loop_apr = { pattern = "80 9E 00 88  3B 20 00 01  7E B8 AB 78" }
 layer_loop_tu0 = { pattern = "7F D8 F3 78  7F DD F3 78  2F 19 00 00", at = 8 }
 list_call = { pattern = "39 80 FF 50  13 A1 61 CF  39 80 FF 60", at = -8 }
@@ -125,12 +127,16 @@ lists_live_tu75 = { pattern = "80 73 4D 40  81 63 00 00  81 4B 00 B4" }
 lists_lock = { pattern = "39 7F 00 02  1D 6B 00 1C  7F 6B EA 14", at = 16, ea = true }
 lists_unlock = { pattern = "55 0A 18 38  7C EA 48 2E  2B 07 00 00", at = 24, ea = true }
 memory_take = { pattern = "7C BE 2B 78  7C DF 33 78  2B 06 00 00", at = 24, ea = true }
+shader_depth = { pattern = "7F 63 DB 78  D0 0B 00 08  D0 0B 00 0C", at = -4, ea = true }
 solid_end = { pattern = "3B 9C 00 01  3B FF 00 30  7F 1C 58 40", at = 16 }
 solid_loop = { pattern = "7F 6B F2 14  81 7B 00 84  2B 0B 00 00" }
 solid_loop_tu75 = { pattern = "93 C1 00 60  93 C1 00 64  57 6B 18 38" }
 view_test = { pattern = "D0 E1 00 9C  FC C0 40 18  D0 C1 00 AC", at = 16 }
 view_test_apr = { pattern = "80 FF 00 00  7C C7 40 50  7C C5 16 71", at = 16 }
 view_test_tu0 = { pattern = "80 E5 00 00  7C C7 40 50  7C C4 16 71", at = 16 }
+water_end = { base = "water_loop", at = 276 }
+water_loop = { pattern = "D9 21 00 58  83 21 00 64  83 01 00 5C", at = 16 }
+water_loop_tu75 = { pattern = "D9 21 00 60  83 21 00 64  83 01 00 54", at = 20 }
 world_drawn = { pattern = "38 6B 02 24  C8 C6 00 08  FC A6 48 2A", at = -4, ea = true }
 world_drawn_old = { pattern = "7F 85 E3 78  7F A4 EB 78  80 DF 00 00", at = -12, ea = true }
 world_drawn_tu75 = { pattern = "7C 7F 1B 78  3B 40 00 00  2B 0B 00 00", at = 20, ea = true }
@@ -339,15 +345,26 @@ corner_tables_tu1_code = { pattern = "39 76 00 84  81 5D 00 50  7F 9F 5A 14", at
 # Places that follow from others: what a call goes to, and what an instruction refers to
 corner_tables_tu0 = { base = "corner_tables_tu0_code", ea = true }
 corner_tables_tu1 = { base = "corner_tables_tu1_code", ea = true }
+water_pool_2016 = { base = "water_loop", at = -68, ea = true }
+water_depth_a_2016 = { base = "water_loop", at = 170, read = "s16" }
+water_depth_b_2016 = { base = "water_loop", at = 174, read = "s16" }
+water_factor_2016 = { base = "water_loop", at = 178, read = "s16" }
+water_unit_2016 = { base = "water_loop", at = 182, read = "s16" }
+water_none_2016 = { base = "water_loop", at = 198, read = "s16" }
+water_factor_tu75 = { base = "water_loop_tu75", at = 8, ea = true }
+water_unit_tu75 = { base = "water_loop_tu75", at = 12, ea = true }
+water_none_tu75 = { base = "water_loop_tu75", at = -68, ea = true }
 chunk_flags_tu0 = { base = "view_test_tu0", at = 210, read = "be16" }
 chunk_flags_tu0_2 = { base = "land_code_8_tu0", at = 2, read = "be16" }
 chunk_flags_tu0_3 = { base = "land_code_11_tu0", at = 50, read = "be16" }
 chunk_flags_tu1 = { base = "land_code_13_tu1", at = 2, read = "be16" }
 chunk_flags_tu1_2 = { base = "land_code_1_tu1", at = 2, read = "be16" }
 chunk_flags_2016 = { base = "solid_end", at = -94, read = "be16" }
-chunk_flags_2016_2 = { base = "view_test", at = 26, read = "be16" }
+chunk_flags_2016_2 = { base = "water_loop", at = 30, read = "be16" }
+chunk_flags_2016_3 = { base = "view_test", at = 26, read = "be16" }
 chunk_flags_tu75 = { base = "solid_loop_tu75", at = 74, read = "be16" }
-chunk_flags_tu75_2 = { base = "view_test", at = 34, read = "be16" }
+chunk_flags_tu75_2 = { base = "water_loop_tu75", at = 42, read = "be16" }
+chunk_flags_tu75_3 = { base = "view_test", at = 34, read = "be16" }
 box_two_tu0 = { pattern = "40 00 00 00  3F EB 33 33  33 33 33 33  42 10 00 00  44 A0 00 00" }
 box_two_tu1 = { pattern = "40 00 00 00  3F A0 00 00  BE A0 D9 7C  3E 80 00 00  41 10 00 00" }
 box_high_2016 = { pattern = "41 90 00 00  40 B0 00 00  BD C1 04 FB  BF 86 0A 92" }
@@ -4726,9 +4743,46 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value = 0x556B2834
         expect = "55 6B 28 34  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  3B AB 00 78  ?? ?? ?? ??  ?? ?? ?? ??  80 7D 00 04  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  81 3D 00 14"
 
+    # The water: what is where when it begins, where the eye is, and what is near
+    [[patch.be32]]
+        address = "water_loop-0x78"
+        value = 0x7D06E830
+        expect = "7D 06 E8 30  7D 27 F0 2E  3A A0 00 01  7F 93 E3 78  54 D0 06 3E  2F 1D 00 02  57 EB 18 38  ?? ?? ?? ??  ?? ?? ?? ??  7E 4B F2 14  ?? ?? ?? ??  ?? ?? ?? ??  7F 91 E3 78  3A CA ?? ??  ?? ?? ?? ??  80 D2 00 84  2B 06 00 00  ?? ?? ?? ??  ?? ?? ?? ??  FD 80 00 1E  ?? ?? ?? ??  FD 40 68 1E  D9 81 00 58  83 41 00 5C  FD 20 58 1E  D9 41 00 60  D9 21 00 58  83 21 00 64  83 01 00 5C  40 99 01 18  ?? ?? ?? ??  89 5F 00 04  2B 0A 00 00  41 9A 00 F4  81 3F 00 00  2F 09 FF FF  41 9A 00 E8  81 7E ?? ??  56 0A 06 3E  7D 0B 48 AE  7D 07 50 38  7F 07 50 40  41 9A 00 D0  81 5F 00 24  39 60 04 00  81 1F 00 20  55 27 08 3C  7C B9 50 50  80 9F 00 28  7C 7A 40 50  80 DE 00 BC  7D 45 29 D6  7D 03 19 D6  7C B8 20 50  7D 08 52 14  7D 45 29 D6  7D 48 52 14  7D 29 3A 14  7C 8B 50 10  7D 63 52 38  7D 69 32 14  54 6A 0F FE  57 89 06 3E  7D 0A 01 94  3B 6B 00 02  55 1D 07 FE  7F 1D 48 40  41 9A 00 48  ?? ?? ?? ??  2B 1D 00 00  7E E3 BB 78  41 9A 00 20  C0 16 ?? ??  C1 B6 ?? ??  C0 56 ?? ??  C0 36 ?? ??  D0 0B 00 08  D1 AB 00 0C  ?? ?? ?? ??  C0 56 ?? ??  D0 4B 00 08  FC 20 10 90  D0 4B 00 0C  ?? ?? ?? ??  7F BC EB 78  7E E3 BB 78  7E A5 AB 78  7F 64 DB 78  ?? ?? ?? ??  54 6B 06 3E  3A 73 00 01  31 4B FF FF  7D 09 49 10  7D 15 A8 38  81 72 00 84  3A 31 00 01  3B FF 00 30  7F 11 58 40  41 98 FE F4  ?? ?? ?? ??  ?? ?? ?? ??  7E E3 BB 78  FC 20 10 90  D0 4B 00 08  D0 4B 00 0C"
+
+    # The numbers that move the water near the eye forward
+    [[patch.be32]]
+        address = "water_pool_2016+water_depth_a_2016"
+        value = 0xC61C4000
+        expect = 0xC61C4000
+
+    [[patch.be32]]
+        address = "water_pool_2016+water_depth_b_2016"
+        value = 0xBE99999A
+        expect = 0xBE99999A
+
+    [[patch.be32]]
+        address = "water_pool_2016+water_factor_2016"
+        value = 0xB699999A
+        expect = 0xB699999A
+
+    [[patch.be32]]
+        address = "water_pool_2016+water_unit_2016"
+        value = 0xBE1C4000
+        expect = 0xBE1C4000
+
+    [[patch.be32]]
+        address = "water_pool_2016+water_none_2016"
+        value = 0x00000000
+        expect = 0x00000000
+
     # Where the bytes of the chunks are has to be the same at each place
     [[patch.be16]]
-        address = "view_test+0x18+chunk_flags_2016_2-chunk_flags_2016"
+        address = "water_loop+0x1c+chunk_flags_2016_2-chunk_flags_2016"
+        value = 0x817E
+        expect = 0x817E
+
+    [[patch.be16]]
+        address = "view_test+0x18+chunk_flags_2016_3-chunk_flags_2016"
         value = 0x815E
         expect = 0x815E
 
@@ -4763,6 +4817,41 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         expect = "add r27, r11, r30"
         code = '''
                 b hdr_padding+0xEA0
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xF18"
+        expect = "zeros"
+        code = '''
+                lis r12, ha(land_big)
+                lwz r12, lo(land_big)(r12)
+                cmplwi r12, 0
+                beq game
+                mr r3, r30
+                mr r4, r9
+                lwz r5, 0x84(r18)
+                subf r6, r30, r18
+                srawi r6, r6, 3
+                mr r7, r16
+                mr r8, r26
+                mr r9, r25
+                mr r10, r24
+                lis r12, ha(land_water_hook)
+                addi r12, r12, lo(land_water_hook)
+                mtctr r12
+                bctrl
+                mr r19, r3
+                b water_end
+        game:
+                addi r31, r9, 4
+                b water_loop+0x4
+        '''
+
+    [[patch.asm]]
+        at = "water_loop"
+        expect = "addi r31, r9, 4"
+        code = '''
+                b hdr_padding+0xF18
         '''
 
     [[patch.asm]]
@@ -5305,9 +5394,36 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         value = 0x396B0004
         expect = "39 6B 00 04  ?? ?? ?? ??  55 6B 28 34  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  80 7C 00 04  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  81 3C 00 14"
 
+    # The water: what is where when it begins, where the eye is, and what is near
+    [[patch.be32]]
+        address = "water_loop_tu75-0x7c"
+        value = 0x55691838
+        expect = "55 69 18 38  7D 48 D0 30  7F E9 E8 2E  3A E0 00 01  7F D4 F3 78  55 13 06 3E  2F 1A 00 02  40 9A 01 98  ?? ?? ?? ??  57 6B 18 38  ?? ?? ?? ??  7D 0B EA 14  7F DB F3 78  80 EA 00 34  C3 29 ?? ??  81 68 00 84  2B 0B 00 00  ?? ?? ?? ??  ?? ?? ?? ??  FD 40 68 1E  ?? ?? ?? ??  FD 80 00 1E  D9 41 00 60  83 41 00 64  FD 20 58 1E  D9 81 00 50  D9 21 00 60  83 21 00 64  83 01 00 54  41 9A 01 30  7D 76 5B 78  ?? ?? ?? ??  ?? ?? ?? ??  C3 6B ?? ??  C3 8A ?? ??  89 7F 00 08  2B 0B 00 00  41 9A 01 04  81 3F 00 04  2F 09 FF FF  41 9A 00 F8  81 7D ?? ??  56 6A 06 3E  7D 0B 48 AE  7D 07 50 38  7F 07 50 40  41 9A 00 E0  81 5F 00 28  39 60 04 00  81 1F 00 24  55 27 08 3C  7C B8 50 50  80 9F 00 2C  7C 7A 40 50  80 DD 00 BC  7D 45 29 D6  7D 03 19 D6  7C B9 20 50  7D 08 52 14  7D 45 29 D6  7D 48 52 14  7D 29 3A 14  7C 8B 50 10  7D 63 52 38  7D 69 32 14  54 6A 0F FE  57 69 06 3E  7D 0A 01 94  3B 8B 00 02  55 1E 07 FE  7F CB F3 78  7F 1E 48 40  41 9A 00 28  2B 1E 00 00  41 9A 00 10  FC 40 D8 90  FC 20 E0 90  ?? ?? ?? ??  FC 40 C8 90  FC 20 C8 90  ?? ?? ?? ??  7F DB F3 78  7F E7 FB 78  FC 60 E8 90  7F A3 EB 78  FC 40 F0 90  FC 20 F8 90  ?? ?? ?? ??  ?? ?? ?? ??  7C 66 1B 78  7E E5 BB 78  7F 84 E3 78  7D 63 5B 78  ?? ?? ?? ??  ?? ?? ?? ??  7D 29 03 A6  4E 80 04 21  54 68 06 3E  3A 94 00 01  30 E8 FF FF  7C A6 31 10  7C B7 B8 38  36 D6 FF FF  3B FF 00 30  40 82 FE EC  FC 40 C8 90  FC 20 C8 90"
+
+    # The numbers that move the water near the eye forward
+    [[patch.be32]]
+        address = "water_factor_tu75"
+        value = 0x3E99999A
+        expect = 0x3E99999A
+
+    [[patch.be32]]
+        address = "water_unit_tu75"
+        value = 0xC61C4000
+        expect = 0xC61C4000
+
+    [[patch.be32]]
+        address = "water_none_tu75"
+        value = 0x00000000
+        expect = 0x00000000
+
     # Where the bytes of the chunks are has to be the same at each place
     [[patch.be16]]
-        address = "view_test+0x20+chunk_flags_tu75_2-chunk_flags_tu75"
+        address = "water_loop_tu75+0x28+chunk_flags_tu75_2-chunk_flags_tu75"
+        value = 0x817D
+        expect = 0x817D
+
+    [[patch.be16]]
+        address = "view_test+0x20+chunk_flags_tu75_3-chunk_flags_tu75"
         value = 0x815E
         expect = 0x815E
 
@@ -5350,6 +5466,41 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         expect = "stw r30, 0x60(r1)"
         code = '''
                 b hdr_padding+0xEA0
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0xF18"
+        expect = "zeros"
+        code = '''
+                lis r12, ha(land_big)
+                lwz r12, lo(land_big)(r12)
+                cmplwi r12, 0
+                beq game
+                mr r3, r29
+                mr r4, r31
+                lwz r5, 0x84(r8)
+                subf r6, r29, r8
+                srawi r6, r6, 3
+                mr r7, r19
+                mr r8, r26
+                mr r9, r24
+                mr r10, r25
+                lis r12, ha(land_water_hook)
+                addi r12, r12, lo(land_water_hook)
+                mtctr r12
+                bctrl
+                mr r20, r3
+                b water_loop_tu75+0x128
+        game:
+                lis r11, ha(water_factor_tu75)
+                b water_loop_tu75+0x4
+        '''
+
+    [[patch.asm]]
+        at = "water_loop_tu75"
+        expect = "3D 60 ?? ??"
+        code = '''
+                b hdr_padding+0xF18
         '''
 
     [[patch.asm]]

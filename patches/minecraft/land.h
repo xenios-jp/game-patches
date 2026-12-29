@@ -20,8 +20,11 @@ extern struct {
   u32 empty;            // the flags of a chunk with nothing in any of them
   u32 sides;            // 1: the sides of a chunk are in order of where they look
   u32 made, made_kind;  // new lists of a thread, and what they draw
+  float unit, factor;   // for water near the eye: how far it is moved forward
+  float **depth;        // and where the shaders take it from, or 0
+  float depth_a, depth_b;
   u32 *world;           // where the address of the world being drawn is
-  void *call[2];        // land_list, land_chunk
+  void *call[3];        // land_list, land_offset, land_chunk
   u32 place;            // the constant with the place of the chunk
   u32 base;             // 1: the first version, see land_base.c; 2: the next one,
                         // which has its lists too, but the later corners
@@ -62,14 +65,27 @@ typedef struct {
   u32 count, parts, distance;
 } Key;
 
+// Eight chunks of the table above each other, whose flags are 64 bits in a row
+typedef struct {
+  f32 middle[3];
+  u32 first;                 // the number of its lowest chunk
+  u64 flags;                 // when DRAWN was made of them
+  u8 drawn, there;           // chunks with something in them, and in the table
+  unsigned short entry[8];
+} Pillar;
+
 typedef struct {
   Key key;
   u32 n, centre[6];
   f32 middle[3];  // where the player was then
   unsigned short at[MOST_VIEWS];
   u8 empty[MOST_VIEWS];  // which of their lists had nothing in them
-  f32 low[MOST_VIEWS];   // an end of their boxes
+  f32 low[MOST_VIEWS];   // an end of each box in the table when PILLAR was made
+  u32 chunk[MOST_VIEWS];
   u32 made, laid;  // counts up when the list, or the table under it, changes
+  u32 looked;      // 1: the flags were looked at again for the water
+  u32 pillars, pillars_laid;  // how many, and of which LAID
+  Pillar pillar[MOST_VIEWS / 8];
 } Seen;
 
 // Many chunks in one draw, see land.c
@@ -120,7 +136,7 @@ typedef struct {
   Mesh *mesh;
   u32 sides;                     // that can be seen, a bit for each
   int ring;
-  unsigned short entry, row[2];  // of the table; without and with holes
+  unsigned short entry, row[2];  // of the table; see chain_of
 } In;
 _Static_assert(sizeof(In) % 4 == 0, "");
 
@@ -133,12 +149,14 @@ typedef struct {
   struct {
     u32 base, end, high, next;
   } block[BLOCKS];
-  u32 first[RINGS][2], blocks;  // without and with holes
+  u32 first[RINGS][2], blocks, most;  // see chain_of
 } Rows;
 
 typedef struct {
   u32 fence, n, way, laid;
-  u32 least;        // the chunk with the fewest corners to be seen
+  u32 least[2];     // the chunk with the fewest corners to be seen, of water
+                    // for each chain
+  int cell[3];      // of water: where the eye was
   u32 full;         // why not all had room
   u32 rough, tight; // how often the rings were halved for it, and first for how
                     // many chunks
@@ -154,10 +172,13 @@ typedef struct {
 
 typedef struct {
   u32 made, bit, last;
+  u32 read, done;  // the number the GPU was done with, now and a picture before
   // How many entries are to be shown; of how many on the rows had no room, with
   // this key and table, or 0
   u32 n, most, laid;
   Key key;
+  u32 water;
+  int cell[3];  // of water: where the eye is
   u32 bad;  // the entry whose list can't go this way, and 1, or 0
   u32 bits[MOST_VIEWS / 32];  // the entries to be shown
   Kept copy[COPIES];
@@ -195,6 +216,7 @@ typedef struct {
   Seen seen_by[4];
   Mesh meshes_of[MOST_LISTS];
   Room rooms[2];
+  unsigned short heads[2048];  // see pillars
   Fill fill;
   struct {
     Part of;
@@ -239,6 +261,7 @@ void land_lock(void *lock);
 void land_unlock(void *lock);
 u32 **land_context(void *lists);
 u32 land_list(void *lists, u32 list, u32 first, u32 sides);
+void land_offset(void *lists, float unit, float factor);
 u32 *land_room(u32 *d);
 
 void *land_physical(u32 size, u32 kind);

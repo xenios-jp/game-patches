@@ -26,7 +26,7 @@ typedef struct {
 } Lists2;
 
 Big *land_big;
-static Land *land_of[4];  // kept rows of each player
+static Land *land_of[4][2];  // kept rows of each player: land and water
 
 // Memory of the game, cleared, or 0
 void *land_take(u32 size) {
@@ -62,6 +62,7 @@ void land_find_lists(void) {
 
 _Static_assert(sizeof(Command) == 68 && sizeof(View) == 48, "");
 
+#define INLINE static inline __attribute__((always_inline))
 #define AT(o, type) (*(type *)((u8 *)d + (o)))
 
 static Key key(u8 *world, View *v, u32 count, u32 player) {
@@ -79,38 +80,124 @@ static int same_key(const Key *a, const Key *b) {
          a->parts == b->parts && a->distance == b->distance;
 }
 
-// As the game chooses, each chunk by itself. Sets CHANGED if they aren't those
-// of the last time or one of their lists got its first corners. S may be 0
-static u32 choose(const u8 *flags, View *v, u32 count,
-                  const f32 (*planes)[4], Seen *s, int *changed) {
-  // A box is out of view if all its corners are behind one plane. The corner
-  // that lies farthest in front of it decides
+// A box is out of view if all its corners are behind one plane. The corner that
+// lies farthest in front of it decides
+typedef struct {
+  const f32 (*at)[4];
   u8 corner[6][3];
-  u32 n = 0;
+} Planes;
+
+static Planes planes_of(const f32 (*planes)[4]) {
+  Planes p;
+  p.at = planes;
   for (int i = 0; i < 6; i++)
     for (int j = 0; j < 3; j++)
-      corner[i][j] = (planes[i][j] >= 0 ? 24 : 12) + 4 * j;
-  for (u32 i = 0; i < count; i++, v++) {
-    u32 f = v->chunk == -1 ? 0 : flags[v->chunk];
-    v->visible = 0;
-    if (!(f & 1) || (f & land_game.empty) == land_game.empty) continue;
-    int k = 0;
-    for (; k < 6; k++) {
-      const f32 *p = planes[k];
-      const u8 *c = corner[k];
+      p.corner[i][j] = (planes[i][j] >= 0 ? 24 : 12) + 4 * j;
+  return p;
+}
+
+// Whether a chunk is in front of those planes in WHICH, as the game computes it
+INLINE int in_front(const Planes *planes, const View *v, u32 which) {
+  for (; which; which &= which - 1) {
+    int k = __builtin_ctz(which);
+    const f32 *p = planes->at[k];
+    const u8 *c = planes->corner[k];
 #define SIDE(j) *(f32 *)((u8 *)v + c[j])
-      if (!(p[0] * SIDE(0) + (p[2] * SIDE(2) + p[1] * SIDE(1)) + p[3] > 0))
-        break;
+    if (!(p[0] * SIDE(0) + (p[2] * SIDE(2) + p[1] * SIDE(1)) + p[3] > 0))
+      return 0;
+  }
+  return 1;
+}
+
+INLINE int has_land(u32 f) {
+  return f & 1 && (f & land_game.empty) != land_game.empty;
+}
+
+// As the game chooses, each chunk by itself
+static void choose_each(const u8 *flags, View *v, u32 count,
+                        const f32 (*planes)[4]) {
+  Planes p = planes_of(planes);
+  for (; count--; v++)
+    v->visible = v->chunk != -1 && has_land(flags[v->chunk]) && in_front(&p, v, 63);
+}
+
+// How far the box of a chunk reaches from its middle at most, and those of a
+// pillar's chunks from the pillar's
+enum { REACHES = 14, REACHES_UP = REACHES + 56 };
+
+// Puts the table's chunks together to pillars. Returns 0 if one doesn't fit in.
+static int pillars(Seen *s, View *v, u32 count) {
+  unsigned short *heads = land_big->heads;
+  for (u32 i = 0; i < 2048; i++) heads[i] = NONE;
+  s->pillars = s->n = 0;
+  for (u32 i = 0; i < count; i++, v++) {
+    v->visible = 0, s->low[i] = v->low[0];
+    if (v->chunk == -1) continue;
+    u32 first = v->chunk & ~7, y = v->chunk & 7, h = first / 8 * 0x9E3779B1 >> 21;
+    while (heads[h] != NONE && s->pillar[heads[h]].first != first)
+      h = (h + 1) % 2048;
+    Pillar *p = &s->pillar[heads[h]];
+    if (heads[h] == NONE) {
+      if (s->pillars == MOST_VIEWS / 8) return 0;
+      p = &s->pillar[heads[h] = s->pillars++];
+      p->first = first, p->flags = 0, p->drawn = p->there = 0;
+      p->middle[0] = v->at[0], p->middle[2] = v->at[2];
+      p->middle[1] = v->at[1] + 56 - 16 * (int)y;
     }
-    if (k < 6) continue;
-    v->visible = 1;
-    if (!s) continue;
-    f &= land_game.empty;
-    *changed |= n >= s->n || s->at[n] != i || s->empty[n] != f;
-    // Not all boxes reach as far beyond their chunk, and a chunk set up anew at
-    // the same place can get another one
-    if (n < s->n && s->at[n] == i && s->low[n] != v->low[0]) s->laid++, *changed = 1;
-    s->at[n] = i, s->low[n] = v->low[0], s->empty[n++] = f;
+    for (int j = 0; j < 3; j++) {
+      f32 far = j == 1 ? REACHES_UP : REACHES;
+      if (v->low[j] < p->middle[j] - far || v->high[j] > p->middle[j] + far)
+        return 0;
+    }
+    if (p->there >> y & 1) return 0;
+    p->there |= 1 << y, p->entry[y] = i;
+  }
+  // Even if nothing at all is in view now
+  s->pillars_laid = s->laid, s->made++;
+  return 1;
+}
+
+// The same chunks as choose_each, but most pillars are out of view in whole or
+// in view in whole. Sets CHANGED if they aren't those of the last time or one of
+// their lists got its first corners.
+static u32 choose(const u8 *flags, View *v, const f32 (*planes)[4], Seen *s,
+                  int *changed) {
+  Planes p = planes_of(planes);
+  f32 far[6];
+  // More than what rounding can make of it
+  for (int i = 0; i < 6; i++)
+    far[i] = (__builtin_fabsf(planes[i][0]) + __builtin_fabsf(planes[i][2])) * REACHES +
+             __builtin_fabsf(planes[i][1]) * REACHES_UP + 0.05f;
+  for (u32 i = 0; i < s->n; i++) v[s->at[i]].visible = 0;
+  u32 n = 0;
+  for (Pillar *q = s->pillar, *end = q + s->pillars; q < end; q++) {
+    u32 which = 0, i = 0;
+    for (; i < 6; i++) {
+      const f32 *a = planes[i];
+      f32 d = a[0] * q->middle[0] + a[1] * q->middle[1] + a[2] * q->middle[2] + a[3];
+      if (d < -far[i]) break;
+      if (d < far[i]) which |= 1 << i;
+    }
+    if (i < 6) continue;
+    const u8 *f = flags + q->first;
+    u64 now = *(const u64 *)f;
+    if (now != q->flags) {
+      q->flags = now, q->drawn = 0;
+      for (u32 y = 0; y < 8; y++) q->drawn |= has_land(f[y]) << y;
+      q->drawn &= q->there;
+    }
+    for (u32 left = q->drawn; left; left &= left - 1) {
+      u32 y = __builtin_ctz(left), at = q->entry[y], e = f[y] & land_game.empty;
+      View *w = v + at;
+      if (which && !in_front(&p, w, which)) continue;
+      w->visible = 1;
+      *changed |= n >= s->n || s->at[n] != at || s->empty[n] != e;
+      // Not all boxes reach as far beyond their chunk, and a chunk set up anew at
+      // the same place can get another one
+      if (s->low[at] != w->low[0]) s->laid++, *changed = 1;
+      s->at[n] = at, s->chunk[n] = w->chunk;
+      s->empty[n++] = e;
+    }
   }
   return n;
 }
@@ -137,16 +224,31 @@ void land_view(u8 *world, View *v, u32 count, u32 player,
   Seen *s = land_have() ? &land_big->seen_by[player] : 0;
   Key k = key(world, v, count, player);
   int changed = 0;
-  if (!s || k.count > MOST_VIEWS) {
-    choose(flags, v, k.count, planes, 0, &changed);
+  if (s) {
+    if (!same_key(&s->key, &k)) s->key = k, changed = 1, s->laid++;
+    land_laid(world, player);
+  }
+  if (!s || k.count > MOST_VIEWS ||
+      (s->pillars_laid != s->laid && !pillars(s, v, k.count))) {
+    choose_each(flags, v, k.count, planes);
     if (s) s->key.views = 0;
     return;
   }
-  if (!same_key(&s->key, &k)) s->key = k, changed = 1;
-  land_laid(world, player);
-  u32 n = choose(flags, v, k.count, planes, s, &changed);
+  s->looked = 0;
+  u32 n = choose(flags, v, planes, s, &changed);
   if (changed || n != s->n) s->made++;
   s->n = n;
+}
+
+// The lists of a chunk can get their first corners, or lose the last, after the
+// chunks were chosen
+static void look_again(Seen *s, const u8 *flags) {
+  u32 other = 0;
+  for (u32 i = 0; i < s->n; i++) {
+    u32 e = flags[s->chunk[i]] & land_game.empty;
+    other |= e ^ s->empty[i], s->empty[i] = e;
+  }
+  if (other) s->made++;
 }
 
 // The numbers to go through, or 0 for the whole table
@@ -173,7 +275,7 @@ static u32 *room(u32 *d) {
 // list with the same corners can be left. So each note has a number, also
 // written to the fifth word of the corners, which the game clears when it makes
 // them and doesn't use. It is odd; 1 is none.
-static void *thing_of(u32 k, u32 **vertices) {
+INLINE void *thing_of(u32 k, u32 **vertices) {
   List *l = land_game.base ? 0 : all_lists.lists[k];
   u32 *v = *vertices = land_game.base ? land_base_buffer(k) : l ? l->vertices : 0;
   return v ? (void *)(v[4] | 1) : 0;
@@ -277,7 +379,8 @@ static int fast(u32 *d, u32 list, u32 sides, u32 start, u32 end) {
 }
 
 static u32 send(u32 *d, Part of, u32 first) {
-  if (!first && fast(d, of.list, of.sides, 0, ~0u)) return 0;
+  // The first version's lists are recorded commands
+  if (!first && !land_game.base && fast(d, of.list, of.sides, 0, ~0u)) return 0;
   land_elsewhere(of.list);
   return land_list(land_object, of.list, first, of.sides) & 0xFF ? 0 : first;
 }
@@ -382,36 +485,42 @@ static void test_rest(u32 *d, u32 n, u32 *off) {
 // Rows begin at multiples of this from their draw's base
 #define STEP (CORNER == 12 ? ROW_SIZE : 32)
 
-// Where the next row of a chunk's SIDES begins, with all before AT in rows
-// already, or 0. The sides of a chunk lie one after the other, so a row goes on
-// into the next ones, up to one that isn't to be seen. TO is its end.
-static u32 next_row(const Mesh *m, u32 sides, u32 at, u32 *to) {
-  *to = 0;
-  for (u32 p = 0; p < m->parts; p++) {
-    u32 from = m->part[p].at, end = from + m->part[p].count * CORNER;
-    if (end == from || end <= at) continue;
-    if (!(sides >> m->part[p].side & 1)) {
-      if (*to) break;
+// The rows of a chunk's SIDES: corners AT to TO, as many whole rows as follow
+// each other in one side and all need the test for holes or all don't, or a
+// single one. The sides of a chunk lie one after the other, so a row goes on
+// into the next ones, up to one that isn't to be seen.
+typedef struct {
+  const Mesh *mesh;
+  u32 sides, at, to, holes, part;
+} Walk;
+
+INLINE int next_rows(Walk *w) {
+  const Mesh *m = w->mesh;
+  u32 at = w->to, to = 0, p = w->part, size = CORNER, whole = ROW * size;
+  w->holes = 0;
+  for (; p < m->parts; p++) {
+    u32 from = m->part[p].at, end = from + m->part[p].count * size,
+        open = from + m->part[p].solid * size;
+    if (end == from) continue;
+    if (!(w->sides >> m->part[p].side & 1)) {
+      if (to) break;
       continue;
     }
-    if (!*to && at < from) at = from;
-    *to = end;
-    if (end - at >= ROW_SIZE) {
-      *to = at + ROW_SIZE;
+    if (!to && at < from) at = from;
+    if (!to && end - at >= whole) {
+      to = at + whole <= open ? open : end;
+      to -= (to - at) % whole;
+    } else {
+      to = end - at > whole ? at + whole : end;
+    }
+    w->holes |= to > open;
+    if (to - at >= whole) {
+      p += to == end;
       break;
     }
   }
-  return *to ? at : 0;
-}
-
-// Whether nothing in the row from AT to TO needs the test for holes
-static int solid_row(const Mesh *m, u32 at, u32 to) {
-  for (u32 p = 0; p < m->parts; p++) {
-    u32 from = m->part[p].at + m->part[p].solid * CORNER,
-        end = m->part[p].at + m->part[p].count * CORNER;
-    if (from < end && at < end && to > from) return 0;
-  }
-  return 1;
+  w->at = at, w->to = to, w->part = p;
+  return to != 0;
 }
 
 // One number for where a row begins, counted in corners from BASE on, and how
@@ -708,9 +817,10 @@ static int many(u32 *d, const u32 *load, const Part *lists, u32 n, u32 *low) {
     }
     if (to > end) end = to;
     // No table is free: all of them the game's way
-    for (u32 row = 0, next; (row = next_row(r, lists[i].sides, row, &next));
-         row = next)
-      if (!fill(d, f, r, row, next, base)) return 0;
+    for (Walk w = {r, lists[i].sides}; next_rows(&w);)
+      for (u32 at = w.at; at < w.to; at += ROW_SIZE)
+        if (!fill(d, f, r, at, w.to - at > ROW_SIZE ? at + ROW_SIZE : w.to, base))
+          return 0;
     r->vertices[2] = used;
     land_big->used_by[count++] = r->vertices;
   }
@@ -744,32 +854,12 @@ static u32 together(u32 *d, const Part *lists, u32 n, u32 *low, u32 *first) {
 // Where the corners of each player's layers began the last time
 static u32 lows[4][2];
 
-// Frees a row no chunk has any more: the last one of its block takes its place.
-// The rows of a chunk stay in their order, so each of its rows in between goes
-// down by one.
-static void row_free(Kept *k, int j, u32 row) {
-  Rows *r = &k->rows;
-  u32 last = row / DEEP * DEEP + --r->block[row / DEEP].high;
-  if (last == row) return;
-  unsigned short *to = &k->in[r->of[last]].row[j];
-  while (*to != last) to = &r->next[*to];
-  *to = r->next[last];
-  f64 *t = (f64 *)r->row[last], a = t[0], b = t[1];
-  for (; *to != NONE && *to > row; to = &r->next[*to]) {
-    t = (f64 *)r->row[*to];
-    f64 c = t[0], e = t[1];
-    t[0] = a, t[1] = b, a = c, b = e;
-  }
-  t = (f64 *)r->row[row], t[0] = a, t[1] = b;
-  r->next[row] = *to, *to = row, r->of[row] = r->of[last];
-}
-
-// A row for corners AT to TO, in the block IN tells or a later one of its ring,
-// or NONE
-static u32 row_take(Rows *r, u32 **in, u32 at, u32 to) {
+// Rows for corners AT to TO, in the block IN tells or a later one of its ring:
+// the first of them, or NONE. N of them have room there.
+static u32 row_take(Rows *r, u32 **in, u32 at, u32 to, u32 *n) {
   for (;; *in = &r->block[**in].next) {
     if (**in == NONE) {
-      if (r->blocks == BLOCKS) return NONE;
+      if (r->blocks == r->most) return NONE;
       r->block[r->blocks] = (__typeof__(r->block[0])){0, 0, 0, NONE};
       **in = r->blocks++;
     }
@@ -778,8 +868,11 @@ static u32 row_take(Rows *r, u32 **in, u32 at, u32 to) {
     if (k->high == DEEP || at < k->base || to - k->base > REACH ||
         (at - k->base) % STEP)
       continue;
+    u32 row = k->high, left = DEEP - row, all = (to - at + ROW_SIZE - 1) / ROW_SIZE;
+    if (all > left) all = left, to = at + all * ROW_SIZE;
     if (to > k->end) k->end = to;
-    return **in * DEEP + k->high++;
+    k->high += *n = all;
+    return **in * DEEP + row;
   }
 }
 
@@ -795,11 +888,48 @@ static int ring_of(const Seen *s, const View *v) {
   return ring;
 }
 
+// Frees the rows of a chunk in one of its chains. The last rows of a block take
+// their places. The rows of a chunk stay in their order, so of a chunk that gets
+// a place all rows above it move.
+static void rows_free(Kept *k, u32 i, int j) {
+  Rows *r = &k->rows;
+  unsigned short gap[DEEP], from[DEEP], to[DEEP];
+  for (u32 row = k->in[i].row[j]; row != NONE;) {
+    u32 b = row / DEEP, end = b * DEEP + r->block[b].high, n = 0, g = 0;
+    for (; row != NONE && row >= b * DEEP; row = r->next[row]) gap[n++] = row;
+    u32 kept = end - n;
+    r->block[b].high -= n;
+    while (g < n && gap[g] >= kept) g++;
+    while (g < n) {
+      u32 c = r->of[--end];
+      if (c == i) continue;
+      unsigned short *link = &k->in[c].row[j];
+      while (*link != end) link = &r->next[*link];
+      // One place for each of its rows beyond the new end, all of them now
+      u32 first = g, rows = 0, at;
+      for (at = end; at != NONE && at >= kept; at = r->next[at])
+        g++, r->of[at] = i;
+      for (at = end; at != NONE && at > gap[g - 1]; at = r->next[at])
+        from[rows++] = at;
+      for (u32 x = 0, own = g - first; x < rows; x++) {
+        to[x] = first < g && (own == rows || gap[first] > from[own])
+                    ? gap[first++]
+                    : from[own++];
+        *link = to[x], link = &r->next[to[x]], r->of[to[x]] = c;
+      }
+      *link = at;
+      while (rows--) {
+        const f64 *a = (const f64 *)r->row[from[rows]];
+        f64 *t = (f64 *)r->row[to[rows]];
+        t[0] = a[0], t[1] = a[1];
+      }
+    }
+  }
+}
+
 static void take_out(Kept *k, u32 i) {
   In *in = &k->in[i];
-  for (int j = 0; j < 2; j++)
-    for (u32 row; (row = in->row[j]) != NONE;)
-      in->row[j] = k->rows.next[row], row_free(k, j, row);
+  for (int j = 0; j < 2; j++) rows_free(k, i, j);
   k->bits[in->entry >> 5] &= ~(1u << (in->entry & 31));
   In *last = &k->in[--k->n];
   if (in == last) return;
@@ -821,13 +951,20 @@ static Mesh *mesh_of(u32 list, u32 way) {
   Mesh *m = &land_big->meshes_of[n];
   if ((m->list != l || m->vertices != corners || m->mark != way ||
        !m->vertices[2]) &&
-      !note(m, list, way, 1)) {
+      !note(m, list, way, way >> 24 == 0x50)) {
     m->list = 0;
     return 0;
   }
   return m;
 }
 
+// In which chain of blocks rows go: of land without and with holes, of water
+// near the eye and farther away
+enum { WATER_NEAR = 0x1FF, WATER_FAR = 0x2FF };
+INLINE int chain_of(u32 sides, u32 holes) { return sides >> 8 ? sides >> 9 : holes; }
+
+// By itself, as land_layer leaves its loop no registers
+__attribute__((noinline))
 static int put_in(Kept *k, u32 entry, u32 list, u32 way, u32 sides, int ring) {
   Mesh *m = mesh_of(list, way);
   if (!m) return 0;
@@ -836,16 +973,23 @@ static int put_in(Kept *k, u32 entry, u32 list, u32 way, u32 sides, int ring) {
   *in = (In){list, m->made, m, sides, ring, entry, {NONE, NONE}};
   Rows *r = &k->rows;
   u32 *first = r->first[ring >> k->rough], *block[2] = {first, first + 1};
-  for (u32 at = 0, to; (at = next_row(m, sides, at, &to)); at = to) {
-    int j = !solid_row(m, at, to);
-    u32 row = row_take(r, &block[j], at, to);
-    if (row == NONE)
-      return k->full = NO_BLOCK, k->at[entry] = k->n++, take_out(k, k->n - 1), 0;
-    f32 *t = r->row[row];
-    t[0] = m->place[0], t[1] = m->place[1], t[2] = m->place[2];
-    t[3] = row_from(at, to, r->block[row / DEEP].base);
-    r->next[row] = in->row[j], in->row[j] = row, r->of[row] = k->n;
-  }
+  f32 x = m->place[0], y = m->place[1], z = m->place[2];
+  for (Walk w = {m, sides}; next_rows(&w);)
+    for (u32 at = w.at, n, j = chain_of(sides, w.holes); at < w.to; at += n * ROW_SIZE) {
+      u32 row = row_take(r, &block[j], at, w.to, &n), last = row + n;
+      if (row == NONE)
+        return k->full = NO_BLOCK, k->at[entry] = k->n++, take_out(k, k->n - 1), 0;
+      // From one whole row to the next its number grows by the same
+      f32 number = row_from(at, w.to - at > ROW_SIZE ? at + ROW_SIZE : w.to,
+                            r->block[*block[j]].base),
+          step = CORNER == 12 ? ROW : ROW * 16, (*t)[4] = r->row + row;
+      u32 before = in->row[j], of = k->n;
+      for (; row < last; before = row++, t++, number += step) {
+        t[0][0] = x, t[0][1] = y, t[0][2] = z, t[0][3] = number;
+        r->next[row] = before, r->of[row] = of;
+      }
+      in->row[j] = before;
+    }
   k->at[entry] = k->n++;
   k->bits[entry >> 5] |= 1u << (entry & 31);
   return 1;
@@ -858,6 +1002,14 @@ static u32 sides_of(const View *v, const float *e) {
   return 1 | (v->low[1] <= e[1]) << 1 | (v->high[2] >= e[2]) << 2 |
          (v->low[0] <= e[0]) << 3 | (v->low[2] <= e[2]) << 4 |
          (v->high[0] >= e[0]) << 5 | (v->high[1] >= e[1]) << 6;
+}
+
+// CELL is where the eye is, for water, or 0
+static u32 sides_in(const int *cell, const View *v) {
+  if (!cell) return sides_of(v, land_eye);
+  if (!land_game.unit) return WATER_FAR;
+  int a = v->at[0] - cell[0], b = v->at[1] - cell[1], c = v->at[2] - cell[2];
+  return (u32)a * a + (u32)b * b + (u32)c * c < 0x400 ? WATER_NEAR : WATER_FAR;
 }
 
 // Notes the ends of a chunk's box, which belong to it, on both sides of the eye
@@ -876,7 +1028,11 @@ static void note_ends(Kept *k, const View *v, const f32 *e) {
 }
 
 // Whether the eye went past one of them since
-static int eye_moved(const Kept *k, const f32 *e) {
+static int eye_moved(const Land *of, const Kept *k, const f32 *e) {
+  if (of->water)
+    return land_game.unit &&
+           ((of->cell[0] ^ k->cell[0]) | (of->cell[1] ^ k->cell[1]) |
+            (of->cell[2] ^ k->cell[2]));
   if (!land_game.sides) return 0;
   for (int i = 0; i < 3; i++)
     if (!(e[i] >= k->from[i] && e[i] < k->before[i] && e[i] <= k->to[i] &&
@@ -899,29 +1055,33 @@ static void empty(Kept *k) {
     k->rows.first[i][0] = k->rows.first[i][1] = NONE;
 }
 
-// Whether a chunk's list is still the one its rows were made of. The lists may
-// have been freed since, so their own memory is only read when the game's table
-// still has them; the lock is held from here until the rows are drawn.
-static int is_live(const In *in) {
-  const Mesh *m = in->mesh;
-  int n = number_of(in->list);
-  u32 *corners;
-  if (n < 0 || m != &land_big->meshes_of[n] || m->made != in->made) return 0;
-  void *l = thing_of(n, &corners);
-  return l && l == m->list && corners == m->vertices && corners[2];
+// The last of the first N chunks whose list is no longer the one its rows were
+// made of, as its number + 1, or 0. The lists may have been freed since, so
+// their own memory is only read when the game's table still has them; the lock is
+// held from here until the rows are drawn.
+static u32 last_gone(const Kept *k, u32 n) {
+  const Mesh *notes = land_big->meshes_of;
+  const short *numbers = *(short **)(land_object + land_game.list_of);
+  for (const In *in = k->in + n; n; n--) {
+    const Mesh *m = (--in)->mesh;
+    int j = numbers[in->list];
+    u32 *corners;
+    if (j < 0 || m != &notes[j] || m->made != in->made) break;
+    void *l = thing_of(j, &corners);
+    if (!l || l != m->list || corners != m->vertices || !corners[2]) break;
+  }
+  return n;
 }
 
 // Whether nothing changed since a set was brought up to date. It may be drawn
 // again while the GPU still reads it.
 static int is_current(const Land *of, Kept *k, const Seen *s, u32 way) {
   if (!k->fence || k->way != way || !same_key(&k->key, &s->key) ||
-      k->laid != s->laid || eye_moved(k, land_eye))
+      k->laid != s->laid || eye_moved(of, k, land_eye))
     return 0;
   for (u32 w = 0; w < MOST_VIEWS / 32; w++)
     if (of->bits[w] != k->bits[w]) return 0;
-  for (u32 i = 0; i < k->n; i++)
-    if (!is_live(&k->in[i])) return 0;
-  return 1;
+  return !last_gone(k, k->n);
 }
 
 // The corners of a chunk that are to be seen
@@ -936,34 +1096,37 @@ static u32 length_of(const In *in) {
 // The next set of rows, brought up to date, or 0
 static Kept *up_to_date(u32 *d, Land *of, const Seen *s, const View *table,
                         u32 lists, u32 way) {
-  u32 fence = AT(0x2B1C, u32), done = *AT(0x2B10, volatile u32 *);
+  u32 fence = AT(0x2B1C, u32), done = of->done;
+  const int *cell = of->water ? of->cell : 0;
   Kept *k = &of->copy[of->last];
   if (is_current(of, k, s, way)) return k;
-  k = &of->copy[(of->last + 1) % COPIES];
-  if (fence - k->fence < fence - done) return 0;
+  // The newest one the GPU is done with lacks the fewest changes
+  k = 0;
+  for (Kept *c = of->copy; c < of->copy + COPIES; c++)
+    if (fence - c->fence >= fence - done &&
+        (!k || fence - c->fence < fence - k->fence))
+      k = c;
+  if (!k) return 0;
   if (!k->rows.row) {
-    f32 (*m)[4] = land_physical(sizeof *m * BLOCKS * DEEP, 0xB2800000);
+    u32 most = cell ? BLOCKS / 3 : BLOCKS;
+    f32 (*m)[4] = land_physical(sizeof *m * most * DEEP, 0xB2800000);
     if (!m) return 0;
-    k->rows.row = m;
+    k->rows.row = m, k->rows.most = most;
   }
   // With so much less in view there may be room for all rings again
   int finer = k->rough && of->n < k->tight / 2,
       anew = finer || !same_key(&k->key, &s->key) || k->way != way;
   // What was drawn by another set or got new corners since
   if (!anew)
-    for (u32 i = k->n; i--;)
-      if (!is_live(&k->in[i]) ||
-          (k->laid != s->laid &&
-           land_game.layers * table[k->in[i].entry].chunk + lists !=
-               k->in[i].list))
-        take_out(k, i);
-  if (!anew && (k->laid != s->laid || eye_moved(k, land_eye))) {
+    for (u32 i = k->n; (i = last_gone(k, i));) take_out(k, --i);
+  if (!anew && (k->laid != s->laid || eye_moved(of, k, land_eye))) {
     no_ends(k);
     for (u32 i = k->n; i--;) {
       const View *v = table + k->in[i].entry;
       int off = ring_of(s, v) - k->in[i].ring;
       // Not each time one is a little nearer or farther
-      if (k->in[i].sides != sides_of(v, land_eye) || off < -1 || off > 1)
+      if (k->in[i].sides != sides_in(cell, v) || off < -1 || off > 1 ||
+          land_game.layers * v->chunk + lists != k->in[i].list)
         take_out(k, i);
       else
         note_ends(k, v, land_eye);
@@ -983,7 +1146,7 @@ static Kept *up_to_date(u32 *d, Land *of, const Seen *s, const View *table,
         if (k->bits[w] >> j & 1)
           take_out(k, k->at[e]);
         else if (!put_in(k, e, land_game.layers * table[e].chunk + lists, way,
-                         sides_of(table + e, land_eye),
+                         sides_in(cell, table + e),
                          ring_of(s, table + e)))
           ok = 0, of->bad = k->full ? 0 : e + 1;
         else
@@ -999,45 +1162,102 @@ static Kept *up_to_date(u32 *d, Land *of, const Seen *s, const View *table,
     if (anew && !k->rough++) k->tight = k->n;
     anew = 1;
   }
-  k->laid = s->laid, k->way = way, k->least = NONE;
-  for (u32 i = 0, least = ~0u; i < k->n; i++) {
-    u32 n = length_of(&k->in[i]);
-    if (n && n < least) least = n, k->least = i;
+  k->laid = s->laid, k->way = way, k->least[0] = k->least[1] = NONE;
+  for (int j = 0; j < 3; j++) k->cell[j] = of->cell[j];
+  for (u32 i = 0, least[2] = {~0u, ~0u}; i < k->n; i++) {
+    u32 n = length_of(&k->in[i]), j = chain_of(k->in[i].sides, 0);
+    if (n && n < least[j]) least[j] = n, k->least[j] = i;
   }
   return k;
 }
 
-static void draw_kept(u32 *d, Land *of, Kept *k, Many *m) {
-  many_begin(m);
+static void draw_block(u32 *d, const Rows *r, u32 b, u32 from, u32 to) {
+  if (from < to)
+    draw_rows(d, (const f32 (*)[4])r->row + b * DEEP + from, to - from,
+              r->block[b].base, r->block[b].end);
+}
+
+// The water in one chain without that of the chunk BUT, which was sent before:
+// seen through itself it would look different
+static void draw_water(u32 *d, const Kept *k, int j, const In *but) {
+  const Rows *r = &k->rows;
+  for (u32 i = 0; i < RINGS; i++)
+    for (u32 b = r->first[i][j]; b != NONE; b = r->block[b].next) {
+      u32 end = r->block[b].high;
+      for (u32 row = but->row[j]; row != NONE; row = r->next[row])
+        if (row / DEEP == b)
+          draw_block(d, r, b, row % DEEP + 1, end), end = row % DEEP;
+      draw_block(d, r, b, 0, end);
+    }
+}
+
+static void draw_land(u32 *d, const Kept *k) {
   // What is near hides what is farther away, with holes or without
   const Rows *r = &k->rows;
   for (u32 i = 0; i < RINGS * 2; i++) {
     u32 b = r->first[i / 2][i & 1];
     if (b == NONE) continue;
     put(d, 0x2202, COLOR_CONTROL & ~(i & 1 ? 0 : ALPHA_TEST));
-    for (; b != NONE; b = r->block[b].next)
-      if (r->block[b].high)
-        draw_rows(d, (const f32 (*)[4])r->row + b * DEEP, r->block[b].high,
-                  r->block[b].base, r->block[b].end);
+    for (; b != NONE; b = r->block[b].next) draw_block(d, r, b, 0, r->block[b].high);
   }
   put(d, 0x2202, COLOR_CONTROL);
-  many_end(m);
+}
+
+// One of them the game's way, as it brings all other state, and then the rest,
+// of land all of them. FIRST is 0 as soon as one was sent. Returns 0 if only
+// that one could be sent.
+static int draw_kept(u32 *d, Land *of, Kept *k, int j, u32 *first) {
+  AT(20, u32) |= 0x80000;
+  const u32 *from = room(d), *end = AT(0x38, u32 *);
+  const In *least = &k->in[k->least[j]];
+  *first = send(d, (Part){least->list, least->sides & 0xFF}, 1);
+  const u32 *load = load_since(d, from, end);
+  if (*first || !load) return 0;
+  Many m = {d, {load[0], load[1], load[2]}, 0};
+  if (!possible(&m)) return 0;
+  many_begin(&m);
+  if (of->water)
+    draw_water(d, k, j, least);
+  else
+    draw_land(d, k);
+  many_end(&m);
   // The game waits for this number before it uses the memory again
   u32 now = AT(0x2B1C, u32);
   for (u32 i = 0; i < k->n; i++) k->in[i].mesh->vertices[2] = now;
   k->fence = now, of->last = k - of->copy;
+  return 1;
 }
 
-// All land of a view. Returns 0 if it can't go this way, before anything of it
-// but its first chunk is sent.
+static void water_depth(int near) {
+  if (land_game.depth) {
+    (*land_game.depth)[2] = near ? land_game.depth_a : 0;
+    (*land_game.depth)[3] = near ? land_game.depth_b : 0;
+  }
+  land_offset(land_object, near ? land_game.unit : 0, near ? land_game.factor : 0);
+}
+
+// All land or water of a view. CELL is where the eye is, for water. Returns 0 if
+// it can't go this way, before anything of it but the first chunk of the land is
+// sent.
 static int kept_land(u32 *d, u8 *world, View *table, u32 count, u32 player,
-                     const u8 *flags, u32 bit, u32 lists) {
+                     const u8 *flags, u32 bit, u32 lists, const int *cell) {
   Seen *s = &land_big->seen_by[player];
   Key key_now = key(world, table, count, player);
   if (!AT(0x2B1C, u32) || !same_key(&s->key, &key_now))
     return 0;
-  Land **at = &land_of[player], *of = *at;
+  Land **at = &land_of[player][cell != 0], *of = *at;
   if (!of && !(of = *at = land_take(sizeof *of))) return 0;
+  // The game draws the water more than once in each picture
+  if (!cell || !s->looked) {
+    look_again(s, flags);
+    // The driver's number can be seen a little before one written behind the
+    // draws of a set, so only what was done a picture before counts as free
+    of->done = of->read, of->read = *AT(0x2B10, volatile u32 *);
+  }
+  if ((of->water = cell != 0)) {
+    s->looked = 1;
+    for (int i = 0; i < 3; i++) of->cell[i] = cell[i];
+  }
   if (of->made != s->made || of->bit != bit) {
     for (u32 i = 0; i < MOST_VIEWS / 32; i++) of->bits[i] = 0;
     of->n = 0;
@@ -1054,23 +1274,25 @@ static int kept_land(u32 *d, u8 *world, View *table, u32 count, u32 player,
       same_key(&of->key, &s->key))
     return 0;
   // Nor while one that can't go this way is in view
-  u32 way = 0x50A10000 + land_tiles_changed, bad = of->bad - 1;
+  u32 way = (cell ? 0x51A10000 : 0x50A10000) + land_tiles_changed, bad = of->bad - 1;
   if (of->bad && of->bits[bad >> 5] >> (bad & 31) & 1 &&
       !mesh_of(land_game.layers * table[bad].chunk + lists, way))
     return 0;
   of->bad = 0;
   Kept *k = up_to_date(d, of, s, table, lists, way);
-  if (!k || !k->n || k->least == NONE) return 0;
-  // One of them the game's way, as it brings all other state, and then once more
-  AT(20, u32) |= 0x80000;
-  const u32 *from = room(d), *end = AT(0x38, u32 *);
-  const In *least = &k->in[k->least];
-  u32 first = send(d, (Part){least->list, least->sides}, 1);
-  const u32 *load = load_since(d, from, end);
-  if (first || !load) return 0;
-  Many m = {d, {load[0], load[1], load[2]}, 0};
-  if (!possible(&m)) return 0;
-  draw_kept(d, of, k, &m);
+  if (!k || (k->least[0] == NONE && k->least[1] == NONE)) return 0;
+  u32 first = 1;
+  if (!cell) return draw_kept(d, of, k, 0, &first) ? k->n : 0;
+  // Of the water's sides one behind the other only the nearest is seen, in any
+  // order: the game sends all of it for the depth first
+  for (int j = 2; j--;) {
+    if (k->least[j] == NONE) continue;
+    if (!j) water_depth(1);
+    if (draw_kept(d, of, k, j, &first)) continue;
+    for (u32 i = 0; i < k->n; i++)
+      if (chain_of(k->in[i].sides, 0) == j && (first || i != k->least[j]))
+        first = send(d, (Part){k->in[i].list, 0xFF}, first);
+  }
   return k->n;
 }
 
@@ -1089,8 +1311,10 @@ int land_layer(u8 *world, View *table, u32 count, u32 player, u32 bit, u32 layer
   // A later version can leave out chunks of a list of its own
   const u32 *own = (const u32 *)(world + land_game.own);
   int leave = land_game.base || (land_game.own && own[0] != own[1]);
-  if (split && (land_game.base || !leave) &&
-      (sent = kept_land(d, world, table, count, player, flags, bit, lists))) {
+  static const int cell[3];
+  if ((split || (land_game.base && layer)) && (land_game.base || !leave) &&
+      (sent = kept_land(d, world, table, count, player, flags, bit, lists,
+                        layer ? cell : 0))) {
     land_unlock(LOCK);
     return sent;
   }
@@ -1136,6 +1360,35 @@ int land_layer(u8 *world, View *table, u32 count, u32 player, u32 bit, u32 layer
     land_big->later[rest].of = of, land_big->later[rest++].from = n;
   }
   test_rest(d, rest, &off);
+  land_unlock(LOCK);
+  return sent;
+}
+
+// The water of later versions. X, Y and Z are where the eye is.
+u32 land_water(u8 *world, View *table, u32 count, u32 player, u32 bit, int x,
+               int y, int z) {
+  land_find_lists();
+  land_laid(world, player);
+  const u8 *flags = *(u8 **)(world + land_game.flags);
+  u32 lists = land_first_list(world) + 2, first = 1, sent, n_seen;
+  const int cell[] = {x, y, z};
+  land_lock(LOCK);
+  u32 *d = *land_context(land_object);
+  sent = kept_land(d, world, table, count, player, flags, bit, lists, cell);
+  if (!sent) {
+    const unsigned short *seen = in_view(world, table, count, player, &n_seen);
+    for (int near = 0; near < 2; near++) {
+      if (near) water_depth(1);
+      for (u32 i = 0; i < n_seen; i++) {
+        View *v = table + (seen ? seen[i] : i);
+        if (!v->visible || v->chunk == -1 || (flags[v->chunk] & bit) == bit ||
+            (sides_in(cell, v) == WATER_NEAR) != near)
+          continue;
+        first = send(d, (Part){land_game.layers * v->chunk + lists, 0xFF}, first);
+        sent++;
+      }
+    }
+  }
   land_unlock(LOCK);
   return sent;
 }
