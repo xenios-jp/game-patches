@@ -84,6 +84,8 @@ fill_menus = { file = "fill_menus.code.toml", sources = ["fill_menus.S"] }
 fill_views = { file = "fill_views.code.toml", sources = ["fill_views.S"] }
 hdr = { file = "hdr.code.toml", sources = ["hdr.S"] }
 elements = { file = "elements.code.toml", sources = ["elements.S"] }
+light = { file = "light.code.toml", sources = ["light.S"] }
+daylight = { file = "daylight.code.toml", sources = ["daylight.S"] }
 panels = { file = "panels.code.toml", sources = ["panels.S"] }
 land = { file = "land.code.toml", sources = ["land.S", "land.c", "land_sort.c", "land_base.c", "land.h"] }
 land_tu0 = { file = "land_tu0.code.toml", sources = ["land_tu0.S"] }
@@ -93,6 +95,18 @@ land_tu75 = { file = "land_tu75.code.toml", sources = ["land_tu75.S"] }
 chunks = { file = "chunks.code.toml", sources = ["chunks.S"] }
 
 [symbols]
+light_colour = { pattern = "7D 49 03 A6  4E 80 04 21  54 68 C6 3E  ?? ?? ?? ??  54 67 06 3E" }
+light_world = { pattern = "7D 49 03 A6  4E 80 04 21  81 72 ?? ??  7F 03 58 40  40 9A" }
+light_effect = { pattern = "7D 49 03 A6  4E 80 04 21  54 69 06 3E  2B 09 00 00  40 9A 00 28  81 7E 00 00  7F C3 F3 78  80 94 ?? ??  81 4B ?? ??  7D 49 03 A6" }
+light_water = { pattern = "7D 49 03 A6  4E 80 04 21  54 69 06 3E  2B 09 00 00  41 9A 00 A8  7F 1F C3 78  93 01" }
+light_day = { pattern = "7F C3 F3 78  FC 20 F8 90  ?? ?? ?? ??  81 5E ?? ??  C0 1C ?? ??  57 EB F0 BA" }
+light_day2 = { pattern = "7F C3 F3 78  FC 20 F8 90  ?? ?? ?? ??  EC 01 9D 3A  ED BE AD BA  7F C3 F3 78" }
+day_light = { base = "light_day", at = 8, ea = true }
+day_light_2 = { base = "light_day2", at = 8, ea = true }
+day_light_3 = { base = "light_day2", at = 60, ea = true }
+light_code_2_tu1 = { pattern = "FC E0 50 1E  D8 E1 00 60  80 E1 00 64", at = -28 }
+light_code_1_tu75 = { pattern = "3A 00 00 04  C2 65 ?? ??  3B 00 00 00", at = 8 }
+light_code_6_tu75 = { pattern = "81 01 00 AC  D8 C1 00 A8  80 E1 00 AC", at = -32 }
 panel_find = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  81 63 00 E4  7C 9C 23 78" }
 panel_path = { pattern = "7D 88 02 A6  ?? ?? ?? ??  94 21 FF 80  89 64 00 00  7C 7E 1B 78" }
 panel_name = { pattern = "7C 8B 23 78  7C 89 23 78  39 43 00 80  89 0A 00 00  88 E9 00 00" }
@@ -3050,7 +3064,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
     is_enabled = true
     # Since 2013 a corner has 8 bytes, and a thread goes through the list of chunks
 
-    code = ["chunks", "elements", "land", "land_tu1"]
+    code = ["chunks", "elements", "land", "land_tu1", "daylight"]
 
     [[patch.asm]]
         at = "queue_added"
@@ -3555,6 +3569,40 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
                 b       menu_world+0xBC
         '''
 
+    # The light map has 256 points; how light the day is, is asked once, see daylight.S
+    [[patch.be32]]
+        address = "light_day+0x8"
+        value = 0x48000001
+        bl = "hdr_padding+0x1500"
+        expect = "?? ?? ?? ??  81 5E"
+
+    [[patch.be32]]
+        address = "light_day2+0x8"
+        value = 0x48000001
+        bl = "hdr_padding+0x1500"
+        expect = "?? ?? ?? ??  EC 01 9D 3A"
+
+    [[patch.be32]]
+        address = "light_day2+0x3c"
+        value = 0x48000001
+        bl = "hdr_padding+0x1500"
+        expect = "?? ?? ?? ??  EC E1 9D 3A"
+
+    [[patch.asm]]
+        at = "hdr_padding+0x1500"
+        expect = "zeros"
+        code = '''
+                cmplwi  r31, 0
+                lis     r12, ha(light_answer)
+                beq     hdr_padding+0x1514
+                lfs     f1, lo(light_answer)(r12)
+                blr
+                lis     r12, ha(light_day_ask)
+                addi    r12, r12, lo(light_day_ask)
+                mtctr   r12
+                bctr
+        '''
+
     # What our code relies on in the game. These entries change nothing: they keep the patch off a version where it differs
     [[patch.be32]]
         address = "chunk_box_pool_tu1+chunk_box_six_tu1"
@@ -3994,6 +4042,27 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         code = '''
                 b hdr_padding+0xEA0
         '''
+
+    # The light map: its points are counted from 0, and the answers are used like this
+    [[patch.be32]]
+        address = "light_day-0x8"
+        value = 0x3BE00000
+        expect = "3B E0 00 00  3B A0 00 00  ?? ?? ?? ??  FC 20 F8 90  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ED 41 63 7A  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  FC 20 F8 90  ?? ?? ?? ??  EC 01 9D 3A  ?? ?? ?? ??  7F C3 F3 78  ?? ?? ?? ??  FC 20 F8 90  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  EC E1 9D 3A"
+
+    [[patch.be32]]
+        address = "light_code_2_tu1"
+        value = 0x3BFF0001
+        expect = "3B FF 00 01  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  3B BD 00 04  2F 1D 04 00"
+
+    [[patch.be32]]
+        address = "light_day+day_light_2-day_light"
+        value = 0x7FC3F378
+        expect = 0x7FC3F378
+
+    [[patch.be32]]
+        address = "light_day+day_light_3-day_light"
+        value = 0x7FC3F378
+        expect = 0x7FC3F378
 
 [[patch]]
     name = "Performance"
@@ -4906,7 +4975,7 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
     is_enabled = true
     # Since update 75 the menus are others, and the sides of a chunk are in order of where they look
 
-    code = ["chunks", "panels", "land", "land_tu75"]
+    code = ["chunks", "panels", "land", "land_tu75", "light"]
 
     [[patch.asm]]
         at = "queue_added"
@@ -5095,6 +5164,72 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         code = '''
                 lis     r12, ha(panel_group)
                 addi    r12, r12, lo(panel_group)
+                mtctr   r12
+                bctr
+        '''
+
+    # The light map has 256 points; what is the same for all of them is asked once, see light.S
+    [[patch.asm]]
+        at = "light_colour"
+        expect = "7D 49 03 A6  4E 80 04 21"
+        code = '''
+                cmplwi  r27, 0
+                bl      hdr_padding+0x1500
+        '''
+
+    [[patch.asm]]
+        at = "light_world"
+        expect = "7D 49 03 A6  4E 80 04 21"
+        code = '''
+                cmplwi  r27, 0
+                bl      hdr_padding+0x1508
+        '''
+
+    [[patch.asm]]
+        at = "light_effect"
+        expect = "7D 49 03 A6  4E 80 04 21"
+        code = '''
+                cmplwi  r27, 0
+                bl      hdr_padding+0x1510
+        '''
+
+    [[patch.asm]]
+        at = "light_effect+0x24"
+        expect = "7D 49 03 A6  4E 80 04 21"
+        code = '''
+                cmplwi  r27, 0
+                bl      hdr_padding+0x1518
+        '''
+
+    [[patch.asm]]
+        at = "light_water"
+        expect = "7D 49 03 A6  4E 80 04 21"
+        code = '''
+                cmplwi  r27, 0
+                bl      hdr_padding+0x1520
+        '''
+
+    [[patch.asm]]
+        at = "hdr_padding+0x1500"
+        expect = "zeros"
+        code = '''
+                li      r11, 0
+                b       hdr_padding+0x1528
+                li      r11, 4
+                b       hdr_padding+0x1528
+                li      r11, 8
+                b       hdr_padding+0x1528
+                li      r11, 12
+                b       hdr_padding+0x1528
+                li      r11, 16
+                b       hdr_padding+0x1528
+                lis     r12, ha(light_answers)
+                addi    r12, r12, lo(light_answers)
+                beq     hdr_padding+0x153C
+                lwzx    r3, r12, r11
+                blr
+                lis     r12, ha(light_ask)
+                addi    r12, r12, lo(light_ask)
                 mtctr   r12
                 bctr
         '''
@@ -5550,6 +5685,37 @@ edram = ["medium", "high"]  # the levels that need 40 MB of EDRAM; never origina
         code = '''
                 b hdr_padding+0x1000
         '''
+
+    # The light map: its points are counted from 0, and the answers are used like this
+    [[patch.be32]]
+        address = "light_code_1_tu75"
+        value = 0x3B000000
+        expect = "3B 00 00 00"
+
+    [[patch.be32]]
+        address = "light_colour-0x74"
+        value = 0x7F1BC378
+        expect = "7F 1B C3 78  D1 41 00 60"
+
+    [[patch.be32]]
+        address = "light_colour+0x8"
+        value = 0x5468C63E
+        expect = "54 68 C6 3E  ?? ?? ?? ??  54 67 06 3E  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  54 69 86 3E"
+
+    [[patch.be32]]
+        address = "light_colour+0xe8"
+        value = 0x7F035840
+        expect = "7F 03 58 40  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  7F C3 F3 78  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  54 69 06 3E  2B 09 00 00  ?? ?? ?? ??  ?? ?? ?? ??  7F C3 F3 78  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  54 69 06 3E  2B 09 00 00"
+
+    [[patch.be32]]
+        address = "light_world+0xf8"
+        value = 0x7FC3F378
+        expect = "7F C3 F3 78  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  54 69 06 3E  2B 09 00 00"
+
+    [[patch.be32]]
+        address = "light_code_6_tu75"
+        value = 0x3B7B0001
+        expect = "3B 7B 00 01  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  ?? ?? ?? ??  3B 5A 00 04  2F 1A 04 00"
 
 [[patch]]
     name = "HDR"
